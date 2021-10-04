@@ -1,0 +1,41 @@
+//Dismiss
+jQuery(document).on('click', '.oum-getting-started-notice .notice-dismiss', function() {
+    jQuery.ajax({
+        url: ajaxurl,
+        data: {
+            action: 'oum_dismiss_getting_started_notice'
+        }
+    });
+});
+
+//Map Style Preview
+jQuery(document).on('change', '#oum_map_style', function() {
+  jQuery('#oum_map_style_preview').attr('data-style', this.value);
+});
+
+//Media Uploader
+jQuery(function($){
+  $('body').on('click', '.oum_upload_image_button', function(e){
+      e.preventDefault();
+
+      var button = $(this),
+      image_uploader = wp.media({
+          title: 'Custom image',
+          library : {
+              //uploadedTo : wp.media.view.settings.post.id,
+              type : 'image'
+          },
+          button: {
+              text: 'Use this image'
+          },
+          multiple: false
+      }).on('select', function() {
+          var attachment = image_uploader.state().get('selection').first().toJSON();
+          var url = attachment.sizes.large ? attachment.sizes.large.url : attachment.sizes.full.url;
+          $('#oum_location_image').val(url);
+          $('#oum_location_image_preview').addClass('has-image');
+          $('#oum_location_image_preview').html('<img src="' +  url + '">');
+      })
+      .open();
+  });
+});

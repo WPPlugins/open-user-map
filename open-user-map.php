@@ -1,0 +1,126 @@
+<?php
+/**
+ * @package OpenUserMapPlugin
+ */
+
+/*
+Plugin Name: Open User Map - Visitors can add locations from the frontend
+Plugin URI: https://wordpress.org/plugins/open-user-map/
+Description: Let your visitors add locations directly from within the map. They drop a marker on the map and provide some location details. After submit the location proposal will be "pending" and wait for your review approval to get published.
+Author: 100plugins
+Version: 1.0.0
+Author URI: https://www.open-user-map.com/
+License: GPLv3 or later
+Text Domain: open-user-map
+ */
+
+/*
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+Copyright 2021 100plugins
+ */
+
+defined('ABSPATH') or die('Direct access is not allowed.');
+
+if ( function_exists( 'oum_fs' ) ) {
+
+    oum_fs()->set_basename( true, __FILE__ );
+    
+} else {
+
+    // FREEMIUS INTEGRATION CODE
+    if ( ! function_exists( 'oum_fs' ) ) {
+        // Create a helper function for easy SDK access.
+        function oum_fs() {
+            global $oum_fs;
+    
+            if ( ! isset( $oum_fs ) ) {
+                // Include Freemius SDK.
+                require_once dirname(__FILE__) . '/freemius/start.php';
+    
+                $oum_fs = fs_dynamic_init( array(
+                  'id'                  => '9083',
+                  'slug'                => 'open-user-map',
+                  'type'                => 'plugin',
+                  'public_key'          => 'pk_e4bbeb52c0d44fa562ba49d2c632d',
+                  'is_premium'          => false,
+                  'has_addons'          => false,
+                  'has_paid_plans'      => false,
+                  'menu'                => array(
+                      'slug'           => 'open_user_map',
+                      'first-path'     => 'options-general.php?page=open_user_map',
+                      'account'        => false,
+                      'contact'        => false,
+                      'support'        => false,
+                      'parent'         => array(
+                          'slug' => 'options-general.php',
+                      ),
+                  ),
+                ) );
+            }
+    
+            return $oum_fs;
+        }
+    
+        // Init Freemius.
+        oum_fs();
+        // Signal that SDK was initiated.
+        do_action( 'oum_fs_loaded' );
+    }
+
+    // Special uninstall routine with Freemius
+    function oum_fs_uninstall_cleanup() {
+        // Clear database stored data
+        global $wpdb;
+        $wpdb->query("DELETE FROM " . $wpdb->prefix . "posts WHERE post_type='location'");
+        $wpdb->query("DELETE FROM " . $wpdb->prefix . "postmeta WHERE post_id NOT IN (SELECT id FROM " . $wpdb->prefix . "posts)");
+        $wpdb->query("DELETE FROM " . $wpdb->prefix . "term_relationships WHERE object_id NOT IN (SELECT id FROM " . $wpdb->prefix . "posts)");
+        $wpdb->query("DELETE FROM " . $wpdb->prefix . "options WHERE option_name LIKE 'oum_%'");
+    }
+    oum_fs()->add_action('after_uninstall', 'oum_fs_uninstall_cleanup');
+
+
+    // ... Your plugin's main file logic ...
+
+    // Require once the composer autoload
+    if (file_exists(dirname(__FILE__) . '/vendor/autoload.php')) {
+        require_once dirname(__FILE__) . '/vendor/autoload.php';
+    }
+
+    /**
+     * The code that runs during plugin activation
+     */
+    function oum_activate_plugin()
+    {
+        OpenUserMapPlugin\Base\Activate::activate();
+    }
+    register_activation_hook(__FILE__, 'oum_activate_plugin');
+
+    /**
+     * The code that runs during plugin deactivation
+     */
+    function oum_deactivate_plugin()
+    {
+        OpenUserMapPlugin\Base\Deactivate::deactivate();
+    }
+    register_deactivation_hook(__FILE__, 'oum_deactivate_plugin');
+
+    /**
+     * Initialize all the core classes of the plugin
+     */
+    if (class_exists('OpenUserMapPlugin\\Init')) {
+        OpenUserMapPlugin\Init::register_services();
+    }
+}
+
