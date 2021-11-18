@@ -97,6 +97,16 @@
           </td>
         </tr>
 
+        <tr valign="top">
+          <?php
+          $oum_disable_fullscreen = get_option('oum_disable_fullscreen');
+          ?>
+          <th scope="row"><?php echo __('Disable fullscreen control', 'open-user-map'); ?></th>
+          <td>
+            <input type="checkbox" name="oum_disable_fullscreen" id="oum_disable_fullscreen" <?php echo ($oum_disable_fullscreen)? 'checked' : ''; ?>>
+          </td>
+        </tr>
+
         <tr class="top">
           <th scope="row">
             <label for="lat"><?php echo __('Initial Map Focus', 'open-user-map'); ?></label>
@@ -152,6 +162,18 @@
                 <?php wp_enqueue_script('oum_backend_settings_js', $this->plugin_url . 'src/js/backend-settings.js', array('wp-polyfill', 'oum_leaflet_geosearch_js'), $this->plugin_version); ?>
                 
             </div>
+          </td>
+        </tr>
+
+        <tr valign="top">
+          <?php
+          $oum_thankyou_headline = get_option('oum_thankyou_headline');
+          $oum_thankyou_text = get_option('oum_thankyou_text');
+          ?>
+          <th scope="row"><?php echo __('Text after successful submit', 'open-user-map'); ?></th>
+          <td>
+            <input type="text" name="oum_thankyou_headline" id="oum_thankyou_headline" placeholder="<?php echo __('Thank you!', 'open-user-map'); ?>" value="<?php echo $oum_thankyou_headline; ?>"></input><br><br>
+            <textarea name="oum_thankyou_text" id="oum_thankyou_text" rows="4" cols="50" placeholder="<?php echo __('We will check your location suggestion and release it as soon as possible.', 'open-user-map'); ?>"><?php echo $oum_thankyou_text; ?></textarea>
           </td>
         </tr>
 

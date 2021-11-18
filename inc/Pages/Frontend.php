@@ -81,6 +81,7 @@ class Frontend extends BaseController
         wp_enqueue_style('oum_leaflet_markercluster_css', $this->plugin_url . 'src/leaflet/leaflet-markercluster.css', array(), $this->plugin_version);
         wp_enqueue_style('oum_leaflet_markercluster_default_css', $this->plugin_url . 'src/leaflet/leaflet-markercluster.default.css', array(), $this->plugin_version);
         wp_enqueue_style('oum_leaflet_geosearch_css', $this->plugin_url . 'src/leaflet/geosearch.css', array(), $this->plugin_version); //https://unpkg.com/leaflet-geosearch@3.1.0/dist/geosearch.css
+        wp_enqueue_style('oum_leaflet_fullscreen_css', $this->plugin_url . 'src/leaflet/control.fullscreen.css', array(), $this->plugin_version); //https://github.com/brunob/leaflet.fullscreen
 
         wp_enqueue_script('oum_leaflet_js', $this->plugin_url . 'src/leaflet/leaflet.js', array(), $this->plugin_version);
         wp_enqueue_script('oum_leaflet_providers_js', $this->plugin_url . 'src/leaflet/leaflet-providers.js', array('oum_leaflet_js'), $this->plugin_version);
@@ -88,6 +89,7 @@ class Frontend extends BaseController
         wp_enqueue_script('oum_leaflet_markercluster_js', $this->plugin_url . 'src/leaflet/leaflet-markercluster.js', array('oum_leaflet_js'), $this->plugin_version);
         wp_enqueue_script('oum_leaflet_polyfill_unfetch_js', $this->plugin_url . 'src/js/polyfills/unfetch.js', array('oum_leaflet_js'), $this->plugin_version);
         wp_enqueue_script('oum_leaflet_geosearch_js', $this->plugin_url . 'src/leaflet/geosearch.js', array('oum_leaflet_polyfill_unfetch_js'), $this->plugin_version);//https://unpkg.com/leaflet-geosearch@3.1.0/dist/bundle.min.js
+        wp_enqueue_script('oum_leaflet_fullscreen_js', $this->plugin_url . 'src/leaflet/control.fullscreen.js', array('oum_leaflet_polyfill_unfetch_js'), $this->plugin_version);
 
         require_once "$this->plugin_path/templates/block-map.php";
 

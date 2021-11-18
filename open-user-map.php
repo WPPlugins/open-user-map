@@ -8,7 +8,7 @@ Plugin Name: Open User Map - Visitors can add locations from the frontend
 Plugin URI: https://wordpress.org/plugins/open-user-map/
 Description: Let your visitors add locations directly from within the map. They drop a marker on the map and provide some location details. After submit the location proposal will be "pending" and wait for your review approval to get published.
 Author: 100plugins
-Version: 1.0.0
+Version: 1.1.0
 Author URI: https://www.open-user-map.com/
 License: GPLv3 or later
 Text Domain: open-user-map
@@ -90,6 +90,31 @@ if ( function_exists( 'oum_fs' ) ) {
     }
     oum_fs()->add_action('after_uninstall', 'oum_fs_uninstall_cleanup');
 
+    // Better Opt-In Screen
+    add_action('admin_body_class', function ($class) {
+        if (oum_fs()->is_activation_mode()) {
+            $class .= ' oum-fs-optin-dashboard';
+        }
+
+        return $class;
+    });
+
+    oum_fs()->add_action('connect/before', function () {
+        echo '<div class="oum-optin-wrapper"><div class="oum-optin-hero"><div class="oum-optin-image"></div></div>';
+    });
+
+    oum_fs()->add_action('connect/after', function () {
+        echo '</div>';
+    });
+
+    oum_fs()->add_filter(
+        'connect_message',
+        function ($text) {
+            $current_user = wp_get_current_user();
+            $text = '<span>Hey ' . $current_user->user_login . ',</span>Never miss an important update - opt in to our security &amp; feature updates notifications, and non-sensitive diagnostic tracking with <a href="https://freemius.com/wordpress/usage-tracking/9083/open-user-map/" target="_blank" rel="noopener" tabindex="1">freemius.com</a>. For developing the <strong>Open User Map plugin</strong> in the way you want it this helps us a lot. Thank you!';
+            return $text;
+        }
+    );
 
     // ... Your plugin's main file logic ...
 

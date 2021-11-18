@@ -4,7 +4,7 @@ Tags: map, location, user, frontend, leaflet, marker, pins
 Requires at least: 4.6
 Tested up to: 5.8
 Requires PHP: 5.6
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -33,6 +33,9 @@ https://www.youtube.com/watch?v=pwvMj0uLGxE
 - no API Keys
 - multiple map styles
 - multiple marker styles
+- marker clustering
+- fullscreen option
+- custom "Thank you"-message
 
 **The PRO Version is currently under development and will launch a bunch of awesome features.**
 
@@ -88,6 +91,11 @@ Please do so! You can use the support forum to let us know about your ideas help
 11. Integrate the map with Gutenberg Block Editor
 
 == Changelog ==
+
+= 1.1.0 =
+* Add Fullscreen control
+* Settings: custom "Thank you"-message
+* better opt-in screen
 
 = 1.0.0 =
 * basic free features

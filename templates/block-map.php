@@ -2,9 +2,12 @@
 
 // Settings
 $oum_disable_cluster = get_option('oum_disable_cluster') ? 'true' : 'false';
+$oum_disable_fullscreen = get_option('oum_disable_fullscreen') ? 'true' : 'false';
 $oum_disable_gmaps_link = get_option('oum_disable_gmaps_link') ? true : false;
 $map_style = get_option('oum_map_style', 'Esri.WorldStreetMap');
 $marker_icon = get_option('oum_marker_icon', 'default');
+$thankyou_headline = get_option('oum_thankyou_headline');
+$thankyou_text = get_option('oum_thankyou_text');
 
 $locations = get_posts(array(
     'post_type' => 'oum-location',
@@ -85,11 +88,6 @@ $unique_id = 20210929;
         <?php wp_nonce_field('oum_location', 'oum_location_nonce'); ?>
         <input type="text" id="oum_location_title" name="oum_location_title" required placeholder="<?php echo __('Title', 'open-user-map'); ?>*" />
         
-        <?php
-        // Map
-        $map_style = get_option('oum_map_style', 'Esri.WorldStreetMap');
-        $marker_icon = get_option('oum_marker_icon', 'default');
-        ?>
         <div class="map-wrap">
           <div id="mapGetLocation" class="leaflet-map map-style_<?php echo $map_style; ?>"></div>
         </div>
@@ -105,8 +103,8 @@ $unique_id = 20210929;
       <div id="oum_add_location_error" style="display: none"></div>
 
       <div id="oum_add_location_thankyou" style="display: none">
-        <h3><?php echo __('Thank you!', 'open-user-map'); ?></h3>
-        <p><?php echo __('We will check your location suggestion and release it as soon as possible.', 'open-user-map'); ?></p>
+        <h3><?php echo $thankyou_headline ? $thankyou_headline : __('Thank you!', 'open-user-map'); ?></h3>
+        <p><?php echo $thankyou_text ? $thankyou_text : __('We will check your location suggestion and release it as soon as possible.', 'open-user-map'); ?></p>
         <button id="oum_add_another_location" type="button"><?php echo __('Add another location', 'open-user-map'); ?></button>
       </div>
     </div>
@@ -128,6 +126,7 @@ $unique_id = 20210929;
 
           var mapStyle = '<?php echo esc_attr($map_style); ?>';
           var oum_disable_cluster = <?php echo $oum_disable_cluster; ?>;
+          var oum_disable_fullscreen = <?php echo $oum_disable_fullscreen; ?>;
           var locations = [];
 
           <?php foreach ($locations_list as $location): ?>

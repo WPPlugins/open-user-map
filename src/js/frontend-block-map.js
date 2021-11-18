@@ -2,6 +2,11 @@ document.addEventListener('DOMContentLoaded', function(e) {
   
   const map = L.map(map_el, {
     gestureHandling: true,
+    fullscreenControl: !oum_disable_fullscreen,
+    fullscreenControlOptions: {
+      position: 'topleft',
+      fullscreenElement: document.getElementById('add-location-overlay').parentNode
+    }
   });
   const mapWidth = document.getElementById(map_el).offsetWidth;
   const zoomOffset = 1.5;
