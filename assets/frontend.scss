@@ -191,7 +191,8 @@
       display: flex;
       flex-direction: column;
       background: #fff;
-      padding: 33px 43px 0;
+      color: #333;
+      padding: 33px 43px;
       border-radius: 5px;
       max-height: 100%;
       overflow: auto;
@@ -305,7 +306,7 @@
 
         input[type=submit] {
           font-size: 19px;
-          margin: 40px 0;
+          margin: 40px 0 10px;
           background-color: map-get($colors, "primary");
           padding: 15px 30px;
           line-height: 1;
