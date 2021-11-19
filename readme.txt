@@ -4,7 +4,7 @@ Tags: map, location, user, frontend, leaflet, marker, pins
 Requires at least: 4.6
 Tested up to: 5.8
 Requires PHP: 5.6
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -71,6 +71,9 @@ Yes! You will find the "Open User Map"-Block under widgets.
 = Can I use marker clustering? =
 Yes! This is enabled by default. You can disable it in the settings.
 
+= Can I go fullscreen? =
+Yes! There is a fullscreen control button on the top left of the map. You can disable it in the settings.
+
 = Can I use custom styles? =
 Yes, we encourage you to do so. This plugin is supposed to be developer friendly. Feel free to override the .open-user-map class in css to create your own awesome design.
 
@@ -91,6 +94,9 @@ Please do so! You can use the support forum to let us know about your ideas help
 11. Integrate the map with Gutenberg Block Editor
 
 == Changelog ==
+
+= 1.1.1 =
+* better styling for overlay
 
 = 1.1.0 =
 * Add Fullscreen control

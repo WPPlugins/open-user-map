@@ -96,7 +96,10 @@ $unique_id = 20210929;
 
         <input type="text" id="oum_location_address" name="oum_location_address" placeholder="<?php echo __('Address', 'open-user-map'); ?>" />
         <textarea id="oum_location_text" name="oum_location_text" placeholder="<?php echo __('Description', 'open-user-map'); ?>"></textarea>
-        <input type="file" id="oum_location_image" name="oum_location_image" multiple="false" />
+        <div>
+          <label for="oum_location_image"><?php echo __('Choose image to upload', 'open-user-map'); ?>:</label>
+          <input type="file" id="oum_location_image" name="oum_location_image" accept="image/*" multiple="false" />
+        </div>
         <input type="submit" value="<?php echo __('Submit location for review', 'open-user-map'); ?>" />
       </form>
 
