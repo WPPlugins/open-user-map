@@ -197,13 +197,13 @@
       max-height: 100%;
       overflow: auto;
 
-      h2 {
-        text-align: center;
-        font-size: 26px;
-        margin-bottom: 16px;
-      }
-
       #oum_add_location {
+        h2 {
+          text-align: center;
+          font-size: 26px;
+          margin-bottom: 16px;
+        }
+
         input[type=text],
         textarea {
           margin: 0 0 15px;
@@ -329,7 +329,6 @@
       }
 
       #oum_add_location_thankyou {
-        color: #fff;
         text-align: center;
 
         h3 {

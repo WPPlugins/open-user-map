@@ -4,7 +4,7 @@ Tags: map, location, user, frontend, leaflet, marker, pins
 Requires at least: 4.6
 Tested up to: 5.8
 Requires PHP: 5.6
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -24,7 +24,7 @@ Adding locations (backend and frontend) is as simple as dropping a location mark
 **Your visitors can add locations directly inside the map (frontend):** 
 Just by clicking a "+"-Button a form will popup to let them enter location details the same comfortable way you do it in the backend. After submit the location proposal will be "pending" and wait for your review approval to get published.
 
-https://www.youtube.com/watch?v=pwvMj0uLGxE
+https://www.youtube.com/watch?v=kvIBY48yNgA
 
 **List of free Features:**
 - frontend adding
@@ -94,6 +94,9 @@ Please do so! You can use the support forum to let us know about your ideas help
 11. Integrate the map with Gutenberg Block Editor
 
 == Changelog ==
+
+= 1.1.3 =
+* style fixes
 
 = 1.1.2 =
 * style fixes

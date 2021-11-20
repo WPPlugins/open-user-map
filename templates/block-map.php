@@ -83,8 +83,8 @@ $unique_id = 20210929;
   <div id="add-location-overlay" class="add-location">
     <div id="close-add-location-overlay">&times;</div>
     <div class="location-overlay-content">
-      <h2>Add a new location</h2>
       <form id="oum_add_location" enctype="multipart/form-data">
+        <h2><?php echo __('Add a new location', 'open-user-map'); ?></h2>
         <?php wp_nonce_field('oum_location', 'oum_location_nonce'); ?>
         <input type="text" id="oum_location_title" name="oum_location_title" required placeholder="<?php echo __('Title', 'open-user-map'); ?>*" />
         
