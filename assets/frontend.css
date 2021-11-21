@@ -116,11 +116,13 @@
 
 .open-user-map .map-wrap #open-add-location-overlay {
   position: absolute;
-  top: 30px;
-  right: 30px;
+  top: 8px;
+  right: 13px;
   z-index: 9999;
   background: #2271b1;
   color: white;
+  -webkit-box-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
+          box-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -135,7 +137,7 @@
   text-align: center;
   height: 50px;
   cursor: pointer;
-  padding: 0 11px;
+  padding: 0 12px;
   width: 50px;
   overflow: hidden;
   -webkit-transition: width 0.1s ease-in;
@@ -185,13 +187,21 @@
   -webkit-box-pack: center;
       -ms-flex-pack: center;
           justify-content: center;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  padding-top: 50px;
+  overflow: auto;
+}
+
+@media screen and (max-width: 768px) {
+  .open-user-map .add-location {
+    padding-top: 0;
+  }
 }
 
 .open-user-map .add-location .location-overlay-content {
-  width: 700px;
+  width: 768px;
   max-width: 80%;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -204,14 +214,25 @@
   color: #333;
   padding: 33px 43px;
   border-radius: 5px;
-  max-height: 100%;
-  overflow: auto;
+}
+
+@media screen and (max-width: 768px) {
+  .open-user-map .add-location .location-overlay-content {
+    max-width: 100%;
+    padding: 15px;
+  }
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location h2 {
   text-align: center;
   font-size: 26px;
   margin-bottom: 16px;
+}
+
+@media screen and (max-width: 768px) {
+  .open-user-map .add-location .location-overlay-content #oum_add_location h2 {
+    text-align: left;
+  }
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location input[type=text],
@@ -237,6 +258,12 @@
   margin: 0 2px 15px;
 }
 
+@media screen and (max-width: 768px) {
+  .open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap {
+    padding-top: 100%;
+  }
+}
+
 .open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation {
   position: absolute;
   z-index: 1;
@@ -246,6 +273,13 @@
   left: 0;
 }
 
+@media screen and (max-width: 768px) {
+  .open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation .leaflet-geosearch-bar {
+    max-width: calc(100% - 67px);
+    margin: 10px 10px 0 auto;
+  }
+}
+
 .open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation input.glass {
   border: none !important;
   -webkit-box-shadow: none !important;
@@ -253,6 +287,13 @@
   margin: 0 !important;
   outline: none !important;
   font-size: 14px;
+}
+
+@media screen and (max-width: 768px) {
+  .open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation input.glass {
+    padding: 0;
+    font-size: 16px;
+  }
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation.map-style_Custom1 .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
@@ -296,6 +337,14 @@
   margin-right: 10px;
 }
 
+@media screen and (max-width: 768px) {
+  .open-user-map .add-location .location-overlay-content #oum_add_location label {
+    display: block;
+    margin-left: 0;
+    font-weight: bold;
+  }
+}
+
 .open-user-map .add-location .location-overlay-content #oum_add_location #oum_location_image {
   color: #2271b1;
 }
@@ -325,6 +374,12 @@
 .open-user-map .add-location .location-overlay-content #oum_add_location input[type=submit]:hover, .open-user-map .add-location .location-overlay-content #oum_add_location input[type=submit]:active {
   color: white;
   background-color: #1a5686;
+}
+
+@media screen and (max-width: 768px) {
+  .open-user-map .add-location .location-overlay-content #oum_add_location input[type=submit] {
+    width: 100%;
+  }
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location_error {
@@ -367,6 +422,14 @@
 
 .open-user-map .add-location #close-add-location-overlay:hover {
   color: #2271b1;
+}
+
+@media screen and (max-width: 768px) {
+  .open-user-map .add-location #close-add-location-overlay {
+    color: #333;
+    top: 7px;
+    right: 16px;
+  }
 }
 
 .open-user-map .add-location.active {

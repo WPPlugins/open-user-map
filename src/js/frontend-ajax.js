@@ -30,13 +30,6 @@ document.addEventListener('DOMContentLoaded', function(e) {
     });
   });
 
-  // Event: "Add another location" click
-  jQuery('#oum_add_another_location').on('click', function() {
-    jQuery('#oum_add_location').show();
-    jQuery('#oum_add_location_error').hide();
-    jQuery('#oum_add_location_thankyou').hide();
-  });
-
   function oumShowThankYou() {
     jQuery('#oum_add_location').hide();
     jQuery('#oum_add_location_error').hide();

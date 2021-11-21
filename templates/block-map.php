@@ -88,6 +88,7 @@ $unique_id = 20210929;
         <?php wp_nonce_field('oum_location', 'oum_location_nonce'); ?>
         <input type="text" id="oum_location_title" name="oum_location_title" required placeholder="<?php echo __('Title', 'open-user-map'); ?>*" />
         
+        <label><?php echo __('Click on the map to set a marker', 'open-user-map'); ?>:</label>
         <div class="map-wrap">
           <div id="mapGetLocation" class="leaflet-map map-style_<?php echo $map_style; ?>"></div>
         </div>

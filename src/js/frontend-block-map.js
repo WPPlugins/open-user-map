@@ -1,8 +1,23 @@
 document.addEventListener('DOMContentLoaded', function(e) {
   
+  function iOS() {
+    return [
+      'iPad Simulator',
+      'iPhone Simulator',
+      'iPod Simulator',
+      'iPad',
+      'iPhone',
+      'iPod'
+    ].includes(navigator.platform)
+    // iPad on iOS 13 detection
+    || (navigator.userAgent.includes("Mac") && "ontouchend" in document)
+  }
+
+  const enableFullscreen = (!iOS() && !oum_disable_fullscreen) ? true : false;
+  
   const map = L.map(map_el, {
     gestureHandling: true,
-    fullscreenControl: !oum_disable_fullscreen,
+    fullscreenControl: enableFullscreen,
     fullscreenControlOptions: {
       position: 'topleft',
       fullscreenElement: document.getElementById('add-location-overlay').parentNode
@@ -79,107 +94,121 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
   // Event: "Add location" Button click
   if(document.getElementById('open-add-location-overlay') != null) {
+    //init map
+    const map2 = L.map('mapGetLocation', {
+      gestureHandling: true
+    });
+
+    // Activate Map inside overlay
+    (function (){
+
+      let markerIsVisible = false;
+    
+      // Set map style
+      if(mapStyle == 'Custom1') {
+        L.tileLayer('http://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png').addTo(map2);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
+          tileSize: 512,
+          zoomOffset: -1
+        }).addTo(map2);
+      }else if(mapStyle == 'Custom2') {
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}.png').addTo(map2);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
+          tileSize: 512,
+          zoomOffset: -1
+        }).addTo(map2);
+      }else if(mapStyle == 'Custom3') {
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}.png').addTo(map2);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
+          tileSize: 512,
+          zoomOffset: -1
+        }).addTo(map2);
+      }else {
+        // Default
+        L.tileLayer.provider(mapStyle).addTo(map2);
+      }
+    
+      const search = new GeoSearch.GeoSearchControl({
+          style: 'bar',
+          showMarker: false,
+          provider: new GeoSearch.OpenStreetMapProvider(),
+      });
+      map2.addControl(search);
+    
+      //define marker
+    
+      // Marker Icon
+      let markerIcon = L.icon({
+        iconUrl: marker_icon_url,
+        iconSize: [26, 41],
+        iconAnchor: [13, 41],
+        popupAnchor: [0, -25],
+        shadowUrl: marker_shadow_url,
+        shadowSize: [41, 41],
+        shadowAnchor: [13, 41]
+      });
+    
+      let locationMarker = L.marker([0, 0], {icon: markerIcon}, {
+          'draggable': true
+      });
+      
+      //initial map view
+      map2.setView([0, 0], 1);
+    
+      //Event: click on map to set marker
+      map2.on('click', function(e) {
+          locationMarker.setLatLng(e.latlng);
+    
+          if(!markerIsVisible) {
+              locationMarker.addTo(map2);
+              markerIsVisible = true;
+          }
+    
+          setLocationLatLng(e.latlng);
+      });
+    
+      //Event: drag marker
+      locationMarker.on('dragend', function(e) {
+          setLocationLatLng(e.target.getLatLng());
+      });
+      
+      //set lat & lng input fields
+      function setLocationLatLng(markerLatLng) {
+          console.log(markerLatLng);
+    
+          jQuery('#oum_location_lat').val(markerLatLng.lat);
+          jQuery('#oum_location_lng').val(markerLatLng.lng);
+      }  
+    
+    })();
+
     document.getElementById('open-add-location-overlay').addEventListener('click', function(event) {
       
       // show overlay
       document.getElementById('add-location-overlay').classList.add('active');
-      
-      // Activate Map inside overlay
-      (function (){
 
-        let markerIsVisible = false;
-      
-        const map = L.map('mapGetLocation', {
-          gestureHandling: true
-        });
-      
-        // Set map style
-        if(mapStyle == 'Custom1') {
-          L.tileLayer('http://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png').addTo(map);
-          L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
-            tileSize: 512,
-            zoomOffset: -1
-          }).addTo(map);
-        }else if(mapStyle == 'Custom2') {
-          L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}.png').addTo(map);
-          L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
-            tileSize: 512,
-            zoomOffset: -1
-          }).addTo(map);
-        }else if(mapStyle == 'Custom3') {
-          L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}.png').addTo(map);
-          L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
-            tileSize: 512,
-            zoomOffset: -1
-          }).addTo(map);
-        }else {
-          // Default
-          L.tileLayer.provider(mapStyle).addTo(map);
-        }
-      
-        const search = new GeoSearch.GeoSearchControl({
-            style: 'bar',
-            showMarker: false,
-            provider: new GeoSearch.OpenStreetMapProvider(),
-        });
-        map.addControl(search);
-      
-        //define marker
-      
-        // Marker Icon
-        let markerIcon = L.icon({
-          iconUrl: marker_icon_url,
-          iconSize: [26, 41],
-          iconAnchor: [13, 41],
-          popupAnchor: [0, -25],
-          shadowUrl: marker_shadow_url,
-          shadowSize: [41, 41],
-          shadowAnchor: [13, 41]
-        });
-      
-        let locationMarker = L.marker([0, 0], {icon: markerIcon}, {
-            'draggable': true
-        });
-        
-        //initial map view
-        map.setView([0, 0], 1);
-      
-        //Event: click on map to set marker
-        map.on('click', function(e) {
-            locationMarker.setLatLng(e.latlng);
-      
-            if(!markerIsVisible) {
-                locationMarker.addTo(map);
-                markerIsVisible = true;
-            }
-      
-            setLocationLatLng(e.latlng);
-        });
-      
-        //Event: drag marker
-        locationMarker.on('dragend', function(e) {
-            setLocationLatLng(e.target.getLatLng());
-        });
-        
-        //set lat & lng input fields
-        function setLocationLatLng(markerLatLng) {
-            console.log(markerLatLng);
-      
-            jQuery('#oum_location_lat').val(markerLatLng.lat);
-            jQuery('#oum_location_lng').val(markerLatLng.lng);
-        }
-      
-        
-      
-      })();
+      //reposition map
+      map2.invalidateSize();
+      map2.setView([0, 0], 1);
+    });
 
+    // Event: close "Add location" overlay
+    if(document.getElementById('close-add-location-overlay') != null) {
+      document.getElementById('close-add-location-overlay').addEventListener('click', function(event) {
+        document.getElementById('add-location-overlay').classList.remove('active');
+      });
+    }
+
+    // Event: add another location
+    document.getElementById('oum_add_another_location').addEventListener('click', function() {
+      document.getElementById('oum_add_location').style.display = 'block';
+      document.getElementById('oum_add_location_error').style.display = 'none';
+      document.getElementById('oum_add_location_thankyou').style.display = 'none';
+
+      //reposition map
+      map2.invalidateSize();
+      map2.setView([0, 0], 1);
     });
   }
 
-  // [PRO] Event: close "Add location" overlay
-  if(document.getElementById('close-add-location-overlay') != null) {
-    document.getElementById('close-add-location-overlay').addEventListener('click', function(event) {
-      document.getElementById('add-location-overlay').classList.remove('active');
-    });
-  }
 });
