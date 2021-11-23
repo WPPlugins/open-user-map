@@ -150,7 +150,7 @@ $unique_id = 20210929;
               {
                 lat: '<?php echo esc_attr($location["lat"]); ?>',
                 lng: '<?php echo esc_attr($location["lng"]); ?>',
-                content: '<?php echo $img_tag; ?><div class="oum_location_text"><?php echo $address_tag; ?><h3 class="oum_location_name"><?php echo esc_attr($location["name"]); ?></h3><?php echo wp_kses($location["text"], 'post'); ?></div>',
+                content: '<?php echo $img_tag; ?><div class="oum_location_text"><?php echo $address_tag; ?><h3 class="oum_location_name"><?php echo esc_attr($location["name"]); ?></h3><?php echo str_replace('\'', '"', wp_kses_post($location["text"])); ?></div>',
               }
             );
 
