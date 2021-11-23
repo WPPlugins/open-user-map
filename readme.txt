@@ -1,10 +1,10 @@
 === Open User Map - Users can add locations from the frontend ===
-Contributors: 100plugins
+Contributors: 100plugins, neophytexx, dbark9
 Tags: map, location, user, frontend, leaflet, marker, pins
 Requires at least: 4.6
 Tested up to: 5.8
 Requires PHP: 5.6
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -94,6 +94,10 @@ Please do so! You can use the support forum to let us know about your ideas help
 11. Integrate the map with Gutenberg Block Editor
 
 == Changelog ==
+
+= 1.1.5 =
+* better initial map position when adding new locations
+* adding plugin contributers (thanks!)
 
 = 1.1.4 =
 * bugfix: fullscreen on ios

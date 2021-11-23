@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
       });
       
       //initial map view
-      map2.setView([0, 0], 1);
+      map2.setView([start_lat, start_lng], start_zoom);
     
       //Event: click on map to set marker
       map2.on('click', function(e) {
@@ -189,7 +189,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
       //reposition map
       map2.invalidateSize();
-      map2.setView([0, 0], 1);
+      map2.setView([start_lat, start_lng], start_zoom);
     });
 
     // Event: close "Add location" overlay
@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
       //reposition map
       map2.invalidateSize();
-      map2.setView([0, 0], 1);
+      map2.setView([start_lat, start_lng], start_zoom);
     });
   }
 
