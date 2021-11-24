@@ -1,10 +1,10 @@
 === Open User Map - Users can add locations from the frontend ===
-Contributors: 100plugins, neophytexx, dbark9
+Contributors: 100plugins, neophytexx, dbark9, bergblume
 Tags: map, location, user, frontend, leaflet, marker, pins
 Requires at least: 4.6
 Tested up to: 5.8
 Requires PHP: 5.6
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -33,6 +33,8 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 - no API Keys
 - multiple map styles
 - multiple marker styles
+- Shortcode with optional attributes
+- Gutenberg Block
 - marker clustering
 - fullscreen option
 - custom "Thank you"-message
@@ -61,6 +63,15 @@ No, the plugin is based on Leaflet.js and offers you free map styles that don’
 Use the Gutenberg Block "Open User Map" or just place the shortcode `[open-user-map]` anywhere in your content or integrate it within your theme template with PHP:
 
 `echo do_shortcode("[open-user-map]")`
+
+you can also override the initial map focus with shortcode attributes:
+
+`[open-user-map lat="51.50665732176545" long="-0.12752251529432854" zoom="13"]`
+
+= Can I set the initial map position individualy? =
+If you want to override the initial map focus (settings) just use the shortcode with attributes:
+
+`[open-user-map lat="51.50665732176545" long="-0.12752251529432854" zoom="13"]`
 
 = Do I need GPS coordinates? =
 No. Add a new location simply by droping a marker on the map. You can search for addresses as well. If you want to use GPS coordinates though, there is an option for that.
@@ -94,6 +105,9 @@ Please do so! You can use the support forum to let us know about your ideas help
 11. Integrate the map with Gutenberg Block Editor
 
 == Changelog ==
+
+= 1.1.8 =
+* new feature: use shortcode attributes to set initial map focus
 
 = 1.1.7 =
 * bugfix: escaping quotes

@@ -182,6 +182,8 @@
           <td>
             <strong>Shortcode:</strong><br><br>
             <code>[open-user-map]</code><br><br>
+            <strong><?php echo __('you can also override the initial map focus with shortcode attributes:', 'open-user-map'); ?></strong><br><br>
+            <code>[open-user-map lat="51.50665732176545" long="-0.12752251529432854" zoom="13"]</code><br><br>
             <strong>PHP:</strong><br><br>
             <code>&lt;?php echo do_shortcode('[open-user-map]'); ?&gt;</code>
           </td>

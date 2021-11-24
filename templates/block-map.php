@@ -48,7 +48,12 @@ foreach ($locations as $post_id) {
 }
 
 // Set focus for map init
-if((get_option('oum_start_lat') !== '' && get_option('oum_start_lat') != null) 
+if(isset($block_attributes['lat']) && isset($block_attributes['long']) && isset($block_attributes['zoom'])) {
+  //get from shortcode attributes
+  $start_lat = str_replace(',', '.', $block_attributes['lat']);
+  $start_lng = str_replace(',', '.', $block_attributes['long']);
+  $start_zoom = str_replace(',', '.', $block_attributes['zoom']);
+}elseif((get_option('oum_start_lat') !== '' && get_option('oum_start_lat') != null) 
   && (get_option('oum_start_lng') !== '' && get_option('oum_start_lng') != null)
   && (get_option('oum_start_zoom') !== '' && get_option('oum_start_zoom') != null)) {
   //get from settings
