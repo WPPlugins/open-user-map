@@ -159,6 +159,14 @@
      object-position: top center;
 }
 
+.post-php.post-type-oum-location #oum_location_audio_preview.has-audio,
+.post-new-php.post-type-oum-location #oum_location_audio_preview.has-audio {
+  width: 400px;
+  max-width: 100%;
+  margin-top: 15px;
+  margin-left: 3px;
+}
+
 .settings_page_open_user_map.oum-fs-optin-dashboard {
   background: #fff;
 }

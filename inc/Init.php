@@ -13,13 +13,20 @@ final class Init
      */
     public static function get_services()
     {
-        return [
+        $classes = [
             Pages\Settings::class,
-            Pages\Frontend::class,
             Base\Enqueue::class,
             Base\SettingsLinks::class,
             Base\LocationController::class,
-        ]; // NOTE: [] will only work with php7
+            Base\BlockController::class,
+        ];
+
+        // only add Frontend class when not in backend
+        if(!is_admin()) {
+            array_unshift($classes, Pages\Frontend::class);
+        }
+
+        return $classes; // NOTE: return [] will only work with php7
     }
 
     /**

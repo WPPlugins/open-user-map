@@ -22,7 +22,6 @@ jQuery(function($){
       image_uploader = wp.media({
           title: 'Custom image',
           library : {
-              //uploadedTo : wp.media.view.settings.post.id,
               type : 'image'
           },
           button: {
@@ -38,4 +37,27 @@ jQuery(function($){
       })
       .open();
   });
+
+  $('body').on('click', '.oum_upload_audio_button', function(e){
+    e.preventDefault();
+
+    var button = $(this),
+    audio_uploader = wp.media({
+        title: 'Custom audio',
+        library : {
+            type : 'audio'
+        },
+        button: {
+            text: 'Use this audio'
+        },
+        multiple: false
+    }).on('select', function() {
+        var attachment = audio_uploader.state().get('selection').first().toJSON();
+        var url = attachment.url;
+        $('#oum_location_audio').val(url);
+        $('#oum_location_audio_preview').addClass('has-audio');
+        $('#oum_location_audio_preview').html(url);
+    })
+    .open();
+});
 });

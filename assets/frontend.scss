@@ -83,7 +83,12 @@
             .oum_location_name {
               font-size: 1rem;
               font-weight: bold;
+              margin-top: 0;
               margin-bottom: 10px;
+            }
+
+            audio {
+              margin-top: 15px;
             }
           }
         }
@@ -332,12 +337,41 @@
           color: map-get($colors, "primary");
         }
 
-        input[type=file]::file-selector-button {
-          padding: 15px;
-          line-height: 1;
-          border: 1px solid map-get($colors, "primary");
-          color: map-get($colors, "primary");
-          cursor: pointer;
+        .oum_media {
+          display: flex;
+
+          .media-upload {
+            label {
+              display: inline-block;
+              font-size: 20px;
+              padding: 5px;
+              margin: 0;
+              line-height: 1;
+              color: map-get($colors, "primary");
+              cursor: pointer;
+
+              &:hover {
+                color: darken(map-get($colors, "primary"), 10%);
+              }
+              
+              .dashicons {
+                width: 25px;
+                height: 25px;
+                font-size: 25px;
+              }
+            }
+  
+            input[type=file] {
+              display: none;
+            }
+
+            .preview {
+              display: inline-block;
+              color: map-get($colors, "primary");
+              font-size: 14px;
+              margin-right: 8px;
+            }
+          }
         }
 
         input[type=submit] {

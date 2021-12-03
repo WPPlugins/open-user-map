@@ -81,9 +81,14 @@ class LocationController extends BaseController
         $lat = isset($data['lat']) ? $data['lat'] : '';
         $lng = isset($data['lng']) ? $data['lng'] : '';
         $text = isset($data['text']) ? $data['text'] : '';
+        
         $image = get_post_meta($post->ID, '_oum_location_image', true);
         $has_image = (isset($image) && $image != '')? 'has-image' : '';
         $image_tag = ($has_image)? '<img src="'.esc_attr($image).'" style="width: 100%;">' : '';
+
+        $audio = get_post_meta($post->ID, '_oum_location_audio', true);
+        $has_audio = (isset($audio) && $audio != '')? 'has-audio' : '';
+        $audio_tag = ($has_audio)? do_shortcode('[audio mp3="' . esc_attr($audio) . '"][/audio]') : '';
 
         // Set map style
         if(get_option('oum_map_style') !== '' && get_option('oum_map_style') != null) {
@@ -156,6 +161,19 @@ class LocationController extends BaseController
         </div>
 
         <div class="section">
+          <label class="meta-label" for="oum_location_audio"><?php echo __('Audio', 'open-user-map'); ?></label>
+          <table>
+            <tr>
+              <td><a href="#" class="oum_upload_audio_button button button-secondary"><?php echo __('Upload Audio', 'open-user-map'); ?></a></td>
+              <td><input type="hidden" class="widefat" id="oum_location_audio" name="oum_location_audio" value="<?php echo esc_attr($audio); ?>"></input></td>
+            </tr>
+          </table>
+          <div id="oum_location_audio_preview" class="<?php echo $has_audio; ?>">
+            <?php echo $audio_tag; ?>
+          </div>
+        </div>
+
+        <div class="section">
             <label class="meta-label" for="oum_location_text">
                 <?php echo __('Text', 'open-user-map'); ?>
             </label>
@@ -211,6 +229,10 @@ class LocationController extends BaseController
         // validate & store image seperately (to avoid serialized URLs [bad for search & replace due to domain change])
         $data_image = esc_url_raw($_POST['oum_location_image']);
         update_post_meta($post_id, '_oum_location_image', $data_image);
+
+        // validate & store audio seperately (to avoid serialized URLs [bad for search & replace due to domain change])
+        $data_audio = esc_url_raw($_POST['oum_location_audio']);
+        update_post_meta($post_id, '_oum_location_audio', $data_audio);
     }
 
     public static function set_custom_location_columns($columns)

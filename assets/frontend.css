@@ -86,7 +86,12 @@
 .open-user-map .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text .oum_location_name {
   font-size: 1rem;
   font-weight: bold;
+  margin-top: 0;
   margin-bottom: 10px;
+}
+
+.open-user-map .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text audio {
+  margin-top: 15px;
 }
 
 .open-user-map .map-wrap .leaflet-map.map-style_Custom1 .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
@@ -349,12 +354,41 @@
   color: #2271b1;
 }
 
-.open-user-map .add-location .location-overlay-content #oum_add_location input[type=file]::file-selector-button {
-  padding: 15px;
+.open-user-map .add-location .location-overlay-content #oum_add_location .oum_media {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+.open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload label {
+  display: inline-block;
+  font-size: 20px;
+  padding: 5px;
+  margin: 0;
   line-height: 1;
-  border: 1px solid #2271b1;
   color: #2271b1;
   cursor: pointer;
+}
+
+.open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload label:hover {
+  color: #1a5686;
+}
+
+.open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload label .dashicons {
+  width: 25px;
+  height: 25px;
+  font-size: 25px;
+}
+
+.open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload input[type=file] {
+  display: none;
+}
+
+.open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload .preview {
+  display: inline-block;
+  color: #2271b1;
+  font-size: 14px;
+  margin-right: 8px;
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location input[type=submit] {

@@ -1,18 +1,20 @@
 === Open User Map - Users can add locations from the frontend ===
-Contributors: 100plugins, neophytexx, dbark9, bergblume
-Tags: map, location, user, frontend, leaflet, marker, pins
+Contributors: 100plugins, neophytexx, dbark9, bergblume, angie77 
+Tags: map, location, user, frontend, leaflet, marker, pins, audio
 Requires at least: 4.6
 Tested up to: 5.8
 Requires PHP: 5.6
-Stable tag: 1.1.8
+Stable tag: 1.1.9
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
 Let your visitors add locations directly from within the map. They drop a marker on the map and provide some location details. After submit the location proposal will be "pending" and wait for your review approval to get published.
 
 == Description ==
-Let your visitors add locations directly from within the map. They drop a marker on the map and provide some location details. After submit the location proposal will be "pending" and wait for your review approval to get published.
+**X-MAS FEATURE!!!**
+**Let your visitors upload audio to their locations. After your approval audio players will show up. Happy X-mas!**
 
+Let your visitors add locations directly from within the map. They drop a marker on the map and provide some location details. After submit the location proposal will be "pending" and wait for your review approval to get published.
 
 [Demo](https://www.open-user-map.com/demo/)
 
@@ -33,6 +35,7 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 - no API Keys
 - multiple map styles
 - multiple marker styles
+- locations with images & audio (NEW!)
 - Shortcode with optional attributes
 - Gutenberg Block
 - marker clustering
@@ -88,6 +91,9 @@ Yes! There is a fullscreen control button on the top left of the map. You can di
 = Can I use custom styles? =
 Yes, we encourage you to do so. This plugin is supposed to be developer friendly. Feel free to override the .open-user-map class in css to create your own awesome design.
 
+= Can my users upload audio files? =
+Yes! This is a new fun feature. Your visitors can upload mp3 files and after your approval little audio players will be attached to the locations. The world needs soundmaps!
+
 = I want to submit a feature request. =
 Please do so! You can use the support forum to let us know about your ideas helping to make this plugin better. 
 
@@ -103,8 +109,14 @@ Please do so! You can use the support forum to let us know about your ideas help
 9. Edit Screen for Locations
 10. Settings Screen
 11. Integrate the map with Gutenberg Block Editor
+12. X-mas Feature: visitors can upload audio files
 
 == Changelog ==
+
+= 1.1.9 =
+* FUN FEATURE: let your visitors upload audio to locations (xmas feature request)
+* better frontend form
+* code optimization
 
 = 1.1.8 =
 * new feature: use shortcode attributes to set initial map focus

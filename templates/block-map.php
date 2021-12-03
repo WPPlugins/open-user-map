@@ -25,6 +25,7 @@ foreach ($locations as $post_id) {
     $text = isset($location_meta["text"])? str_replace("'", "\'", str_replace(array("\r\n", "\r", "\n"),"<br>",$location_meta["text"])) : '';
 
     $image = get_post_meta($post_id, '_oum_location_image', true);
+    $audio = get_post_meta($post_id, '_oum_location_audio', true);
 
     if (!isset($location_meta['lat']) && !isset($location_meta['lng'])) {
         continue;
@@ -44,6 +45,7 @@ foreach ($locations as $post_id) {
         'lng' => $geolocation['lng'],
         'text' => $text,
         'image' => $image,
+        'audio' => $audio,
     );
 }
 
@@ -102,9 +104,17 @@ $unique_id = 20210929;
 
         <input type="text" id="oum_location_address" name="oum_location_address" placeholder="<?php echo __('Address', 'open-user-map'); ?>" />
         <textarea id="oum_location_text" name="oum_location_text" placeholder="<?php echo __('Description', 'open-user-map'); ?>"></textarea>
-        <div>
-          <label for="oum_location_image"><?php echo __('Choose image to upload', 'open-user-map'); ?>:</label>
-          <input type="file" id="oum_location_image" name="oum_location_image" accept="image/*" multiple="false" />
+        <div class="oum_media">
+          <div class="media-upload">
+            <label for="oum_location_image" title="<?php echo __('Upload Image', 'open-user-map'); ?>"><span class="dashicons dashicons-format-image"></span></label>
+            <input type="file" id="oum_location_image" name="oum_location_image" accept="image/*" multiple="false" />
+            <div class="preview"></div>
+          </div>
+          <div class="media-upload">
+            <label for="oum_location_audio" title="<?php echo __('Upload Audio', 'open-user-map'); ?>"><span class="dashicons dashicons-format-audio"></span></label>
+            <input type="file" id="oum_location_audio" name="oum_location_audio" accept="audio/*" multiple="false" />
+            <div class="preview"></div>
+          </div>
         </div>
         <input type="submit" value="<?php echo __('Submit location for review', 'open-user-map'); ?>" />
       </form>
@@ -142,6 +152,8 @@ $unique_id = 20210929;
           <?php foreach ($locations_list as $location): ?>
             <?php
             $img_tag = $location['image']? '<div class="oum_location_image" style="background-image: url('. esc_url_raw($location['image']) .')"></div>' : '';
+
+            $audio_tag = $location['audio']? do_shortcode('[audio mp3="' . esc_attr($location['audio']) . '"][/audio]') : '';
             
             $address_tag = ($location['address'] && !get_option('oum_hide_address'))? esc_attr($location['address']) : '';
             
@@ -156,7 +168,7 @@ $unique_id = 20210929;
               {
                 lat: `<?php echo esc_attr($location["lat"]); ?>`,
                 lng: `<?php echo esc_attr($location["lng"]); ?>`,
-                content: `<?php echo $img_tag; ?><div class="oum_location_text"><?php echo $address_tag; ?><h3 class="oum_location_name"><?php echo esc_attr($location['name']); ?></h3><?php echo wp_kses_post($location['text']); ?></div>`,
+                content: `<?php echo $img_tag; ?><div class="oum_location_text"><?php echo $address_tag; ?><h3 class="oum_location_name"><?php echo esc_attr($location['name']); ?></h3><div><?php echo wp_kses_post($location['text']); ?></div><?php echo $audio_tag; ?></div>`,
               }
             );
 
