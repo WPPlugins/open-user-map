@@ -1,34 +1,36 @@
 === Open User Map - Users can add locations from the frontend ===
-Contributors: 100plugins, neophytexx, dbark9, bergblume, angie77 
+Contributors: 100plugins 
 Tags: map, location, user, frontend, leaflet, marker, pins, audio
 Requires at least: 4.6
 Tested up to: 5.8
 Requires PHP: 5.6
-Stable tag: 1.1.9
+Stable tag: 1.1.10
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
 Let your visitors add locations directly from within the map. They drop a marker on the map and provide some location details. After submit the location proposal will be "pending" and wait for your review approval to get published.
 
 == Description ==
-**X-MAS FEATURE!!!**
-**Let your visitors upload audio to their locations. After your approval audio players will show up. Happy X-mas!**
 
+**X-MAS FEATURE!!! 🎅✨**
+
+**Let your visitors upload sound  to their locations. After your approval audio players will show up. Happy X-mas! 🎵**
+
+=== What does it do? ===
 Let your visitors add locations directly from within the map. They drop a marker on the map and provide some location details. After submit the location proposal will be "pending" and wait for your review approval to get published.
 
 [Demo](https://www.open-user-map.com/demo/)
-
 
 The map is based on [Leaflet JS](https://leafletjs.com/) and offers you many free map styles. So you do not need an API Key, Access Token or any other external registration. There are no API request limits. 
 
 Adding locations (backend and frontend) is as simple as dropping a location marker on a map. You can search for addresses worldwide to quickly find the right spots. Use the Gutenberg Block to integrate your map or place the shortcode anywhere on your site. Close by locations will group together in clusters. This is optional.
 
-**Your visitors can add locations directly inside the map (frontend):** 
+=== Your visitors can add locations directly inside the map (frontend): ===
 Just by clicking a "+"-Button a form will popup to let them enter location details the same comfortable way you do it in the backend. After submit the location proposal will be "pending" and wait for your review approval to get published.
 
 https://www.youtube.com/watch?v=kvIBY48yNgA
 
-**List of free Features:**
+=== List of free Features: ===
 - frontend adding
 - Admin approval for pending locations
 - based on Leaflet
@@ -42,12 +44,18 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 - fullscreen option
 - custom "Thank you"-message
 
-**The PRO Version is currently under development and will launch a bunch of awesome features.**
+**🚀 The PRO Version is currently under development and will launch a bunch of awesome features. Please be a part in development and [send me your feature requests!](https://www.open-user-map.com/)**
 
-**A possible use case:**
+=== A possible use case: ===
 You want to build a map service where your visitors can add locations on their own. This could be a travel blog or a something like our [map with 500+ kite and windsurfing spots worldwide](https://surfspots.locations-and-areas.com).
 
-The possibilities are endless. We are very curious about what you are building with the help of our plugin. Please don't hesitate to let us know or ask for feature requests in the support forum. As this plugin is under constant development we are keen to know what are the features that you need? Contact us!
+=== Another use case: ===
+Offer your audience a soundmap. The page visitors can not only upload text and images to their locations but audio as well! This way e.g urban (or remote) areas can be discovered by its specific soundscape. 
+
+**The possibilities are endless. We are very curious about what you are building with the help of our plugin. Please don't hesitate to let us know or ask for feature requests in the support forum. As this plugin is under constant development we are keen to know what are the features that you need? Contact us!**
+
+== Thanks: ==
+neophytexx, dbark9, bergblume, angie77 for your feature requests that turned into actual functionality.
 
 == Installation ==
 From your WordPress dashboard
@@ -112,6 +120,9 @@ Please do so! You can use the support forum to let us know about your ideas help
 12. X-mas Feature: visitors can upload audio files
 
 == Changelog ==
+
+= 1.1.10 =
+* bugfix: dashicons
 
 = 1.1.9 =
 * FUN FEATURE: let your visitors upload audio to locations (xmas feature request)

@@ -12,6 +12,9 @@ class Enqueue extends BaseController
     public function register()
     {
         add_action('admin_enqueue_scripts', array($this, 'enqueue_admin'));
+        
+        //Enqueue the Dashicons script
+        add_action( 'wp_enqueue_scripts', array($this, 'load_dashicons_front_end'));
     }
 
     public function enqueue_admin()
@@ -50,5 +53,10 @@ class Enqueue extends BaseController
             'open-user-map', 
             $this->plugin_path . 'languages' 
         );
+    }
+
+    public function load_dashicons_front_end() 
+    {
+        wp_enqueue_style( 'dashicons' );
     }
 }
