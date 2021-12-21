@@ -501,9 +501,42 @@
   color: #0073aa;
 }
 
+.settings_page_open_user_map .nav-tab-wrapper .nav-tab {
+  outline: none;
+  -webkit-box-shadow: none;
+          box-shadow: none;
+}
+
+.settings_page_open_user_map .tab-content .tab-pane {
+  display: none;
+  padding: 1rem;
+}
+
+.settings_page_open_user_map .tab-content .tab-pane.active {
+  display: block;
+}
+
 .settings_page_open_user_map .oum_support_hint {
   opacity: 0.7;
   margin-left: 5px;
+}
+
+.settings_page_open_user_map .form-table td {
+  vertical-align: top;
+}
+
+.settings_page_open_user_map .oum_2cols {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+.settings_page_open_user_map .oum_2cols > div {
+  margin-right: 15px;
+}
+
+.settings_page_open_user_map span.description {
+  font-style: italic;
 }
 
 .settings_page_open_user_map .map_styles {
@@ -759,6 +792,68 @@
   }
 }
 
+.settings_page_open_user_map input.oum-switch[type="checkbox"] {
+  position: relative;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  visibility: hidden;
+}
+
+.settings_page_open_user_map input.oum-switch[type="checkbox"] + label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  font-family: sans-serif;
+  font-size: 1rem;
+  line-height: 25px;
+  padding-left: 50px;
+  position: relative;
+  margin-top: -16px;
+}
+
+.settings_page_open_user_map input.oum-switch[type="checkbox"] + label::before {
+  width: 40px;
+  height: 20px;
+  border-radius: 30px;
+  border: 2px solid #ddd;
+  background-color: #eee;
+  content: "";
+  margin-right: 15px;
+  -webkit-transition: background-color 0.5s linear;
+  transition: background-color 0.5s linear;
+  z-index: 5;
+  position: absolute;
+  left: 0px;
+}
+
+.settings_page_open_user_map input.oum-switch[type="checkbox"] + label::after {
+  width: 20px;
+  height: 20px;
+  border-radius: 30px;
+  background-color: #fff;
+  content: "";
+  -webkit-transition: margin 0.1s linear;
+  transition: margin 0.1s linear;
+  -webkit-box-shadow: 0px 0px 5px #aaa;
+          box-shadow: 0px 0px 5px #aaa;
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  z-index: 10;
+}
+
+.settings_page_open_user_map input.oum-switch[type="checkbox"]:checked + label::before {
+  background-color: #2271b1;
+}
+
+.settings_page_open_user_map input.oum-switch[type="checkbox"]:checked + label::after {
+  margin: 0 0 0 20px;
+}
+
 .settings_page_open_user_map .oum-pro {
   display: inline-block;
   background: red;
@@ -768,6 +863,10 @@
   padding: 1px 5px;
   font-weight: bold;
   letter-spacing: 2px;
+}
+
+.settings_page_open_user_map .oum-gopro-tr td {
+  opacity: 0.65;
 }
 
 .wp-block-open-user-map-map {

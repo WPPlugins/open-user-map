@@ -3,6 +3,29 @@
       scrollWheelZoom: false
   });
 
+  // Tabs
+  const tabs = document.querySelectorAll(".nav-tab-wrapper > .nav-tab");
+
+  for(i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener("click", switchTab);
+  }
+
+  function switchTab(event) {
+    event.preventDefault();
+    document.querySelector(".nav-tab-wrapper > .nav-tab.nav-tab-active").classList.remove("nav-tab-active");
+    document.querySelector(".tab-pane.active").classList.remove("active");
+
+    let clickedTab = event.currentTarget;
+    let anchor = event.target;
+    let activePaneID = anchor.getAttribute("href");
+
+    clickedTab.classList.add("nav-tab-active");
+    document.querySelector(activePaneID).classList.add("active");
+
+    //reposition map
+    map.invalidateSize();
+  }
+
   // map style selector
   jQuery('.map_styles input[type=radio]').on('change', function(e) {
     jQuery('.map_styles label').removeClass('checked');

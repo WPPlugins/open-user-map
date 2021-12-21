@@ -1,10 +1,10 @@
 === Open User Map - Users can add locations from the frontend ===
-Contributors: 100plugins 
-Tags: map, location, user, frontend, leaflet, marker, pins, audio
+Contributors: 100plugins , freemius
+Tags: map, location, user, frontend, leaflet, marker, audio
 Requires at least: 4.6
 Tested up to: 5.8
 Requires PHP: 5.6
-Stable tag: 1.1.10
+Stable tag: 1.2.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -12,9 +12,9 @@ Let your visitors add locations directly from within the map. They drop a marker
 
 == Description ==
 
-**X-MAS FEATURE!!! 🎅✨**
+**X-MAS special: PRO version release! 🎅✨🚀✨**
 
-**Let your visitors upload sound  to their locations. After your approval audio players will show up. Happy X-mas! 🎵**
+** We've taken your feature requests seriously and turned them into actual code with the new PRO version. Thanks for your awesome suggestions and taking active part in development. You have more features in mind that aren't baked in yet? Please [send me your feature requests](https://www.open-user-map.com/)!
 
 === What does it do? ===
 Let your visitors add locations directly from within the map. They drop a marker on the map and provide some location details. After submit the location proposal will be "pending" and wait for your review approval to get published.
@@ -24,6 +24,9 @@ Let your visitors add locations directly from within the map. They drop a marker
 The map is based on [Leaflet JS](https://leafletjs.com/) and offers you many free map styles. So you do not need an API Key, Access Token or any other external registration. There are no API request limits. 
 
 Adding locations (backend and frontend) is as simple as dropping a location marker on a map. You can search for addresses worldwide to quickly find the right spots. Use the Gutenberg Block to integrate your map or place the shortcode anywhere on your site. Close by locations will group together in clusters. This is optional.
+
+** FUN feature: **
+Let your visitors upload sound to their locations. After your approval audio players will show up. Happy X-mas! 🎵
 
 === Your visitors can add locations directly inside the map (frontend): ===
 Just by clicking a "+"-Button a form will popup to let them enter location details the same comfortable way you do it in the backend. After submit the location proposal will be "pending" and wait for your review approval to get published.
@@ -44,7 +47,12 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 - fullscreen option
 - custom "Thank you"-message
 
-**🚀 The PRO Version is currently under development and will launch a bunch of awesome features. Please be a part in development and [send me your feature requests!](https://www.open-user-map.com/)**
+=== 🚀 PRO features: ===
+- user get notified by email after their location has been approved (optional)
+- restrict "Add location" feature to registered users only (optional)
+- "auto-publish" for registered users (optional)
+- add "Add location" feature to WordPress user registration form (optional)
+- customize max. filesize for image/audio uploads (default: 10MB)
 
 === A possible use case: ===
 You want to build a map service where your visitors can add locations on their own. This could be a travel blog or a something like our [map with 500+ kite and windsurfing spots worldwide](https://surfspots.locations-and-areas.com).
@@ -55,7 +63,7 @@ Offer your audience a soundmap. The page visitors can not only upload text and i
 **The possibilities are endless. We are very curious about what you are building with the help of our plugin. Please don't hesitate to let us know or ask for feature requests in the support forum. As this plugin is under constant development we are keen to know what are the features that you need? Contact us!**
 
 == Thanks: ==
-neophytexx, dbark9, bergblume, angie77 for your feature requests that turned into actual functionality.
+neophytexx, dbark9, bergblume, angie77 and many more for your feature requests that turned into actual functionality.
 
 == Installation ==
 From your WordPress dashboard
@@ -102,6 +110,9 @@ Yes, we encourage you to do so. This plugin is supposed to be developer friendly
 = Can my users upload audio files? =
 Yes! This is a new fun feature. Your visitors can upload mp3 files and after your approval little audio players will be attached to the locations. The world needs soundmaps!
 
+= Is there a max. filesize for image/audio uploads? =
+Yes, per default it is 10MB. You customize that with the PRO version. Be aware that that you may need to increase **upload_max_filesize** and **post_max_size** on your server accordingly as they set the general limit for uploading files.
+
 = I want to submit a feature request. =
 Please do so! You can use the support forum to let us know about your ideas helping to make this plugin better. 
 
@@ -120,6 +131,16 @@ Please do so! You can use the support forum to let us know about your ideas help
 12. X-mas Feature: visitors can upload audio files
 
 == Changelog ==
+
+= 1.2.0 =
+* major update provides access to PRO version
+* better code structure
+* limit max. filesize for image/audio uploads to 10MB
+* PRO: user email notification after approval (optional)
+* PRO: customize max. filesize for image/audio uploads
+* PRO: auto-publish for registered users (optional)
+* PRO: restrict "Add location" feature to registered users only (optional)
+* PRO: add "Add location" feature to WordPress registration (optional)
 
 = 1.1.10 =
 * bugfix: dashicons

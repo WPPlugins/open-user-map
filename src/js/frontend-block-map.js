@@ -188,9 +188,22 @@ document.addEventListener('DOMContentLoaded', function(e) {
       document.getElementById('add-location-overlay').classList.add('active');
 
       //reposition map
-      map2.invalidateSize();
-      map2.setView([start_lat, start_lng], start_zoom);
+      setTimeout(function () {
+        map2.invalidateSize();
+        map2.setView([start_lat, start_lng], start_zoom);
+      }, 0);
     });
+
+    // Event: notify on publish change
+    if(document.getElementById('oum_location_notification') != null) {
+      document.getElementById('oum_location_notification').addEventListener('change', function(event) {
+        if(this.checked) {
+          document.getElementById('oum_author').classList.add('active');
+        }else{
+          document.getElementById('oum_author').classList.remove('active');
+        }
+      });
+    }
 
     // Event: close "Add location" overlay
     if(document.getElementById('close-add-location-overlay') != null) {
@@ -206,8 +219,10 @@ document.addEventListener('DOMContentLoaded', function(e) {
       document.getElementById('oum_add_location_thankyou').style.display = 'none';
 
       //reposition map
-      map2.invalidateSize();
-      map2.setView([start_lat, start_lng], start_zoom);
+      setTimeout(function () {
+        map2.invalidateSize();
+        map2.setView([start_lat, start_lng], start_zoom);
+      }, 0);
 
       //reset media previews
       document.getElementById('oum_location_image').nextElementSibling.textContent = '';

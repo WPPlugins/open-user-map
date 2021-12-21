@@ -446,10 +446,43 @@
     }
   }
 
+  .nav-tab-wrapper {
+    .nav-tab {
+      outline: none;
+      box-shadow: none;
+    }
+  }
+
+  .tab-content {
+    .tab-pane {
+      display: none;
+      padding: 1rem;
+
+      &.active {
+        display: block;
+      }
+    }
+  }
 
   .oum_support_hint {
     opacity: 0.7;
     margin-left: 5px;
+  }
+
+  .form-table td {
+    vertical-align: top;
+  }
+
+  .oum_2cols {
+    display: flex;
+
+    > div {
+      margin-right: 15px;
+    }
+  }
+
+  span.description {
+    font-style: italic;
   }
 
   .map_styles {
@@ -699,6 +732,63 @@
     }
   }
 
+  input.oum-switch[type="checkbox"] {
+    position: relative;
+    left: 0;
+    top: 0;
+    z-index: 0;
+    appearance: none;
+    visibility: hidden;
+
+    + label {
+      position: relative;
+      display: block;
+      cursor: pointer;
+      font-family: sans-serif;
+      font-size: 1rem;
+      line-height: 25px;
+      padding-left: 50px;
+      position: relative;
+      margin-top: -16px;
+
+      &::before {
+        width: 40px;
+        height: 20px;
+        border-radius: 30px;
+        border: 2px solid #ddd;
+        background-color: #eee;
+        content: "";
+        margin-right: 15px;
+        transition: background-color 0.5s linear;
+        z-index: 5;
+        position: absolute;
+        left: 0px;
+      }
+
+      &::after {
+        width: 20px;
+        height: 20px;
+        border-radius: 30px;
+        background-color: #fff;
+        content: "";
+        transition: margin 0.1s linear;
+        box-shadow: 0px 0px 5px #aaa;
+        position: absolute;
+        left: 2px;
+        top: 2px;
+        z-index: 10;
+      }
+    }
+
+    &:checked + label::before {
+      background-color: #2271b1;
+    }
+
+    &:checked + label::after {
+      margin: 0 0 0 20px;
+    }
+  }
+
   .oum-pro {
     display: inline-block;
     background: red;
@@ -708,6 +798,10 @@
     padding: 1px 5px;
     font-weight: bold;
     letter-spacing: 2px;
+  }
+
+  .oum-gopro-tr td {
+    opacity: 0.65;
   }
 }
 

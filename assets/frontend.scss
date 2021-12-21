@@ -5,31 +5,65 @@
   $colors: (primary : #2271b1,
       highlight: red);
 
-  .oum-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  input.oum-switch[type="checkbox"] {
+    position: relative;
+    left: 0;
+    top: 0;
+    z-index: 0;
+    appearance: none;
+    visibility: hidden;
 
-    .nav-item {
-      padding: 3px 15px;
-      border-bottom: 3px solid transparent;
-      color: inherit;
+    + label {
+      position: relative;
+      display: block;
       cursor: pointer;
+      font-family: sans-serif;
+      font-size: 1rem;
+      line-height: 22px;
+      padding-left: 50px;
+      position: relative;
+      margin-left: 4px !important;
+      margin-top: -16px;
 
-      &.active {
-        font-weight: bold;
-        border-color: black;
-        color: black;
+      &::before {
+        width: 40px;
+        height: 20px;
+        border-radius: 30px;
+        border: 2px solid #ddd;
+        background-color: #eee;
+        content: "";
+        margin-right: 15px;
+        transition: background-color 0.5s linear;
+        z-index: 5;
+        position: absolute;
+        left: 0px;
       }
 
-      &:hover {
-        border-color: black;
+      &::after {
+        width: 16px;
+        height: 16px;
+        border-radius: 30px;
+        background-color: #fff;
+        content: "";
+        transition: margin 0.1s linear;
+        box-shadow: 0px 0px 5px #aaa;
+        position: absolute;
+        left: 2px;
+        top: 2px;
+        z-index: 10;
       }
     }
-  }
 
-  .map-wrap {
+    &:checked + label::before {
+      background-color: #2271b1;
+    }
+
+    &:checked + label::after {
+      margin: 0 0 0 20px;
+    }
+  }
+  
+  .box-wrap .map-wrap {
     position: relative;
     padding-top: 65%;
 
@@ -224,6 +258,7 @@
         }
 
         input[type=text],
+        input[type=email],
         textarea {
           margin: 0 0 15px;
           font-size: 16px;
@@ -339,6 +374,7 @@
 
         .oum_media {
           display: flex;
+          margin-bottom: 15px;
 
           .media-upload {
             label {
@@ -371,6 +407,20 @@
               font-size: 14px;
               margin-right: 8px;
             }
+          }
+        }
+
+        #oum_author {
+          display: none;
+          justify-content: space-between;
+          padding-top: 15px;
+
+          &.active {
+            display: flex;
+          }
+
+          input {
+            width: 49%;
           }
         }
 
@@ -450,6 +500,79 @@
 
     &.active {
       display: flex;
+    }
+  }
+
+  .add-user-location {
+    .map-wrap {
+      position: relative;
+      padding-top: 100%;
+      margin: 15px 0;
+
+      @media screen and (max-width: 768px) {
+        padding-top: 100%;
+      }
+  
+      #mapGetLocation {
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0; 
+
+        @media screen and (max-width: 768px) {
+          .leaflet-geosearch-bar {
+            max-width: calc(100% - 67px);
+            margin: 10px 10px 0 auto;
+          }
+        }
+
+        input.glass {
+          border: none !important;
+          box-shadow: none !important;
+          margin: 0 !important;
+          outline: none !important;
+          font-size: 14px;
+
+          @media screen and (max-width: 768px) {
+            padding: 0;
+            font-size: 16px;
+          }
+        }
+
+        &.map-style_Custom1 {
+          // map tiles
+          .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
+            filter: saturate(3);
+          }
+          // label tiles
+        }
+  
+        &.map-style_Custom2 {
+          // map tiles
+          .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
+            filter: sepia(1) invert(0) saturate(28) hue-rotate(-53deg);
+          }
+  
+          // label tiles
+          .leaflet-tile-pane .leaflet-layer:nth-child(2) .leaflet-tile {
+            filter: sepia(0) contrast(1) invert(1) brightness(2);
+          }
+        }
+  
+        &.map-style_Custom3 {
+          // map tiles
+          .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
+            filter: sepia(1) invert(1) saturate(100) brightness(1) hue-rotate(-300deg);
+          }
+  
+          // label tiles
+          .leaflet-tile-pane .leaflet-layer:nth-child(2) .leaflet-tile {
+            filter: sepia(0) contrast(1) invert(1) brightness(2);
+          }
+        }
+      }
     }
   }
 }
