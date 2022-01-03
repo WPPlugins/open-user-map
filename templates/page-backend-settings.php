@@ -122,7 +122,7 @@ echo  __( 'Don\'t show Address', 'open-user-map' ) ;
               <input class="oum-switch" type="checkbox" name="oum_hide_address" id="oum_hide_address" <?php 
 echo  ( $oum_hide_address ? 'checked' : '' ) ;
 ?>>
-              <label></label>
+              <label for="oum_hide_address"></label><br><br>
             </td>
           </tr>
 
@@ -137,7 +137,7 @@ echo  __( 'Don\'t link address to Google Maps', 'open-user-map' ) ;
               <input class="oum-switch" type="checkbox" name="oum_disable_gmaps_link" id="oum_disable_gmaps_link" <?php 
 echo  ( $oum_disable_gmaps_link ? 'checked' : '' ) ;
 ?>>
-              <label></label>
+              <label for="oum_disable_gmaps_link"></label><br><br>
             </td>
           </tr>
 
@@ -152,7 +152,7 @@ echo  __( 'Don\'t group markers that are close to each other (Clustering). ', 'o
               <input class="oum-switch" type="checkbox" name="oum_disable_cluster" id="oum_disable_cluster" <?php 
 echo  ( $oum_disable_cluster ? 'checked' : '' ) ;
 ?>>
-              <label></label>
+              <label for="oum_disable_cluster"></label><br><br>
             </td>
           </tr>
 
@@ -167,7 +167,7 @@ echo  __( 'Disable fullscreen control', 'open-user-map' ) ;
               <input class="oum-switch" type="checkbox" name="oum_disable_fullscreen" id="oum_disable_fullscreen" <?php 
 echo  ( $oum_disable_fullscreen ? 'checked' : '' ) ;
 ?>>
-              <label></label>
+              <label for="oum_disable_fullscreen"></label><br><br>
             </td>
           </tr>
 
