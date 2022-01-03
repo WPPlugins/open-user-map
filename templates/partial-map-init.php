@@ -10,7 +10,7 @@ $marker_user_icon = get_option('oum_marker_user_icon', false);
 $thankyou_headline = get_option('oum_thankyou_headline');
 $thankyou_text = get_option('oum_thankyou_text');
 $oum_enable_user_notification = get_option('oum_enable_user_notification') ? true : false;
-$oum_enable_currentlocation = get_option('oum_enable_currentlocation', 'false');
+$oum_enable_currentlocation = get_option('oum_enable_currentlocation') ? 'true' : 'false';
 
 $locations = get_posts(array(
     'post_type' => 'oum-location',
