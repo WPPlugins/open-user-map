@@ -4,7 +4,7 @@ Tags: map, location, user, frontend, leaflet, marker, audio
 Requires at least: 4.6
 Tested up to: 5.8
 Requires PHP: 5.6
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -12,9 +12,9 @@ Let your visitors add locations directly from within the map. They drop a marker
 
 == Description ==
 
-**X-MAS special: PRO version release! 🎅✨🚀✨**
+**2022 special: PRO version released! ✨🚀✨**
 
-** We've taken your feature requests seriously and turned them into actual code with the new PRO version. Thanks for your awesome suggestions and taking active part in development. You have more features in mind that aren't baked in yet? Please [send me your feature requests](https://www.open-user-map.com/)!
+**We've taken your feature requests seriously and turned them into actual code with the new PRO version. Thanks for your awesome suggestions and taking active part in development. You have more features in mind that aren't baked in yet? Please [send me your feature requests](https://www.open-user-map.com/)!
 
 === What does it do? ===
 Let your visitors add locations directly from within the map. They drop a marker on the map and provide some location details. After submit the location proposal will be "pending" and wait for your review approval to get published.
@@ -25,8 +25,8 @@ The map is based on [Leaflet JS](https://leafletjs.com/) and offers you many fre
 
 Adding locations (backend and frontend) is as simple as dropping a location marker on a map. You can search for addresses worldwide to quickly find the right spots. Use the Gutenberg Block to integrate your map or place the shortcode anywhere on your site. Close by locations will group together in clusters. This is optional.
 
-** FUN feature: **
-Let your visitors upload sound to their locations. After your approval audio players will show up. Happy X-mas! 🎵
+**FUN feature:**
+Let your visitors upload sound to their locations. After your approval audio players will show up. 🎵
 
 === Your visitors can add locations directly inside the map (frontend): ===
 Just by clicking a "+"-Button a form will popup to let them enter location details the same comfortable way you do it in the backend. After submit the location proposal will be "pending" and wait for your review approval to get published.
@@ -48,11 +48,13 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 - custom "Thank you"-message
 
 === 🚀 PRO features: ===
-- user get notified by email after their location has been approved (optional)
+- user gets notified by email after their location has been approved (optional)
 - restrict "Add location" feature to registered users only (optional)
 - "auto-publish" for registered users (optional)
 - add "Add location" feature to WordPress user registration form (optional)
 - customize max. filesize for image/audio uploads (default: 10MB)
+- use your own custom marker icon
+- add a button that relocates the map to the users current location (optional)
 
 === A possible use case: ===
 You want to build a map service where your visitors can add locations on their own. This could be a travel blog or a something like our [map with 500+ kite and windsurfing spots worldwide](https://surfspots.locations-and-areas.com).
@@ -63,7 +65,7 @@ Offer your audience a soundmap. The page visitors can not only upload text and i
 **The possibilities are endless. We are very curious about what you are building with the help of our plugin. Please don't hesitate to let us know or ask for feature requests in the support forum. As this plugin is under constant development we are keen to know what are the features that you need? Contact us!**
 
 == Thanks: ==
-neophytexx, dbark9, bergblume, angie77 and many more for your feature requests that turned into actual functionality.
+neophytexx, dbark9, bergblume, angie77, stom1, opnavisuals and many more for your feature requests that turned into actual functionality.
 
 == Installation ==
 From your WordPress dashboard
@@ -113,6 +115,9 @@ Yes! This is a new fun feature. Your visitors can upload mp3 files and after you
 = Is there a max. filesize for image/audio uploads? =
 Yes, per default it is 10MB. You customize that with the PRO version. Be aware that that you may need to increase **upload_max_filesize** and **post_max_size** on your server accordingly as they set the general limit for uploading files.
 
+= Can I disable specific form fields? =
+Yes, it is legit to just hide them via css. Just set "display: none" for the form fields you don't need.
+
 = I want to submit a feature request. =
 Please do so! You can use the support forum to let us know about your ideas helping to make this plugin better. 
 
@@ -127,10 +132,19 @@ Please do so! You can use the support forum to let us know about your ideas help
 8. Use Marker clustering for locations that are close to each other
 9. Edit Screen for Locations
 10. Settings Screen
-11. Integrate the map with Gutenberg Block Editor
-12. X-mas Feature: visitors can upload audio files
+11. Settings Screen
+12. Settings Screen
+13. Integrate the map with Gutenberg Block Editor
+14. X-mas Feature: visitors can upload audio files
 
 == Changelog ==
+
+= 1.2.2 =
+* PRO: use your own custom marker icon
+* PRO: add a button that relocates the map to the users current location (optional)
+
+= 1.2.1 =
+* wording
 
 = 1.2.0 =
 * major update provides access to PRO version

@@ -24,8 +24,14 @@ class BaseController
         "Custom2" => "Purple Glow with big labels",
         "Custom3" => "Blue with big labels",
     ) ;
-    public  $marker_icons = array( "default", "custom1" ) ;
-    public  $pro_marker_icons = array( "custom2", "custom3", "custom4" ) ;
+    public  $marker_icons = array(
+        "default",
+        "custom1",
+        "custom2",
+        "custom3",
+        "custom4"
+    ) ;
+    public  $pro_marker_icons = array( "user1" ) ;
     public function __construct()
     {
         $this->plugin_path = plugin_dir_path( dirname( dirname( __FILE__ ) ) );
@@ -100,6 +106,13 @@ class BaseController
             $this->plugin_version
         );
         //https://github.com/brunob/leaflet.fullscreen
+        wp_enqueue_style(
+            'oum_leaflet_locate_css',
+            $this->plugin_url . 'src/leaflet/leaflet-locate.min.css',
+            array(),
+            $this->plugin_version
+        );
+        //https://github.com/domoritz/leaflet-locatecontrol
         wp_enqueue_script(
             'oum_leaflet_js',
             $this->plugin_url . 'src/leaflet/leaflet.js',
@@ -143,6 +156,13 @@ class BaseController
             array( 'oum_leaflet_polyfill_unfetch_js' ),
             $this->plugin_version
         );
+        wp_enqueue_script(
+            'oum_leaflet_locate_js',
+            $this->plugin_url . 'src/leaflet/leaflet-locate.min.js',
+            array( 'oum_leaflet_polyfill_unfetch_js' ),
+            $this->plugin_version
+        );
+        //https://github.com/domoritz/leaflet-locatecontrol
         require_once "{$this->plugin_path}/templates/block-map.php";
         wp_enqueue_script(
             'oum_frontend_block_map_js',

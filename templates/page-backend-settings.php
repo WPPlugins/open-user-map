@@ -70,8 +70,6 @@ echo  __( 'Marker Icon', 'open-user-map' ) ;
                 <?php 
 $marker_icon = get_option( 'oum_marker_icon', 'default' );
 $items = $this->marker_icons;
-//pro marker icons
-$pro_items = $this->pro_marker_icons;
 foreach ( $items as $val ) {
     $selected = ( $marker_icon == $val ? 'checked' : '' );
     echo  "<label class='{$selected}'><div class='marker_icon_preview' data-style='{$val}'></div><input type='radio' name='oum_marker_icon' {$selected} value='{$val}'></label>" ;
@@ -79,10 +77,27 @@ foreach ( $items as $val ) {
 ?>
 
                 <?php 
-foreach ( $pro_items as $val ) {
-    $selected = ( $marker_icon == $val ? 'checked' : '' );
-    echo  "<label class='{$selected}'><div class='marker_icon_preview' data-style='{$val}'></div><input type='radio' name='oum_marker_icon' {$selected} value='{$val}'></label>" ;
+?>
+
+                <?php 
+
+if ( !oum_fs()->can_use_premium_code() ) {
+    ?>
+
+                  <?php 
+    //pro marker icons
+    $pro_items = $this->pro_marker_icons;
+    foreach ( $pro_items as $val ) {
+        echo  "<label class='pro-only label_marker_user_icon'><div class='marker_icon_preview' data-style='{$val}'></div>" ;
+        echo  "\n                      <div class='icon_upload'>\n                        <button disabled class='button button-secondary'>" . __( 'Upload Icon', 'open-user-map' ) . "</button>\n                        <p class='description'>PNG, 50 x 82 Pixel</p>\n                      </div>\n                    " ;
+        echo  "<a class='oum-gopro-text' href='" . oum_fs()->get_upgrade_url() . "'>" . __( 'Upgrade to PRO to use custom icons.', 'open-user-map' ) . "</a>" ;
+        echo  "</label>" ;
+    }
+    ?>
+
+                <?php 
 }
+
 ?>
 
               </div>
@@ -155,6 +170,37 @@ echo  ( $oum_disable_fullscreen ? 'checked' : '' ) ;
               <label></label>
             </td>
           </tr>
+
+          <?php 
+?>
+
+          <?php 
+
+if ( !oum_fs()->can_use_premium_code() ) {
+    ?>
+
+            <tr valign="top" class="oum-gopro-tr">
+              <th scope="row">
+                <?php 
+    echo  __( 'Enable current user location control', 'open-user-map' ) ;
+    ?>
+                <br><span class="oum-pro">PRO</span><br>
+                <a class="oum-gopro-text" href="<?php 
+    echo  oum_fs()->get_upgrade_url() ;
+    ?>"><?php 
+    echo  __( 'Upgrade to PRO and display a button to get the users current location.', 'open-user-map' ) ;
+    ?></a>
+              </th>
+              <td>
+                <input class="oum-switch" type="checkbox" disabled>
+                <label></label>
+              </td>
+            </tr>
+
+          <?php 
+}
+
+?>
 
           <tr class="top">
             <th scope="row">
@@ -464,6 +510,51 @@ if ( !oum_fs()->can_use_premium_code() ) {
       <div id="tab-3" class="tab-pane">
 
         <table class="form-table">
+
+          <!-- <tr valign="top">
+            <th scope="row"><?php 
+// echo __('Export all locations', 'open-user-map');
+?></th>
+            <td>
+              <?php 
+// $all_oum_locations = get_posts(array(
+//   'post_type' => 'oum-location',
+//   'posts_per_page' => -1,
+//   'fields' => 'ids',
+// ));
+// $locations_list = array();
+// foreach ($all_oum_locations as $post_id) {
+//   // Prepare data
+//   $location_meta = get_post_meta($post_id, '_oum_location_key', true);
+//   $name = str_replace("'", "\'", htmlentities(get_the_title($post_id)));
+//   $address = isset($location_meta['address'])? str_replace("'", "\'", (preg_replace('/\r|\n/', '', $location_meta['address']))) : '';
+//   $text = isset($location_meta["text"])? str_replace("'", "\'", str_replace(array("\r\n", "\r", "\n"),"<br>",$location_meta["text"])) : '';
+//   $image = get_post_meta($post_id, '_oum_location_image', true);
+//   $audio = get_post_meta($post_id, '_oum_location_audio', true);
+//   if (!isset($location_meta['lat']) && !isset($location_meta['lng'])) {
+//       continue;
+//   }
+//   $geolocation = array(
+//       'lat' => $location_meta['lat'],
+//       'lng' => $location_meta['lng'],
+//   );
+//   // collect locations for JS use
+//   $locations_list[] = array(
+//       'post_id' => $post_id,
+//       'name' => $name,
+//       'address' => $address,
+//       'lat' => $geolocation['lat'],
+//       'lng' => $geolocation['lng'],
+//       'text' => $text,
+//       'image' => $image,
+//       'audio' => $audio,
+//   );
+// }
+// error_log(print_r($locations_list, true));
+?>
+
+            </td>
+          </tr> -->
 
           <tr valign="top">
             <th scope="row"><?php 

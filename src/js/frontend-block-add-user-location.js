@@ -20,6 +20,8 @@ document.addEventListener('DOMContentLoaded', function(e) {
       gestureHandling: true
     });
 
+    const enableCurrentLocation = oum_enable_currentlocation ? true : false;
+
     // Activate Map inside overlay
     (function (){
 
@@ -75,9 +77,19 @@ document.addEventListener('DOMContentLoaded', function(e) {
       
       //initial map view
       map.setView([start_lat, start_lng], start_zoom);
+
+      // Add control: get current location
+      if(enableCurrentLocation) {
+        L.control.locate({
+          flyTo: true,
+          initialZoomLevel: 12,
+          drawCircle: false,
+          drawMarker: false
+        }).addTo(map);
+      }
     
       //Event: click on map to set marker
-      map.on('click', function(e) {
+      map.on('click locationfound', function(e) {
           locationMarker.setLatLng(e.latlng);
     
           if(!markerIsVisible) {

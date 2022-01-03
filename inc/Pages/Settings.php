@@ -27,6 +27,7 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_getting_started_notice_dismissed');
         register_setting('open-user-map-settings-group', 'oum_map_style');
         register_setting('open-user-map-settings-group', 'oum_marker_icon');
+        register_setting('open-user-map-settings-group', 'oum_marker_user_icon');
         register_setting('open-user-map-settings-group', 'oum_start_lat', array('sanitize_callback' => array($this, 'validate_geocoordinate')));
         register_setting('open-user-map-settings-group', 'oum_start_lng', array('sanitize_callback' => array($this, 'validate_geocoordinate')));
         register_setting('open-user-map-settings-group', 'oum_start_zoom', array('sanitize_callback' => 'intval'));
@@ -34,6 +35,7 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_disable_gmaps_link');
         register_setting('open-user-map-settings-group', 'oum_disable_cluster');
         register_setting('open-user-map-settings-group', 'oum_disable_fullscreen');
+        register_setting('open-user-map-settings-group', 'oum_enable_currentlocation');
         register_setting('open-user-map-settings-group', 'oum_max_image_filesize');
         register_setting('open-user-map-settings-group', 'oum_max_audio_filesize');
         register_setting('open-user-map-settings-group', 'oum_thankyou_headline');

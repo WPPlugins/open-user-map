@@ -59,5 +59,30 @@ jQuery(function($){
         $('#oum_location_audio_preview').html(url);
     })
     .open();
-});
+  });
+
+  $('body').on('click', '.oum_upload_icon_button', function(e){
+    e.preventDefault();
+
+    var button = $(this),
+    icon_uploader = wp.media({
+        title: 'Custom icon',
+        library : {
+            type : 'image'
+        },
+        button: {
+            text: 'Use this image'
+        },
+        multiple: false
+    }).on('select', function() {
+        var attachment = icon_uploader.state().get('selection').first().toJSON();
+        var url = attachment.url;
+        $('#oum_marker_user_icon').val(url);
+        $('#oum_marker_user_icon_preview').addClass('has-icon');
+        $('#oum_marker_user_icon_preview').css("background-image", "url(" + url + ")");
+        $('#oum_marker_user_icon_preview').next('input[type=radio]').prop('checked', true);
+        $('#oum_marker_user_icon_preview').next('input[type=radio]').trigger('change');
+    })
+    .open();
+  });
 });

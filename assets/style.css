@@ -646,6 +646,29 @@
 
 .settings_page_open_user_map .marker_icons label.pro-only {
   cursor: default;
+  overflow: visible;
+}
+
+.settings_page_open_user_map .marker_icons label.pro-only:before {
+  content: 'PRO';
+  display: inline-block;
+  position: absolute;
+  background: red;
+  color: white;
+  right: 0;
+  top: 0;
+  font-size: 11px;
+  text-align: center;
+  padding: 1px 5px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.settings_page_open_user_map .marker_icons label.pro-only .oum-gopro-text {
+  position: absolute;
+  top: 15px;
+  right: -130px;
+  width: 115px;
 }
 
 .settings_page_open_user_map .marker_icons label.pro:before {
@@ -655,8 +678,7 @@
   background: red;
   color: white;
   right: 0;
-  bottom: 0;
-  left: 0;
+  top: 0;
   font-size: 11px;
   text-align: center;
   padding: 1px 5px;
@@ -694,6 +716,37 @@
 
 .settings_page_open_user_map .marker_icons label .marker_icon_preview[data-style="custom4"] {
   background-image: url("../src/leaflet/images/marker-icon_custom4-2x.png");
+}
+
+.settings_page_open_user_map .marker_icons label .marker_icon_preview[data-style="user1"] {
+  background-image: url("../src/leaflet/images/marker-icon_user1-2x.png");
+}
+
+.settings_page_open_user_map .marker_icons label.label_marker_user_icon {
+  width: 170px;
+}
+
+.settings_page_open_user_map .marker_icons label.label_marker_user_icon .icon_upload {
+  position: absolute;
+  width: 115px;
+  right: 3px;
+  top: 62%;
+  -webkit-transform: translateY(-50%);
+          transform: translateY(-50%);
+}
+
+.settings_page_open_user_map .marker_icons label.label_marker_user_icon .icon_upload .button {
+  cursor: pointer;
+  line-height: 1.5;
+  padding: 5px;
+  text-align: center;
+  white-space: pre-wrap;
+}
+
+.settings_page_open_user_map .marker_icons label.label_marker_user_icon .icon_upload .description {
+  font-style: italic;
+  font-size: 11px;
+  opacity: 0.8;
 }
 
 .settings_page_open_user_map .geo-coordinates-wrap {

@@ -101,6 +101,7 @@ class LocationController extends BaseController
         }
         
         $marker_icon = get_option( 'oum_marker_icon', 'default' );
+        $marker_user_icon = get_option( 'oum_marker_user_icon', false );
         // render view
         require_once "{$this->plugin_path}/templates/page-backend-location.php";
     }

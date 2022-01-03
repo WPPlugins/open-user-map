@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
   }
 
   const enableFullscreen = (!iOS() && !oum_disable_fullscreen) ? true : false;
+  const enableCurrentLocation = oum_enable_currentlocation ? true : false;
   
   const map = L.map(map_el, {
     gestureHandling: true,
@@ -90,6 +91,16 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
     map.addLayer(markers);
 
+    // Add control: get current location
+    if(enableCurrentLocation) {
+      L.control.locate({
+        flyTo: true,
+        initialZoomLevel: 12,
+        drawCircle: false,
+        drawMarker: false
+      }).addTo(map);
+    }
+
   })();
 
   // Event: "Add location" Button click
@@ -134,6 +145,16 @@ document.addEventListener('DOMContentLoaded', function(e) {
           provider: new GeoSearch.OpenStreetMapProvider(),
       });
       map2.addControl(search);
+
+      // Add control: get current location
+      if(enableCurrentLocation) {
+        L.control.locate({
+          flyTo: true,
+          initialZoomLevel: 12,
+          drawCircle: false,
+          drawMarker: false
+        }).addTo(map2);
+      }
     
       //define marker
     
@@ -155,8 +176,8 @@ document.addEventListener('DOMContentLoaded', function(e) {
       //initial map view
       map2.setView([start_lat, start_lng], start_zoom);
     
-      //Event: click on map to set marker
-      map2.on('click', function(e) {
+      //Event: click on map to set marker OR location found
+      map2.on('click locationfound', function(e) {
           locationMarker.setLatLng(e.latlng);
     
           if(!markerIsVisible) {
