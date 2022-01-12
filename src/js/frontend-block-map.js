@@ -72,19 +72,24 @@ document.addEventListener('DOMContentLoaded', function(e) {
       });
     }
 
-    // Marker Icon
-    let markerIcon = L.icon({
-      iconUrl: marker_icon_url,
-      iconSize: [26, 41],
-      iconAnchor: [13, 41],
-      popupAnchor: [0, -25],
-      shadowUrl: marker_shadow_url,
-      shadowSize: [41, 41],
-      shadowAnchor: [13, 41]
-    });
-
     for (let i = 0; i < locations.length; i++) {
-      let marker = L.marker([locations[i].lat, locations[i].lng], {icon: markerIcon});
+      let marker = L.marker(
+        [
+          locations[i].lat, 
+          locations[i].lng
+        ],
+        {
+          icon: L.icon({
+            iconUrl: locations[i].icon,
+            iconSize: [26, 41],
+            iconAnchor: [13, 41],
+            popupAnchor: [0, -25],
+            shadowUrl: marker_shadow_url,
+            shadowSize: [41, 41],
+            shadowAnchor: [13, 41]
+          })
+        }
+      );
       marker.bindPopup(locations[i].content);
       markers.addLayer(marker);
     }

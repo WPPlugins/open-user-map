@@ -104,6 +104,37 @@ if ( !oum_fs()->can_use_premium_code() ) {
             </td>
           </tr>
 
+          <?php 
+?>
+
+          <?php 
+
+if ( !oum_fs()->can_use_premium_code() ) {
+    ?>
+
+            <tr valign="top" class="oum-gopro-tr">
+              <th scope="row">
+                <?php 
+    echo  __( 'Enable "Types" (marker categories) with individual marker icons', 'open-user-map' ) ;
+    ?>
+                <br><span class="oum-pro">PRO</span><br>
+                <a class="oum-gopro-text" href="<?php 
+    echo  oum_fs()->get_upgrade_url() ;
+    ?>"><?php 
+    echo  __( 'Upgrade to PRO and use marker categories. Each category can have a custom marker icon.', 'open-user-map' ) ;
+    ?></a>
+              </th>
+              <td>
+                <input class="oum-switch" type="checkbox" disabled>
+                <label></label>
+              </td>
+            </tr>
+
+          <?php 
+}
+
+?>
+
         </table>
       </div>
       

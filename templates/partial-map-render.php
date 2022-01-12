@@ -23,6 +23,10 @@ if ( !oum_fs()->can_use_premium_code() ) {
 
 ?>
 
+
+      <?php 
+?>
+
       <script>
         // INFO: The following JS code does not work with IE11 because of template literals
         //VARS
@@ -100,6 +104,9 @@ foreach ( $locations_list as $location ) {
     ?></div><?php 
     echo  $audio_tag ;
     ?></div>`,
+                icon: `<?php 
+    echo  esc_attr( $location["icon"] ) ;
+    ?>`,
               }
             );
 

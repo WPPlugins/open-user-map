@@ -144,6 +144,190 @@
       margin-left: 3px;
     }
   }
+
+  .marker_icons {
+    display: flex;
+    flex-wrap: wrap;
+
+    label {
+      width: 25%;
+      overflow: hidden;
+      border: 4px solid lightgrey;
+      margin: 5px;
+      position: relative;
+
+      input {
+        display: none;
+      }
+
+      &.checked,
+      &:not(.pro-only):hover {
+        border-color: #2271b1;
+      }
+
+      .marker_icon_preview {
+        height: 40px;
+        margin: 5px;
+        background-position: center center;
+        background-size: contain;
+        background-repeat: no-repeat;
+
+        &[data-style="default"] {
+          background-image: url('../src/leaflet/images/marker-icon_default-2x.png');
+        }
+    
+        &[data-style="custom1"] {
+          background-image: url('../src/leaflet/images/marker-icon_custom1-2x.png');
+        }
+
+        &[data-style="custom2"] {
+          background-image: url('../src/leaflet/images/marker-icon_custom2-2x.png');
+        }
+
+        &[data-style="custom3"] {
+          background-image: url('../src/leaflet/images/marker-icon_custom3-2x.png');
+        }
+
+        &[data-style="custom4"] {
+          background-image: url('../src/leaflet/images/marker-icon_custom4-2x.png');
+        }
+
+        &[data-style="user1"] {
+          background-image: url('../src/leaflet/images/marker-icon_user1-2x.png');
+        }
+      }
+
+      .name {
+        text-align: center;
+        padding: 0 5px 5px;
+      }
+    }
+  }
+}
+
+.taxonomy-oum-type {
+  .marker_icons {
+    display: flex;
+    flex-wrap: wrap;
+
+    label {
+      width: 50px;
+      height: 82px;
+      overflow: hidden;
+      border: 4px solid white;
+      margin: 5px;
+      position: relative;
+
+      input {
+        display: none;
+      }
+
+      &.pro-only {
+        cursor: default;
+        overflow: visible;
+
+        &:before {
+          content: 'PRO';
+          display: inline-block;
+          position: absolute;
+          background: red;
+          color: white;
+          right: 0;
+          top: 0;
+          font-size: 11px;
+          text-align: center;
+          padding: 1px 5px;
+          font-weight: bold;
+          letter-spacing: 2px;
+        }
+
+        .oum-gopro-text {
+          position: absolute;
+          top: 15px;
+          right: -130px;
+          width: 115px;
+        }
+      }
+
+      &.pro:before {
+        content: 'PRO';
+        display: inline-block;
+        position: absolute;
+        background: red;
+        color: white;
+        right: 0;
+        top: 0;
+        font-size: 11px;
+        text-align: center;
+        padding: 1px 5px;
+        font-weight: bold;
+        letter-spacing: 2px;
+      }
+
+      &.checked,
+      &:not(.pro-only):hover {
+        border-color: #2271b1;
+      }
+
+      .marker_icon_preview {
+        width: 50px;
+        height: 82px;
+        background-position: center center;
+        background-size: 50%;
+        background-repeat: no-repeat;
+
+        &[data-style="default"] {
+          background-image: url('../src/leaflet/images/marker-icon_default-2x.png');
+        }
+    
+        &[data-style="custom1"] {
+          background-image: url('../src/leaflet/images/marker-icon_custom1-2x.png');
+        }
+
+        &[data-style="custom2"] {
+          background-image: url('../src/leaflet/images/marker-icon_custom2-2x.png');
+        }
+
+        &[data-style="custom3"] {
+          background-image: url('../src/leaflet/images/marker-icon_custom3-2x.png');
+        }
+
+        &[data-style="custom4"] {
+          background-image: url('../src/leaflet/images/marker-icon_custom4-2x.png');
+        }
+
+        &[data-style="user1"] {
+          background-image: url('../src/leaflet/images/marker-icon_user1-2x.png');
+        }
+      }
+
+      &.label_marker_user_icon {
+        width: 170px;
+
+        .icon_upload {
+          position: absolute;
+          width: 115px;
+          right: 3px;
+          top: 62%;
+          transform: translateY(-50%);
+
+          .button {
+            cursor: pointer;
+            line-height: 1.5;
+            padding: 5px;
+            text-align: center;
+            white-space: pre-wrap;
+          }
+
+          .description {
+            font-style: italic;
+            font-size: 11px;
+            opacity: 0.8;
+          }
+        }
+      }
+    }
+  }
 }
 
 // Settings Page

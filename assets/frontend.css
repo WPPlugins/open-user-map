@@ -214,6 +214,40 @@
           transition-delay: 0.05s;
 }
 
+.open-user-map .box-wrap .map-wrap .oum-legend {
+  position: absolute;
+  right: 10px;
+  bottom: 25px;
+  z-index: 400;
+  background: white;
+  padding: 5px 15px;
+  border-radius: 3px;
+  -webkit-box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+          box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+}
+
+.open-user-map .box-wrap .map-wrap .oum-legend ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.open-user-map .box-wrap .map-wrap .oum-legend ul li {
+  position: relative;
+  padding: 5px 5px 5px 22px;
+  margin: 0;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.open-user-map .box-wrap .map-wrap .oum-legend ul li img {
+  width: 13px;
+  height: 20px;
+  position: absolute;
+  top: 7px;
+  left: 0;
+}
+
 .open-user-map .add-location {
   display: none;
   position: fixed;
@@ -266,6 +300,7 @@
   text-align: center;
   font-size: 26px;
   margin-bottom: 16px;
+  color: #333;
 }
 
 @media screen and (max-width: 768px) {
@@ -274,18 +309,23 @@
   }
 }
 
+.open-user-map .add-location .location-overlay-content #oum_add_location label {
+  color: #333;
+}
+
 .open-user-map .add-location .location-overlay-content #oum_add_location input[type=text],
 .open-user-map .add-location .location-overlay-content #oum_add_location input[type=email],
-.open-user-map .add-location .location-overlay-content #oum_add_location textarea {
+.open-user-map .add-location .location-overlay-content #oum_add_location textarea,
+.open-user-map .add-location .location-overlay-content #oum_add_location select {
   margin: 0 0 15px;
   font-size: 16px;
   border: 1px solid #888;
   border-radius: 2px;
   color: #333;
-  background: #fff;
+  background-color: #fff;
   outline: none;
   line-height: 1;
-  padding: 13px;
+  padding: 9px 13px;
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location #oum_location_title {
@@ -318,6 +358,10 @@
     max-width: calc(100% - 67px);
     margin: 10px 10px 0 auto;
   }
+}
+
+.open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation a {
+  text-decoration: none !important;
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation input.glass {

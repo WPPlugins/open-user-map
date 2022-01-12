@@ -211,6 +211,39 @@
         }
       }
     }
+
+    .oum-legend {
+      position: absolute;
+      right: 10px;
+      bottom: 25px;
+      z-index: 400;
+      background: white;
+      padding: 5px 15px;
+      border-radius: 3px;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+
+      ul {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+
+        li {
+          position: relative;
+          padding: 5px 5px 5px 22px;
+          margin: 0;
+          font-size: 14px;
+          color: rgba(0, 0, 0, 0.65);
+
+          img {
+            width: 13px;
+            height: 20px;
+            position: absolute;
+            top: 7px;
+            left: 0;
+          }
+        }
+      }
+    }
   }
 
   .add-location {
@@ -251,24 +284,30 @@
           text-align: center;
           font-size: 26px;
           margin-bottom: 16px;
+          color: #333;
 
           @media screen and (max-width: 768px) {
             text-align: left;
           }
         }
 
+        label {
+          color: #333;
+        }
+
         input[type=text],
         input[type=email],
-        textarea {
+        textarea,
+        select {
           margin: 0 0 15px;
           font-size: 16px;
           border: 1px solid #888;
           border-radius: 2px;
           color: #333;
-          background: #fff;
+          background-color: #fff;
           outline: none;
           line-height: 1;
-          padding: 13px;
+          padding: 9px 13px;
         }
 
         #oum_location_title {
@@ -297,6 +336,10 @@
                 max-width: calc(100% - 67px);
                 margin: 10px 10px 0 auto;
               }
+            }
+
+            a {
+              text-decoration: none !important;
             }
     
             input.glass {

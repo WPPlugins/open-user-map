@@ -167,6 +167,206 @@
   margin-left: 3px;
 }
 
+.post-php.post-type-oum-location .marker_icons,
+.post-new-php.post-type-oum-location .marker_icons {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+}
+
+.post-php.post-type-oum-location .marker_icons label,
+.post-new-php.post-type-oum-location .marker_icons label {
+  width: 25%;
+  overflow: hidden;
+  border: 4px solid lightgrey;
+  margin: 5px;
+  position: relative;
+}
+
+.post-php.post-type-oum-location .marker_icons label input,
+.post-new-php.post-type-oum-location .marker_icons label input {
+  display: none;
+}
+
+.post-php.post-type-oum-location .marker_icons label.checked, .post-php.post-type-oum-location .marker_icons label:not(.pro-only):hover,
+.post-new-php.post-type-oum-location .marker_icons label.checked,
+.post-new-php.post-type-oum-location .marker_icons label:not(.pro-only):hover {
+  border-color: #2271b1;
+}
+
+.post-php.post-type-oum-location .marker_icons label .marker_icon_preview,
+.post-new-php.post-type-oum-location .marker_icons label .marker_icon_preview {
+  height: 40px;
+  margin: 5px;
+  background-position: center center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.post-php.post-type-oum-location .marker_icons label .marker_icon_preview[data-style="default"],
+.post-new-php.post-type-oum-location .marker_icons label .marker_icon_preview[data-style="default"] {
+  background-image: url("../src/leaflet/images/marker-icon_default-2x.png");
+}
+
+.post-php.post-type-oum-location .marker_icons label .marker_icon_preview[data-style="custom1"],
+.post-new-php.post-type-oum-location .marker_icons label .marker_icon_preview[data-style="custom1"] {
+  background-image: url("../src/leaflet/images/marker-icon_custom1-2x.png");
+}
+
+.post-php.post-type-oum-location .marker_icons label .marker_icon_preview[data-style="custom2"],
+.post-new-php.post-type-oum-location .marker_icons label .marker_icon_preview[data-style="custom2"] {
+  background-image: url("../src/leaflet/images/marker-icon_custom2-2x.png");
+}
+
+.post-php.post-type-oum-location .marker_icons label .marker_icon_preview[data-style="custom3"],
+.post-new-php.post-type-oum-location .marker_icons label .marker_icon_preview[data-style="custom3"] {
+  background-image: url("../src/leaflet/images/marker-icon_custom3-2x.png");
+}
+
+.post-php.post-type-oum-location .marker_icons label .marker_icon_preview[data-style="custom4"],
+.post-new-php.post-type-oum-location .marker_icons label .marker_icon_preview[data-style="custom4"] {
+  background-image: url("../src/leaflet/images/marker-icon_custom4-2x.png");
+}
+
+.post-php.post-type-oum-location .marker_icons label .marker_icon_preview[data-style="user1"],
+.post-new-php.post-type-oum-location .marker_icons label .marker_icon_preview[data-style="user1"] {
+  background-image: url("../src/leaflet/images/marker-icon_user1-2x.png");
+}
+
+.post-php.post-type-oum-location .marker_icons label .name,
+.post-new-php.post-type-oum-location .marker_icons label .name {
+  text-align: center;
+  padding: 0 5px 5px;
+}
+
+.taxonomy-oum-type .marker_icons {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+}
+
+.taxonomy-oum-type .marker_icons label {
+  width: 50px;
+  height: 82px;
+  overflow: hidden;
+  border: 4px solid white;
+  margin: 5px;
+  position: relative;
+}
+
+.taxonomy-oum-type .marker_icons label input {
+  display: none;
+}
+
+.taxonomy-oum-type .marker_icons label.pro-only {
+  cursor: default;
+  overflow: visible;
+}
+
+.taxonomy-oum-type .marker_icons label.pro-only:before {
+  content: 'PRO';
+  display: inline-block;
+  position: absolute;
+  background: red;
+  color: white;
+  right: 0;
+  top: 0;
+  font-size: 11px;
+  text-align: center;
+  padding: 1px 5px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.taxonomy-oum-type .marker_icons label.pro-only .oum-gopro-text {
+  position: absolute;
+  top: 15px;
+  right: -130px;
+  width: 115px;
+}
+
+.taxonomy-oum-type .marker_icons label.pro:before {
+  content: 'PRO';
+  display: inline-block;
+  position: absolute;
+  background: red;
+  color: white;
+  right: 0;
+  top: 0;
+  font-size: 11px;
+  text-align: center;
+  padding: 1px 5px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.taxonomy-oum-type .marker_icons label.checked, .taxonomy-oum-type .marker_icons label:not(.pro-only):hover {
+  border-color: #2271b1;
+}
+
+.taxonomy-oum-type .marker_icons label .marker_icon_preview {
+  width: 50px;
+  height: 82px;
+  background-position: center center;
+  background-size: 50%;
+  background-repeat: no-repeat;
+}
+
+.taxonomy-oum-type .marker_icons label .marker_icon_preview[data-style="default"] {
+  background-image: url("../src/leaflet/images/marker-icon_default-2x.png");
+}
+
+.taxonomy-oum-type .marker_icons label .marker_icon_preview[data-style="custom1"] {
+  background-image: url("../src/leaflet/images/marker-icon_custom1-2x.png");
+}
+
+.taxonomy-oum-type .marker_icons label .marker_icon_preview[data-style="custom2"] {
+  background-image: url("../src/leaflet/images/marker-icon_custom2-2x.png");
+}
+
+.taxonomy-oum-type .marker_icons label .marker_icon_preview[data-style="custom3"] {
+  background-image: url("../src/leaflet/images/marker-icon_custom3-2x.png");
+}
+
+.taxonomy-oum-type .marker_icons label .marker_icon_preview[data-style="custom4"] {
+  background-image: url("../src/leaflet/images/marker-icon_custom4-2x.png");
+}
+
+.taxonomy-oum-type .marker_icons label .marker_icon_preview[data-style="user1"] {
+  background-image: url("../src/leaflet/images/marker-icon_user1-2x.png");
+}
+
+.taxonomy-oum-type .marker_icons label.label_marker_user_icon {
+  width: 170px;
+}
+
+.taxonomy-oum-type .marker_icons label.label_marker_user_icon .icon_upload {
+  position: absolute;
+  width: 115px;
+  right: 3px;
+  top: 62%;
+  -webkit-transform: translateY(-50%);
+          transform: translateY(-50%);
+}
+
+.taxonomy-oum-type .marker_icons label.label_marker_user_icon .icon_upload .button {
+  cursor: pointer;
+  line-height: 1.5;
+  padding: 5px;
+  text-align: center;
+  white-space: pre-wrap;
+}
+
+.taxonomy-oum-type .marker_icons label.label_marker_user_icon .icon_upload .description {
+  font-style: italic;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
 .settings_page_open_user_map.oum-fs-optin-dashboard {
   background: #fff;
 }

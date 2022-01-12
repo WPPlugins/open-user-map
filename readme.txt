@@ -1,60 +1,80 @@
 === Open User Map - Users can add locations from the frontend ===
-Contributors: 100plugins , freemius
+Contributors: 100plugins 
 Tags: map, location, user, frontend, leaflet, marker, audio
 Requires at least: 4.6
 Tested up to: 5.8
 Requires PHP: 5.6
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Let your visitors add locations directly from within the map. They drop a marker on the map and provide some location details. After submit the location proposal will be "pending" and wait for your review approval to get published.
+Let your visitors add new markers to a map (without registration). New locations will wait for your approval before getting published. The map is based on Leaflet.js (no API keys - it's free!).
 
 == Description ==
 
-**2022 special: PRO version released! ✨🚀✨**
+🚀 Let your visitors add new markers to a map (without registration). New locations will wait for your approval before getting published. The map is based on Leaflet.js (no API keys - it's free!).
 
-**We've taken your feature requests seriously and turned them into actual code with the new PRO version. Thanks for your awesome suggestions and taking active part in development. You have more features in mind that aren't baked in yet? Please [send me your feature requests](https://www.open-user-map.com/)!
+[Demo](https://www.open-user-map.com/demo/) | [More Info](https://www.open-user-map.com/)
 
-=== What does it do? ===
-Let your visitors add locations directly from within the map. They drop a marker on the map and provide some location details. After submit the location proposal will be "pending" and wait for your review approval to get published.
+Adding locations (backend and frontend) is as simple as dropping a marker on a map. **Search for addresses** worldwide to quickly find the right spots. 
 
-[Demo](https://www.open-user-map.com/demo/)
+The map is based on [Leaflet JS](https://leafletjs.com/) and offers you many free map and marker styles. So you do not need an API Key, Access Token or any other external registration. There are no API request limits. 
 
-The map is based on [Leaflet JS](https://leafletjs.com/) and offers you many free map styles. So you do not need an API Key, Access Token or any other external registration. There are no API request limits. 
-
-Adding locations (backend and frontend) is as simple as dropping a location marker on a map. You can search for addresses worldwide to quickly find the right spots. Use the Gutenberg Block to integrate your map or place the shortcode anywhere on your site. Close by locations will group together in clusters. This is optional.
+Use the **Gutenberg Block** to integrate your map or place the shortcode anywhere on your site. Close by locations will group together in clusters. This is optional.
 
 **FUN feature:**
 Let your visitors upload sound to their locations. After your approval audio players will show up. 🎵
 
-=== Your visitors can add locations directly inside the map (frontend): ===
-Just by clicking a "+"-Button a form will popup to let them enter location details the same comfortable way you do it in the backend. After submit the location proposal will be "pending" and wait for your review approval to get published.
+=== Howto add a new marker: ===
+Just by clicking a "+"-Button a form will popup to let the visitor enter location details the same comfortable way you do it in the backend. After submit the location proposal will be "pending" and wait for your review approval to get published.
 
 https://www.youtube.com/watch?v=kvIBY48yNgA
 
-=== List of free Features: ===
+=== Features: ===
 - frontend adding
-- Admin approval for pending locations
+- admin approval for pending locations
 - based on Leaflet
 - no API Keys
 - multiple map styles
 - multiple marker styles
-- locations with images & audio (NEW!)
+- locations with images & audio
 - Shortcode with optional attributes
 - Gutenberg Block
 - marker clustering
 - fullscreen option
 - custom "Thank you"-message
 
-=== 🚀 PRO features: ===
-- user gets notified by email after their location has been approved (optional)
-- restrict "Add location" feature to registered users only (optional)
-- "auto-publish" for registered users (optional)
-- add "Add location" feature to WordPress user registration form (optional)
-- customize max. filesize for image/audio uploads (default: 10MB)
-- use your own custom marker icon
-- add a button that relocates the map to the users current location (optional)
+=== 🚀 PRO ===
+The Open User Map plugin is also available in a professional version which includes more styles, more funtionality and more flexibility!
+
+- **Email user notification**
+Users get notified by email after their location has been approved.
+
+- **User restriction**
+Restrict "Add location" feature to registered users only.
+
+- **Auto-publish**
+When activated registered users will publish directly without admin approval.
+
+- **Extend user registration**
+Integrate the "Add location" feature to the WordPress user registration form.
+
+- **Custom filesizes**
+Customize max. filesize for image/audio uploads (default: 10MB).
+
+- **Custom marker icons**
+Use your own custom marker icon.
+
+- **Current location**
+Add a button that relocates the map to the users current location.
+
+- **Marker categories**
+Organize locations in multiple marker groups. Each group (category) can have an individual marker icon and will be accessible to visitors.
+
+- **Submit your feature requests (high priority!)**
+[Suggest features](https://www.open-user-map.com/) that you want to have and we will target these with high priority.
+
+[Get a 7-day PRO trial (no credit card)](https://checkout.freemius.com/mode/dialog/plugin/9083/plan/16065/?trial=free)
 
 === A possible use case: ===
 You want to build a map service where your visitors can add locations on their own. This could be a travel blog or a something like our [map with 500+ kite and windsurfing spots worldwide](https://surfspots.locations-and-areas.com).
@@ -138,6 +158,9 @@ Please do so! You can use the support forum to let us know about your ideas help
 14. X-mas Feature: visitors can upload audio files
 
 == Changelog ==
+
+= 1.2.5 =
+* PRO: use marker categories with individual marker icons
 
 = 1.2.4 =
 * Bugfix: enabling current user location

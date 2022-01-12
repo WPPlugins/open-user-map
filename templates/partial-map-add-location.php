@@ -27,6 +27,9 @@ echo  __( 'Latitude', 'open-user-map' ) ;
 echo  __( 'Longitude', 'open-user-map' ) ;
 ?>*" />
 
+        <?php 
+?>
+
         <input type="text" id="oum_location_address" name="oum_location_address" placeholder="<?php 
 echo  __( 'Address', 'open-user-map' ) ;
 ?>" />

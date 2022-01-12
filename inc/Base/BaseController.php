@@ -208,6 +208,7 @@ class BaseController
             $data['oum_location_notification'] = ( isset( $_POST['oum_location_notification'] ) ? $_POST['oum_location_notification'] : '' );
             $data['oum_location_author_name'] = sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_author_name'] ) );
             $data['oum_location_author_email'] = sanitize_email( wp_strip_all_tags( $_POST['oum_location_author_email'] ) );
+            $data['oum_marker_icon'] = sanitize_text_field( wp_strip_all_tags( $_POST['oum_marker_icon'] ) );
             if ( !$data['oum_location_title'] ) {
                 $error->add( '001', 'Missing or incorrect Title value.' );
             }
