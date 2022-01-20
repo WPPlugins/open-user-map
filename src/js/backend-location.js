@@ -78,15 +78,17 @@
   }
 
   //Event: click on map to set marker
-  map.on('click locationfound', function(e) {
-      locationMarker.setLatLng(e.latlng);
+  map.on('click locationfound geosearch/showlocation', function(e) {
+    let coords = (typeof e.marker !== 'undefined') ? e.marker._latlng : e.latlng;
 
-      if(!markerIsVisible) {
-          locationMarker.addTo(map);
-          markerIsVisible = true;
-      }
+    locationMarker.setLatLng(coords);
 
-      setLocationLatLng(e.latlng);
+    if(!markerIsVisible) {
+        locationMarker.addTo(map);
+        markerIsVisible = true;
+    }
+
+    setLocationLatLng(coords);
   });
 
   //Event: drag marker

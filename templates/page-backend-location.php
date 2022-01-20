@@ -161,3 +161,35 @@ wp_editor( $text, 'oum_location_text' );
 <?php 
 ?>
 
+<?php 
+?>
+
+
+<?php 
+
+if ( is_array( $meta_custom_fields ) && is_array( $active_custom_fields ) ) {
+    ?>
+    <?php 
+    foreach ( $active_custom_fields as $index => $active_custom_field ) {
+        ?>
+        <?php 
+        
+        if ( isset( $meta_custom_fields[$index] ) ) {
+            ?>
+            <div class="section">
+                <label class="meta-label"><?php 
+            echo  esc_attr( $active_custom_field['label'] ) ;
+            ?></label>
+                <input type="text" class="regular-text" name="oum_location_custom_fields[<?php 
+            echo  $index ;
+            ?>]" value="<?php 
+            echo  esc_attr( $meta_custom_fields[$index] ) ;
+            ?>"></input>
+            </div>
+        <?php 
+        }
+        
+        ?>
+    <?php 
+    }
+}

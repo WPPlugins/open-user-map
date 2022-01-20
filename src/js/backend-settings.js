@@ -83,4 +83,44 @@
       jQuery('#oum_start_zoom').val(mapZoom);
   }
 
+  //Custom Fields
+  let maxField = 10; //Input fields increment limitation
+  let addButton = jQuery('.oum_add_button'); //Add button selector
+  let wrapper = jQuery('.oum_custom_fields_wrapper'); //Input field wrapper  
+  let x = 1; //Initial field counter is 1
+  
+  //Once add button is clicked
+  jQuery(addButton).click(function(e){
+    e.preventDefault();
+    
+    //Check maximum number of input fields
+    if(x < maxField){ 
+        x++; //Increment field counter
+        let index = Date.now();
+        let fieldHTML = '<div class="custom_field_row"><div class="td-label"><input type="text" name="oum_custom_fields[' + index + '][label]" value="" /></div> <div class="td-required"><input type="checkbox" name="oum_custom_fields[' + index + '][required]" /></div> <div class="td-actions"><a class="up" href="#"><span class="dashicons dashicons-arrow-up"></span></a> <a class="down" href="#"><span class="dashicons dashicons-arrow-down"></span></a> <a class="remove_button" href="#"><span class="dashicons dashicons-trash"></span></a></div></div>'; //New input field html 
+        jQuery(wrapper).append(fieldHTML); //Add field html
+    }
+  });
+
+  //up button is clicked
+  jQuery(wrapper).on('click', '.up', function(e) {
+    e.preventDefault();
+    let item = jQuery(this).parents('.custom_field_row');
+    item.insertBefore(item.prev());
+  });
+
+  //down button is clicked
+  jQuery(wrapper).on('click', '.down', function(e) {
+    e.preventDefault();
+    let item = jQuery(this).parents('.custom_field_row');
+    item.insertAfter(item.next());
+  });
+  
+  //remove button is clicked
+  jQuery(wrapper).on('click', '.remove_button', function(e){
+      e.preventDefault();
+      jQuery(this).parents('.custom_field_row').remove(); //Remove field html
+      x--; //Decrement field counter
+  });
+
 })();

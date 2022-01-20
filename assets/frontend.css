@@ -124,6 +124,10 @@
   margin-bottom: 10px;
 }
 
+.open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text .oum_location_custom_fields {
+  margin-bottom: 10px;
+}
+
 .open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text audio {
   margin-top: 15px;
 }

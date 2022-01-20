@@ -182,15 +182,17 @@ document.addEventListener('DOMContentLoaded', function(e) {
       map2.setView([start_lat, start_lng], start_zoom);
     
       //Event: click on map to set marker OR location found
-      map2.on('click locationfound', function(e) {
-          locationMarker.setLatLng(e.latlng);
+      map2.on('click locationfound geosearch/showlocation', function(e) {
+          let coords = (typeof e.marker !== 'undefined') ? e.marker._latlng : e.latlng;
+
+          locationMarker.setLatLng(coords);
     
           if(!markerIsVisible) {
               locationMarker.addTo(map2);
               markerIsVisible = true;
           }
     
-          setLocationLatLng(e.latlng);
+          setLocationLatLng(coords);
       });
     
       //Event: drag marker

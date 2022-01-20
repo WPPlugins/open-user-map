@@ -30,6 +30,44 @@ echo  __( 'Longitude', 'open-user-map' ) ;
         <?php 
 ?>
 
+        
+        <?php 
+$oum_custom_fields = get_option( 'oum_custom_fields', false );
+?>
+        <?php 
+
+if ( is_array( $oum_custom_fields ) ) {
+    ?>
+          <div class="oum_custom_fields_wrapper">
+          <?php 
+    foreach ( $oum_custom_fields as $index => $custom_field ) {
+        ?>
+            <?php 
+        if ( $custom_field['label'] == '' ) {
+            continue;
+        }
+        ?>
+            <div>
+              <input type="text" name="oum_location_custom_fields[<?php 
+        echo  $index ;
+        ?>]" placeholder="<?php 
+        echo  esc_attr( $custom_field['label'] ) ;
+        echo  ( isset( $custom_field['required'] ) ? '*' : '' ) ;
+        ?>" <?php 
+        echo  ( isset( $custom_field['required'] ) ? 'required' : '' ) ;
+        ?> value="" />
+            </div>
+          <?php 
+    }
+    ?>
+          </div>
+        <?php 
+}
+
+?>
+        
+
+
         <input type="text" id="oum_location_address" name="oum_location_address" placeholder="<?php 
 echo  __( 'Address', 'open-user-map' ) ;
 ?>" />

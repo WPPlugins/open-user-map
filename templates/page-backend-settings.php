@@ -147,7 +147,7 @@ if ( !oum_fs()->can_use_premium_code() ) {
 $oum_hide_address = get_option( 'oum_hide_address' );
 ?>
             <th scope="row"><?php 
-echo  __( 'Don\'t show Address', 'open-user-map' ) ;
+echo  __( 'Don\'t show address inside location info', 'open-user-map' ) ;
 ?></th>
             <td>
               <input class="oum-switch" type="checkbox" name="oum_hide_address" id="oum_hide_address" <?php 
@@ -169,6 +169,92 @@ echo  __( 'Don\'t link address to Google Maps', 'open-user-map' ) ;
 echo  ( $oum_disable_gmaps_link ? 'checked' : '' ) ;
 ?>>
               <label for="oum_disable_gmaps_link"></label><br><br>
+            </td>
+          </tr>
+
+          <tr valign="top">
+            <?php 
+$oum_disable_address = get_option( 'oum_disable_address' );
+?>
+            <th scope="row"><?php 
+echo  __( 'Disable address field', 'open-user-map' ) ;
+?></th>
+            <td>
+              <input class="oum-switch" type="checkbox" name="oum_disable_address" id="oum_disable_address" <?php 
+echo  ( $oum_disable_address ? 'checked' : '' ) ;
+?>>
+              <label for="oum_disable_address"></label><br><br>
+            </td>
+          </tr>
+
+          <tr valign="top">
+            <?php 
+$oum_disable_description = get_option( 'oum_disable_description' );
+?>
+            <th scope="row"><?php 
+echo  __( 'Disable description field', 'open-user-map' ) ;
+?></th>
+            <td>
+              <input class="oum-switch" type="checkbox" name="oum_disable_description" id="oum_disable_description" <?php 
+echo  ( $oum_disable_description ? 'checked' : '' ) ;
+?>>
+              <label for="oum_disable_description"></label><br><br>
+            </td>
+          </tr>
+
+          <tr valign="top">
+            <th scope="row"><?php 
+echo  __( 'Custom fields', 'open-user-map' ) ;
+?></th>
+            <td>
+              <div class="oum_custom_fields_wrapper">
+                <?php 
+$oum_custom_fields = get_option( 'oum_custom_fields', false );
+?>
+                <div class="th-label"><?php 
+echo  __( 'Label', 'open-user-map' ) ;
+?></div>
+                <div class="th-required"><?php 
+echo  __( 'Required', 'open-user-map' ) ;
+?></div>
+                <div class="th-actions"></div>
+                <?php 
+
+if ( is_array( $oum_custom_fields ) ) {
+    ?>
+                  <?php 
+    foreach ( $oum_custom_fields as $index => $custom_field ) {
+        ?>
+                    <div class="custom_field_row">
+                      <div class="td-label"><input type="text" name="oum_custom_fields[<?php 
+        echo  $index ;
+        ?>][label]" placeholder="<?php 
+        echo  __( 'Enter label', 'open-user-map' ) ;
+        ?>" value="<?php 
+        echo  esc_attr( $custom_field['label'] ) ;
+        ?>" /></div>
+                      <div class="td-required"><input type="checkbox" name="oum_custom_fields[<?php 
+        echo  $index ;
+        ?>][required]" <?php 
+        echo  ( isset( $custom_field['required'] ) ? 'checked' : '' ) ;
+        ?> /></div>
+                      <div class="td-actions">
+                        <a class="up" href="#"><span class="dashicons dashicons-arrow-up"></span></a>
+                        <a class="down" href="#"><span class="dashicons dashicons-arrow-down"></span></a>
+                        <a class="remove_button" href="#"><span class="dashicons dashicons-trash"></span></a>
+                      </div>
+                    </div>
+                  <?php 
+    }
+    ?>
+                <?php 
+}
+
+?>
+              </div>
+              <div>
+                <a href="#" class="oum_add_button button" title="Add field">Add field</a>
+              </div>
             </td>
           </tr>
 

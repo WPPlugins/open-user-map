@@ -209,6 +209,16 @@ class BaseController
             $data['oum_location_author_name'] = sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_author_name'] ) );
             $data['oum_location_author_email'] = sanitize_email( wp_strip_all_tags( $_POST['oum_location_author_email'] ) );
             $data['oum_marker_icon'] = sanitize_text_field( wp_strip_all_tags( $_POST['oum_marker_icon'] ) );
+            
+            if ( isset( $_POST['oum_location_custom_fields'] ) && is_array( $_POST['oum_location_custom_fields'] ) ) {
+                $data['oum_location_custom_fields'] = array();
+                foreach ( $_POST['oum_location_custom_fields'] as $index => $val ) {
+                    $data['oum_location_custom_fields'][$index] = sanitize_text_field( wp_strip_all_tags( $val ) );
+                }
+            }
+            
+            $data['oum_location_custom_fields'] = $_POST['oum_location_custom_fields'];
+            //TODO: validate!!!!
             if ( !$data['oum_location_title'] ) {
                 $error->add( '001', 'Missing or incorrect Title value.' );
             }
@@ -321,6 +331,9 @@ class BaseController
                         $data_meta['author_email'] = $data['oum_location_author_email'];
                     }
                     
+                    if ( isset( $data['oum_location_custom_fields'] ) && is_array( $data['oum_location_custom_fields'] ) ) {
+                        $data_meta['custom_fields'] = $data['oum_location_custom_fields'];
+                    }
                     update_post_meta( $post_id, '_oum_location_key', $data_meta );
                     // update image
                     

@@ -29,6 +29,20 @@ foreach ( $locations as $post_id ) {
     $text = ( isset( $location_meta["text"] ) ? str_replace( "'", "\\'", str_replace( array( "\r\n", "\r", "\n" ), "<br>", $location_meta["text"] ) ) : '' );
     $image = get_post_meta( $post_id, '_oum_location_image', true );
     $audio = get_post_meta( $post_id, '_oum_location_audio', true );
+    // custom fields
+    $custom_fields = [];
+    $meta_custom_fields = ( isset( $location_meta['custom_fields'] ) ? $location_meta['custom_fields'] : false );
+    $active_custom_fields = get_option( 'oum_custom_fields', false );
+    if ( is_array( $meta_custom_fields ) && is_array( $active_custom_fields ) ) {
+        foreach ( $active_custom_fields as $index => $active_custom_field ) {
+            if ( isset( $meta_custom_fields[$index] ) ) {
+                array_push( $custom_fields, array(
+                    'label' => $active_custom_field['label'],
+                    'val'   => $meta_custom_fields[$index],
+                ) );
+            }
+        }
+    }
     if ( !isset( $location_meta['lat'] ) && !isset( $location_meta['lng'] ) ) {
         continue;
     }
@@ -56,15 +70,16 @@ foreach ( $locations as $post_id ) {
     
     // collect locations for JS use
     $locations_list[] = array(
-        'post_id' => $post_id,
-        'name'    => $name,
-        'address' => $address,
-        'lat'     => $geolocation['lat'],
-        'lng'     => $geolocation['lng'],
-        'text'    => $text,
-        'image'   => $image,
-        'audio'   => $audio,
-        'icon'    => $icon,
+        'post_id'       => $post_id,
+        'name'          => $name,
+        'address'       => $address,
+        'lat'           => $geolocation['lat'],
+        'lng'           => $geolocation['lng'],
+        'text'          => $text,
+        'image'         => $image,
+        'audio'         => $audio,
+        'icon'          => $icon,
+        'custom_fields' => $custom_fields,
     );
 }
 // Set focus for map init

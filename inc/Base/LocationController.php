@@ -102,6 +102,8 @@ class LocationController extends BaseController
         
         $marker_icon = get_option( 'oum_marker_icon', 'default' );
         $marker_user_icon = get_option( 'oum_marker_user_icon', false );
+        $meta_custom_fields = ( isset( $data['custom_fields'] ) ? $data['custom_fields'] : false );
+        $active_custom_fields = get_option( 'oum_custom_fields', false );
         // render view
         require_once "{$this->plugin_path}/templates/page-backend-location.php";
     }
@@ -144,6 +146,9 @@ class LocationController extends BaseController
         );
         if ( isset( $_POST['oum_location_notification'] ) ) {
             $data['notification'] = sanitize_text_field( $_POST['oum_location_notification'] );
+        }
+        if ( isset( $_POST['oum_location_custom_fields'] ) && is_array( $_POST['oum_location_custom_fields'] ) ) {
+            $data['custom_fields'] = $_POST['oum_location_custom_fields'];
         }
         update_post_meta( $post_id, '_oum_location_key', $data );
         

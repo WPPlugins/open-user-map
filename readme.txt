@@ -1,10 +1,10 @@
-=== Open User Map - Users can add locations from the frontend ===
-Contributors: 100plugins 
+=== Open User Map | Everybody can add locations ===
+Contributors: 100plugins , freemius
 Tags: map, location, user, frontend, leaflet, marker, audio
 Requires at least: 4.6
 Tested up to: 5.8
 Requires PHP: 5.6
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -16,7 +16,7 @@ Let your visitors add new markers to a map (without registration). New locations
 
 [Demo](https://www.open-user-map.com/demo/) | [More Info](https://www.open-user-map.com/)
 
-Adding locations (backend and frontend) is as simple as dropping a marker on a map. **Search for addresses** worldwide to quickly find the right spots. 
+Adding locations (backend and frontend) is as simple as dropping a marker on a map. **Search for addresses** worldwide to quickly find the right spots. Create your own custom fields to get the data you need.
 
 The map is based on [Leaflet JS](https://leafletjs.com/) and offers you many free map and marker styles. So you do not need an API Key, Access Token or any other external registration. There are no API request limits. 
 
@@ -37,6 +37,9 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 - no API Keys
 - multiple map styles
 - multiple marker styles
+- locations with custom fields! 🥳
+- "address" & "description" fields are optional
+- "address"-field links to google route
 - locations with images & audio
 - Shortcode with optional attributes
 - Gutenberg Block
@@ -117,6 +120,9 @@ If you want to override the initial map focus (settings) just use the shortcode 
 = Do I need GPS coordinates? =
 No. Add a new location simply by droping a marker on the map. You can search for addresses as well. If you want to use GPS coordinates though, there is an option for that.
 
+= I want my own fields. Is this possible? =
+Yes. You can add custom fields in the settings and use them instead of "address" and "description".
+
 = Can I use Gutenberg? =
 Yes! You will find the "Open User Map"-Block under widgets.
 
@@ -156,8 +162,14 @@ Please do so! You can use the support forum to let us know about your ideas help
 12. Settings Screen
 13. Integrate the map with Gutenberg Block Editor
 14. X-mas Feature: visitors can upload audio files
+15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.6 =
+* Feature Request: Custom fields
+* Feature Request: "Address" and "Description" fields can be disabled
+* Feature Request: Search leads to marker placement
 
 = 1.2.5 =
 * PRO: use marker categories with individual marker icons

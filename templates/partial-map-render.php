@@ -76,13 +76,44 @@ echo  $oum_enable_currentlocation ;
 foreach ( $locations_list as $location ) {
     ?>
             <?php 
+    $name_tag = '<h3 class="oum_location_name">' . esc_attr( $location['name'] ) . '</h3>';
     $img_tag = ( $location['image'] ? '<div class="oum_location_image" style="background-image: url(' . esc_url_raw( $location['image'] ) . ')"></div>' : '' );
     $audio_tag = ( $location['audio'] ? do_shortcode( '[audio mp3="' . esc_attr( $location['audio'] ) . '"][/audio]' ) : '' );
-    $address_tag = ( $location['address'] && !get_option( 'oum_hide_address' ) ? esc_attr( $location['address'] ) : '' );
-    if ( !$oum_disable_gmaps_link && $address_tag ) {
-        $address_tag = '<a title="' . __( 'go to Google Maps', 'open-user-map' ) . '" href="https://www.google.com/maps/search/?api=1&amp;query=' . esc_attr( $location['lat'] ) . '%2C' . esc_attr( $location['lng'] ) . '" target="_blank">' . $address_tag . '</a>';
+    
+    if ( !get_option( 'oum_disable_address' ) ) {
+        $address_tag = ( $location['address'] && !get_option( 'oum_hide_address' ) ? esc_attr( $location['address'] ) : '' );
+        if ( !$oum_disable_gmaps_link && $address_tag ) {
+            $address_tag = '<a title="' . __( 'go to Google Maps', 'open-user-map' ) . '" href="https://www.google.com/maps/search/?api=1&amp;query=' . esc_attr( $location['lat'] ) . '%2C' . esc_attr( $location['lng'] ) . '" target="_blank">' . $address_tag . '</a>';
+        }
     }
-    $address_tag = ( $address_tag ? '<div class="oum_location_address">' . $address_tag . '</div>' : '' );
+    
+    $address_tag = ( isset( $address_tag ) ? '<div class="oum_location_address">' . $address_tag . '</div>' : '' );
+    
+    if ( !get_option( 'oum_disable_description' ) ) {
+        $description_tag = '<div>' . wp_kses_post( $location['text'] ) . '</div>';
+    } else {
+        $description_tag = '';
+    }
+    
+    $custom_fields = '';
+    
+    if ( isset( $location['custom_fields'] ) && is_array( $location['custom_fields'] ) ) {
+        $custom_fields .= '<div class="oum_location_custom_fields">';
+        foreach ( $location['custom_fields'] as $custom_field ) {
+            $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> ' . $custom_field['val'] . '</div>';
+        }
+        $custom_fields .= '</div>';
+    }
+    
+    // building bubble block
+    $content = $img_tag;
+    $content .= '<div class="oum_location_text">';
+    $content .= $address_tag;
+    $content .= $name_tag;
+    $content .= $custom_fields;
+    $content .= $description_tag;
+    $content .= $audio_tag;
+    $content .= '</div>';
     ?>
 
             locations.push(
@@ -94,16 +125,8 @@ foreach ( $locations_list as $location ) {
     echo  esc_attr( $location["lng"] ) ;
     ?>`,
                 content: `<?php 
-    echo  $img_tag ;
-    ?><div class="oum_location_text"><?php 
-    echo  $address_tag ;
-    ?><h3 class="oum_location_name"><?php 
-    echo  esc_attr( $location['name'] ) ;
-    ?></h3><div><?php 
-    echo  wp_kses_post( $location['text'] ) ;
-    ?></div><?php 
-    echo  $audio_tag ;
-    ?></div>`,
+    echo  $content ;
+    ?>`,
                 icon: `<?php 
     echo  esc_attr( $location["icon"] ) ;
     ?>`,
