@@ -67,13 +67,30 @@ if ( is_array( $oum_custom_fields ) ) {
 ?>
         
 
+        <?php 
 
-        <input type="text" id="oum_location_address" name="oum_location_address" placeholder="<?php 
-echo  __( 'Address', 'open-user-map' ) ;
-?>" />
-        <textarea id="oum_location_text" name="oum_location_text" placeholder="<?php 
-echo  __( 'Description', 'open-user-map' ) ;
-?>"></textarea>
+if ( !get_option( 'oum_disable_address' ) ) {
+    ?>
+          <input type="text" id="oum_location_address" name="oum_location_address" placeholder="<?php 
+    echo  __( 'Address', 'open-user-map' ) ;
+    ?>" />
+        <?php 
+}
+
+?>
+
+        <?php 
+
+if ( !get_option( 'oum_disable_description' ) ) {
+    ?>
+          <textarea id="oum_location_text" name="oum_location_text" placeholder="<?php 
+    echo  __( 'Description', 'open-user-map' ) ;
+    ?>"></textarea>
+        <?php 
+}
+
+?>
+        
         <div class="oum_media">
           <div class="media-upload">
             <label for="oum_location_image" title="<?php 

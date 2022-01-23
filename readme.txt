@@ -4,7 +4,7 @@ Tags: map, location, user, frontend, leaflet, marker, audio
 Requires at least: 4.6
 Tested up to: 5.8
 Requires PHP: 5.6
-Stable tag: 1.2.6
+Stable tag: 1.2.7
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -165,6 +165,10 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.7 =
+* Bugfix: "Address" & "Description" don't hide (thanks @tom29)
+* Feature Request: pre-fill address field when geosearch succeeds
 
 = 1.2.6 =
 * Feature Request: Custom fields

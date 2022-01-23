@@ -78,8 +78,8 @@
   }
 
   //Event: click on map to set marker
-  map.on('click locationfound geosearch/showlocation', function(e) {
-    let coords = (typeof e.marker !== 'undefined') ? e.marker._latlng : e.latlng;
+  map.on('click locationfound', function(e) {
+    let coords = e.latlng;
 
     locationMarker.setLatLng(coords);
 
@@ -89,6 +89,22 @@
     }
 
     setLocationLatLng(coords);
+  });
+
+  //Event: geosearch success
+  map.on('geosearch/showlocation', function(e) {
+    let coords = e.marker._latlng;
+    let label = e.location.label;
+
+    locationMarker.setLatLng(coords);
+
+    if (!markerIsVisible) {
+      locationMarker.addTo(map);
+      markerIsVisible = true;
+    }
+
+    setLocationLatLng(coords);
+    setAddress(label);
   });
 
   //Event: drag marker
@@ -111,6 +127,11 @@
       jQuery('#oum_location_lng').val(markerLatLng.lng);
   }
 
-  
+  //set address field
+  function setAddress(label) {
+    console.log(label);
+
+    jQuery('#oum_location_address').val(label);
+  }
 
 })();
