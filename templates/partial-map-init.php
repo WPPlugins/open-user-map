@@ -3,13 +3,13 @@
 // Settings
 $oum_disable_cluster = ( get_option( 'oum_disable_cluster' ) ? 'true' : 'false' );
 $oum_disable_fullscreen = ( get_option( 'oum_disable_fullscreen' ) ? 'true' : 'false' );
-$oum_disable_gmaps_link = ( get_option( 'oum_disable_gmaps_link' ) ? true : false );
-$map_style = get_option( 'oum_map_style', 'Esri.WorldStreetMap' );
-$marker_icon = get_option( 'oum_marker_icon', 'default' );
-$marker_user_icon = get_option( 'oum_marker_user_icon', false );
+$oum_disable_gmaps_link = get_option( 'oum_disable_gmaps_link' );
+$map_style = ( get_option( 'oum_map_style' ) ? get_option( 'oum_map_style' ) : 'Esri.WorldStreetMap' );
+$marker_icon = ( get_option( 'oum_marker_icon' ) ? get_option( 'oum_marker_icon' ) : 'default' );
+$marker_user_icon = get_option( 'oum_marker_user_icon' );
 $thankyou_headline = get_option( 'oum_thankyou_headline' );
 $thankyou_text = get_option( 'oum_thankyou_text' );
-$oum_enable_user_notification = ( get_option( 'oum_enable_user_notification' ) ? true : false );
+$oum_enable_user_notification = get_option( 'oum_enable_user_notification' );
 $oum_enable_currentlocation = ( get_option( 'oum_enable_currentlocation' ) ? 'true' : 'false' );
 $types = get_terms( array(
     'taxonomy'   => 'oum-type',
@@ -32,7 +32,7 @@ foreach ( $locations as $post_id ) {
     // custom fields
     $custom_fields = [];
     $meta_custom_fields = ( isset( $location_meta['custom_fields'] ) ? $location_meta['custom_fields'] : false );
-    $active_custom_fields = get_option( 'oum_custom_fields', false );
+    $active_custom_fields = get_option( 'oum_custom_fields' );
     if ( is_array( $meta_custom_fields ) && is_array( $active_custom_fields ) ) {
         foreach ( $active_custom_fields as $index => $active_custom_field ) {
             if ( isset( $meta_custom_fields[$index] ) ) {
@@ -57,8 +57,8 @@ foreach ( $locations as $post_id ) {
         $marker_user_icon = get_term_meta( $type->term_id, 'oum_marker_user_icon', true );
     } else {
         //get icon from settings
-        $marker_icon = get_option( 'oum_marker_icon', '' );
-        $marker_user_icon = get_option( 'oum_marker_user_icon', '' );
+        $marker_icon = get_option( 'oum_marker_icon' );
+        $marker_user_icon = get_option( 'oum_marker_user_icon' );
     }
     
     
@@ -89,7 +89,7 @@ if ( isset( $block_attributes['lat'] ) && isset( $block_attributes['long'] ) && 
     $start_lat = str_replace( ',', '.', $block_attributes['lat'] );
     $start_lng = str_replace( ',', '.', $block_attributes['long'] );
     $start_zoom = str_replace( ',', '.', $block_attributes['zoom'] );
-} elseif ( get_option( 'oum_start_lat' ) !== '' && get_option( 'oum_start_lat' ) != null && (get_option( 'oum_start_lng' ) !== '' && get_option( 'oum_start_lng' ) != null) && (get_option( 'oum_start_zoom' ) !== '' && get_option( 'oum_start_zoom' ) != null) ) {
+} elseif ( get_option( 'oum_start_lat' ) && get_option( 'oum_start_lng' ) && get_option( 'oum_start_zoom' ) ) {
     //get from settings
     $use_settings_start_location = true;
     $start_lat = get_option( 'oum_start_lat' );

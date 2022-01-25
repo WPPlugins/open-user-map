@@ -7,7 +7,8 @@ echo  __( 'Select marker icon', 'open-user-map' ) ;
   <td>
     <div class="marker_icons">
       <?php 
-$marker_icon = ( get_term_meta( $tag->term_id, 'oum_marker_icon', true ) ? get_term_meta( $tag->term_id, 'oum_marker_icon', true ) : get_option( 'oum_marker_icon', 'default' ) );
+$oum_marker_icon = ( get_option( 'oum_marker_icon' ) ? get_option( 'oum_marker_icon' ) : 'default' );
+$marker_icon = ( get_term_meta( $tag->term_id, 'oum_marker_icon', true ) ? get_term_meta( $tag->term_id, 'oum_marker_icon', true ) : $oum_marker_icon );
 $items = $this->marker_icons;
 foreach ( $items as $val ) {
     $selected = ( $marker_icon == $val ? 'checked' : '' );

@@ -32,7 +32,7 @@ echo  __( 'Longitude', 'open-user-map' ) ;
 
         
         <?php 
-$oum_custom_fields = get_option( 'oum_custom_fields', false );
+$oum_custom_fields = get_option( 'oum_custom_fields' );
 ?>
         <?php 
 

@@ -68,7 +68,7 @@ echo  __( 'Marker Icon', 'open-user-map' ) ;
             <td>
               <div class="marker_icons">
                 <?php 
-$marker_icon = get_option( 'oum_marker_icon', 'default' );
+$marker_icon = ( get_option( 'oum_marker_icon' ) ? get_option( 'oum_marker_icon' ) : 'default' );
 $items = $this->marker_icons;
 foreach ( $items as $val ) {
     $selected = ( $marker_icon == $val ? 'checked' : '' );
@@ -209,7 +209,7 @@ echo  __( 'Custom fields', 'open-user-map' ) ;
             <td>
               <div class="oum_custom_fields_wrapper">
                 <?php 
-$oum_custom_fields = get_option( 'oum_custom_fields', false );
+$oum_custom_fields = get_option( 'oum_custom_fields' );
 ?>
                 <div class="th-label"><?php 
 echo  __( 'Label', 'open-user-map' ) ;

@@ -52,7 +52,7 @@ echo  esc_attr( $lng ) ;
 echo  esc_attr( $map_style ) ;
 ?>';
     const oum_enable_currentlocation = '<?php 
-echo  get_option( 'oum_enable_currentlocation', true ) ;
+echo  ( get_option( 'oum_enable_currentlocation' ) ? true : false ) ;
 ?>';
     const enableCurrentLocation = oum_enable_currentlocation ? true : false;
     

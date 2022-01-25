@@ -4,8 +4,9 @@
     <?php
     $val = $tag->term_id;
     $name = $tag->name;
-    $marker_icon = get_term_meta($val, 'oum_marker_icon', true) ? get_term_meta($val, 'oum_marker_icon', true) : get_option('oum_marker_icon', 'default');
-    $marker_user_icon = get_term_meta($tag->term_id, 'oum_marker_user_icon', true) ? get_term_meta($tag->term_id, 'oum_marker_user_icon', true) : get_option('oum_marker_user_icon', '');
+    $oum_marker_icon = get_option('oum_marker_icon') ? get_option('oum_marker_icon') : 'default';
+    $marker_icon = get_term_meta($val, 'oum_marker_icon', true) ? get_term_meta($val, 'oum_marker_icon', true) : $oum_marker_icon;
+    $marker_user_icon = get_term_meta($tag->term_id, 'oum_marker_user_icon', true) ? get_term_meta($tag->term_id, 'oum_marker_user_icon', true) : get_option('oum_marker_user_icon');
     $user_icon_style = ($marker_user_icon && ($marker_icon == 'user1')) ? "style='background-image: url($marker_user_icon)'" : "";
     
     if($currentType) {

@@ -93,17 +93,11 @@ class LocationController extends BaseController
         $author_email = ( isset( $data['author_email'] ) ? $data['author_email'] : '' );
         $user_id = ( isset( $data['user_id'] ) ? $data['user_id'] : '' );
         // Set map style
-        
-        if ( get_option( 'oum_map_style' ) !== '' && get_option( 'oum_map_style' ) != null ) {
-            $map_style = get_option( 'oum_map_style' );
-        } else {
-            $map_style = 'Esri.WorldStreetMap';
-        }
-        
-        $marker_icon = get_option( 'oum_marker_icon', 'default' );
-        $marker_user_icon = get_option( 'oum_marker_user_icon', false );
+        $map_style = ( get_option( 'oum_map_style' ) ? get_option( 'oum_map_style' ) : 'Esri.WorldStreetMap' );
+        $marker_icon = ( get_option( 'oum_marker_icon' ) ? get_option( 'oum_marker_icon' ) : 'default' );
+        $marker_user_icon = get_option( 'oum_marker_user_icon' );
         $meta_custom_fields = ( isset( $data['custom_fields'] ) ? $data['custom_fields'] : false );
-        $active_custom_fields = get_option( 'oum_custom_fields', false );
+        $active_custom_fields = get_option( 'oum_custom_fields' );
         // render view
         require_once "{$this->plugin_path}/templates/page-backend-location.php";
     }
@@ -137,7 +131,7 @@ class LocationController extends BaseController
             $lng_validated = '';
         }
         $data = array(
-            'address'      => sanitize_text_field( $_POST['oum_location_address'] ),
+            'address'      => ( isset( $_POST['oum_location_address'] ) ? sanitize_text_field( $_POST['oum_location_address'] ) : '' ),
             'lat'          => $lat_validated,
             'lng'          => $lng_validated,
             'text'         => wp_kses_post( $_POST['oum_location_text'] ),

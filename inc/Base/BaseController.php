@@ -248,10 +248,11 @@ class BaseController
                 }
                 
                 // check maximum filesize
-                $max_filesize = get_option( 'oum_max_image_filesize', 10 ) * 1048576;
-                //default 10MB
+                // default 10MB
+                $oum_max_image_filesize = ( get_option( 'oum_max_image_filesize' ) ? get_option( 'oum_max_image_filesize' ) : 10 );
+                $max_filesize = (int) $oum_max_image_filesize * 1048576;
                 if ( $_FILES['oum_location_image']['size'] > $max_filesize ) {
-                    $error->add( '005', 'The image file exceeds maximum size of ' . get_option( 'oum_max_image_filesize', 10 ) . 'MB.' );
+                    $error->add( '005', 'The image file exceeds maximum size of ' . $oum_max_image_filesize . 'MB.' );
                 }
             }
             
@@ -278,10 +279,11 @@ class BaseController
                 }
                 
                 // check maximum filesize
-                $max_filesize = get_option( 'oum_max_audio_filesize', 10 ) * 1048576;
-                //default 10MB
+                // default 10MB
+                $oum_max_audio_filesize = ( get_option( 'oum_max_audio_filesize' ) ? get_option( 'oum_max_audio_filesize' ) : 10 );
+                $max_filesize = (int) $oum_max_audio_filesize * 1048576;
                 if ( $_FILES['oum_location_audio']['size'] > $max_filesize ) {
-                    $error->add( '005', 'The audio file exceeds maximum size of ' . get_option( 'oum_max_audio_filesize', 10 ) . 'MB.' );
+                    $error->add( '005', 'The audio file exceeds maximum size of ' . $oum_max_audio_filesize . 'MB.' );
                 }
             }
             

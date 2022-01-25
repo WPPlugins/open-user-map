@@ -1,6 +1,6 @@
 <div class="marker_icons">
   <?php 
-$marker_icon = get_option( 'oum_marker_icon', 'default' );
+$marker_icon = ( get_option( 'oum_marker_icon' ) ? get_option( 'oum_marker_icon' ) : 'default' );
 $items = $this->marker_icons;
 foreach ( $items as $val ) {
     $selected = ( $marker_icon == $val ? 'checked' : '' );

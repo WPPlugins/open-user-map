@@ -71,7 +71,7 @@ class Settings extends BaseController
     public static function show_getting_started_notice() 
     {
         // return if already dismissed
-        if( ! empty(get_option( 'oum_getting_started_notice_dismissed' )) ) {
+        if( get_option( 'oum_getting_started_notice_dismissed' ) ) {
             return;
         }
 
