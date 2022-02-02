@@ -4,7 +4,7 @@ Tags: map, location, user, frontend, leaflet, marker, audio
 Requires at least: 4.6
 Tested up to: 5.9
 Requires PHP: 5.6
-Stable tag: 1.2.8
+Stable tag: 1.2.9
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -16,7 +16,7 @@ Let your visitors add new markers to a map (without registration). New locations
 
 [Demo](https://www.open-user-map.com/demo/) | [More Info](https://www.open-user-map.com/)
 
-Adding locations (backend and frontend) is as simple as dropping a marker on a map. **Search for addresses** worldwide to quickly find the right spots. Create your own custom fields to get the data you need.
+Adding locations (backend and frontend) is as simple as dropping a marker on a map. **Search for addresses** worldwide to quickly find the right spots. Add custom fields and descriptions to the form to get the data you need.
 
 The map is based on [Leaflet JS](https://leafletjs.com/) and offers you many free map and marker styles. So you do not need an API Key, Access Token or any other external registration. There are no API request limits. 
 
@@ -38,7 +38,7 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 - multiple map styles
 - multiple marker styles
 - locations with custom fields! 🥳
-- "address" & "description" fields are optional
+- "address", "description", "image" and "audio" fields can be disabled
 - "address"-field links to google route
 - locations with images & audio
 - Shortcode with optional attributes
@@ -49,6 +49,9 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 
 === 🚀 PRO ===
 The Open User Map plugin is also available in a professional version which includes more styles, more funtionality and more flexibility!
+
+- **More custom field types**
+Add custom fields like links, radio buttons, checkboxes and dropdowns.
 
 - **Email user notification**
 Users get notified by email after their location has been approved.
@@ -67,6 +70,9 @@ Customize max. filesize for image/audio uploads (default: 10MB).
 
 - **Custom marker icons**
 Use your own custom marker icon.
+
+- **Custom UI Elements color**
+Pick a color for buttons and icons that fits your theme.
 
 - **Current location**
 Add a button that relocates the map to the users current location.
@@ -88,7 +94,7 @@ Offer your audience a soundmap. The page visitors can not only upload text and i
 **The possibilities are endless. We are very curious about what you are building with the help of our plugin. Please don't hesitate to let us know or ask for feature requests in the support forum. As this plugin is under constant development we are keen to know what are the features that you need? Contact us!**
 
 == Thanks: ==
-neophytexx, dbark9, bergblume, angie77, stom1, opnavisuals and many more for your feature requests that turned into actual functionality.
+neophytexx, dbark9, bergblume, angie77, stom1, opnavisuals, Krystian and many more for your feature requests that turned into actual functionality.
 
 == Installation ==
 From your WordPress dashboard
@@ -136,7 +142,7 @@ Yes! There is a fullscreen control button on the top left of the map. You can di
 Yes, we encourage you to do so. This plugin is supposed to be developer friendly. Feel free to override the .open-user-map class in css to create your own awesome design.
 
 = Can my users upload audio files? =
-Yes! This is a new fun feature. Your visitors can upload mp3 files and after your approval little audio players will be attached to the locations. The world needs soundmaps!
+Yes! This is a new fun feature. Your visitors can upload mp3, wav and mp4 files and after your approval little audio players will be attached to the locations. The world needs soundmaps!
 
 = Is there a max. filesize for image/audio uploads? =
 Yes, per default it is 10MB. You customize that with the PRO version. Be aware that that you may need to increase **upload_max_filesize** and **post_max_size** on your server accordingly as they set the general limit for uploading files.
@@ -165,6 +171,18 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.9 =
+* better styles for "+"-Button
+* better settings overview
+* Feature Request: change allowed audio file extensions to 'mp3', 'wav', 'mp4'
+* Feature Request: individually disable "audio" and "image" upload
+* Feature Request: mark "description", "audio" & "image" as required fields
+* Feature Request: custom colors for ui elements
+* Feature Request: more custom field types
+* Feature Request: description texts for custom fields
+* Bugfix: custom fields not showing correctly in the backend
+* Bugfix: multiple approval confirmation emails
 
 = 1.2.8 =
 * Bugfix: default audio and image upload sizes

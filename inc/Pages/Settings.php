@@ -35,6 +35,11 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_disable_gmaps_link');
         register_setting('open-user-map-settings-group', 'oum_disable_address');
         register_setting('open-user-map-settings-group', 'oum_disable_description');
+        register_setting('open-user-map-settings-group', 'oum_description_required');
+        register_setting('open-user-map-settings-group', 'oum_disable_image');
+        register_setting('open-user-map-settings-group', 'oum_image_required');
+        register_setting('open-user-map-settings-group', 'oum_disable_audio');
+        register_setting('open-user-map-settings-group', 'oum_audio_required');
         register_setting('open-user-map-settings-group', 'oum_custom_fields');
         register_setting('open-user-map-settings-group', 'oum_disable_cluster');
         register_setting('open-user-map-settings-group', 'oum_disable_fullscreen');
@@ -50,6 +55,7 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_enable_auto_publish');
         register_setting('open-user-map-settings-group', 'oum_enable_add_user_location');
         register_setting('open-user-map-settings-group', 'oum_enable_marker_types');
+        register_setting('open-user-map-settings-group', 'oum_ui_color');
     }
 
     public function admin_index()

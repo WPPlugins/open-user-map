@@ -91,6 +91,8 @@ class LocationController extends BaseController
         $notification = ( isset( $data['notification'] ) ? $data['notification'] : '' );
         $author_name = ( isset( $data['author_name'] ) ? $data['author_name'] : '' );
         $author_email = ( isset( $data['author_email'] ) ? $data['author_email'] : '' );
+        $notified = get_post_meta( $post->ID, '_oum_location_notified', true );
+        $notified_tag = ( isset( $notified ) && $notified != '' ? '<p>User has been notified on ' . date( "Y-m-d H:i:s", $notified ) . '</p>' : '' );
         $user_id = ( isset( $data['user_id'] ) ? $data['user_id'] : '' );
         // Set map style
         $map_style = ( get_option( 'oum_map_style' ) ? get_option( 'oum_map_style' ) : 'Esri.WorldStreetMap' );

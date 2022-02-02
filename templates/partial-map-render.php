@@ -14,7 +14,9 @@ echo  esc_attr( $map_style ) ;
 if ( !oum_fs()->can_use_premium_code() ) {
     ?>
 
-        <div id="open-add-location-overlay"><span class="btn_icon">+</span><span class="btn_text"><?php 
+        <div id="open-add-location-overlay" style="background-color: <?php 
+    echo  $oum_ui_color ;
+    ?>"><span class="btn_icon">+</span><span class="btn_text"><?php 
     echo  __( 'Add location', 'open-user-map' ) ;
     ?></span></div>
 
@@ -100,7 +102,21 @@ foreach ( $locations_list as $location ) {
     if ( isset( $location['custom_fields'] ) && is_array( $location['custom_fields'] ) ) {
         $custom_fields .= '<div class="oum_location_custom_fields">';
         foreach ( $location['custom_fields'] as $custom_field ) {
-            $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> ' . $custom_field['val'] . '</div>';
+            
+            if ( is_array( $custom_field['val'] ) ) {
+                $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> ' . implode( ', ', $custom_field['val'] ) . '</div>';
+            } else {
+                
+                if ( wp_http_validate_url( $custom_field['val'] ) ) {
+                    //URL
+                    $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> <a href="' . $custom_field['val'] . '">' . $custom_field['val'] . '</a></div>';
+                } else {
+                    //Text
+                    $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> ' . $custom_field['val'] . '</div>';
+                }
+            
+            }
+        
         }
         $custom_fields .= '</div>';
     }

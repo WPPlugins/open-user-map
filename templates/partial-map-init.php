@@ -11,6 +11,7 @@ $thankyou_headline = get_option( 'oum_thankyou_headline' );
 $thankyou_text = get_option( 'oum_thankyou_text' );
 $oum_enable_user_notification = get_option( 'oum_enable_user_notification' );
 $oum_enable_currentlocation = ( get_option( 'oum_enable_currentlocation' ) ? 'true' : 'false' );
+$oum_ui_color = ( get_option( 'oum_ui_color' ) ? get_option( 'oum_ui_color' ) : $this->oum_ui_color_default );
 $types = get_terms( array(
     'taxonomy'   => 'oum-type',
     'hide_empty' => false,

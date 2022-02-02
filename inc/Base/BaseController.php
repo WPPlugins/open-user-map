@@ -32,6 +32,16 @@ class BaseController
         "custom4"
     ) ;
     public  $pro_marker_icons = array( "user1" ) ;
+    public  $oum_ui_color_default = '#2271b1' ;
+    public  $oum_custom_field_fieldtypes = array(
+        "text" => "Text",
+    ) ;
+    public  $pro_oum_custom_field_fieldtypes = array(
+        "link"     => "Link [PRO]",
+        "checkbox" => "Checkbox [PRO]",
+        "radio"    => "Radio [PRO]",
+        "select"   => "Select [PRO]",
+    ) ;
     public function __construct()
     {
         $this->plugin_path = plugin_dir_path( dirname( dirname( __FILE__ ) ) );
@@ -213,12 +223,22 @@ class BaseController
             if ( isset( $_POST['oum_location_custom_fields'] ) && is_array( $_POST['oum_location_custom_fields'] ) ) {
                 $data['oum_location_custom_fields'] = array();
                 foreach ( $_POST['oum_location_custom_fields'] as $index => $val ) {
-                    $data['oum_location_custom_fields'][$index] = sanitize_text_field( wp_strip_all_tags( $val ) );
+                    
+                    if ( is_array( $val ) ) {
+                        //multiple values
+                        $arr_vals = array();
+                        foreach ( $val as $el ) {
+                            $arr_vals[] = sanitize_text_field( wp_strip_all_tags( $el ) );
+                        }
+                        $data['oum_location_custom_fields'][$index] = $arr_vals;
+                    } else {
+                        //single value
+                        $data['oum_location_custom_fields'][$index] = sanitize_text_field( wp_strip_all_tags( $val ) );
+                    }
+                
                 }
             }
             
-            $data['oum_location_custom_fields'] = $_POST['oum_location_custom_fields'];
-            //TODO: validate!!!!
             if ( !$data['oum_location_title'] ) {
                 $error->add( '001', 'Missing or incorrect Title value.' );
             }
@@ -258,7 +278,7 @@ class BaseController
             
             
             if ( isset( $_FILES['oum_location_audio']['name'] ) && $_FILES['oum_location_audio']['name'] != '' ) {
-                $valid_extensions = array( 'mp3', 'webm' );
+                $valid_extensions = array( 'mp3', 'wav', 'mp4' );
                 // valid extensions
                 $img = sanitize_file_name( $_FILES['oum_location_audio']['name'] );
                 $tmp = sanitize_text_field( $_FILES['oum_location_audio']['tmp_name'] );
@@ -275,7 +295,7 @@ class BaseController
                     $data['oum_location_audio_src'] = $tmp;
                     $data['oum_location_audio_ext'] = $ext;
                 } else {
-                    $error->add( '004', 'Invalid audio file extension. Please use .mp3 or .webm.' );
+                    $error->add( '004', 'Invalid audio file extension. Please use .mp3, .wav or .mp4.' );
                 }
                 
                 // check maximum filesize

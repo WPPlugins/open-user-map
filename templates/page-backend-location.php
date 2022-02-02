@@ -164,32 +164,188 @@ wp_editor( $text, 'oum_location_text' );
 <?php 
 ?>
 
-
 <?php 
 
-if ( is_array( $meta_custom_fields ) && is_array( $active_custom_fields ) ) {
+if ( is_array( $active_custom_fields ) ) {
     ?>
     <?php 
-    foreach ( $active_custom_fields as $index => $active_custom_field ) {
+    foreach ( $active_custom_fields as $index => $custom_field ) {
         ?>
+
+        <?php 
+        $custom_field['fieldtype'] = ( isset( $custom_field['fieldtype'] ) ? $custom_field['fieldtype'] : 'text' );
+        $custom_field['description'] = ( isset( $custom_field['description'] ) ? $custom_field['description'] : '' );
+        $label = esc_attr( $custom_field['label'] ) . (( isset( $custom_field['required'] ) ? '*' : '' ));
+        $description = ( $custom_field['description'] ? '<div class="oum_custom_field_description">' . $custom_field['description'] . '</div>' : '' );
+        ?>
+        
         <?php 
         
-        if ( isset( $meta_custom_fields[$index] ) ) {
+        if ( $custom_field['fieldtype'] == 'text' ) {
             ?>
             <div class="section">
                 <label class="meta-label"><?php 
-            echo  esc_attr( $active_custom_field['label'] ) ;
+            echo  $label ;
             ?></label>
                 <input type="text" class="regular-text" name="oum_location_custom_fields[<?php 
             echo  $index ;
             ?>]" value="<?php 
-            echo  esc_attr( $meta_custom_fields[$index] ) ;
+            echo  ( isset( $meta_custom_fields[$index] ) ? esc_attr( $meta_custom_fields[$index] ) : '' ) ;
             ?>"></input>
+                <?php 
+            echo  $description ;
+            ?>
             </div>
         <?php 
         }
         
         ?>
+
+        <?php 
+        
+        if ( $custom_field['fieldtype'] == 'link' ) {
+            ?>
+            <div class="section">
+                <label class="meta-label"><?php 
+            echo  $label ;
+            ?></label>
+                <input type="text" class="regular-text" name="oum_location_custom_fields[<?php 
+            echo  $index ;
+            ?>]" value="<?php 
+            echo  ( isset( $meta_custom_fields[$index] ) ? esc_attr( $meta_custom_fields[$index] ) : '' ) ;
+            ?>"></input>
+                <?php 
+            echo  $description ;
+            ?>
+            </div>
+        <?php 
+        }
+        
+        ?>
+
+        <?php 
+        
+        if ( $custom_field['fieldtype'] == 'checkbox' ) {
+            ?>
+            <div class="section">
+                <fieldset>
+                    <legend><?php 
+            echo  $label ;
+            ?></legend>
+                    <?php 
+            $options = ( isset( $custom_field['options'] ) ? explode( '|', $custom_field['options'] ) : array() );
+            ?>
+                    <?php 
+            foreach ( $options as $option ) {
+                ?>
+                        <div>
+                            <label>
+                                <input type="checkbox" name="oum_location_custom_fields[<?php 
+                echo  $index ;
+                ?>][]" value="<?php 
+                echo  esc_attr( $option ) ;
+                ?>" <?php 
+                echo  ( isset( $meta_custom_fields[$index] ) && in_array( esc_attr( $option ), $meta_custom_fields[$index] ) ? 'checked' : '' ) ;
+                ?>>
+                                <span><?php 
+                echo  $option ;
+                ?></span>
+                            </label>
+                        </div>
+                    <?php 
+            }
+            ?>
+                </fieldset>
+                <?php 
+            echo  $description ;
+            ?>
+            </div>
+        <?php 
+        }
+        
+        ?>
+
+        <?php 
+        
+        if ( $custom_field['fieldtype'] == 'radio' ) {
+            ?>
+            <div class="section">
+                <fieldset>
+                    <legend><?php 
+            echo  $label ;
+            ?></legend>
+                    <?php 
+            $options = ( isset( $custom_field['options'] ) ? explode( '|', $custom_field['options'] ) : array() );
+            ?>
+                    <?php 
+            foreach ( $options as $option ) {
+                ?>
+                        <div>
+                            <label>
+                                <input type="radio" name="oum_location_custom_fields[<?php 
+                echo  $index ;
+                ?>]" value="<?php 
+                echo  esc_attr( $option ) ;
+                ?>" <?php 
+                echo  ( isset( $meta_custom_fields[$index] ) && esc_attr( $option ) == $meta_custom_fields[$index] ? 'checked' : '' ) ;
+                ?>>
+                                <span><?php 
+                echo  $option ;
+                ?></span>
+                            </label>
+                        </div>
+                    <?php 
+            }
+            ?>
+                </fieldset>
+                <?php 
+            echo  $description ;
+            ?>
+            </div>
+        <?php 
+        }
+        
+        ?>
+
+        <?php 
+        
+        if ( $custom_field['fieldtype'] == 'select' ) {
+            ?>
+            <div class="section">
+                <select name="oum_location_custom_fields[<?php 
+            echo  $index ;
+            ?>]" <?php 
+            echo  ( isset( $custom_field['required'] ) ? 'required' : '' ) ;
+            ?>>
+                    <option><?php 
+            echo  sprintf( __( '--Select %s--', 'open-user-map' ), $label ) ;
+            ?></option>
+                    <?php 
+            $options = ( isset( $custom_field['options'] ) ? explode( '|', $custom_field['options'] ) : array() );
+            ?>
+                    <?php 
+            foreach ( $options as $option ) {
+                ?>
+                        <option value="<?php 
+                echo  esc_attr( $option ) ;
+                ?>" <?php 
+                echo  ( isset( $meta_custom_fields[$index] ) && esc_attr( $option ) == $meta_custom_fields[$index] ? 'selected' : '' ) ;
+                ?>><?php 
+                echo  $option ;
+                ?></option>
+                    <?php 
+            }
+            ?>
+                </select>
+                <?php 
+            echo  $description ;
+            ?>
+            </div>
+        <?php 
+        }
+        
+        ?>
+
     <?php 
     }
 }

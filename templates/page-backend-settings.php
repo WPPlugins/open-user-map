@@ -15,9 +15,12 @@ do_settings_sections( 'open-user-map-settings-group' );
 echo  __( 'Design', 'open-user-map' ) ;
 ?></a>
       <a href="#tab-2" class="nav-tab"><?php 
-echo  __( 'Settings', 'open-user-map' ) ;
+echo  __( 'General', 'open-user-map' ) ;
 ?></a>
       <a href="#tab-3" class="nav-tab"><?php 
+echo  __( 'Form Settings', 'open-user-map' ) ;
+?></a>
+      <a href="#tab-4" class="nav-tab"><?php 
 echo  __( 'Help', 'open-user-map' ) ;
 ?></a>
     </nav>
@@ -135,129 +138,6 @@ if ( !oum_fs()->can_use_premium_code() ) {
 
 ?>
 
-        </table>
-      </div>
-      
-      <div id="tab-2" class="tab-pane">
-
-        <table class="form-table">
-
-          <tr valign="top">
-            <?php 
-$oum_hide_address = get_option( 'oum_hide_address' );
-?>
-            <th scope="row"><?php 
-echo  __( 'Don\'t show address inside location info', 'open-user-map' ) ;
-?></th>
-            <td>
-              <input class="oum-switch" type="checkbox" name="oum_hide_address" id="oum_hide_address" <?php 
-echo  ( $oum_hide_address ? 'checked' : '' ) ;
-?>>
-              <label for="oum_hide_address"></label><br><br>
-            </td>
-          </tr>
-
-          <tr valign="top">
-            <?php 
-$oum_disable_gmaps_link = get_option( 'oum_disable_gmaps_link' );
-?>
-            <th scope="row"><?php 
-echo  __( 'Don\'t link address to Google Maps', 'open-user-map' ) ;
-?></th>
-            <td>
-              <input class="oum-switch" type="checkbox" name="oum_disable_gmaps_link" id="oum_disable_gmaps_link" <?php 
-echo  ( $oum_disable_gmaps_link ? 'checked' : '' ) ;
-?>>
-              <label for="oum_disable_gmaps_link"></label><br><br>
-            </td>
-          </tr>
-
-          <tr valign="top">
-            <?php 
-$oum_disable_address = get_option( 'oum_disable_address' );
-?>
-            <th scope="row"><?php 
-echo  __( 'Disable address field', 'open-user-map' ) ;
-?></th>
-            <td>
-              <input class="oum-switch" type="checkbox" name="oum_disable_address" id="oum_disable_address" <?php 
-echo  ( $oum_disable_address ? 'checked' : '' ) ;
-?>>
-              <label for="oum_disable_address"></label><br><br>
-            </td>
-          </tr>
-
-          <tr valign="top">
-            <?php 
-$oum_disable_description = get_option( 'oum_disable_description' );
-?>
-            <th scope="row"><?php 
-echo  __( 'Disable description field', 'open-user-map' ) ;
-?></th>
-            <td>
-              <input class="oum-switch" type="checkbox" name="oum_disable_description" id="oum_disable_description" <?php 
-echo  ( $oum_disable_description ? 'checked' : '' ) ;
-?>>
-              <label for="oum_disable_description"></label><br><br>
-            </td>
-          </tr>
-
-          <tr valign="top">
-            <th scope="row"><?php 
-echo  __( 'Custom fields', 'open-user-map' ) ;
-?></th>
-            <td>
-              <div class="oum_custom_fields_wrapper">
-                <?php 
-$oum_custom_fields = get_option( 'oum_custom_fields' );
-?>
-                <div class="th-label"><?php 
-echo  __( 'Label', 'open-user-map' ) ;
-?></div>
-                <div class="th-required"><?php 
-echo  __( 'Required', 'open-user-map' ) ;
-?></div>
-                <div class="th-actions"></div>
-                <?php 
-
-if ( is_array( $oum_custom_fields ) ) {
-    ?>
-                  <?php 
-    foreach ( $oum_custom_fields as $index => $custom_field ) {
-        ?>
-                    <div class="custom_field_row">
-                      <div class="td-label"><input type="text" name="oum_custom_fields[<?php 
-        echo  $index ;
-        ?>][label]" placeholder="<?php 
-        echo  __( 'Enter label', 'open-user-map' ) ;
-        ?>" value="<?php 
-        echo  esc_attr( $custom_field['label'] ) ;
-        ?>" /></div>
-                      <div class="td-required"><input type="checkbox" name="oum_custom_fields[<?php 
-        echo  $index ;
-        ?>][required]" <?php 
-        echo  ( isset( $custom_field['required'] ) ? 'checked' : '' ) ;
-        ?> /></div>
-                      <div class="td-actions">
-                        <a class="up" href="#"><span class="dashicons dashicons-arrow-up"></span></a>
-                        <a class="down" href="#"><span class="dashicons dashicons-arrow-down"></span></a>
-                        <a class="remove_button" href="#"><span class="dashicons dashicons-trash"></span></a>
-                      </div>
-                    </div>
-                  <?php 
-    }
-    ?>
-                <?php 
-}
-
-?>
-              </div>
-              <div>
-                <a href="#" class="oum_add_button button" title="Add field">Add field</a>
-              </div>
-            </td>
-          </tr>
-
           <tr valign="top">
             <?php 
 $oum_disable_cluster = get_option( 'oum_disable_cluster' );
@@ -272,6 +152,45 @@ echo  ( $oum_disable_cluster ? 'checked' : '' ) ;
               <label for="oum_disable_cluster"></label><br><br>
             </td>
           </tr>
+
+          <?php 
+?>
+
+          <?php 
+
+if ( !oum_fs()->can_use_premium_code() ) {
+    ?>
+
+            <tr valign="top" class="oum-gopro-tr">
+              <?php 
+    $oum_ui_color = $this->oum_ui_color_default;
+    ?>
+              <th scope="row">
+                <?php 
+    echo  __( 'UI Elements color', 'open-user-map' ) ;
+    ?>
+                <br><span class="oum-pro">PRO</span><br>
+                <a class="oum-gopro-text" href="<?php 
+    echo  oum_fs()->get_upgrade_url() ;
+    ?>"><?php 
+    echo  __( 'Upgrade to PRO to set a custom color for buttons and icons.', 'open-user-map' ) ;
+    ?></a>
+              </th>
+              <td>
+                <div id="oum_ui_color_wrap">
+                  <input disabled type="text" class="oum_colorpicker" value="<?php 
+    echo  esc_attr( $oum_ui_color ) ;
+    ?>" placeholder="<?php 
+    echo  esc_attr( $oum_ui_color ) ;
+    ?>"></input>
+                </div>
+              </td>
+            </tr>
+
+          <?php 
+}
+
+?>
 
           <tr valign="top">
             <?php 
@@ -318,6 +237,13 @@ if ( !oum_fs()->can_use_premium_code() ) {
 }
 
 ?>
+
+        </table>
+      </div>
+      
+      <div id="tab-2" class="tab-pane">
+
+        <table class="form-table">
 
           <tr class="top">
             <th scope="row">
@@ -414,119 +340,6 @@ wp_enqueue_script(
             </td>
           </tr>
 
-          <tr valign="top">
-            <?php 
-$oum_thankyou_headline = get_option( 'oum_thankyou_headline' );
-$oum_thankyou_text = get_option( 'oum_thankyou_text' );
-?>
-            <th scope="row"><?php 
-echo  __( 'Text after successful submit', 'open-user-map' ) ;
-?></th>
-            <td>
-              <input class="regular-text" type="text" name="oum_thankyou_headline" id="oum_thankyou_headline" placeholder="<?php 
-echo  __( 'Thank you!', 'open-user-map' ) ;
-?>" value="<?php 
-echo  $oum_thankyou_headline ;
-?>"></input><br><br>
-              <textarea class="regular-text" name="oum_thankyou_text" id="oum_thankyou_text" rows="4" cols="50" placeholder="<?php 
-echo  __( 'We will check your location suggestion and release it as soon as possible.', 'open-user-map' ) ;
-?>"><?php 
-echo  $oum_thankyou_text ;
-?></textarea>
-            </td>
-          </tr>
-
-          <?php 
-?>
-
-          <?php 
-
-if ( !oum_fs()->can_use_premium_code() ) {
-    ?>
-            
-            <tr valign="top" class="oum-gopro-tr">
-              <th scope="row">
-                <?php 
-    echo  __( 'Max upload size', 'open-user-map' ) ;
-    ?>
-                <br><span class="oum-pro">PRO</span><br>
-                <a class="oum-gopro-text" href="<?php 
-    echo  oum_fs()->get_upgrade_url() ;
-    ?>"><?php 
-    echo  __( 'Upgrade to PRO to set the maximum file size for image and audio uploads.', 'open-user-map' ) ;
-    ?></a>
-              </th>
-              <td>
-                <div class="oum_2cols">
-                  <div>
-                    <strong><?php 
-    echo  __( 'Image' ) ;
-    ?>:</strong><br>
-                    <input disabled class="small-text" type="number" min="1" value="10"></input>MB
-                  </div>
-                  <div>
-                    <strong><?php 
-    echo  __( 'Audio' ) ;
-    ?>:</strong><br>
-                    <input disabled class="small-text" type="number" min="1" value="10"></input>MB
-                  </div>
-                </div>
-              </td>
-            </tr>
-
-          <?php 
-}
-
-?>
-
-          <?php 
-?>
-
-          <?php 
-
-if ( !oum_fs()->can_use_premium_code() ) {
-    ?>
-            
-            <tr valign="top" class="oum-gopro-tr">
-              <th scope="row">
-                <?php 
-    echo  __( 'User email notification', 'open-user-map' ) ;
-    ?>
-                <br><span class="oum-pro">PRO</span><br>
-                <a class="oum-gopro-text" href="<?php 
-    echo  oum_fs()->get_upgrade_url() ;
-    ?>"><?php 
-    echo  __( 'Upgrade to PRO to notify your users after their location proposal has been approved!', 'open-user-map' ) ;
-    ?></a>
-              </th>
-              <td>
-                <input class="oum-switch" type="checkbox" disabled>
-                <label></label><br><br>
-                
-                <strong><?php 
-    echo  __( 'Subject' ) ;
-    ?>:</strong><br>
-                <input disabled class="regular-text" type="text" placeholder="<?php 
-    echo  __( 'Your location has been approved', 'open-user-map' ) ;
-    ?>"></input><br><br>
-
-                <strong><?php 
-    echo  __( 'Message' ) ;
-    ?>:</strong><br>
-                <textarea disabled class="regular-text" rows="8" cols="50" placeholder="<?php 
-    echo  __( 'Hey %name%! Your location proposal on %website_url% has been published!', 'open-user-map' ) ;
-    ?>"></textarea><br><br>
-                <span class="description"><?php 
-    echo  __( 'Available tags' ) ;
-    ?>: %name%, %website_url%, %website_name%</span>
-              </td>
-            </tr>
-
-          <?php 
-}
-
-?>
-
           <?php 
 ?>
 
@@ -600,7 +413,7 @@ if ( !oum_fs()->can_use_premium_code() ) {
             <tr valign="top" class="oum-gopro-tr">
               <th scope="row">
                 <?php 
-    echo  __( 'Enable „Add location“ within WordPress user registration', 'open-user-map' ) ;
+    echo  __( 'Extend WordPress user registration form with „Add location“ map', 'open-user-map' ) ;
     ?>
                 <br><span class="oum-pro">PRO</span><br>
                 <a class="oum-gopro-text" href="<?php 
@@ -623,8 +436,407 @@ if ( !oum_fs()->can_use_premium_code() ) {
         </table>
 
       </div>
-      
+
       <div id="tab-3" class="tab-pane">
+
+        <table class="form-table">
+
+          <tr valign="top">
+            <th scope="row">
+              <?php 
+echo  __( 'Custom fields', 'open-user-map' ) ;
+?>
+              <?php 
+
+if ( !oum_fs()->can_use_premium_code() ) {
+    ?>
+
+                <br><span class="oum-pro">PRO</span><br>
+                <a class="oum-gopro-text" href="<?php 
+    echo  oum_fs()->get_upgrade_url() ;
+    ?>"><?php 
+    echo  __( 'Upgrade to PRO to use various field types like links, checkboxes, radio buttons and dropdowns', 'open-user-map' ) ;
+    ?></a>
+
+              <?php 
+}
+
+?>
+            </th>
+            <td>
+              <div class="oum_custom_fields_wrapper">
+                <?php 
+$oum_custom_fields = get_option( 'oum_custom_fields' );
+?>
+                <table>
+                  <thead>
+                    <tr>
+                      <th><?php 
+echo  __( 'Label', 'open-user-map' ) ;
+?></th>
+                      <th><?php 
+echo  __( 'Required', 'open-user-map' ) ;
+?></th>
+                      <th><?php 
+echo  __( 'Field type', 'open-user-map' ) ;
+?> <span class="oum-pro">PRO</span></th>
+                      <th><?php 
+echo  __( 'Options', 'open-user-map' ) ;
+?></th>
+                      <th><?php 
+echo  __( 'Description', 'open-user-map' ) ;
+?></th>
+                      <th></th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                  <?php 
+
+if ( is_array( $oum_custom_fields ) ) {
+    ?>
+                    <?php 
+    foreach ( $oum_custom_fields as $index => $custom_field ) {
+        ?>
+                      <tr>
+                        <td>
+                          <input type="text" name="oum_custom_fields[<?php 
+        echo  $index ;
+        ?>][label]" placeholder="<?php 
+        echo  __( 'Enter label', 'open-user-map' ) ;
+        ?>" value="<?php 
+        echo  esc_attr( $custom_field['label'] ) ;
+        ?>" />
+                        </td>
+                        <td>
+                          <input class="oum-switch" id="oum_custom_fields_<?php 
+        echo  $index ;
+        ?>" type="checkbox" name="oum_custom_fields[<?php 
+        echo  $index ;
+        ?>][required]" <?php 
+        echo  ( isset( $custom_field['required'] ) ? 'checked' : '' ) ;
+        ?> /><label for="oum_custom_fields_<?php 
+        echo  $index ;
+        ?>"></label>
+                        </td>
+                        <td>
+                          <select class="oum-custom-field-fieldtype" name="oum_custom_fields[<?php 
+        echo  $index ;
+        ?>][fieldtype]">
+                            <?php 
+        $available_field_types = $this->oum_custom_field_fieldtypes;
+        ?>
+
+                            <?php 
+        ?>
+
+                            <?php 
+        foreach ( $available_field_types as $value => $label ) {
+            ?>
+                              <?php 
+            $selected = ( isset( $custom_field['fieldtype'] ) && $custom_field['fieldtype'] == $value ? 'selected' : '' );
+            ?>
+
+                              <option value="<?php 
+            echo  $value ;
+            ?>" <?php 
+            echo  $selected ;
+            ?>><?php 
+            echo  $label ;
+            ?></option>
+
+                            <?php 
+        }
+        ?>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="oum-custom-field-options" name="oum_custom_fields[<?php 
+        echo  $index ;
+        ?>][options]" placeholder="Red|Blue|Green" value="<?php 
+        echo  ( isset( $custom_field['options'] ) ? esc_attr( $custom_field['options'] ) : '' ) ;
+        ?>" />
+                        </td>
+                        <td>
+                          <input type="text" name="oum_custom_fields[<?php 
+        echo  $index ;
+        ?>][description]" placeholder="<?php 
+        echo  __( 'Enter description (optional)', 'open-user-map' ) ;
+        ?>" value="<?php 
+        echo  ( isset( $custom_field['description'] ) ? esc_attr( $custom_field['description'] ) : '' ) ;
+        ?>" />
+                        </td>
+                        <td class="actions">
+                          <a class="up" href="#"><span class="dashicons dashicons-arrow-up"></span></a>
+                          <a class="down" href="#"><span class="dashicons dashicons-arrow-down"></span></a>
+                          <a class="remove_button" href="#"><span class="dashicons dashicons-trash"></span></a>
+                        </td>
+                      </tr>
+                    <?php 
+    }
+    ?>
+                  <?php 
+}
+
+?>
+                  </tbody>
+
+                </table>
+
+              </div>
+              <div>
+                <a href="#" class="oum_add_button button" title="Add field">Add field</a>
+              </div>
+              <br><br>
+            </td>
+          </tr>
+
+          <tr valign="top">
+            <?php 
+$oum_disable_address = get_option( 'oum_disable_address' );
+$oum_hide_address = get_option( 'oum_hide_address' );
+$oum_disable_gmaps_link = get_option( 'oum_disable_gmaps_link' );
+?>
+            <th scope="row"><?php 
+echo  __( 'Address', 'open-user-map' ) ;
+?></th>
+            <td>
+              <input class="oum-switch" type="checkbox" name="oum_disable_address" id="oum_disable_address" <?php 
+echo  ( $oum_disable_address ? 'checked' : '' ) ;
+?>>
+              <label for="oum_disable_address"><?php 
+echo  __( 'Disable', 'open-user-map' ) ;
+?></label><br>
+
+              <input class="oum-switch" type="checkbox" name="oum_hide_address" id="oum_hide_address" <?php 
+echo  ( $oum_hide_address ? 'checked' : '' ) ;
+?>>
+              <label for="oum_hide_address"><?php 
+echo  __( 'Don\'t show address inside location info', 'open-user-map' ) ;
+?></label><br>
+              
+              <input class="oum-switch" type="checkbox" name="oum_disable_gmaps_link" id="oum_disable_gmaps_link" <?php 
+echo  ( $oum_disable_gmaps_link ? 'checked' : '' ) ;
+?>>
+              <label for="oum_disable_gmaps_link"><?php 
+echo  __( 'Don\'t link address to Google Maps', 'open-user-map' ) ;
+?></label><br><br>
+            </td>
+          </tr>
+
+          <tr valign="top">
+            <?php 
+$oum_disable_description = get_option( 'oum_disable_description' );
+$oum_description_required = get_option( 'oum_description_required' );
+?>
+            <th scope="row"><?php 
+echo  __( 'Description', 'open-user-map' ) ;
+?></th>
+            <td>
+              <div class="oum_2cols">
+                <div>
+                  <input class="oum-switch" type="checkbox" name="oum_disable_description" id="oum_disable_description" <?php 
+echo  ( $oum_disable_description ? 'checked' : '' ) ;
+?>>
+                  <label for="oum_disable_description"><?php 
+echo  __( 'Disable', 'open-user-map' ) ;
+?></label>
+                </div>
+                <div>
+                  <input class="oum-switch" type="checkbox" name="oum_description_required" id="oum_description_required" <?php 
+echo  ( $oum_description_required ? 'checked' : '' ) ;
+?>>
+                  <label for="oum_description_required"><?php 
+echo  __( 'Required', 'open-user-map' ) ;
+?></label>
+                </div>
+              </div>
+              <br><br>
+            </td>
+          </tr>
+
+          <tr valign="top">
+            <?php 
+$oum_disable_image = get_option( 'oum_disable_image' );
+$oum_image_required = get_option( 'oum_image_required' );
+?>
+            <th scope="row"><?php 
+echo  __( 'Image upload', 'open-user-map' ) ;
+?></th>
+            <td>
+              <div class="oum_2cols">
+                <div>
+                  <input class="oum-switch" type="checkbox" name="oum_disable_image" id="oum_disable_image" <?php 
+echo  ( $oum_disable_image ? 'checked' : '' ) ;
+?>>
+                  <label for="oum_disable_image"><?php 
+echo  __( 'Disable', 'open-user-map' ) ;
+?></label>
+                </div>
+                <div>
+                  <input class="oum-switch" type="checkbox" name="oum_image_required" id="oum_image_required" <?php 
+echo  ( $oum_image_required ? 'checked' : '' ) ;
+?>>
+                  <label for="oum_image_required"><?php 
+echo  __( 'Required', 'open-user-map' ) ;
+?></label>
+                </div>
+              </div>
+              <br><br>
+            </td>
+          </tr>
+
+          <tr valign="top">
+            <?php 
+$oum_disable_audio = get_option( 'oum_disable_audio' );
+$oum_audio_required = get_option( 'oum_audio_required' );
+?>
+            <th scope="row"><?php 
+echo  __( 'Audio upload', 'open-user-map' ) ;
+?></th>
+            <td>
+              <div class="oum_2cols">
+                <div>
+                  <input class="oum-switch" type="checkbox" name="oum_disable_audio" id="oum_disable_audio" <?php 
+echo  ( $oum_disable_audio ? 'checked' : '' ) ;
+?>>
+                  <label for="oum_disable_audio"><?php 
+echo  __( 'Disable', 'open-user-map' ) ;
+?></label>
+                </div>
+                <div>
+                  <input class="oum-switch" type="checkbox" name="oum_audio_required" id="oum_audio_required" <?php 
+echo  ( $oum_audio_required ? 'checked' : '' ) ;
+?>>
+                  <label for="oum_audio_required"><?php 
+echo  __( 'Required', 'open-user-map' ) ;
+?></label>
+                </div>
+              </div>
+              <br><br>
+            </td>
+          </tr>
+
+          <?php 
+?>
+
+          <?php 
+
+if ( !oum_fs()->can_use_premium_code() ) {
+    ?>
+            
+            <tr valign="top" class="oum-gopro-tr">
+              <th scope="row">
+                <?php 
+    echo  __( 'Max upload size', 'open-user-map' ) ;
+    ?>
+                <br><span class="oum-pro">PRO</span><br>
+                <a class="oum-gopro-text" href="<?php 
+    echo  oum_fs()->get_upgrade_url() ;
+    ?>"><?php 
+    echo  __( 'Upgrade to PRO to set the maximum file size for image and audio uploads.', 'open-user-map' ) ;
+    ?></a>
+              </th>
+              <td>
+                <div class="oum_2cols">
+                  <div>
+                    <strong><?php 
+    echo  __( 'Image' ) ;
+    ?>:</strong><br>
+                    <input disabled class="small-text" type="number" min="1" value="10"></input>MB
+                  </div>
+                  <div>
+                    <strong><?php 
+    echo  __( 'Audio' ) ;
+    ?>:</strong><br>
+                    <input disabled class="small-text" type="number" min="1" value="10"></input>MB
+                  </div>
+                </div>
+                <br><br>
+              </td>
+            </tr>
+
+          <?php 
+}
+
+?>
+
+          <?php 
+?>
+
+          <?php 
+
+if ( !oum_fs()->can_use_premium_code() ) {
+    ?>
+            
+            <tr valign="top" class="oum-gopro-tr">
+              <th scope="row">
+                <?php 
+    echo  __( 'User email notification', 'open-user-map' ) ;
+    ?>
+                <br><span class="oum-pro">PRO</span><br>
+                <a class="oum-gopro-text" href="<?php 
+    echo  oum_fs()->get_upgrade_url() ;
+    ?>"><?php 
+    echo  __( 'Upgrade to PRO to notify your users after their location proposal has been approved!', 'open-user-map' ) ;
+    ?></a>
+              </th>
+              <td>
+                <input class="oum-switch" type="checkbox" disabled>
+                <label></label><br><br>
+                
+                <strong><?php 
+    echo  __( 'Subject' ) ;
+    ?>:</strong><br>
+                <input disabled class="regular-text" type="text" placeholder="<?php 
+    echo  __( 'Your location has been approved', 'open-user-map' ) ;
+    ?>"></input><br><br>
+
+                <strong><?php 
+    echo  __( 'Message' ) ;
+    ?>:</strong><br>
+                <textarea disabled class="regular-text" rows="8" cols="50" placeholder="<?php 
+    echo  __( 'Hey %name%! Your location proposal on %website_url% has been published!', 'open-user-map' ) ;
+    ?>"></textarea><br><br>
+                <span class="description"><?php 
+    echo  __( 'Available tags' ) ;
+    ?>: %name%, %website_url%, %website_name%</span>
+                <br><br>
+              </td>
+            </tr>
+
+          <?php 
+}
+
+?>
+
+          <tr valign="top">
+            <?php 
+$oum_thankyou_headline = get_option( 'oum_thankyou_headline' );
+$oum_thankyou_text = get_option( 'oum_thankyou_text' );
+?>
+            <th scope="row"><?php 
+echo  __( 'Text after successful submit', 'open-user-map' ) ;
+?></th>
+            <td>
+              <input class="regular-text" type="text" name="oum_thankyou_headline" id="oum_thankyou_headline" placeholder="<?php 
+echo  __( 'Thank you!', 'open-user-map' ) ;
+?>" value="<?php 
+echo  $oum_thankyou_headline ;
+?>"></input><br><br>
+              <textarea class="regular-text" name="oum_thankyou_text" id="oum_thankyou_text" rows="4" cols="50" placeholder="<?php 
+echo  __( 'We will check your location suggestion and release it as soon as possible.', 'open-user-map' ) ;
+?>"><?php 
+echo  $oum_thankyou_text ;
+?></textarea>
+            </td>
+          </tr>
+
+        </table>
+
+      </div>
+      
+      <div id="tab-4" class="tab-pane">
 
         <table class="form-table">
 

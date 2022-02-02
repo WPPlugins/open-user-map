@@ -46,17 +46,165 @@ if ( is_array( $oum_custom_fields ) ) {
         if ( $custom_field['label'] == '' ) {
             continue;
         }
+        $custom_field['fieldtype'] = ( isset( $custom_field['fieldtype'] ) ? $custom_field['fieldtype'] : 'text' );
+        $custom_field['description'] = ( isset( $custom_field['description'] ) ? $custom_field['description'] : '' );
+        $label = esc_attr( $custom_field['label'] ) . (( isset( $custom_field['required'] ) ? '*' : '' ));
+        $description = ( $custom_field['description'] ? '<div class="oum_custom_field_description">' . $custom_field['description'] . '</div>' : '' );
         ?>
-            <div>
-              <input type="text" name="oum_location_custom_fields[<?php 
-        echo  $index ;
-        ?>]" placeholder="<?php 
-        echo  esc_attr( $custom_field['label'] ) ;
-        echo  ( isset( $custom_field['required'] ) ? '*' : '' ) ;
-        ?>" <?php 
-        echo  ( isset( $custom_field['required'] ) ? 'required' : '' ) ;
-        ?> value="" />
-            </div>
+
+            <?php 
+        
+        if ( $custom_field['fieldtype'] == 'text' ) {
+            ?>
+              <div>
+                <input type="text" name="oum_location_custom_fields[<?php 
+            echo  $index ;
+            ?>]" placeholder="<?php 
+            echo  $label ;
+            ?>" <?php 
+            echo  ( isset( $custom_field['required'] ) ? 'required' : '' ) ;
+            ?> value="" />
+                <?php 
+            echo  $description ;
+            ?>
+              </div>
+            <?php 
+        }
+        
+        ?>
+
+            <?php 
+        
+        if ( $custom_field['fieldtype'] == 'link' ) {
+            ?>
+              <div>
+                <input type="url" name="oum_location_custom_fields[<?php 
+            echo  $index ;
+            ?>]" placeholder="<?php 
+            echo  $label ;
+            ?>" <?php 
+            echo  ( isset( $custom_field['required'] ) ? 'required' : '' ) ;
+            ?> value="" />
+                <?php 
+            echo  $description ;
+            ?>
+              </div>
+            <?php 
+        }
+        
+        ?>
+
+            <?php 
+        
+        if ( $custom_field['fieldtype'] == 'checkbox' ) {
+            ?>
+              <div>
+                <fieldset>
+                  <legend><?php 
+            echo  $label ;
+            ?></legend>
+                  <?php 
+            $options = ( isset( $custom_field['options'] ) ? explode( '|', $custom_field['options'] ) : array() );
+            foreach ( $options as $option ) {
+                ?>
+                    <div>
+                      <label>
+                        <input type="checkbox" name="oum_location_custom_fields[<?php 
+                echo  $index ;
+                ?>][]" value="<?php 
+                echo  esc_attr( $option ) ;
+                ?>">
+                        <span><?php 
+                echo  $option ;
+                ?></span>
+                      </label>
+                    </div>
+                  <?php 
+            }
+            ?>
+                </fieldset>
+                <?php 
+            echo  $description ;
+            ?>
+              </div>
+            <?php 
+        }
+        
+        ?>
+
+            <?php 
+        
+        if ( $custom_field['fieldtype'] == 'radio' ) {
+            ?>
+              <div>
+                <fieldset>
+                  <legend><?php 
+            echo  $label ;
+            ?></legend>
+                  <?php 
+            $options = ( isset( $custom_field['options'] ) ? explode( '|', $custom_field['options'] ) : array() );
+            foreach ( $options as $option ) {
+                ?>
+                    <div>
+                      <label>
+                        <input type="radio" name="oum_location_custom_fields[<?php 
+                echo  $index ;
+                ?>]" value="<?php 
+                echo  esc_attr( $option ) ;
+                ?>">
+                        <span><?php 
+                echo  $option ;
+                ?></span>
+                      </label>
+                    </div>
+                  <?php 
+            }
+            ?>
+                </fieldset>
+                <?php 
+            echo  $description ;
+            ?>
+              </div>
+            <?php 
+        }
+        
+        ?>
+
+            <?php 
+        
+        if ( $custom_field['fieldtype'] == 'select' ) {
+            ?>
+              <div>
+                <select name="oum_location_custom_fields[<?php 
+            echo  $index ;
+            ?>]" <?php 
+            echo  ( isset( $custom_field['required'] ) ? 'required' : '' ) ;
+            ?>>
+                  <option><?php 
+            echo  sprintf( __( '--Select %s--', 'open-user-map' ), $label ) ;
+            ?></option>
+                  <?php 
+            $options = ( isset( $custom_field['options'] ) ? explode( '|', $custom_field['options'] ) : array() );
+            foreach ( $options as $option ) {
+                ?>
+                    <option value="<?php 
+                echo  esc_attr( $option ) ;
+                ?>"><?php 
+                echo  $option ;
+                ?></option>
+                  <?php 
+            }
+            ?>
+                </select>
+                <?php 
+            echo  $description ;
+            ?>
+              </div>
+            <?php 
+        }
+        
+        ?>
+
           <?php 
     }
     ?>
@@ -85,33 +233,74 @@ if ( !get_option( 'oum_disable_description' ) ) {
     ?>
           <textarea id="oum_location_text" name="oum_location_text" placeholder="<?php 
     echo  __( 'Description', 'open-user-map' ) ;
-    ?>"></textarea>
+    echo  ( get_option( 'oum_description_required' ) ? '*' : '' ) ;
+    ?>" <?php 
+    echo  ( get_option( 'oum_description_required' ) ? 'required' : '' ) ;
+    ?>></textarea>
         <?php 
 }
 
 ?>
         
-        <div class="oum_media">
-          <div class="media-upload">
-            <label for="oum_location_image" title="<?php 
-echo  __( 'Upload Image', 'open-user-map' ) ;
-?>"><span class="dashicons dashicons-format-image"></span></label>
-            <input type="file" id="oum_location_image" name="oum_location_image" accept="image/*" multiple="false" />
-            <div class="preview"></div>
+        <?php 
+
+if ( !get_option( 'oum_disable_image' ) || !get_option( 'oum_disable_audio' ) ) {
+    ?>
+          <div class="oum_media">
+            <?php 
+    
+    if ( !get_option( 'oum_disable_image' ) ) {
+        ?>
+              <div class="media-upload">
+                <label style="color: <?php 
+        echo  $oum_ui_color ;
+        ?>" for="oum_location_image" title="<?php 
+        echo  __( 'Upload Image', 'open-user-map' ) ;
+        ?>"><span class="dashicons dashicons-format-image"></span><?php 
+        echo  ( get_option( 'oum_image_required' ) ? '*' : '' ) ;
+        ?></label>
+                <input type="file" id="oum_location_image" name="oum_location_image" accept="image/*" multiple="false" <?php 
+        echo  ( get_option( 'oum_image_required' ) ? 'required' : '' ) ;
+        ?> />
+                <div class="preview"></div>
+              </div>
+            <?php 
+    }
+    
+    ?>
+            <?php 
+    
+    if ( !get_option( 'oum_disable_audio' ) ) {
+        ?>
+              <div class="media-upload">
+                <label style="color: <?php 
+        echo  $oum_ui_color ;
+        ?>" for="oum_location_audio" title="<?php 
+        echo  __( 'Upload Audio', 'open-user-map' ) ;
+        ?>"><span class="dashicons dashicons-format-audio"></span><?php 
+        echo  ( get_option( 'oum_audio_required' ) ? '*' : '' ) ;
+        ?></label>
+                <input type="file" id="oum_location_audio" name="oum_location_audio" accept="audio/mp3, audio/wav, audio/mp4" multiple="false" <?php 
+        echo  ( get_option( 'oum_audio_required' ) ? 'required' : '' ) ;
+        ?> />
+                <div class="preview"></div>
+              </div>
+            <?php 
+    }
+    
+    ?>
           </div>
-          <div class="media-upload">
-            <label for="oum_location_audio" title="<?php 
-echo  __( 'Upload Audio', 'open-user-map' ) ;
-?>"><span class="dashicons dashicons-format-audio"></span></label>
-            <input type="file" id="oum_location_audio" name="oum_location_audio" accept="audio/*" multiple="false" />
-            <div class="preview"></div>
-          </div>
-        </div>
+        <?php 
+}
+
+?>
 
         <?php 
 ?>
 
-        <input type="submit" value="<?php 
+        <input type="submit" style="background-color: <?php 
+echo  $oum_ui_color ;
+?>" value="<?php 
 echo  __( 'Submit location for review', 'open-user-map' ) ;
 ?>" />
       </form>
@@ -125,7 +314,9 @@ echo  ( $thankyou_headline ? $thankyou_headline : __( 'Thank you!', 'open-user-m
         <p><?php 
 echo  ( $thankyou_text ? $thankyou_text : __( 'We will check your location suggestion and release it as soon as possible.', 'open-user-map' ) ) ;
 ?></p>
-        <button id="oum_add_another_location" type="button"><?php 
+        <button id="oum_add_another_location" style="background-color: <?php 
+echo  $oum_ui_color ;
+?>" type="button"><?php 
 echo  __( 'Add another location', 'open-user-map' ) ;
 ?></button>
       </div>

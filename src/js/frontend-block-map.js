@@ -278,12 +278,22 @@ document.addEventListener('DOMContentLoaded', function(e) {
       }, 0);
 
       //reset media previews
-      document.getElementById('oum_location_image').nextElementSibling.textContent = '';
-      document.getElementById('oum_location_audio').nextElementSibling.textContent = '';
+      if(document.getElementById('oum_location_image')) {
+        document.getElementById('oum_location_image').nextElementSibling.textContent = '';
+      }
+
+      if(document.getElementById('oum_location_audio')) {
+        document.getElementById('oum_location_audio').nextElementSibling.textContent = '';
+      }
     });
 
-    document.getElementById('oum_location_image').addEventListener('change', updatePreview);
-    document.getElementById('oum_location_audio').addEventListener('change', updatePreview);
+    if(document.getElementById('oum_location_image')) {
+      document.getElementById('oum_location_image').addEventListener('change', updatePreview);
+    }
+
+    if(document.getElementById('oum_location_audio')) {
+      document.getElementById('oum_location_audio').addEventListener('change', updatePreview)
+    }
 
     function updatePreview() {
       this.nextElementSibling.textContent = this.files[0].name;

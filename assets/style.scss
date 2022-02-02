@@ -20,6 +20,13 @@
     font-weight: 600;
     margin-bottom: 3px;
   }
+  
+  .oum_custom_field_description {
+    font-style: italic;
+    font-size: 14px;
+    opacity: 0.8;
+    padding: 8px;
+  }
 
   .geo-coordinates-wrap {
     display: flex;
@@ -201,6 +208,26 @@
         text-align: center;
         padding: 0 5px 5px;
       }
+    }
+  }
+
+  fieldset {
+    margin: 0;
+    font-size: 13px;
+    border: none;
+    color: #333;
+    padding: 9px;
+
+    legend {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 5px;
+      margin-left: -8px;
+    }
+
+    label {
+      margin-bottom: 5px;
+      font-weight: normal;
     }
   }
 }
@@ -969,61 +996,44 @@
   }
 
   .oum_custom_fields_wrapper {
-    .th-label {
-      display: inline-block;
-      width: 170px;
-      font-weight: bold;
-    }
+    table {
+      border-collapse: collapse;
+      border: 1px solid #c3c4c7;
+      margin-bottom: 15px;
 
-    .th-required {
-      display: inline-block;
-      width: 70px;
-      font-weight: bold;
-      text-align: center;
-    }
-
-    .th-actions {
-      display: inline-block;
-      font-weight: bold;
-    }
-
-    .custom_field_row {
-      padding-top: 7px;
-      padding-bottom: 7px;
-
-      &:last-child {
-        padding-bottom: 15px;
+      th, 
+      td {
+        border: 1px solid #c3c4c7;
+        padding: 12px;
+        width: auto;
+        margin: 0;
       }
 
-      .td-label {
-        display: inline-block;
-        width: 170px;
-
-        input {
-          width: 100%;
+      thead {
+        tr {
+          th {
+            background: #2271b1;
+            color: #fff;
+          }
         }
       }
 
-      .td-required {
-        display: inline-block;
-        width: 70px;
-        text-align: center;
-      }
-
-      .td-actions {
-        display: inline-block;
-
-        a {
-          text-decoration: none !important;
-          display: inline-block;
-  
-          &.up, 
-          &.down {
-            color: green;
-          }
-  
-          &.remove_button {
-            color: red;
+      tbody {
+        tr {  
+          td.actions {
+            a {
+              text-decoration: none !important;
+              display: inline-block;
+      
+              &.up, 
+              &.down {
+                color: green;
+              }
+      
+              &.remove_button {
+                color: red;
+              }
+            }
           }
         }
       }

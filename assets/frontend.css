@@ -38,8 +38,8 @@
 }
 
 .open-user-map input.oum-switch[type="checkbox"] + label::after {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   border-radius: 30px;
   background-color: #fff;
   content: "";
@@ -158,6 +158,8 @@
 }
 
 .open-user-map .box-wrap .map-wrap #open-add-location-overlay {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
   position: absolute;
   top: 8px;
   right: 13px;
@@ -180,7 +182,7 @@
   text-align: center;
   height: 50px;
   cursor: pointer;
-  padding: 0 12px;
+  padding: 0;
   width: 50px;
   overflow: hidden;
   -webkit-transition: width 0.1s ease-in;
@@ -188,18 +190,23 @@
 }
 
 .open-user-map .box-wrap .map-wrap #open-add-location-overlay span.btn_icon {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  top: calc(50% - 15px);
+  left: 10px;
+  height: 30px;
+  width: 30px;
   font-family: sans-serif;
-  font-size: 46px;
-  line-height: 1;
-  top: -3px;
-  position: relative;
+  font-size: 35px;
+  line-height: 25px;
 }
 
 .open-user-map .box-wrap .map-wrap #open-add-location-overlay span.btn_text {
   font-size: 16px;
   line-height: 1;
-  padding-left: 14px;
-  width: 115px;
+  padding-left: 45px;
+  width: 140px;
   text-align: left;
   word-break: keep-all;
   opacity: 0;
@@ -271,6 +278,11 @@
   overflow: auto;
 }
 
+.open-user-map .add-location * {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
 @media screen and (max-width: 768px) {
   .open-user-map .add-location {
     padding-top: 0;
@@ -319,6 +331,7 @@
 
 .open-user-map .add-location .location-overlay-content #oum_add_location input[type=text],
 .open-user-map .add-location .location-overlay-content #oum_add_location input[type=email],
+.open-user-map .add-location .location-overlay-content #oum_add_location input[type=url],
 .open-user-map .add-location .location-overlay-content #oum_add_location textarea,
 .open-user-map .add-location .location-overlay-content #oum_add_location select {
   margin: 0 0 15px;
@@ -330,6 +343,17 @@
   outline: none;
   line-height: 1;
   padding: 9px 13px;
+  width: 100%;
+}
+
+.open-user-map .add-location .location-overlay-content #oum_add_location fieldset {
+  margin: 0 0 15px;
+  font-size: 16px;
+  border: 1px solid #888;
+  border-radius: 2px;
+  color: #333;
+  padding: 9px 13px;
+  width: 100%;
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location #oum_location_title {
@@ -419,6 +443,14 @@
   resize: none;
 }
 
+.open-user-map .add-location .location-overlay-content #oum_add_location .oum_custom_field_description {
+  font-size: 14px;
+  font-style: italic;
+  opacity: 0.8;
+  margin-top: -9px;
+  padding: 0 9px 18px;
+}
+
 .open-user-map .add-location .location-overlay-content #oum_add_location label {
   font-size: 16px;
   margin-left: 10px;
@@ -444,6 +476,10 @@
   margin-bottom: 15px;
 }
 
+.open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload {
+  position: relative;
+}
+
 .open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload label {
   display: inline-block;
   font-size: 20px;
@@ -465,7 +501,17 @@
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload input[type=file] {
-  display: none;
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload .preview {
@@ -494,6 +540,7 @@
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location input[type=submit] {
+  cursor: pointer;
   font-size: 19px;
   margin: 40px 0 10px;
   background-color: #2271b1;
@@ -533,11 +580,15 @@
 
 .open-user-map .add-location .location-overlay-content #oum_add_location_thankyou button {
   margin: 30px 0 0;
+  cursor: pointer;
+  font-size: 19px;
+  margin: 40px 0 10px;
   background-color: #2271b1;
-  padding: 15px;
+  padding: 15px 30px;
   line-height: 1;
   border: none;
   color: white;
+  position: relative;
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location_thankyou button:hover, .open-user-map .add-location .location-overlay-content #oum_add_location_thankyou button:active {

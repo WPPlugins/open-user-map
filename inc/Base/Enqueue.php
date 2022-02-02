@@ -32,6 +32,7 @@ class Enqueue extends BaseController
         
         // enqueue admin styles
         wp_enqueue_style('oum_style', $this->plugin_url . 'assets/style.css', array(), $this->plugin_version);
+        wp_enqueue_style('wp-color-picker');
 
         // add media API (media uploader)
         if ( !did_action( 'wp_enqueue_media' ) ) {
@@ -42,7 +43,7 @@ class Enqueue extends BaseController
         wp_register_script(
             'oum_script', 
             $this->plugin_url . 'src/js/backend.js',
-            array('wp-i18n', 'jquery'),
+            array('wp-i18n', 'jquery', 'wp-color-picker'),
             $this->plugin_version
         );
 

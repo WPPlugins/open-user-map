@@ -26,6 +26,11 @@
     map.invalidateSize();
   }
 
+  //Color Picker
+  if ( jQuery.isFunction( jQuery.fn.wpColorPicker ) ) {
+		jQuery( 'input.oum_colorpicker' ).wpColorPicker();
+	}
+
   // map style selector
   jQuery('.map_styles input[type=radio]').on('change', function(e) {
     jQuery('.map_styles label').removeClass('checked');
@@ -97,29 +102,75 @@
     if(x < maxField){ 
         x++; //Increment field counter
         let index = Date.now();
-        let fieldHTML = '<div class="custom_field_row"><div class="td-label"><input type="text" name="oum_custom_fields[' + index + '][label]" value="" /></div> <div class="td-required"><input type="checkbox" name="oum_custom_fields[' + index + '][required]" /></div> <div class="td-actions"><a class="up" href="#"><span class="dashicons dashicons-arrow-up"></span></a> <a class="down" href="#"><span class="dashicons dashicons-arrow-down"></span></a> <a class="remove_button" href="#"><span class="dashicons dashicons-trash"></span></a></div></div>'; //New input field html 
-        jQuery(wrapper).append(fieldHTML); //Add field html
+        let fieldHTML = `
+          <tr>
+            <td>
+              <input type="text" name="oum_custom_fields[${index}][label]" placeholder="Enter label" value="">
+            </td>
+            <td>
+              <input class="oum-switch" id="oum_custom_fields_${index}" type="checkbox" name="oum_custom_fields[${index}][required]"><label for="oum_custom_fields_${index}"></label>
+            </td>
+            <td>
+              <select class="oum-custom-field-fieldtype" name="oum_custom_fields[${index}][fieldtype]">                         
+                  <option value="text">Text</option>
+        `;
+
+        
+
+        fieldHTML += `
+              </select>
+            </td>
+            <td>
+              <input type="text" class="oum-custom-field-options" name="oum_custom_fields[${index}][options]" placeholder="Red|Blue|Green" value="" style="visibility: hidden;">
+            </td>
+            <td>
+              <input type="text" name="oum_custom_fields[${index}][description]" placeholder="Enter description (optional)" value="">
+            </td>
+            <td class="actions">
+              <a class="up" href="#"><span class="dashicons dashicons-arrow-up"></span></a>
+              <a class="down" href="#"><span class="dashicons dashicons-arrow-down"></span></a>
+              <a class="remove_button" href="#"><span class="dashicons dashicons-trash"></span></a>
+            </td>
+          </tr>
+        `;
+        jQuery(wrapper).find('tbody').append(fieldHTML); //Add field html
     }
   });
+
+  jQuery(wrapper).on('change', '.oum-custom-field-fieldtype', function(e) {
+    updateCustomFieldRow(this);
+  });
+
+  jQuery('.oum-custom-field-fieldtype').each(function() {
+    updateCustomFieldRow(this);
+  });
+
+  function updateCustomFieldRow(el) {
+    if(jQuery(el).val() == 'text' || jQuery(el).val() == 'link') {
+      jQuery(el).closest('tr').find('.oum-custom-field-options').css("visibility", "hidden");
+    }else{
+      jQuery(el).closest('tr').find('.oum-custom-field-options').css("visibility", "visible");
+    }
+  }
 
   //up button is clicked
   jQuery(wrapper).on('click', '.up', function(e) {
     e.preventDefault();
-    let item = jQuery(this).parents('.custom_field_row');
+    let item = jQuery(this).closest('tr');
     item.insertBefore(item.prev());
   });
 
   //down button is clicked
   jQuery(wrapper).on('click', '.down', function(e) {
     e.preventDefault();
-    let item = jQuery(this).parents('.custom_field_row');
+    let item = jQuery(this).closest('tr');
     item.insertAfter(item.next());
   });
   
   //remove button is clicked
   jQuery(wrapper).on('click', '.remove_button', function(e){
       e.preventDefault();
-      jQuery(this).parents('.custom_field_row').remove(); //Remove field html
+      jQuery(this).closest('tr').remove(); //Remove field html
       x--; //Decrement field counter
   });
 
