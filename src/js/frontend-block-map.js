@@ -62,6 +62,8 @@ document.addEventListener('DOMContentLoaded', function(e) {
     }
 
     // Render locations
+
+    // Parent Layer (has subgroups of markers)
     let markers;
     if (oum_disable_cluster) {
       markers = L.layerGroup();
@@ -73,30 +75,15 @@ document.addEventListener('DOMContentLoaded', function(e) {
       });
     }
 
-    for (let i = 0; i < locations.length; i++) {
-      let marker = L.marker(
-        [
-          locations[i].lat,
-          locations[i].lng
-        ], {
-          icon: L.icon({
-            iconUrl: locations[i].icon,
-            iconSize: [26, 41],
-            iconAnchor: [13, 41],
-            popupAnchor: [0, -25],
-            shadowUrl: marker_shadow_url,
-            shadowSize: [41, 41],
-            shadowAnchor: [13, 41]
-          })
-        }
-      );
-      marker.bindPopup(locations[i].content);
-      markers.addLayer(marker);
-    }
+    markers.addTo(map);
 
-    map.addLayer(markers);
+    // Control: Legend (toggle marker subgroups)
+    const legendControl = L.control.layers(null, null, {
+      collapsed: false,
+      position: 'bottomright'
+    });
 
-    // Add control: get current location
+    // Control: get current location
     if (enableCurrentLocation) {
       L.control.locate({
         flyTo: true,
@@ -105,6 +92,80 @@ document.addEventListener('DOMContentLoaded', function(e) {
         drawMarker: false
       }).addTo(map);
     }
+
+    // Handle locations grouped by types
+    if(locations_by_type.length > 0) {
+
+      let markerGroups = [];
+
+      //add legend
+      legendControl.addTo(map);
+      
+      //create marker groups (empty)
+      locations_by_type.forEach(function(typeGroup, index) {
+        markerGroups[index] = L.featureGroup.subGroup(markers); //group1, group2, ...
+        legendControl.addOverlay(markerGroups[index], `<img src="${typeGroup.icon}">${typeGroup.name}`);
+      });
+
+      locations_by_type.forEach(function(typeGroup, index){
+        
+        //add locations to each marker group
+        for (let i = 0; i < typeGroup.locations.length; i++) {
+          let marker = L.marker(
+            [
+              typeGroup.locations[i].lat,
+              typeGroup.locations[i].lng
+            ], {
+              icon: L.icon({
+                iconUrl: typeGroup.locations[i].icon,
+                iconSize: [26, 41],
+                iconAnchor: [13, 41],
+                popupAnchor: [0, -25],
+                shadowUrl: marker_shadow_url,
+                shadowSize: [41, 41],
+                shadowAnchor: [13, 41]
+              })
+            }
+          );
+          marker.bindPopup(typeGroup.locations[i].content);
+          marker.addTo(markerGroups[index]);
+        }
+
+        //add marker group to map
+        markerGroups[index].addTo(map);
+      });
+
+    }
+
+    // Handle locations without types
+    if(locations_without_type.length > 0) {
+      let markerGroup = L.featureGroup.subGroup(markers);
+
+      for (let i = 0; i < locations_without_type.length; i++) {
+        let marker = L.marker(
+          [
+            locations_without_type[i].lat,
+            locations_without_type[i].lng
+          ], {
+            icon: L.icon({
+              iconUrl: locations_without_type[i].icon,
+              iconSize: [26, 41],
+              iconAnchor: [13, 41],
+              popupAnchor: [0, -25],
+              shadowUrl: marker_shadow_url,
+              shadowSize: [41, 41],
+              shadowAnchor: [13, 41]
+            })
+          }
+        );
+        marker.bindPopup(locations_without_type[i].content);
+        marker.addTo(markerGroup);
+      }
+
+      //add marker group to map
+      markerGroup.addTo(map);
+    }
+
 
   })();
 
@@ -216,6 +277,19 @@ document.addEventListener('DOMContentLoaded', function(e) {
       //Event: drag marker
       locationMarker.on('dragend', function(e) {
         setLocationLatLng(e.target.getLatLng());
+      });
+
+      //Validation for required checkbox groups
+      jQuery('#oum_add_location input[type="submit"]').on('click', function() {
+        let required_fieldsets = jQuery('#oum_add_location fieldset.is-required');
+
+        required_fieldsets.each(function() {
+          $cbx_group = jQuery(this).find('input:checkbox');
+          $cbx_group.prop('required', true);
+          if($cbx_group.is(":checked")){
+            $cbx_group.prop('required', false);
+          }
+        });
       });
 
       //set lat & lng input fields

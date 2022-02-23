@@ -31,6 +31,15 @@ class BaseController
         "custom3",
         "custom4"
     ) ;
+    public  $oum_map_sizes = array(
+        "default"   => "Content width",
+        "fullwidth" => "Full width",
+    ) ;
+    public  $oum_map_sizes_mobile = array(
+        "square"    => "Square",
+        "landscape" => "Landscape",
+        "portrait"  => "Portrait",
+    ) ;
     public  $pro_marker_icons = array( "user1" ) ;
     public  $oum_ui_color_default = '#2271b1' ;
     public  $oum_custom_field_fieldtypes = array(
@@ -173,6 +182,13 @@ class BaseController
             $this->plugin_version
         );
         //https://github.com/domoritz/leaflet-locatecontrol
+        wp_enqueue_script(
+            'oum_leaflet_subgroups_js',
+            $this->plugin_url . 'src/leaflet/leaflet.featuregroup.subgroup.js',
+            array( 'oum_leaflet_polyfill_unfetch_js' ),
+            $this->plugin_version
+        );
+        //https://github.com/ghybs/Leaflet.FeatureGroup.SubGroup
         require_once "{$this->plugin_path}/templates/block-map.php";
         wp_enqueue_script(
             'oum_frontend_block_map_js',
@@ -213,11 +229,11 @@ class BaseController
             $data['oum_location_title'] = sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_title'] ) );
             $data['oum_location_lat'] = sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_lat'] ) );
             $data['oum_location_lng'] = sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_lng'] ) );
-            $data['oum_location_address'] = sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_address'] ) );
-            $data['oum_location_text'] = wp_kses_post( $_POST['oum_location_text'] );
+            $data['oum_location_address'] = ( isset( $_POST['oum_location_address'] ) ? sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_address'] ) ) : '' );
+            $data['oum_location_text'] = ( isset( $_POST['oum_location_text'] ) ? wp_kses_post( $_POST['oum_location_text'] ) : '' );
             $data['oum_location_notification'] = ( isset( $_POST['oum_location_notification'] ) ? $_POST['oum_location_notification'] : '' );
-            $data['oum_location_author_name'] = sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_author_name'] ) );
-            $data['oum_location_author_email'] = sanitize_email( wp_strip_all_tags( $_POST['oum_location_author_email'] ) );
+            $data['oum_location_author_name'] = ( isset( $_POST['oum_location_notification'] ) ? sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_author_name'] ) ) : '' );
+            $data['oum_location_author_email'] = ( isset( $_POST['oum_location_notification'] ) ? sanitize_email( wp_strip_all_tags( $_POST['oum_location_author_email'] ) ) : '' );
             $data['oum_marker_icon'] = sanitize_text_field( wp_strip_all_tags( $_POST['oum_marker_icon'] ) );
             
             if ( isset( $_POST['oum_location_custom_fields'] ) && is_array( $_POST['oum_location_custom_fields'] ) ) {
@@ -371,6 +387,28 @@ class BaseController
                             $oum_location_image_url = wp_upload_dir()['baseurl'] . '/oum-useruploads/' . $file_name;
                             $data_image = esc_url_raw( $oum_location_image_url );
                             update_post_meta( $post_id, '_oum_location_image', $data_image );
+                            // create thumbnail
+                            $oum_location_image_path = wp_upload_dir()['basedir'] . '/oum-useruploads/' . $file_name;
+                            switch ( $data['oum_location_image_ext'] ) {
+                                case 'png':
+                                    $img_thumb = imagescale( imagecreatefrompng( $oum_location_image_path ), 500 );
+                                    imagepng( $img_thumb, $uploads_dir . $post_id . '_thumb.' . $data['oum_location_image_ext'] );
+                                    break;
+                                case 'jpg':
+                                case 'jpeg':
+                                    $img_thumb = imagescale( imagecreatefromjpeg( $oum_location_image_path ), 500 );
+                                    imagejpeg( $img_thumb, $uploads_dir . $post_id . '_thumb.' . $data['oum_location_image_ext'] );
+                                    break;
+                                case 'gif':
+                                    $img_thumb = imagescale( imagecreatefromgif( $oum_location_image_path ), 500 );
+                                    imagegif( $img_thumb, $uploads_dir . $post_id . '_thumb.' . $data['oum_location_image_ext'] );
+                                    break;
+                                default:
+                                    break;
+                            }
+                            $oum_location_image_thumb_url = wp_upload_dir()['baseurl'] . '/oum-useruploads/' . $post_id . '_thumb.' . $data['oum_location_image_ext'];
+                            $data_image_thumb = esc_url_raw( $oum_location_image_thumb_url );
+                            update_post_meta( $post_id, '_oum_location_image_thumb', $data_image_thumb );
                         }
                     
                     }

@@ -66,6 +66,25 @@
   padding-top: 65%;
 }
 
+@media screen and (max-width: 768px) {
+  .open-user-map .box-wrap .map-wrap {
+    padding-top: 100%;
+  }
+  .open-user-map .box-wrap .map-wrap.map-size-mobile-landscape {
+    padding-top: 65%;
+  }
+  .open-user-map .box-wrap .map-wrap.map-size-mobile-portrait {
+    padding-top: 185%;
+  }
+}
+
+.open-user-map .box-wrap .map-wrap.map-size-fullwidth {
+  width: 100vw;
+  margin-left: 50%;
+  -webkit-transform: translateX(-50%);
+          transform: translateX(-50%);
+}
+
 .open-user-map .box-wrap .map-wrap .map {
   position: absolute;
   top: 0;
@@ -102,10 +121,9 @@
   min-width: 250px;
 }
 
-.open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_image {
-  padding-top: 50%;
-  background-size: cover;
-  background-position: top center;
+.open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_image img {
+  width: 100%;
+  height: auto;
 }
 
 .open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text {
@@ -126,6 +144,56 @@
 
 .open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text .oum_location_custom_fields {
   margin-bottom: 10px;
+}
+
+.open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text .oum_location_custom_fields a[href*=facebook] {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: url(images/ico_facebook_50x50.png) no-repeat center center transparent;
+  background-size: contain;
+  text-indent: -9999px;
+  margin: 6px 0;
+}
+
+.open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text .oum_location_custom_fields a[href*=instagram] {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: url(images/ico_instagram_50x50.png) no-repeat center center transparent;
+  background-size: contain;
+  text-indent: -9999px;
+  margin: 6px 0;
+}
+
+.open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text .oum_location_custom_fields a[href*=linkedin] {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: url(images/ico_linkedin_50x50.png) no-repeat center center transparent;
+  background-size: contain;
+  text-indent: -9999px;
+  margin: 6px 0;
+}
+
+.open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text .oum_location_custom_fields a[href*=twitter] {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: url(images/ico_twitter_50x50.png) no-repeat center center transparent;
+  background-size: contain;
+  text-indent: -9999px;
+  margin: 6px 0;
+}
+
+.open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text .oum_location_custom_fields a[href*=youtube] {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: url(images/ico_youtube_50x50.png) no-repeat center center transparent;
+  background-size: contain;
+  text-indent: -9999px;
+  margin: 6px 0;
 }
 
 .open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text audio {
@@ -155,6 +223,12 @@
 .open-user-map .box-wrap .map-wrap .leaflet-map.map-style_Custom3 .leaflet-tile-pane .leaflet-layer:nth-child(2) .leaflet-tile {
   -webkit-filter: sepia(0) contrast(1) invert(1) brightness(2);
           filter: sepia(0) contrast(1) invert(1) brightness(2);
+}
+
+.open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-control-layers-overlays label img {
+  height: 30px;
+  margin-right: 6px;
+  margin-left: 3px;
 }
 
 .open-user-map .box-wrap .map-wrap #open-add-location-overlay {
@@ -223,40 +297,6 @@
   transition: opacity 0.1s ease-in;
   -webkit-transition-delay: 0.05s;
           transition-delay: 0.05s;
-}
-
-.open-user-map .box-wrap .map-wrap .oum-legend {
-  position: absolute;
-  right: 10px;
-  bottom: 25px;
-  z-index: 400;
-  background: white;
-  padding: 5px 15px;
-  border-radius: 3px;
-  -webkit-box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
-          box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
-}
-
-.open-user-map .box-wrap .map-wrap .oum-legend ul {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.open-user-map .box-wrap .map-wrap .oum-legend ul li {
-  position: relative;
-  padding: 5px 5px 5px 22px;
-  margin: 0;
-  font-size: 14px;
-  color: rgba(0, 0, 0, 0.65);
-}
-
-.open-user-map .box-wrap .map-wrap .oum-legend ul li img {
-  width: 13px;
-  height: 20px;
-  position: absolute;
-  top: 7px;
-  left: 0;
 }
 
 .open-user-map .add-location {
@@ -329,6 +369,13 @@
   color: #333;
 }
 
+.open-user-map .add-location .location-overlay-content #oum_add_location label.oum-label {
+  display: block;
+  font-weight: bold;
+  margin: 0 0 10px 0;
+  font-size: 16px;
+}
+
 .open-user-map .add-location .location-overlay-content #oum_add_location input[type=text],
 .open-user-map .add-location .location-overlay-content #oum_add_location input[type=email],
 .open-user-map .add-location .location-overlay-content #oum_add_location input[type=url],
@@ -347,13 +394,38 @@
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location fieldset {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  border: none;
+  padding: 0;
   margin: 0 0 15px;
   font-size: 16px;
-  border: 1px solid #888;
-  border-radius: 2px;
   color: #333;
-  padding: 9px 13px;
   width: 100%;
+}
+
+.open-user-map .add-location .location-overlay-content #oum_add_location fieldset legend {
+  padding: 0;
+  margin: 0 0 10px 0;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.open-user-map .add-location .location-overlay-content #oum_add_location fieldset input[type=checkbox] {
+  position: relative;
+  top: 4px;
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+}
+
+.open-user-map .add-location .location-overlay-content #oum_add_location fieldset input[type=radio] {
+  position: relative;
+  top: 4px;
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location #oum_location_title {
@@ -448,7 +520,7 @@
   font-style: italic;
   opacity: 0.8;
   margin-top: -9px;
-  padding: 0 9px 18px;
+  padding: 0 9px 20px;
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location label {

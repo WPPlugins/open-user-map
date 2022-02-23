@@ -28,6 +28,8 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_map_style');
         register_setting('open-user-map-settings-group', 'oum_marker_icon');
         register_setting('open-user-map-settings-group', 'oum_marker_user_icon');
+        register_setting('open-user-map-settings-group', 'oum_map_size');
+        register_setting('open-user-map-settings-group', 'oum_map_size_mobile');
         register_setting('open-user-map-settings-group', 'oum_start_lat', array('sanitize_callback' => array($this, 'validate_geocoordinate')));
         register_setting('open-user-map-settings-group', 'oum_start_lng', array('sanitize_callback' => array($this, 'validate_geocoordinate')));
         register_setting('open-user-map-settings-group', 'oum_start_zoom', array('sanitize_callback' => 'intval'));
@@ -56,6 +58,8 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_enable_add_user_location');
         register_setting('open-user-map-settings-group', 'oum_enable_marker_types');
         register_setting('open-user-map-settings-group', 'oum_ui_color');
+        register_setting('open-user-map-settings-group', 'oum_disable_add_location');
+        register_setting('open-user-map-settings-group', 'oum_enable_single_page');
     }
 
     public function admin_index()

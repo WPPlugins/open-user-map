@@ -99,7 +99,9 @@ if ( is_array( $oum_custom_fields ) ) {
         if ( $custom_field['fieldtype'] == 'checkbox' ) {
             ?>
               <div>
-                <fieldset>
+                <fieldset class="<?php 
+            echo  ( isset( $custom_field['required'] ) ? 'is-required' : '' ) ;
+            ?>">
                   <legend><?php 
             echo  $label ;
             ?></legend>
@@ -113,7 +115,9 @@ if ( is_array( $oum_custom_fields ) ) {
                 echo  $index ;
                 ?>][]" value="<?php 
                 echo  esc_attr( $option ) ;
-                ?>">
+                ?>" <?php 
+                echo  ( isset( $custom_field['required'] ) ? 'required' : '' ) ;
+                ?>>
                         <span><?php 
                 echo  $option ;
                 ?></span>
@@ -137,7 +141,9 @@ if ( is_array( $oum_custom_fields ) ) {
         if ( $custom_field['fieldtype'] == 'radio' ) {
             ?>
               <div>
-                <fieldset>
+                <fieldset class="<?php 
+            echo  ( isset( $custom_field['required'] ) ? 'is-required' : '' ) ;
+            ?>">
                   <legend><?php 
             echo  $label ;
             ?></legend>
@@ -151,7 +157,9 @@ if ( is_array( $oum_custom_fields ) ) {
                 echo  $index ;
                 ?>]" value="<?php 
                 echo  esc_attr( $option ) ;
-                ?>">
+                ?>" <?php 
+                echo  ( isset( $custom_field['required'] ) ? 'required' : '' ) ;
+                ?>>
                         <span><?php 
                 echo  $option ;
                 ?></span>
@@ -175,14 +183,14 @@ if ( is_array( $oum_custom_fields ) ) {
         if ( $custom_field['fieldtype'] == 'select' ) {
             ?>
               <div>
+                <label class="oum-label"><?php 
+            echo  esc_attr( $label ) ;
+            ?></label>
                 <select name="oum_location_custom_fields[<?php 
             echo  $index ;
             ?>]" <?php 
             echo  ( isset( $custom_field['required'] ) ? 'required' : '' ) ;
             ?>>
-                  <option><?php 
-            echo  sprintf( __( '--Select %s--', 'open-user-map' ), $label ) ;
-            ?></option>
                   <?php 
             $options = ( isset( $custom_field['options'] ) ? explode( '|', $custom_field['options'] ) : array() );
             foreach ( $options as $option ) {

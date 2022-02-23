@@ -7,8 +7,11 @@ $oum_disable_gmaps_link = get_option( 'oum_disable_gmaps_link' );
 $map_style = ( get_option( 'oum_map_style' ) ? get_option( 'oum_map_style' ) : 'Esri.WorldStreetMap' );
 $marker_icon = ( get_option( 'oum_marker_icon' ) ? get_option( 'oum_marker_icon' ) : 'default' );
 $marker_user_icon = get_option( 'oum_marker_user_icon' );
+$map_size = get_option( 'oum_map_size' );
+$map_size_mobile = get_option( 'oum_map_size_mobile' );
 $thankyou_headline = get_option( 'oum_thankyou_headline' );
 $thankyou_text = get_option( 'oum_thankyou_text' );
+$oum_disable_add_location = get_option( 'oum_disable_add_location' );
 $oum_enable_user_notification = get_option( 'oum_enable_user_notification' );
 $oum_enable_currentlocation = ( get_option( 'oum_enable_currentlocation' ) ? 'true' : 'false' );
 $oum_ui_color = ( get_option( 'oum_ui_color' ) ? get_option( 'oum_ui_color' ) : $this->oum_ui_color_default );
@@ -29,6 +32,11 @@ foreach ( $locations as $post_id ) {
     $address = ( isset( $location_meta['address'] ) ? str_replace( "'", "\\'", preg_replace( '/\\r|\\n/', '', $location_meta['address'] ) ) : '' );
     $text = ( isset( $location_meta["text"] ) ? str_replace( "'", "\\'", str_replace( array( "\r\n", "\r", "\n" ), "<br>", $location_meta["text"] ) ) : '' );
     $image = get_post_meta( $post_id, '_oum_location_image', true );
+    $image_thumb = get_post_meta( $post_id, '_oum_location_image_thumb', true );
+    if ( $image_thumb ) {
+        //use thumbnail if available
+        $image = $image_thumb;
+    }
     $audio = get_post_meta( $post_id, '_oum_location_audio', true );
     // custom fields
     $custom_fields = [];
@@ -70,7 +78,7 @@ foreach ( $locations as $post_id ) {
     }
     
     // collect locations for JS use
-    $locations_list[] = array(
+    $location = array(
         'post_id'       => $post_id,
         'name'          => $name,
         'address'       => $address,
@@ -82,6 +90,13 @@ foreach ( $locations as $post_id ) {
         'icon'          => $icon,
         'custom_fields' => $custom_fields,
     );
+    
+    if ( $type ) {
+        $location['type_term_id'] = $type->term_id;
+        $location['type_name'] = $type->name;
+    }
+    
+    $locations_list[] = $location;
 }
 // Set focus for map init
 

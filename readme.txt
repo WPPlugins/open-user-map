@@ -1,10 +1,10 @@
 === Open User Map | Everybody can add locations ===
 Contributors: 100plugins , freemius
-Tags: map, location, user, frontend, leaflet, marker, audio
+Tags: map, location, user, frontend, leaflet, marker, collaborative
 Requires at least: 4.6
 Tested up to: 5.9
 Requires PHP: 5.6
-Stable tag: 1.2.9
+Stable tag: 1.2.10
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -31,12 +31,13 @@ Just by clicking a "+"-Button a form will popup to let the visitor enter locatio
 https://www.youtube.com/watch?v=kvIBY48yNgA
 
 === Features: ===
-- frontend adding
+- frontend adding (can be disabled)
 - admin approval for pending locations
 - based on Leaflet
 - no API Keys
 - multiple map styles
 - multiple marker styles
+- full width map size
 - locations with custom fields! 🥳
 - "address", "description", "image" and "audio" fields can be disabled
 - "address"-field links to google route
@@ -51,7 +52,7 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 The Open User Map plugin is also available in a professional version which includes more styles, more funtionality and more flexibility!
 
 - **More custom field types**
-Add custom fields like links, radio buttons, checkboxes and dropdowns.
+Add custom fields like links, radio buttons, checkboxes and dropdowns. Social media links will automatically be rendered as icons.
 
 - **Email user notification**
 Users get notified by email after their location has been approved.
@@ -77,8 +78,11 @@ Pick a color for buttons and icons that fits your theme.
 - **Current location**
 Add a button that relocates the map to the users current location.
 
-- **Marker categories**
-Organize locations in multiple marker groups. Each group (category) can have an individual marker icon and will be accessible to visitors.
+- **Filterable Marker Categories**
+Organize locations in multiple filterable marker groups. Each group (category) can have an individual marker icon and will be accessible to visitors. 
+
+- **Single pages for locations**
+Per default locations will not have a single page. This should ensure that all the locations wont negatively affect your SEO. But if you'd like to add more content to locations you can easily enable it in the PRO version.
 
 - **Submit your feature requests (high priority!)**
 [Suggest features](https://www.open-user-map.com/) that you want to have and we will target these with high priority.
@@ -171,6 +175,17 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.10 =
+* "Add location" button can be disabled entirely
+* create and use automatic image thumbnails
+* Better styling & validation for fieldsets
+* hide empty custom fields
+* Feature Request: "Full width", "Fixed Size" & "Reponsive size" option
+* Feature Request: marker categories filter
+* Feature Request: single pages for locations
+* Feature Request: automatic Social Media Icons
+* Feature Request: dynamic image size
 
 = 1.2.9 =
 * better styles for "+"-Button

@@ -312,14 +312,14 @@ if ( is_array( $active_custom_fields ) ) {
         if ( $custom_field['fieldtype'] == 'select' ) {
             ?>
             <div class="section">
+                <label class="meta-label"><?php 
+            echo  esc_attr( $label ) ;
+            ?></label>
                 <select name="oum_location_custom_fields[<?php 
             echo  $index ;
             ?>]" <?php 
             echo  ( isset( $custom_field['required'] ) ? 'required' : '' ) ;
             ?>>
-                    <option><?php 
-            echo  sprintf( __( '--Select %s--', 'open-user-map' ), $label ) ;
-            ?></option>
                     <?php 
             $options = ( isset( $custom_field['options'] ) ? explode( '|', $custom_field['options'] ) : array() );
             ?>

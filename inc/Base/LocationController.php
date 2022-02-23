@@ -136,9 +136,9 @@ class LocationController extends BaseController
             'address'      => ( isset( $_POST['oum_location_address'] ) ? sanitize_text_field( $_POST['oum_location_address'] ) : '' ),
             'lat'          => $lat_validated,
             'lng'          => $lng_validated,
-            'text'         => wp_kses_post( $_POST['oum_location_text'] ),
-            'author_name'  => sanitize_text_field( $_POST['oum_location_author_name'] ),
-            'author_email' => sanitize_text_field( $_POST['oum_location_author_email'] ),
+            'text'         => ( isset( $_POST['oum_location_text'] ) ? wp_kses_post( $_POST['oum_location_text'] ) : '' ),
+            'author_name'  => ( isset( $_POST['oum_location_author_name'] ) ? sanitize_text_field( $_POST['oum_location_author_name'] ) : '' ),
+            'author_email' => ( isset( $_POST['oum_location_author_email'] ) ? sanitize_text_field( $_POST['oum_location_author_email'] ) : '' ),
         );
         if ( isset( $_POST['oum_location_notification'] ) ) {
             $data['notification'] = sanitize_text_field( $_POST['oum_location_notification'] );

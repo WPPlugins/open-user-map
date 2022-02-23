@@ -107,6 +107,46 @@ if ( !oum_fs()->can_use_premium_code() ) {
             </td>
           </tr>
 
+          <tr valign="top">
+            <th scope="row">
+              <?php 
+echo  __( 'Map size', 'open-user-map' ) ;
+?>
+            </th>
+            <td>
+              <select name="oum_map_size" id="oum_map_size">
+                <?php 
+$map_size = ( get_option( 'oum_map_size' ) ? get_option( 'oum_map_size' ) : 'default' );
+$items = $this->oum_map_sizes;
+foreach ( $items as $val => $label ) {
+    $selected = ( $map_size == $val ? 'selected' : '' );
+    echo  "<option value='{$val}' {$selected}>{$label}</option>" ;
+}
+?>
+              </select>
+            </td>
+          </tr>
+
+          <tr valign="top">
+            <th scope="row">
+              <?php 
+echo  __( 'Map size (mobile)', 'open-user-map' ) ;
+?>
+            </th>
+            <td>
+              <select name="oum_map_size_mobile" id="oum_map_size_mobile">
+                <?php 
+$map_size = ( get_option( 'oum_map_size_mobile' ) ? get_option( 'oum_map_size_mobile' ) : 'default' );
+$items = $this->oum_map_sizes_mobile;
+foreach ( $items as $val => $label ) {
+    $selected = ( $map_size == $val ? 'selected' : '' );
+    echo  "<option value='{$val}' {$selected}>{$label}</option>" ;
+}
+?>
+              </select>
+            </td>
+          </tr>
+
           <?php 
 ?>
 
@@ -340,6 +380,23 @@ wp_enqueue_script(
             </td>
           </tr>
 
+          <tr valign="top">
+            <?php 
+$oum_disable_add_location = get_option( 'oum_disable_add_location' );
+?>
+            <th scope="row">
+              <?php 
+echo  __( 'Disable „Add location“ in the frontend', 'open-user-map' ) ;
+?>
+            </th>
+            <td>
+              <input class="oum-switch" type="checkbox" id="oum_disable_add_location" name="oum_disable_add_location" <?php 
+echo  ( $oum_disable_add_location == 'on' ? 'checked' : '' ) ;
+?>>
+              <label for="oum_disable_add_location"></label><br><br>
+            </td>
+          </tr>
+
           <?php 
 ?>
 
@@ -393,7 +450,10 @@ if ( !oum_fs()->can_use_premium_code() ) {
               </th>
               <td>
                 <input class="oum-switch" type="checkbox" disabled>
-                <label></label>
+                <label></label><br><br>
+                <span class="description"><?php 
+    echo  __( 'This works only for users with "edit posts" capabilities.', 'open-user-map' ) ;
+    ?></span><br><br>
               </td>
             </tr>
 
@@ -425,6 +485,40 @@ if ( !oum_fs()->can_use_premium_code() ) {
               <td>
                 <input class="oum-switch" type="checkbox" disabled>
                 <label></label>
+              </td>
+            </tr>
+
+          <?php 
+}
+
+?>
+
+          <?php 
+?>
+
+          <?php 
+
+if ( !oum_fs()->can_use_premium_code() ) {
+    ?>
+            
+            <tr valign="top" class="oum-gopro-tr">
+              <th scope="row">
+                <?php 
+    echo  __( 'Public pages for locations', 'open-user-map' ) ;
+    ?>
+                <br><span class="oum-pro">PRO</span><br>
+                <a class="oum-gopro-text" href="<?php 
+    echo  oum_fs()->get_upgrade_url() ;
+    ?>"><?php 
+    echo  __( 'Upgrade to PRO to enable single pages.', 'open-user-map' ) ;
+    ?></a>
+              </th>
+              <td>
+                <input class="oum-switch" type="checkbox" disabled>
+                <label></label><br><br>
+                <span class="description"><?php 
+    echo  __( 'This will add a "Read more"-Button to the location bubble. It will link to the location\'s single page. A content editor will become available.', 'open-user-map' ) ;
+    ?></span><br><br>
               </td>
             </tr>
 

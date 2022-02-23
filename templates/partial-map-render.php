@@ -1,5 +1,9 @@
 <div class="box-wrap">
-    <div class="map-wrap">
+    <div class="map-wrap map-size-<?php 
+echo  esc_attr( $map_size ) ;
+?> map-size-mobile-<?php 
+echo  esc_attr( $map_size_mobile ) ;
+?>">
       <div id="map-<?php 
 echo  $unique_id ;
 ?>" class="leaflet-map map-style_<?php 
@@ -7,62 +11,52 @@ echo  esc_attr( $map_style ) ;
 ?>"></div>
       
       <?php 
-?>
 
-      <?php 
-
-if ( !oum_fs()->can_use_premium_code() ) {
+if ( $oum_disable_add_location != 'on' ) {
+    ?>
+      
+        <?php 
     ?>
 
-        <div id="open-add-location-overlay" style="background-color: <?php 
-    echo  $oum_ui_color ;
-    ?>"><span class="btn_icon">+</span><span class="btn_text"><?php 
-    echo  __( 'Add location', 'open-user-map' ) ;
-    ?></span></div>
+        <?php 
+    
+    if ( !oum_fs()->can_use_premium_code() ) {
+        ?>
+
+          <div id="open-add-location-overlay" style="background-color: <?php 
+        echo  $oum_ui_color ;
+        ?>"><span class="btn_icon">+</span><span class="btn_text"><?php 
+        echo  __( 'Add location', 'open-user-map' ) ;
+        ?></span></div>
+
+        <?php 
+    }
+    
+    ?>
 
       <?php 
 }
 
-?>
-
-
-      <?php 
 ?>
 
       <script>
         // INFO: The following JS code does not work with IE11 because of template literals
-        //VARS
+
         var map_el = `map-<?php 
 echo  $unique_id ;
 ?>`;
-        <?php 
-
-if ( $marker_icon == 'user1' && $marker_user_icon ) {
-    ?>
-          var marker_icon_url = `<?php 
-    echo  esc_url( $marker_user_icon ) ;
-    ?>`;
-        <?php 
-} else {
-    ?>
-          var marker_icon_url = `<?php 
-    echo  esc_url( $this->plugin_url ) ;
-    ?>src/leaflet/images/marker-icon_<?php 
-    echo  esc_attr( $marker_icon ) ;
-    ?>-2x.png`;
-        <?php 
-}
-
-?>
-        var marker_shadow_url = `<?php 
-echo  esc_url( $this->plugin_url ) ;
-?>src/leaflet/images/marker-shadow.png`;
 
         if(document.getElementById(map_el)) {
 
           var mapStyle = `<?php 
 echo  esc_attr( $map_style ) ;
 ?>`;
+          var marker_icon_url = `<?php 
+echo  ( $marker_icon == 'user1' && $marker_user_icon ? esc_url( $marker_user_icon ) : esc_url( $this->plugin_url ) . 'src/leaflet/images/marker-icon_' . esc_attr( $marker_icon ) . '-2x.png' ) ;
+?>`;
+          var marker_shadow_url = `<?php 
+echo  esc_url( $this->plugin_url ) ;
+?>src/leaflet/images/marker-shadow.png`;
           var oum_disable_cluster = <?php 
 echo  $oum_disable_cluster ;
 ?>;
@@ -72,14 +66,50 @@ echo  $oum_disable_fullscreen ;
           var oum_enable_currentlocation = <?php 
 echo  $oum_enable_currentlocation ;
 ?>;
-          var locations = [];
+          var oum_location = {};
+          var locations_without_type = [];
+          var locations_by_type = [];
+
+          <?php 
+
+if ( $oum_ui_color ) {
+    ?>
+
+            //custom styles
+            var custom_css = `
+              .open-user-map .add-location #close-add-location-overlay:hover {color: <?php 
+    echo  $oum_ui_color ;
+    ?> !important}
+              .open-user-map input.oum-switch[type="checkbox"]:checked + label::before {background-color: <?php 
+    echo  $oum_ui_color ;
+    ?> !important}
+              .open-user-map .add-location .location-overlay-content #oum_add_location_thankyou h3 {color: <?php 
+    echo  $oum_ui_color ;
+    ?> !important}`;
+            
+            
+            var custom_style = document.createElement('style');
+
+            if (custom_style.styleSheet) {
+              custom_style.styleSheet.cssText = custom_css;
+            } else {
+              custom_style.appendChild(document.createTextNode(custom_css));
+            }
+
+            document.getElementsByTagName('head')[0].appendChild(custom_style);
+
+          <?php 
+}
+
+?>
+
 
           <?php 
 foreach ( $locations_list as $location ) {
     ?>
             <?php 
     $name_tag = '<h3 class="oum_location_name">' . esc_attr( $location['name'] ) . '</h3>';
-    $img_tag = ( $location['image'] ? '<div class="oum_location_image" style="background-image: url(' . esc_url_raw( $location['image'] ) . ')"></div>' : '' );
+    $img_tag = ( $location['image'] ? '<div class="oum_location_image"><img src="' . esc_url_raw( $location['image'] ) . '"></div>' : '' );
     $audio_tag = ( $location['audio'] ? do_shortcode( '[audio mp3="' . esc_attr( $location['audio'] ) . '"][/audio]' ) : '' );
     
     if ( !get_option( 'oum_disable_address' ) ) {
@@ -102,6 +132,9 @@ foreach ( $locations_list as $location ) {
     if ( isset( $location['custom_fields'] ) && is_array( $location['custom_fields'] ) ) {
         $custom_fields .= '<div class="oum_location_custom_fields">';
         foreach ( $location['custom_fields'] as $custom_field ) {
+            if ( !$custom_field['val'] || $custom_field['val'] == '' ) {
+                continue;
+            }
             
             if ( is_array( $custom_field['val'] ) ) {
                 $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> ' . implode( ', ', $custom_field['val'] ) . '</div>';
@@ -121,6 +154,13 @@ foreach ( $locations_list as $location ) {
         $custom_fields .= '</div>';
     }
     
+    
+    if ( get_option( 'oum_enable_single_page' ) ) {
+        $link_tag = '<div><a href="' . get_the_permalink( $location['post_id'] ) . '">' . __( 'Read more', 'open-user-map' ) . '</a></div>';
+    } else {
+        $link_tag = '';
+    }
+    
     // building bubble block
     $content = $img_tag;
     $content .= '<div class="oum_location_text">';
@@ -129,29 +169,64 @@ foreach ( $locations_list as $location ) {
     $content .= $custom_fields;
     $content .= $description_tag;
     $content .= $audio_tag;
+    $content .= $link_tag;
     $content .= '</div>';
     ?>
 
-            locations.push(
-              {
-                lat: `<?php 
+            oum_location = {
+              lat: `<?php 
     echo  esc_attr( $location["lat"] ) ;
     ?>`,
-                lng: `<?php 
+              lng: `<?php 
     echo  esc_attr( $location["lng"] ) ;
     ?>`,
-                content: `<?php 
+              content: `<?php 
     echo  $content ;
     ?>`,
-                icon: `<?php 
+              icon: `<?php 
     echo  esc_attr( $location["icon"] ) ;
     ?>`,
+              type: `<?php 
+    echo  ( isset( $location["type_term_id"] ) ? esc_attr( $location["type_term_id"] ) : '' ) ;
+    ?>`,
+            };
+
+            <?php 
+    
+    if ( isset( $location["type_term_id"] ) ) {
+        ?>
+
+              if(oum_location.type) {
+                if(!locations_by_type.hasOwnProperty(oum_location.type)) {
+                  locations_by_type[oum_location.type] = {
+                    name: `<?php 
+        echo  esc_attr( $location["type_name"] ) ;
+        ?>`,
+                    icon: `<?php 
+        echo  esc_attr( $location["icon"] ) ;
+        ?>`,
+                    locations : []
+                  };
+                }
+                locations_by_type[oum_location.type].locations.push(oum_location);
               }
-            );
+
+            <?php 
+    } else {
+        ?>
+
+              locations_without_type.push(oum_location);
+
+            <?php 
+    }
+    
+    ?>
 
           <?php 
 }
 ?>
+
+          console.log(locations_by_type);
 
           var start_lat = `<?php 
 echo  esc_attr( $start_lat ) ;
@@ -162,7 +237,7 @@ echo  esc_attr( $start_lng ) ;
           var start_zoom = `<?php 
 echo  esc_attr( $start_zoom ) ;
 ?>`;
-      }
+        }
 
       </script>
     </div>
