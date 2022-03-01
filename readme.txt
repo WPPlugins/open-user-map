@@ -4,7 +4,7 @@ Tags: map, location, user, frontend, leaflet, marker, collaborative
 Requires at least: 4.6
 Tested up to: 5.9
 Requires PHP: 5.6
-Stable tag: 1.2.10
+Stable tag: 1.2.11
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -152,7 +152,10 @@ Yes! This is a new fun feature. Your visitors can upload mp3, wav and mp4 files 
 Yes, per default it is 10MB. You customize that with the PRO version. Be aware that that you may need to increase **upload_max_filesize** and **post_max_size** on your server accordingly as they set the general limit for uploading files.
 
 = Can I disable specific form fields? =
-Yes, it is legit to just hide them via css. Just set "display: none" for the form fields you don't need.
+Yes, all default form fields can be disabled. You can use custom fields.
+
+= Can the "link" field handle multiple URLs? =
+Yes. They need to be separated with the | symbol.
 
 = I want to submit a feature request. =
 Please do so! You can use the support forum to let us know about your ideas helping to make this plugin better. 
@@ -175,6 +178,13 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.11 =
+* Security Update
+* Bugfix: "notify me on publish" was not translatable
+* Feature Request: multiple links (separated with |)
+* Feature Request: Add more Social Media Icons
+* Feature Request: "Type" can have a custom label
 
 = 1.2.10 =
 * "Add location" button can be disabled entirely

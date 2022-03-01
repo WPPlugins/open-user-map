@@ -170,6 +170,11 @@ if ( !oum_fs()->can_use_premium_code() ) {
               <td>
                 <input class="oum-switch" type="checkbox" disabled>
                 <label></label>
+                <br>
+                <strong><?php 
+    echo  __( 'Custom Label:', 'open-user-map' ) ;
+    ?></strong><br>
+                <input disabled class="regular-text" type="text" value="" placeholder="Type">
               </td>
             </tr>
 

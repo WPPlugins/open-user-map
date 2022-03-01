@@ -51,6 +51,7 @@ class BaseController
         "radio"    => "Radio [PRO]",
         "select"   => "Select [PRO]",
     ) ;
+    public  $oum_marker_types_label_default = 'Type' ;
     public function __construct()
     {
         $this->plugin_path = plugin_dir_path( dirname( dirname( __FILE__ ) ) );

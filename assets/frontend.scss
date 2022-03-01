@@ -142,9 +142,15 @@
 
             .oum_location_custom_fields {
               margin-bottom: 10px;
+              a {
+                display: block;
+              }
 
               a[href*=facebook] {
-                display: block;
+                display: inline-block;
+                margin: 6px 1px;
+                top: -2px;
+                position: relative;
                 width: 20px;
                 height: 20px;
                 background: url(images/ico_facebook_50x50.png) no-repeat center center transparent;
@@ -154,7 +160,10 @@
               }
 
               a[href*=instagram] {
-                display: block;
+                display: inline-block;
+                margin: 6px 1px;
+                top: -2px;
+                position: relative;
                 width: 20px;
                 height: 20px;
                 background: url(images/ico_instagram_50x50.png) no-repeat center center transparent;
@@ -164,7 +173,10 @@
               }
 
               a[href*=linkedin] {
-                display: block;
+                display: inline-block;
+                margin: 6px 1px;
+                top: -2px;
+                position: relative;
                 width: 20px;
                 height: 20px;
                 background: url(images/ico_linkedin_50x50.png) no-repeat center center transparent;
@@ -174,7 +186,10 @@
               }
 
               a[href*=twitter] {
-                display: block;
+                display: inline-block;
+                margin: 6px 1px;
+                top: -2px;
+                position: relative;
                 width: 20px;
                 height: 20px;
                 background: url(images/ico_twitter_50x50.png) no-repeat center center transparent;
@@ -184,10 +199,26 @@
               }
 
               a[href*=youtube] {
-                display: block;
+                display: inline-block;
+                margin: 6px 1px;
+                top: -2px;
+                position: relative;
                 width: 20px;
                 height: 20px;
                 background: url(images/ico_youtube_50x50.png) no-repeat center center transparent;
+                background-size: contain;
+                text-indent: -9999px;
+                margin: 6px 0;
+              }
+
+              a[href*=soundcloud] {
+                display: inline-block;
+                margin: 6px 1px;
+                top: -2px;
+                position: relative;
+                width: 20px;
+                height: 20px;
+                background: url(images/ico_soundcloud_50x50.png) no-repeat center center transparent;
                 background-size: contain;
                 text-indent: -9999px;
                 margin: 6px 0;

@@ -57,6 +57,7 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_enable_auto_publish');
         register_setting('open-user-map-settings-group', 'oum_enable_add_user_location');
         register_setting('open-user-map-settings-group', 'oum_enable_marker_types');
+        register_setting('open-user-map-settings-group', 'oum_marker_types_label');
         register_setting('open-user-map-settings-group', 'oum_ui_color');
         register_setting('open-user-map-settings-group', 'oum_disable_add_location');
         register_setting('open-user-map-settings-group', 'oum_enable_single_page');

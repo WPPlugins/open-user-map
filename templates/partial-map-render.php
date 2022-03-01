@@ -140,12 +140,33 @@ foreach ( $locations_list as $location ) {
                 $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> ' . implode( ', ', $custom_field['val'] ) . '</div>';
             } else {
                 
-                if ( wp_http_validate_url( $custom_field['val'] ) ) {
-                    //URL
-                    $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> <a href="' . $custom_field['val'] . '">' . $custom_field['val'] . '</a></div>';
+                if ( stristr( $custom_field['val'], '|' ) ) {
+                    //multiple entries separated with | symbol
+                    $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> ';
+                    foreach ( explode( '|', $custom_field['val'] ) as $entry ) {
+                        $entry = trim( $entry );
+                        
+                        if ( wp_http_validate_url( $entry ) ) {
+                            //URL
+                            $custom_fields .= '<a href="' . $entry . '">' . $entry . '</a> ';
+                        } else {
+                            //Text
+                            $custom_fields .= $entry . ' ';
+                        }
+                    
+                    }
+                    $custom_fields .= '</div>';
                 } else {
-                    //Text
-                    $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> ' . $custom_field['val'] . '</div>';
+                    //single entry
+                    
+                    if ( wp_http_validate_url( $custom_field['val'] ) ) {
+                        //URL
+                        $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> <a href="' . $custom_field['val'] . '">' . $custom_field['val'] . '</a></div>';
+                    } else {
+                        //Text
+                        $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> ' . $custom_field['val'] . '</div>';
+                    }
+                
                 }
             
             }
