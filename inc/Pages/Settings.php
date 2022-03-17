@@ -29,10 +29,14 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_marker_icon');
         register_setting('open-user-map-settings-group', 'oum_marker_user_icon');
         register_setting('open-user-map-settings-group', 'oum_map_size');
+        register_setting('open-user-map-settings-group', 'oum_map_height');
         register_setting('open-user-map-settings-group', 'oum_map_size_mobile');
+        register_setting('open-user-map-settings-group', 'oum_map_height_mobile');
         register_setting('open-user-map-settings-group', 'oum_start_lat', array('sanitize_callback' => array($this, 'validate_geocoordinate')));
         register_setting('open-user-map-settings-group', 'oum_start_lng', array('sanitize_callback' => array($this, 'validate_geocoordinate')));
         register_setting('open-user-map-settings-group', 'oum_start_zoom', array('sanitize_callback' => 'intval'));
+        register_setting('open-user-map-settings-group', 'oum_disable_title');
+        register_setting('open-user-map-settings-group', 'oum_title_required');
         register_setting('open-user-map-settings-group', 'oum_hide_address');
         register_setting('open-user-map-settings-group', 'oum_disable_gmaps_link');
         register_setting('open-user-map-settings-group', 'oum_disable_address');
@@ -50,6 +54,9 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_max_audio_filesize');
         register_setting('open-user-map-settings-group', 'oum_thankyou_headline');
         register_setting('open-user-map-settings-group', 'oum_thankyou_text');
+        register_setting('open-user-map-settings-group', 'oum_plus_button_label');
+        register_setting('open-user-map-settings-group', 'oum_submit_button_label');
+        register_setting('open-user-map-settings-group', 'oum_form_headline');
         register_setting('open-user-map-settings-group', 'oum_enable_user_notification');
         register_setting('open-user-map-settings-group', 'oum_user_notification_subject');
         register_setting('open-user-map-settings-group', 'oum_user_notification_message');

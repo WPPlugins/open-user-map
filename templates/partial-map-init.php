@@ -9,6 +9,8 @@ $marker_icon = ( get_option( 'oum_marker_icon' ) ? get_option( 'oum_marker_icon'
 $marker_user_icon = get_option( 'oum_marker_user_icon' );
 $map_size = get_option( 'oum_map_size' );
 $map_size_mobile = get_option( 'oum_map_size_mobile' );
+$oum_map_height = get_option( 'oum_map_height' );
+$oum_map_height_mobile = get_option( 'oum_map_height_mobile' );
 $thankyou_headline = get_option( 'oum_thankyou_headline' );
 $thankyou_text = get_option( 'oum_thankyou_text' );
 $oum_disable_add_location = get_option( 'oum_disable_add_location' );
@@ -18,16 +20,36 @@ $text_notify_me_on_publish_name = __( 'Your name', 'open-user-map' );
 $text_notify_me_on_publish_email = __( 'Your email', 'open-user-map' );
 $oum_enable_currentlocation = ( get_option( 'oum_enable_currentlocation' ) ? 'true' : 'false' );
 $oum_ui_color = ( get_option( 'oum_ui_color' ) ? get_option( 'oum_ui_color' ) : $this->oum_ui_color_default );
+$oum_plus_button_label = ( get_option( 'oum_plus_button_label' ) ? get_option( 'oum_plus_button_label' ) : __( 'Add location', 'open-user-map' ) );
 $oum_marker_types_label = ( get_option( 'oum_marker_types_label' ) ? get_option( 'oum_marker_types_label' ) : $this->oum_marker_types_label_default );
 $types = get_terms( array(
     'taxonomy'   => 'oum-type',
     'hide_empty' => false,
 ) );
-$locations = get_posts( array(
+$query = array(
     'post_type'      => 'oum-location',
     'posts_per_page' => -1,
     'fields'         => 'ids',
-) );
+);
+// Filter for types
+
+if ( isset( $block_attributes['types'] ) && $block_attributes['types'] != '' ) {
+    $selected_types = explode( '|', $block_attributes['types'] );
+    $query['tax_query'] = array( array(
+        'taxonomy' => 'oum-type',
+        'field'    => 'slug',
+        'terms'    => $selected_types,
+    ) );
+}
+
+// Filter for ids
+
+if ( isset( $block_attributes['ids'] ) && $block_attributes['ids'] != '' ) {
+    $selected_ids = explode( '|', $block_attributes['ids'] );
+    $query['include'] = $selected_ids;
+}
+
+$locations = get_posts( $query );
 $locations_list = array();
 foreach ( $locations as $post_id ) {
     // Prepare data
@@ -104,7 +126,7 @@ foreach ( $locations as $post_id ) {
 }
 // Set focus for map init
 
-if ( isset( $block_attributes['lat'] ) && isset( $block_attributes['long'] ) && isset( $block_attributes['zoom'] ) ) {
+if ( isset( $block_attributes['lat'] ) && $block_attributes['lat'] != '' && isset( $block_attributes['long'] ) && $block_attributes['long'] != '' && isset( $block_attributes['zoom'] ) && $block_attributes['zoom'] != '' ) {
     //get from shortcode attributes
     $start_lat = str_replace( ',', '.', $block_attributes['lat'] );
     $start_lng = str_replace( ',', '.', $block_attributes['long'] );

@@ -412,6 +412,7 @@
 
         fieldset {
           display: flex;
+          flex-wrap: wrap;
           border: none;
           padding: 0;
           margin: 0 0 15px;
@@ -424,6 +425,10 @@
             margin: 0 0 10px 0;
             font-weight: bold;
             font-size: 16px;
+          }
+
+          >div {
+            margin: 0 10px 10px 0;
           }
 
           input[type=checkbox] {
@@ -548,7 +553,6 @@
           @media screen and (max-width: 768px) {
             display: block;
             margin-left: 0;
-            font-weight: bold;
           }
         }
 

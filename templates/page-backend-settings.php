@@ -117,6 +117,7 @@ echo  __( 'Map size', 'open-user-map' ) ;
               <select name="oum_map_size" id="oum_map_size">
                 <?php 
 $map_size = ( get_option( 'oum_map_size' ) ? get_option( 'oum_map_size' ) : 'default' );
+$oum_map_height = get_option( 'oum_map_height' );
 $items = $this->oum_map_sizes;
 foreach ( $items as $val => $label ) {
     $selected = ( $map_size == $val ? 'selected' : '' );
@@ -124,6 +125,13 @@ foreach ( $items as $val => $label ) {
 }
 ?>
               </select>
+              <br><br>
+              <strong><?php 
+echo  __( 'Custom Height:', 'open-user-map' ) ;
+?></strong><br>
+              <input class="regular-text" type="text" name="oum_map_height" id="oum_map_height" placeholder="e.g. 400px" value="<?php 
+echo  esc_attr( $oum_map_height ) ;
+?>">
             </td>
           </tr>
 
@@ -137,6 +145,7 @@ echo  __( 'Map size (mobile)', 'open-user-map' ) ;
               <select name="oum_map_size_mobile" id="oum_map_size_mobile">
                 <?php 
 $map_size = ( get_option( 'oum_map_size_mobile' ) ? get_option( 'oum_map_size_mobile' ) : 'default' );
+$oum_map_height_mobile = get_option( 'oum_map_height_mobile' );
 $items = $this->oum_map_sizes_mobile;
 foreach ( $items as $val => $label ) {
     $selected = ( $map_size == $val ? 'selected' : '' );
@@ -144,6 +153,13 @@ foreach ( $items as $val => $label ) {
 }
 ?>
               </select>
+              <br><br>
+              <strong><?php 
+echo  __( 'Custom Height:', 'open-user-map' ) ;
+?></strong><br>
+              <input class="regular-text" type="text" name="oum_map_height_mobile" id="oum_map_height_mobile" placeholder="e.g. 400px" value="<?php 
+echo  esc_attr( $oum_map_height_mobile ) ;
+?>">
             </td>
           </tr>
 
@@ -170,6 +186,7 @@ if ( !oum_fs()->can_use_premium_code() ) {
               <td>
                 <input class="oum-switch" type="checkbox" disabled>
                 <label></label>
+                <br>
                 <br>
                 <strong><?php 
     echo  __( 'Custom Label:', 'open-user-map' ) ;
@@ -402,6 +419,22 @@ echo  ( $oum_disable_add_location == 'on' ? 'checked' : '' ) ;
             </td>
           </tr>
 
+          <tr valign="top">
+            <?php 
+$oum_plus_button_label = get_option( 'oum_plus_button_label' );
+?>
+            <th scope="row"><?php 
+echo  __( '„Add location“-Button text"', 'open-user-map' ) ;
+?></th>
+            <td>
+              <input class="regular-text" type="text" name="oum_plus_button_label" id="oum_plus_button_label" placeholder="<?php 
+echo  __( 'Add location', 'open-user-map' ) ;
+?>" value="<?php 
+echo  $oum_plus_button_label ;
+?>"></input><br>
+            </td>
+          </tr>
+
           <?php 
 ?>
 
@@ -539,6 +572,22 @@ if ( !oum_fs()->can_use_premium_code() ) {
       <div id="tab-3" class="tab-pane">
 
         <table class="form-table">
+
+          <tr valign="top">
+            <?php 
+$oum_form_headline = get_option( 'oum_form_headline' );
+?>
+            <th scope="row"><?php 
+echo  __( 'Headline', 'open-user-map' ) ;
+?></th>
+            <td>
+              <input class="regular-text" type="text" name="oum_form_headline" id="oum_form_headline" placeholder="<?php 
+echo  __( 'Add a new location', 'open-user-map' ) ;
+?>" value="<?php 
+echo  $oum_form_headline ;
+?>"></input><br>
+            </td>
+          </tr>
 
           <tr valign="top">
             <th scope="row">
@@ -685,6 +734,37 @@ if ( is_array( $oum_custom_fields ) ) {
               </div>
               <div>
                 <a href="#" class="oum_add_button button" title="Add field">Add field</a>
+              </div>
+              <br><br>
+            </td>
+          </tr>
+
+          <tr valign="top">
+            <?php 
+$oum_disable_title = get_option( 'oum_disable_title' );
+$oum_title_required = get_option( 'oum_title_required', 'on' );
+?>
+            <th scope="row"><?php 
+echo  __( 'Title', 'open-user-map' ) ;
+?></th>
+            <td>
+              <div class="oum_2cols">
+                <div>
+                  <input class="oum-switch" type="checkbox" name="oum_disable_title" id="oum_disable_title" <?php 
+echo  ( $oum_disable_title ? 'checked' : '' ) ;
+?>>
+                  <label for="oum_disable_title"><?php 
+echo  __( 'Disable', 'open-user-map' ) ;
+?></label>
+                </div>
+                <div>
+                  <input class="oum-switch" type="checkbox" name="oum_title_required" id="oum_title_required" <?php 
+echo  ( $oum_title_required ? 'checked' : '' ) ;
+?>>
+                  <label for="oum_title_required"><?php 
+echo  __( 'Required', 'open-user-map' ) ;
+?></label>
+                </div>
               </div>
               <br><br>
             </td>
@@ -911,6 +991,22 @@ if ( !oum_fs()->can_use_premium_code() ) {
 
           <tr valign="top">
             <?php 
+$oum_submit_button_label = get_option( 'oum_submit_button_label' );
+?>
+            <th scope="row"><?php 
+echo  __( 'Submit-Button text', 'open-user-map' ) ;
+?></th>
+            <td>
+              <input class="regular-text" type="text" name="oum_submit_button_label" id="oum_submit_button_label" placeholder="<?php 
+echo  __( 'Submit location for review', 'open-user-map' ) ;
+?>" value="<?php 
+echo  $oum_submit_button_label ;
+?>"></input><br>
+            </td>
+          </tr>
+
+          <tr valign="top">
+            <?php 
 $oum_thankyou_headline = get_option( 'oum_thankyou_headline' );
 $oum_thankyou_text = get_option( 'oum_thankyou_text' );
 ?>
@@ -994,7 +1090,10 @@ echo  __( 'Place the shortcode anywhere in your content or integrate it within y
               <strong><?php 
 echo  __( 'you can also override the initial map focus with shortcode attributes:', 'open-user-map' ) ;
 ?></strong><br><br>
-              <code>[open-user-map lat="51.50665732176545" long="-0.12752251529432854" zoom="13"]</code><br><br>
+              <code>[open-user-map lat="51.50665732176545" long="-0.12752251529432854" zoom="13" types="food|drinks" ids="123"]</code><br><br>
+              <p class="hint"><?php 
+echo  __( 'Set an individual map position with lat, long and zoom. Filter locations by Type or <a href="https://gigapress.net/how-to-find-a-page-id-or-post-id-in-wordpress/" target="_blank">Post ID</a>. Separate multiple Types or Post IDs with a | symbol.', 'open-user-map' ) ;
+?></p><br><br>
               <strong>PHP:</strong><br><br>
               <code>&lt;?php echo do_shortcode('[open-user-map]'); ?&gt;</code>
             </td>

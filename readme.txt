@@ -4,7 +4,7 @@ Tags: map, location, user, frontend, leaflet, marker, collaborative
 Requires at least: 4.6
 Tested up to: 5.9
 Requires PHP: 5.6
-Stable tag: 1.2.11
+Stable tag: 1.2.12
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -39,11 +39,11 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 - multiple marker styles
 - full width map size
 - locations with custom fields! 🥳
-- "address", "description", "image" and "audio" fields can be disabled
+- "address", "description", "image", "audio" and even "title" fields can be disabled
 - "address"-field links to google route
 - locations with images & audio
-- Shortcode with optional attributes
-- Gutenberg Block
+- Shortcode with with custom settings
+- Gutenberg Block with custom settings
 - marker clustering
 - fullscreen option
 - custom "Thank you"-message
@@ -79,7 +79,10 @@ Pick a color for buttons and icons that fits your theme.
 Add a button that relocates the map to the users current location.
 
 - **Filterable Marker Categories**
-Organize locations in multiple filterable marker groups. Each group (category) can have an individual marker icon and will be accessible to visitors. 
+Organize locations in multiple filterable marker groups. Each group (category) can have an individual marker icon and will be accessible to visitors.
+
+- **Limit visible locations**
+You can limit the locations to be shown by marker categories and by post ids. So it is possible to show only locations of a specific type or to render only one single location. This can be done in the block settings or with shortcode attributes.
 
 - **Single pages for locations**
 Per default locations will not have a single page. This should ensure that all the locations wont negatively affect your SEO. But if you'd like to add more content to locations you can easily enable it in the PRO version.
@@ -126,6 +129,16 @@ you can also override the initial map focus with shortcode attributes:
 If you want to override the initial map focus (settings) just use the shortcode with attributes:
 
 `[open-user-map lat="51.50665732176545" long="-0.12752251529432854" zoom="13"]`
+
+= Can I limit locations to a specific Type only? =
+Yes, just add the "types" attribute to the shortcode:
+
+`[open-user-map lat="51.50665732176545" long="-0.12752251529432854" zoom="13" types="food|drinks"]`
+
+= Can I show only specific locations? =
+Yes, just add the "ids" attribute to the shortcode:
+
+`[open-user-map lat="51.50665732176545" long="-0.12752251529432854" zoom="13" ids="123"]`
 
 = Do I need GPS coordinates? =
 No. Add a new location simply by droping a marker on the map. You can search for addresses as well. If you want to use GPS coordinates though, there is an option for that.
@@ -178,6 +191,16 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.12 =
+* Bugfix: Styling of checkboxes
+* Bugfix: map paning on 1st click on marker incorrect due to lazy loading image dimensions
+* Feature Request: new option to auto-generate title allowing locations without title
+* Feature Request: Allow to change the title of the form and the title of the buttons
+* Feature Request: limit map to specific location
+* Feature Request: limit map to specific type
+* Feature Request: adjustable map height (desktop & mobile)
+* FEATURE: Customize Gutenberg Block with attributes
 
 = 1.2.11 =
 * Security Update

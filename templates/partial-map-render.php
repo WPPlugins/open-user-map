@@ -26,7 +26,7 @@ if ( $oum_disable_add_location != 'on' ) {
           <div id="open-add-location-overlay" style="background-color: <?php 
         echo  $oum_ui_color ;
         ?>"><span class="btn_icon">+</span><span class="btn_text"><?php 
-        echo  __( 'Add location', 'open-user-map' ) ;
+        echo  esc_attr( $oum_plus_button_label ) ;
         ?></span></div>
 
         <?php 
@@ -69,14 +69,16 @@ echo  $oum_enable_currentlocation ;
           var oum_location = {};
           var locations_without_type = [];
           var locations_by_type = [];
-
+          var custom_css = '';
+          
+          
           <?php 
 
 if ( $oum_ui_color ) {
     ?>
 
-            //custom styles
-            var custom_css = `
+            //custom color
+            custom_css += `
               .open-user-map .add-location #close-add-location-overlay:hover {color: <?php 
     echo  $oum_ui_color ;
     ?> !important}
@@ -86,30 +88,77 @@ if ( $oum_ui_color ) {
               .open-user-map .add-location .location-overlay-content #oum_add_location_thankyou h3 {color: <?php 
     echo  $oum_ui_color ;
     ?> !important}`;
-            
-            
-            var custom_style = document.createElement('style');
-
-            if (custom_style.styleSheet) {
-              custom_style.styleSheet.cssText = custom_css;
-            } else {
-              custom_style.appendChild(document.createTextNode(custom_css));
-            }
-
-            document.getElementsByTagName('head')[0].appendChild(custom_style);
 
           <?php 
 }
 
 ?>
 
+          <?php 
+
+if ( $oum_map_height ) {
+    ?>
+
+            //custom map height
+            custom_css += `
+              .open-user-map .box-wrap .map-wrap {padding: 0 !important; height: <?php 
+    echo  esc_attr( $oum_map_height ) ;
+    ?> !important}`;
+
+          <?php 
+}
+
+?>
+
+          <?php 
+
+if ( $oum_map_height_mobile ) {
+    ?>
+
+            //custom map height
+            custom_css += `
+              @media screen and (max-width: 768px) {.open-user-map .box-wrap .map-wrap {padding: 0 !important; height: <?php 
+    echo  esc_attr( $oum_map_height_mobile ) ;
+    ?> !important}}`;
+
+          <?php 
+}
+
+?>
+
+          var custom_style = document.createElement('style');
+
+          if (custom_style.styleSheet) {
+            custom_style.styleSheet.cssText = custom_css;
+          } else {
+            custom_style.appendChild(document.createTextNode(custom_css));
+          }
+
+          document.getElementsByTagName('head')[0].appendChild(custom_style);
+
 
           <?php 
 foreach ( $locations_list as $location ) {
     ?>
             <?php 
-    $name_tag = '<h3 class="oum_location_name">' . esc_attr( $location['name'] ) . '</h3>';
-    $img_tag = ( $location['image'] ? '<div class="oum_location_image"><img src="' . esc_url_raw( $location['image'] ) . '"></div>' : '' );
+    $name_tag = ( !get_option( 'oum_disable_title' ) ? '<h3 class="oum_location_name">' . esc_attr( $location['name'] ) . '</h3>' : '' );
+    
+    if ( $location['image'] ) {
+        //try to get image height to preset height of image container (depends on SSL)
+        $img_size = @getimagesize( $location['image'] );
+        
+        if ( $img_size ) {
+            $img_height = $img_size[1] / $img_size[0] * 250;
+            $height = 'style="min-height: ' . $img_height . 'px;"';
+        } else {
+            $height = '';
+        }
+        
+        $img_tag = '<div class="oum_location_image" ' . $height . '><img src="' . esc_url_raw( $location['image'] ) . '"></div>';
+    } else {
+        $img_tag = '';
+    }
+    
     $audio_tag = ( $location['audio'] ? do_shortcode( '[audio mp3="' . esc_attr( $location['audio'] ) . '"][/audio]' ) : '' );
     
     if ( !get_option( 'oum_disable_address' ) ) {
@@ -247,7 +296,7 @@ foreach ( $locations_list as $location ) {
 }
 ?>
 
-          console.log(locations_by_type);
+          //console.log(locations_by_type);
 
           var start_lat = `<?php 
 echo  esc_attr( $start_lat ) ;

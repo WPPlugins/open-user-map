@@ -52,6 +52,7 @@ class BaseController
         "select"   => "Select [PRO]",
     ) ;
     public  $oum_marker_types_label_default = 'Type' ;
+    public  $oum_title_required_default = true ;
     public function __construct()
     {
         $this->plugin_path = plugin_dir_path( dirname( dirname( __FILE__ ) ) );
@@ -79,7 +80,7 @@ class BaseController
      */
     public function render_block_map( $block_attributes, $content )
     {
-        // error_log(print_r($block_attributes, true));
+        error_log( print_r( $block_attributes, true ) );
         // error_log(print_r($content, true));
         ob_start();
         wp_enqueue_style(
@@ -227,7 +228,7 @@ class BaseController
             if ( !wp_verify_nonce( $nonce, 'oum_location' ) ) {
                 die;
             }
-            $data['oum_location_title'] = sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_title'] ) );
+            $data['oum_location_title'] = ( isset( $_POST['oum_location_title'] ) ? sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_title'] ) ) : time() );
             $data['oum_location_lat'] = sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_lat'] ) );
             $data['oum_location_lng'] = sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_lng'] ) );
             $data['oum_location_address'] = ( isset( $_POST['oum_location_address'] ) ? sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_address'] ) ) : '' );

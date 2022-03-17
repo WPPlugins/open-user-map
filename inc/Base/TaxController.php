@@ -57,6 +57,7 @@ class TaxController extends BaseController
             'show_in_quick_edit' => false,
             'meta_box_cb' => false,
             'hierarchical' => false,
+            'show_in_rest' => true,
         );
 
         register_taxonomy('oum-type', 'oum-location', $args);

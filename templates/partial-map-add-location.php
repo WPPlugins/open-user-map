@@ -3,16 +3,32 @@
     <div class="location-overlay-content">
       <form id="oum_add_location" enctype="multipart/form-data">
         <h2><?php 
-echo  __( 'Add a new location', 'open-user-map' ) ;
+echo  ( get_option( 'oum_form_headline' ) ? get_option( 'oum_form_headline' ) : __( 'Add a new location', 'open-user-map' ) ) ;
 ?></h2>
         <?php 
 wp_nonce_field( 'oum_location', 'oum_location_nonce' );
 ?>
-        <input type="text" id="oum_location_title" name="oum_location_title" required placeholder="<?php 
-echo  __( 'Title', 'open-user-map' ) ;
-?>*" />
+
+        <?php 
+
+if ( !get_option( 'oum_disable_title' ) ) {
+    ?>
+          <input type="text" id="oum_location_title" name="oum_location_title" <?php 
+    if ( get_option( 'oum_title_required', 'on' ) ) {
+        ?>required<?php 
+    }
+    ?> placeholder="<?php 
+    echo  __( 'Title', 'open-user-map' ) ;
+    if ( get_option( 'oum_title_required', 'on' ) ) {
+        ?>*<?php 
+    }
+    ?>" />
+        <?php 
+}
+
+?>
         
-        <label><?php 
+        <label class="oum-label"><?php 
 echo  __( 'Click on the map to set a marker', 'open-user-map' ) ;
 ?>:</label>
         <div class="map-wrap">
@@ -309,7 +325,7 @@ if ( !get_option( 'oum_disable_image' ) || !get_option( 'oum_disable_audio' ) ) 
         <input type="submit" style="background-color: <?php 
 echo  $oum_ui_color ;
 ?>" value="<?php 
-echo  __( 'Submit location for review', 'open-user-map' ) ;
+echo  ( get_option( 'oum_submit_button_label' ) ? get_option( 'oum_submit_button_label' ) : __( 'Submit location for review', 'open-user-map' ) ) ;
 ?>" />
       </form>
 
