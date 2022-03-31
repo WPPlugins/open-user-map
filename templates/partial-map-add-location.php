@@ -13,6 +13,9 @@ wp_nonce_field( 'oum_location', 'oum_location_nonce' );
 
 if ( !get_option( 'oum_disable_title' ) ) {
     ?>
+          <?php 
+    $maxlength = ( get_option( 'oum_title_maxlength' ) > 0 ? 'maxlength="' . get_option( 'oum_title_maxlength' ) . '"' : '' );
+    ?>
           <input type="text" id="oum_location_title" name="oum_location_title" <?php 
     if ( get_option( 'oum_title_required', 'on' ) ) {
         ?>required<?php 
@@ -22,7 +25,9 @@ if ( !get_option( 'oum_disable_title' ) ) {
     if ( get_option( 'oum_title_required', 'on' ) ) {
         ?>*<?php 
     }
-    ?>" />
+    ?>" <?php 
+    echo  $maxlength ;
+    ?> />
         <?php 
 }
 
@@ -66,6 +71,7 @@ if ( is_array( $oum_custom_fields ) ) {
         $custom_field['description'] = ( isset( $custom_field['description'] ) ? $custom_field['description'] : '' );
         $label = esc_attr( $custom_field['label'] ) . (( isset( $custom_field['required'] ) ? '*' : '' ));
         $description = ( $custom_field['description'] ? '<div class="oum_custom_field_description">' . $custom_field['description'] . '</div>' : '' );
+        $maxlength = ( $custom_field['maxlength'] ? 'maxlength="' . $custom_field['maxlength'] . '"' : '' );
         ?>
 
             <?php 
@@ -79,7 +85,9 @@ if ( is_array( $oum_custom_fields ) ) {
             echo  $label ;
             ?>" <?php 
             echo  ( isset( $custom_field['required'] ) ? 'required' : '' ) ;
-            ?> value="" />
+            ?> value="" <?php 
+            echo  $maxlength ;
+            ?> />
                 <?php 
             echo  $description ;
             ?>
@@ -100,7 +108,9 @@ if ( is_array( $oum_custom_fields ) ) {
             echo  $label ;
             ?>" <?php 
             echo  ( isset( $custom_field['required'] ) ? 'required' : '' ) ;
-            ?> value="" />
+            ?> value="" <?php 
+            echo  $maxlength ;
+            ?> />
                 <?php 
             echo  $description ;
             ?>
@@ -209,6 +219,11 @@ if ( is_array( $oum_custom_fields ) ) {
             ?>>
                   <?php 
             $options = ( isset( $custom_field['options'] ) ? explode( '|', $custom_field['options'] ) : array() );
+            if ( isset( $custom_field['emptyoption'] ) ) {
+                ?>
+                    <option></option>
+                  <?php 
+            }
             foreach ( $options as $option ) {
                 ?>
                     <option value="<?php 

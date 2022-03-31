@@ -23,7 +23,7 @@ if ( $oum_disable_add_location != 'on' ) {
     if ( !oum_fs()->can_use_premium_code() ) {
         ?>
 
-          <div id="open-add-location-overlay" style="background-color: <?php 
+          <div id="open-add-location-overlay" class="open-add-location-overlay" style="background-color: <?php 
         echo  $oum_ui_color ;
         ?>"><span class="btn_icon">+</span><span class="btn_text"><?php 
         echo  esc_attr( $oum_plus_button_label ) ;
@@ -66,6 +66,12 @@ echo  $oum_disable_fullscreen ;
           var oum_enable_currentlocation = <?php 
 echo  $oum_enable_currentlocation ;
 ?>;
+          var oum_action_after_submit = `<?php 
+echo  $oum_action_after_submit ;
+?>`;
+          var thankyou_redirect = `<?php 
+echo  $thankyou_redirect ;
+?>`;
           var oum_location = {};
           var locations_without_type = [];
           var locations_by_type = [];

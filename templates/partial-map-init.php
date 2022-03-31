@@ -11,8 +11,10 @@ $map_size = get_option( 'oum_map_size' );
 $map_size_mobile = get_option( 'oum_map_size_mobile' );
 $oum_map_height = get_option( 'oum_map_height' );
 $oum_map_height_mobile = get_option( 'oum_map_height_mobile' );
+$oum_action_after_submit = get_option( 'oum_action_after_submit' );
 $thankyou_headline = get_option( 'oum_thankyou_headline' );
 $thankyou_text = get_option( 'oum_thankyou_text' );
+$thankyou_redirect = get_option( 'oum_thankyou_redirect' );
 $oum_disable_add_location = get_option( 'oum_disable_add_location' );
 $oum_enable_user_notification = get_option( 'oum_enable_user_notification' );
 $text_notify_me_on_publish_label = __( 'notify me on publish', 'open-user-map' );
@@ -86,7 +88,7 @@ foreach ( $locations as $post_id ) {
         'lng' => $location_meta['lng'],
     );
     
-    if ( $type ) {
+    if ( isset( $type ) && $type ) {
         //get icon from oum-type taxonomy
         $marker_icon = get_term_meta( $type->term_id, 'oum_marker_icon', true );
         $marker_user_icon = get_term_meta( $type->term_id, 'oum_marker_user_icon', true );
@@ -117,7 +119,7 @@ foreach ( $locations as $post_id ) {
         'custom_fields' => $custom_fields,
     );
     
-    if ( $type ) {
+    if ( isset( $type ) && $type ) {
         $location['type_term_id'] = $type->term_id;
         $location['type_name'] = $type->name;
     }

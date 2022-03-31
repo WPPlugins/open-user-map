@@ -105,10 +105,13 @@
         let fieldHTML = `
           <tr>
             <td>
-              <input type="text" name="oum_custom_fields[${index}][label]" placeholder="Enter label" value="">
+              <input type="text" name="oum_custom_fields[${index}][label]" placeholder="Enter label" value="" />
             </td>
             <td>
               <input class="oum-switch" id="oum_custom_fields_${index}" type="checkbox" name="oum_custom_fields[${index}][required]"><label for="oum_custom_fields_${index}"></label>
+            </td>
+            <td>
+              <input class="small-text oum-custom-field-maxlength" type="number" min="0" name="oum_custom_fields[${index}][maxlength]" />
             </td>
             <td>
               <select class="oum-custom-field-fieldtype" name="oum_custom_fields[${index}][fieldtype]">                         
@@ -121,10 +124,11 @@
               </select>
             </td>
             <td>
-              <input type="text" class="oum-custom-field-options" name="oum_custom_fields[${index}][options]" placeholder="Red|Blue|Green" value="" style="visibility: hidden;">
+              <input type="text" class="oum-custom-field-options" name="oum_custom_fields[${index}][options]" placeholder="Red|Blue|Green" value="" style="visibility: hidden;" /><br><br>
+              <label class="oum-custom-field-options oum-custom-field-allow-empty" style="visibility: hidden;"><input type="checkbox" name="oum_custom_fields[${index}][emptyoption]" />add empty option</label>
             </td>
             <td>
-              <input type="text" name="oum_custom_fields[${index}][description]" placeholder="Enter description (optional)" value="">
+              <input type="text" name="oum_custom_fields[${index}][description]" placeholder="Enter description (optional)" value="" />
             </td>
             <td class="actions">
               <a class="up" href="#"><span class="dashicons dashicons-arrow-up"></span></a>
@@ -148,8 +152,16 @@
   function updateCustomFieldRow(el) {
     if(jQuery(el).val() == 'text' || jQuery(el).val() == 'link') {
       jQuery(el).closest('tr').find('.oum-custom-field-options').css("visibility", "hidden");
+      jQuery(el).closest('tr').find('.oum-custom-field-maxlength').css("visibility", "visible");
     }else{
       jQuery(el).closest('tr').find('.oum-custom-field-options').css("visibility", "visible");
+      jQuery(el).closest('tr').find('.oum-custom-field-maxlength').css("visibility", "hidden");
+
+      if(jQuery(el).val() == 'select') {
+        jQuery(el).closest('tr').find('.oum-custom-field-allow-empty').css("visibility", "visible");
+      }else{
+        jQuery(el).closest('tr').find('.oum-custom-field-allow-empty').css("visibility", "hidden");
+      }
     }
   }
 
@@ -173,5 +185,44 @@
       jQuery(this).closest('tr').remove(); //Remove field html
       x--; //Decrement field counter
   });
+
+
+  //Setting: Action after submit
+  actionAfterSubmit(jQuery('#oum_action_after_submit').val());
+
+  jQuery('#oum_action_after_submit').on('change', function(e){
+    actionAfterSubmit(this.value);
+  });
+
+  function actionAfterSubmit(val) {
+    if(val == 'text') {
+      jQuery('#oum_action_after_submit_text').show();
+      jQuery('#oum_action_after_submit_redirect').hide();
+    }else if(val == 'redirect') {
+      jQuery('#oum_action_after_submit_text').hide();
+      jQuery('#oum_action_after_submit_redirect').show();
+    }else{
+      jQuery('#oum_action_after_submit_text').hide();
+      jQuery('#oum_action_after_submit_redirect').hide();
+    }
+  }
+
+  //Setting: Redirect to registration
+  if(jQuery('#oum_enable_user_restriction').length > 0) {
+    
+    redirectToRegistration(jQuery('#oum_enable_user_restriction').checked);
+
+    jQuery('#oum_enable_user_restriction').on('click', function(e){
+      redirectToRegistration(this.checked);
+    });
+
+    function redirectToRegistration(val) {
+      if(val) {
+        jQuery('#redirect_to_registration').show();
+      }else{
+        jQuery('#redirect_to_registration').hide();
+      }
+    }
+  }
 
 })();

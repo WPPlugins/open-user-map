@@ -263,7 +263,7 @@
   margin-left: 3px;
 }
 
-.open-user-map .box-wrap .map-wrap #open-add-location-overlay {
+.open-user-map .box-wrap .map-wrap .open-add-location-overlay {
   -webkit-box-sizing: border-box;
           box-sizing: border-box;
   position: absolute;
@@ -286,6 +286,7 @@
           align-items: center;
   border-radius: 50px;
   text-align: center;
+  text-decoration: none;
   height: 50px;
   cursor: pointer;
   padding: 0;
@@ -295,7 +296,7 @@
   transition: width 0.1s ease-in;
 }
 
-.open-user-map .box-wrap .map-wrap #open-add-location-overlay span.btn_icon {
+.open-user-map .box-wrap .map-wrap .open-add-location-overlay span.btn_icon {
   display: block;
   position: absolute;
   z-index: 1;
@@ -308,7 +309,7 @@
   line-height: 25px;
 }
 
-.open-user-map .box-wrap .map-wrap #open-add-location-overlay span.btn_text {
+.open-user-map .box-wrap .map-wrap .open-add-location-overlay span.btn_text {
   font-size: 16px;
   line-height: 1;
   padding-left: 45px;
@@ -318,12 +319,12 @@
   opacity: 0;
 }
 
-.open-user-map .box-wrap .map-wrap #open-add-location-overlay:hover, .open-user-map .box-wrap .map-wrap #open-add-location-overlay:active {
+.open-user-map .box-wrap .map-wrap .open-add-location-overlay:hover, .open-user-map .box-wrap .map-wrap .open-add-location-overlay:active {
   background: #1a5686;
   width: 158px;
 }
 
-.open-user-map .box-wrap .map-wrap #open-add-location-overlay:hover span.btn_text, .open-user-map .box-wrap .map-wrap #open-add-location-overlay:active span.btn_text {
+.open-user-map .box-wrap .map-wrap .open-add-location-overlay:hover span.btn_text, .open-user-map .box-wrap .map-wrap .open-add-location-overlay:active span.btn_text {
   opacity: 1;
   -webkit-transition: opacity 0.1s ease-in;
   transition: opacity 0.1s ease-in;

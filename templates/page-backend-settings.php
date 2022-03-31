@@ -457,7 +457,11 @@ if ( !oum_fs()->can_use_premium_code() ) {
               </th>
               <td>
                 <input class="oum-switch" type="checkbox" disabled>
-                <label></label>
+                <label></label><br><br>
+                <input class="oum-switch" type="checkbox" disabled>
+                <label><?php 
+    echo  __( 'Redirect „Add location“-Button to registration page' ) ;
+    ?></label><br><br>
               </td>
             </tr>
 
@@ -491,6 +495,42 @@ if ( !oum_fs()->can_use_premium_code() ) {
                 <label></label><br><br>
                 <span class="description"><?php 
     echo  __( 'This works only for users with "edit posts" capabilities.', 'open-user-map' ) ;
+    ?></span><br><br>
+              </td>
+            </tr>
+
+          <?php 
+}
+
+?>
+
+          <?php 
+?>
+
+          <?php 
+
+if ( !oum_fs()->can_use_premium_code() ) {
+    ?>
+            
+            <tr valign="top" class="oum-gopro-tr">
+              <th scope="row">
+                <?php 
+    echo  __( 'Auto-publish for registered users', 'open-user-map' ) ;
+    ?>
+                <br><span class="oum-pro">PRO</span><br>
+                <a class="oum-gopro-text" href="<?php 
+    echo  oum_fs()->get_upgrade_url() ;
+    ?>"><?php 
+    echo  __( 'Upgrade to PRO to auto-publish location proposals from unregistered users without your approval!', 'open-user-map' ) ;
+    ?></a>
+              </th>
+              <td>
+                <input class="oum-switch" type="checkbox" disabled>
+                <label></label><br><br>
+                <span class="description"><strong><?php 
+    echo  __( 'USE WITH CAUTION!', 'open-user-map' ) ;
+    ?></strong> <?php 
+    echo  __( 'Every location proposal will be published directly without your verification. No user registration is necessary.', 'open-user-map' ) ;
     ?></span><br><br>
               </td>
             </tr>
@@ -565,6 +605,62 @@ if ( !oum_fs()->can_use_premium_code() ) {
 
 ?>
 
+          <?php 
+?>
+
+          <?php 
+
+if ( !oum_fs()->can_use_premium_code() ) {
+    ?>
+            
+            <tr valign="top" class="oum-gopro-tr">
+              <th scope="row">
+                <?php 
+    echo  __( 'Admin email notification', 'open-user-map' ) ;
+    ?>
+                <br><span class="oum-pro">PRO</span><br>
+                <a class="oum-gopro-text" href="<?php 
+    echo  oum_fs()->get_upgrade_url() ;
+    ?>"><?php 
+    echo  __( 'Upgrade to PRO to get notified instantly when a new location proposal has been added!', 'open-user-map' ) ;
+    ?></a>
+              </th>
+              <td>
+                <input class="oum-switch" type="checkbox" disabled>
+                <label></label><br><br>
+                
+                <strong><?php 
+    echo  __( 'Email address' ) ;
+    ?>:</strong><br>
+                <input disabled class="regular-text" type="text" placeholder="<?php 
+    echo  __( 'john@doe.com', 'open-user-map' ) ;
+    ?>"></input><br><br>
+                
+                <strong><?php 
+    echo  __( 'Subject' ) ;
+    ?>:</strong><br>
+                <input disabled class="regular-text" type="text" placeholder="<?php 
+    echo  __( 'New Open User Map location', 'open-user-map' ) ;
+    ?>"></input><br><br>
+
+                <strong><?php 
+    echo  __( 'Message' ) ;
+    ?>:</strong><br>
+                <textarea disabled class="regular-text" rows="8" cols="50" placeholder="<?php 
+    echo  __( 'A new location with the title "%title%" on %website_url% has been added! Please verify and publish or use the "auto-publish" feature.', 'open-user-map' ) ;
+    ?>"></textarea><br><br>
+                <span class="description"><?php 
+    echo  __( 'Available tags' ) ;
+    ?>: %title%, %website_url%, %website_name%</span>
+                <br><br>
+              </td>
+            </tr>
+
+          <?php 
+}
+
+?>
+
         </table>
 
       </div>
@@ -626,6 +722,9 @@ echo  __( 'Label', 'open-user-map' ) ;
 echo  __( 'Required', 'open-user-map' ) ;
 ?></th>
                       <th><?php 
+echo  __( 'Max. length', 'open-user-map' ) ;
+?></th>
+                      <th><?php 
 echo  __( 'Field type', 'open-user-map' ) ;
 ?> <span class="oum-pro">PRO</span></th>
                       <th><?php 
@@ -668,6 +767,13 @@ if ( is_array( $oum_custom_fields ) ) {
         ?>"></label>
                         </td>
                         <td>
+                          <input class="small-text oum-custom-field-maxlength" type="number" min="0" name="oum_custom_fields[<?php 
+        echo  $index ;
+        ?>][maxlength]" value="<?php 
+        echo  ( isset( $custom_field['maxlength'] ) ? esc_attr( $custom_field['maxlength'] ) : '' ) ;
+        ?>" />
+                        </td>
+                        <td>
                           <select class="oum-custom-field-fieldtype" name="oum_custom_fields[<?php 
         echo  $index ;
         ?>][fieldtype]">
@@ -703,7 +809,14 @@ if ( is_array( $oum_custom_fields ) ) {
         echo  $index ;
         ?>][options]" placeholder="Red|Blue|Green" value="<?php 
         echo  ( isset( $custom_field['options'] ) ? esc_attr( $custom_field['options'] ) : '' ) ;
-        ?>" />
+        ?>" /><br><br>
+                          <label class="oum-custom-field-options oum-custom-field-allow-empty"><input type="checkbox" name="oum_custom_fields[<?php 
+        echo  $index ;
+        ?>][emptyoption]" <?php 
+        echo  ( isset( $custom_field['emptyoption'] ) ? 'checked' : '' ) ;
+        ?> ><?php 
+        echo  __( 'add empty option', 'open-user-map' ) ;
+        ?></label>
                         </td>
                         <td>
                           <input type="text" name="oum_custom_fields[<?php 
@@ -763,6 +876,14 @@ echo  ( $oum_title_required ? 'checked' : '' ) ;
 ?>>
                   <label for="oum_title_required"><?php 
 echo  __( 'Required', 'open-user-map' ) ;
+?></label>
+                </div>
+                <div>
+                  <input class="small-text oum_title_maxlength" type="number" min="0" name="oum_title_maxlength" value="<?php 
+echo  ( isset( $oum_title_maxlength ) ? esc_attr( $oum_title_maxlength ) : '' ) ;
+?>" />
+                  <label for="oum_title_maxlength"><?php 
+echo  __( 'Max. length', 'open-user-map' ) ;
 ?></label>
                 </div>
               </div>
@@ -1006,24 +1127,51 @@ echo  $oum_submit_button_label ;
           </tr>
 
           <tr valign="top">
-            <?php 
+            <th scope="row"><?php 
+echo  __( 'Action after submit', 'open-user-map' ) ;
+?></th>
+            <td>
+              <select name="oum_action_after_submit" id="oum_action_after_submit">
+                <?php 
+$oum_action_after_submit = ( get_option( 'oum_action_after_submit' ) ? get_option( 'oum_action_after_submit' ) : 'text' );
+$items = array(
+    'text'     => __( 'Display message', 'open-user-map' ),
+    'refresh'  => __( 'Refresh', 'open-user-map' ),
+    'redirect' => __( 'Redirect', 'open-user-map' ),
+);
+foreach ( $items as $val => $label ) {
+    $selected = ( $oum_action_after_submit == $val ? 'selected' : '' );
+    echo  "<option value='{$val}' {$selected}>{$label}</option>" ;
+}
+?>
+              </select>
+              <br><br>
+              <div id="oum_action_after_submit_text">
+                <?php 
 $oum_thankyou_headline = get_option( 'oum_thankyou_headline' );
 $oum_thankyou_text = get_option( 'oum_thankyou_text' );
 ?>
-            <th scope="row"><?php 
-echo  __( 'Text after successful submit', 'open-user-map' ) ;
-?></th>
-            <td>
-              <input class="regular-text" type="text" name="oum_thankyou_headline" id="oum_thankyou_headline" placeholder="<?php 
+                <input class="regular-text" type="text" name="oum_thankyou_headline" id="oum_thankyou_headline" placeholder="<?php 
 echo  __( 'Thank you!', 'open-user-map' ) ;
 ?>" value="<?php 
 echo  $oum_thankyou_headline ;
 ?>"></input><br><br>
-              <textarea class="regular-text" name="oum_thankyou_text" id="oum_thankyou_text" rows="4" cols="50" placeholder="<?php 
+                <textarea class="regular-text" name="oum_thankyou_text" id="oum_thankyou_text" rows="4" cols="50" placeholder="<?php 
 echo  __( 'We will check your location suggestion and release it as soon as possible.', 'open-user-map' ) ;
 ?>"><?php 
 echo  $oum_thankyou_text ;
 ?></textarea>
+              </div>
+              <div id="oum_action_after_submit_redirect">
+                <?php 
+$oum_thankyou_redirect = get_option( 'oum_thankyou_redirect' );
+?>
+                <input class="regular-text" type="text" name="oum_thankyou_redirect" id="oum_thankyou_redirect" placeholder="<?php 
+echo  'https://loremipsum.com' ;
+?>" value="<?php 
+echo  $oum_thankyou_redirect ;
+?>"></input>
+              </div>
             </td>
           </tr>
 

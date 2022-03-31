@@ -21,7 +21,14 @@ document.addEventListener('DOMContentLoaded', function(e) {
         }
         if(response.success == true) {
           jQuery('#oum_add_location').trigger('reset');
-          oumShowThankYou();
+          
+          if(oum_action_after_submit == 'refresh') {
+            oumRefresh();
+          }else if(oum_action_after_submit == 'redirect' && thankyou_redirect !== '') {
+            oumRedirect(thankyou_redirect);
+          }else{
+            oumShowThankYou();
+          }
         }
       },
       error: function (XMLHttpRequest, textStatus, errorThrown) { 
@@ -34,6 +41,14 @@ document.addEventListener('DOMContentLoaded', function(e) {
     jQuery('#oum_add_location').hide();
     jQuery('#oum_add_location_error').hide();
     jQuery('#oum_add_location_thankyou').show();
+  }
+
+  function oumRefresh() {
+    window.location.reload();
+  }
+
+  function oumRedirect(url) {
+    window.location.href = url;
   }
 
   function oumShowError(errors) {

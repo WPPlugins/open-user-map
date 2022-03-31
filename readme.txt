@@ -1,10 +1,10 @@
 === Open User Map | Everybody can add locations ===
 Contributors: 100plugins , freemius
-Tags: map, location, user, frontend, leaflet, marker, collaborative
+Tags: map, location, collaborative, leaflet, user, marker
 Requires at least: 4.6
 Tested up to: 5.9
 Requires PHP: 5.6
-Stable tag: 1.2.12
+Stable tag: 1.2.13
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -46,7 +46,7 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 - Gutenberg Block with custom settings
 - marker clustering
 - fullscreen option
-- custom "Thank you"-message
+- refresh, redirection or thank you message after submit
 
 === 🚀 PRO ===
 The Open User Map plugin is also available in a professional version which includes more styles, more funtionality and more flexibility!
@@ -57,11 +57,14 @@ Add custom fields like links, radio buttons, checkboxes and dropdowns. Social me
 - **Email user notification**
 Users get notified by email after their location has been approved.
 
+- **Email Admin notification**
+Send notifications to an Admin email account on incoming location proposals.
+
 - **User restriction**
-Restrict "Add location" feature to registered users only.
+Restrict "Add location" feature to registered users only. Redirect your visitors to the registration form.
 
 - **Auto-publish**
-When activated registered users will publish directly without admin approval.
+When activated registered users will publish directly without admin approval. This can also be enabled for unregistered users.
 
 - **Extend user registration**
 Integrate the "Add location" feature to the WordPress user registration form.
@@ -170,6 +173,9 @@ Yes, all default form fields can be disabled. You can use custom fields.
 = Can the "link" field handle multiple URLs? =
 Yes. They need to be separated with the | symbol.
 
+= How can I access field values of a location? =
+All location fields are stored as meta values. You can find the most recent list of currently availabe meta fields on [https://www.open-user-map.com/how-can-i-access-field-values-of-a-location/](https://www.open-user-map.com/how-can-i-access-field-values-of-a-location/).
+
 = I want to submit a feature request. =
 Please do so! You can use the support forum to let us know about your ideas helping to make this plugin better. 
 
@@ -191,6 +197,15 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.13 =
+* Bugfix: php warning (type undefined)
+* Feature Request: Allow refresh, redirection or text message after validation
+* Feature Request: Notify admin on incoming location proposals
+* Feature Request: Redirect "Add Location"-Button to registration form (when restricted to registered users only)
+* Feature Request: Allow to limit the number of characters on text fields
+* Feature Request: Allow empty option value
+* Feature Request: Allow auto-publish for unregistered users
 
 = 1.2.12 =
 * Bugfix: Styling of checkboxes

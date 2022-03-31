@@ -275,7 +275,7 @@
       }
     }
 
-    #open-add-location-overlay {
+    .open-add-location-overlay {
       box-sizing: border-box;
       position: absolute;
       top: 8px;
@@ -289,6 +289,7 @@
       align-items: center;
       border-radius: 50px;
       text-align: center;
+      text-decoration: none;
       height: 50px;
       cursor: pointer;
       padding: 0;
