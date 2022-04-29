@@ -33,7 +33,7 @@ jQuery(function($){
           var url = attachment.sizes.large ? attachment.sizes.large.url : attachment.sizes.full.url;
           $('#oum_location_image').val(url);
           $('#oum_location_image_preview').addClass('has-image');
-          $('#oum_location_image_preview').html('<img src="' +  url + '">');
+          $('#oum_location_image_preview').html('<img src="' +  url + '"><div onclick="oumRemoveImageUpload()" class="remove-upload">&times;</div>');
       })
       .open();
   });
@@ -56,7 +56,7 @@ jQuery(function($){
         var url = attachment.url;
         $('#oum_location_audio').val(url);
         $('#oum_location_audio_preview').addClass('has-audio');
-        $('#oum_location_audio_preview').html(url);
+        $('#oum_location_audio_preview').html(url + '<div onclick="oumRemoveAudioUpload()" class="remove-upload">&times;</div>');
     })
     .open();
   });
@@ -86,3 +86,15 @@ jQuery(function($){
     .open();
   });
 });
+
+function oumRemoveImageUpload() {
+    document.getElementById('oum_location_image').value = '';
+    document.getElementById('oum_location_image_preview').classList.remove('has-image');
+    document.getElementById('oum_location_image_preview').textContent = '';
+}
+
+function oumRemoveAudioUpload() {
+    document.getElementById('oum_location_audio').value = '';
+    document.getElementById('oum_location_audio_preview').classList.remove('has-audio');
+    document.getElementById('oum_location_audio_preview').textContent = '';
+}

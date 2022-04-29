@@ -13,6 +13,7 @@ class LocationController extends BaseController
     {
         // CPT: Location
         add_action( 'init', array( $this, 'location_cpt' ) );
+        add_action( 'admin_init', array( $this, 'oum_capabilities' ) );
         add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
         add_action( 'save_post', array( $this, 'save_custom_fields' ) );
         add_action( 'manage_oum-location_posts_columns', array( $this, 'set_custom_location_columns' ) );
@@ -48,6 +49,8 @@ class LocationController extends BaseController
         );
         $args = array(
             'labels'              => $labels,
+            'capability_type'     => 'oum-location',
+            'map_meta_cap'        => true,
             'description'         => __( 'Location', 'open-user-map' ),
             'public'              => false,
             'publicly_queryable'  => false,
@@ -60,6 +63,41 @@ class LocationController extends BaseController
             'supports'            => array( 'title', 'author' ),
         );
         register_post_type( 'oum-location', $args );
+    }
+    
+    /**
+     * Assign default capabilities to default user roles (same as 'post')
+     */
+    public static function oum_capabilities()
+    {
+        // Administrator, Editor
+        $roles = array( 'editor', 'administrator' );
+        foreach ( $roles as $the_role ) {
+            $role = get_role( $the_role );
+            $role->add_cap( 'read_oum-location' );
+            $role->add_cap( 'read_private_oum-locations' );
+            $role->add_cap( 'edit_oum-location' );
+            $role->add_cap( 'edit_oum-locations' );
+            $role->add_cap( 'edit_others_oum-locations' );
+            $role->add_cap( 'edit_published_oum-locations' );
+            $role->add_cap( 'edit_private_oum-locations' );
+            $role->add_cap( 'publish_oum-locations' );
+            $role->add_cap( 'delete_oum-locations' );
+            $role->add_cap( 'delete_others_oum-locations' );
+            $role->add_cap( 'delete_private_oum-locations' );
+            $role->add_cap( 'delete_published_oum-locations' );
+        }
+        // Author
+        $role = get_role( 'author' );
+        $role->add_cap( 'edit_oum-locations' );
+        $role->add_cap( 'edit_published_oum-locations' );
+        $role->add_cap( 'publish_oum-locations' );
+        $role->add_cap( 'delete_oum-locations' );
+        $role->add_cap( 'delete_published_oum-locations' );
+        // Contributor
+        $role = get_role( 'contributor' );
+        $role->add_cap( 'edit_oum-locations' );
+        $role->add_cap( 'delete_oum-locations' );
     }
     
     public function add_meta_box()
@@ -123,7 +161,7 @@ class LocationController extends BaseController
             return $post_id;
         }
         // Dont save if user is not allowed to do
-        if ( !current_user_can( 'edit_post', $post_id ) ) {
+        if ( !(current_user_can( 'edit_post', $post_id ) || current_user_can( 'edit_oum-locations' )) ) {
             return $post_id;
         }
         // Validation

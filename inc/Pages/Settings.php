@@ -38,11 +38,16 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_disable_title');
         register_setting('open-user-map-settings-group', 'oum_title_required');
         register_setting('open-user-map-settings-group', 'oum_title_maxlength');
+        register_setting('open-user-map-settings-group', 'oum_title_label');
+        register_setting('open-user-map-settings-group', 'oum_map_label');
+        register_setting('open-user-map-settings-group', 'oum_searchaddress_label');
         register_setting('open-user-map-settings-group', 'oum_hide_address');
         register_setting('open-user-map-settings-group', 'oum_disable_gmaps_link');
         register_setting('open-user-map-settings-group', 'oum_disable_address');
+        register_setting('open-user-map-settings-group', 'oum_address_label');
         register_setting('open-user-map-settings-group', 'oum_disable_description');
         register_setting('open-user-map-settings-group', 'oum_description_required');
+        register_setting('open-user-map-settings-group', 'oum_description_label');
         register_setting('open-user-map-settings-group', 'oum_disable_image');
         register_setting('open-user-map-settings-group', 'oum_image_required');
         register_setting('open-user-map-settings-group', 'oum_disable_audio');
@@ -57,6 +62,7 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_thankyou_redirect');
         register_setting('open-user-map-settings-group', 'oum_thankyou_headline');
         register_setting('open-user-map-settings-group', 'oum_thankyou_text');
+        register_setting('open-user-map-settings-group', 'oum_addanother_label');
         register_setting('open-user-map-settings-group', 'oum_plus_button_label');
         register_setting('open-user-map-settings-group', 'oum_submit_button_label');
         register_setting('open-user-map-settings-group', 'oum_form_headline');

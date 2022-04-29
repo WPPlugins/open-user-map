@@ -39,16 +39,15 @@ class Enqueue extends BaseController
         if ( !did_action( 'wp_enqueue_media' ) ) {
             wp_enqueue_media();
         }
-        
+
         // enqueue admin scripts
-        wp_register_script(
+        wp_enqueue_script(
             'oum_script', 
             $this->plugin_url . 'src/js/backend.js',
             array('wp-i18n', 'jquery', 'wp-color-picker'),
-            $this->plugin_version
+            $this->plugin_version,
+            true
         );
-
-        wp_enqueue_script('oum_script');
 
         // add JS translation for admin scripts
         wp_set_script_translations( 

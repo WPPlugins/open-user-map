@@ -121,7 +121,7 @@ echo  esc_attr( $image ) ;
 echo  $has_image ;
 ?>"><?php 
 echo  $image_tag ;
-?></div>
+?><div onclick="oumRemoveImageUpload()" class="remove-upload">&times;</div></div>
 </div>
 
 <div class="section">
@@ -144,6 +144,7 @@ echo  $has_audio ;
     <?php 
 echo  $audio_tag ;
 ?>
+    <div onclick="oumRemoveAudioUpload()" class="remove-upload">&times;</div>
   </div>
 </div>
 

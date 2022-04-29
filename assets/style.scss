@@ -124,6 +124,10 @@
   }
 
   #oum_location_image_preview {
+    .remove-upload {
+      display: none;
+    }
+
     &.has-image {
       width: 400px;
       height: 200px;
@@ -140,15 +144,66 @@
         object-fit: cover;
         object-position: top center;
       }
+
+      .remove-upload {
+        position: absolute;
+        display: block;
+        z-index: 10;
+        top: 15px;
+        right: 15px;
+        cursor: pointer;
+        opacity: 0.8;
+        width: 20px;
+        height: 20px;
+        border-radius: 100px;
+        line-height: 18px;
+        text-align: center;
+        background: indianred;
+        color: #fff;
+        font-family: sans-serif;
+        font-size: 17px;
+
+        &:hover {
+          opacity: 1;
+        }
+      }
     }
   }
 
   #oum_location_audio_preview {
+    .remove-upload {
+      display: none;
+    }
+
     &.has-audio {
       width: 400px;
       max-width: 100%;
       margin-top: 15px;
       margin-left: 3px;
+      position: relative;
+
+      .remove-upload {
+        display: block;
+        position: absolute;
+        z-index: 10;
+        top: 10px;
+        right: -30px;
+        cursor: pointer;
+        opacity: 0.8;
+        width: 20px;
+        height: 20px;
+        border-radius: 100px;
+        line-height: 18px;
+        text-align: center;
+        background: indianred;
+        color: #fff;
+        font-family: sans-serif;
+        font-size: 17px;
+
+        &:hover {
+          opacity: 1;
+        }
+      }
     }
   }
 
@@ -1019,7 +1074,14 @@
       }
 
       tbody {
-        tr {  
+        tr {
+          td {
+            .oum-custom-field-allow-empty {
+              display: block;
+              margin-top: 10px;
+            }
+          }
+
           td.actions {
             a {
               text-decoration: none !important;

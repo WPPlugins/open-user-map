@@ -3,6 +3,8 @@ document.addEventListener('DOMContentLoaded', function(e) {
   // Event: "Add Location"-Form send
   jQuery('#oum_add_location').submit(function(event) {
 
+    jQuery('#oum_submit_btn').addClass('oum-loading');
+    
     event.preventDefault();
     let formData = new FormData(this);
 
@@ -16,6 +18,8 @@ document.addEventListener('DOMContentLoaded', function(e) {
       processData: false,
       data: formData,
       success: function (response, textStatus, XMLHttpRequest) {
+        jQuery('#oum_submit_btn').removeClass('oum-loading');
+
         if(response.success == false) {
           oumShowError(response.data);
         }

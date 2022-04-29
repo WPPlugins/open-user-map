@@ -2,7 +2,7 @@
 
 <div class="open-user-map">
   <div class="add-user-location">
-    <label><?php echo __('Click on the map set a marker of your location', 'open-user-map'); ?>:</label>
+    <label><?php echo $oum_map_label; ?></label>
     <div class="map-wrap">
       <div id="mapGetLocation" class="leaflet-map map-style_<?php echo $map_style; ?>"></div>
     </div>
@@ -20,6 +20,7 @@
       
       var marker_shadow_url = `<?php echo esc_url($this->plugin_url); ?>src/leaflet/images/marker-shadow.png`;
       var mapStyle = `<?php echo esc_attr($map_style); ?>`;
+      var oum_searchaddress_label = `<?php echo esc_attr($oum_searchaddress_label); ?>`;
       var oum_disable_cluster = <?php echo $oum_disable_cluster; ?>;
       var oum_disable_fullscreen = <?php echo $oum_disable_fullscreen; ?>;
       var oum_enable_currentlocation = <?php echo $oum_enable_currentlocation; ?>;

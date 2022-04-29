@@ -4,7 +4,7 @@ Tags: map, location, collaborative, leaflet, user, marker
 Requires at least: 4.6
 Tested up to: 5.9
 Requires PHP: 5.6
-Stable tag: 1.2.13
+Stable tag: 1.2.14
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -20,7 +20,7 @@ Adding locations (backend and frontend) is as simple as dropping a marker on a m
 
 The map is based on [Leaflet JS](https://leafletjs.com/) and offers you many free map and marker styles. So you do not need an API Key, Access Token or any other external registration. There are no API request limits. 
 
-Use the **Gutenberg Block** to integrate your map or place the shortcode anywhere on your site. Close by locations will group together in clusters. This is optional.
+Use the **Gutenberg Block** to integrate your map or place the shortcode anywhere on your site. Close by locations will group together in clusters. Make use of Custom Fields to create the form accoding to your needs. In total there are **more than 60 options** to customize the map.
 
 **FUN feature:**
 Let your visitors upload sound to their locations. After your approval audio players will show up. 🎵
@@ -30,7 +30,7 @@ Just by clicking a "+"-Button a form will popup to let the visitor enter locatio
 
 https://www.youtube.com/watch?v=kvIBY48yNgA
 
-=== Features: ===
+=== Free Features: ===
 - frontend adding (can be disabled)
 - admin approval for pending locations
 - based on Leaflet
@@ -41,6 +41,7 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 - locations with custom fields! 🥳
 - "address", "description", "image", "audio" and even "title" fields can be disabled
 - "address"-field links to google route
+- every text bit can be customized
 - locations with images & audio
 - Shortcode with with custom settings
 - Gutenberg Block with custom settings
@@ -52,7 +53,7 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 The Open User Map plugin is also available in a professional version which includes more styles, more funtionality and more flexibility!
 
 - **More custom field types**
-Add custom fields like links, radio buttons, checkboxes and dropdowns. Social media links will automatically be rendered as icons.
+Add custom fields like links, radio buttons, checkboxes, dropdowns and even HTML. Social media links will automatically be rendered as icons.
 
 - **Email user notification**
 Users get notified by email after their location has been approved.
@@ -89,6 +90,9 @@ You can limit the locations to be shown by marker categories and by post ids. So
 
 - **Single pages for locations**
 Per default locations will not have a single page. This should ensure that all the locations wont negatively affect your SEO. But if you'd like to add more content to locations you can easily enable it in the PRO version.
+
+- **Allow registered users to edit their locations**
+Open User Map PRO extends WordPress capabilities to allow backend access. If assigned to the user role registered users get access to read, edit and delete their locations from within the backend.
 
 - **Submit your feature requests (high priority!)**
 [Suggest features](https://www.open-user-map.com/) that you want to have and we will target these with high priority.
@@ -176,6 +180,10 @@ Yes. They need to be separated with the | symbol.
 = How can I access field values of a location? =
 All location fields are stored as meta values. You can find the most recent list of currently availabe meta fields on [https://www.open-user-map.com/how-can-i-access-field-values-of-a-location/](https://www.open-user-map.com/how-can-i-access-field-values-of-a-location/).
 
+= How to allow registered users to manage their locations? =
+Make use of these capabilities: 'edit_oum-locations', 'edit_published_oum-locations' and 'delete_oum-locations'. Additionally you need to ensure the user has 'upload_files' capability if you want them to edit/upload images in the backend.
+You can assign them to any user role with plugins like e.g. User Role Manager.
+
 = I want to submit a feature request. =
 Please do so! You can use the support forum to let us know about your ideas helping to make this plugin better. 
 
@@ -197,6 +205,18 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.14 =
+* Bugfix: JS error in the backend (color-picker & custom fields)
+* Bugfix: Image uploaded from the backend missing thumbnail
+* Bugfix: Missing image rotation for mobile uploads
+* Feature Request: All texts are now customizable
+* Feature Request: New custom field "HTML"
+* Feature Request: New capabilities that allow edit access for registered users
+* Feature Request: Remove button for image & audio uploads
+* Feature Request: Loading Icon on submit
+* Optimized settings layout
+* Code optimization
 
 = 1.2.13 =
 * Bugfix: php warning (type undefined)

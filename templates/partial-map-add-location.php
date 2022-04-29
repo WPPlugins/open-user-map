@@ -21,7 +21,7 @@ if ( !get_option( 'oum_disable_title' ) ) {
         ?>required<?php 
     }
     ?> placeholder="<?php 
-    echo  __( 'Title', 'open-user-map' ) ;
+    echo  $oum_title_label ;
     if ( get_option( 'oum_title_required', 'on' ) ) {
         ?>*<?php 
     }
@@ -34,8 +34,8 @@ if ( !get_option( 'oum_disable_title' ) ) {
 ?>
         
         <label class="oum-label"><?php 
-echo  __( 'Click on the map to set a marker', 'open-user-map' ) ;
-?>:</label>
+echo  $oum_map_label ;
+?></label>
         <div class="map-wrap">
           <div id="mapGetLocation" class="leaflet-map map-style_<?php 
 echo  $map_style ;
@@ -64,7 +64,7 @@ if ( is_array( $oum_custom_fields ) ) {
     foreach ( $oum_custom_fields as $index => $custom_field ) {
         ?>
             <?php 
-        if ( $custom_field['label'] == '' ) {
+        if ( $custom_field['label'] == '' && $custom_field['fieldtype'] != 'html' ) {
             continue;
         }
         $custom_field['fieldtype'] = ( isset( $custom_field['fieldtype'] ) ? $custom_field['fieldtype'] : 'text' );
@@ -72,6 +72,7 @@ if ( is_array( $oum_custom_fields ) ) {
         $label = esc_attr( $custom_field['label'] ) . (( isset( $custom_field['required'] ) ? '*' : '' ));
         $description = ( $custom_field['description'] ? '<div class="oum_custom_field_description">' . $custom_field['description'] . '</div>' : '' );
         $maxlength = ( $custom_field['maxlength'] ? 'maxlength="' . $custom_field['maxlength'] . '"' : '' );
+        $html = ( $custom_field['html'] ? $custom_field['html'] : '' );
         ?>
 
             <?php 
@@ -244,6 +245,20 @@ if ( is_array( $oum_custom_fields ) ) {
         
         ?>
 
+            <?php 
+        
+        if ( $custom_field['fieldtype'] == 'html' ) {
+            ?>
+              <div class="oum-custom-field-html">
+                <?php 
+            echo  $html ;
+            ?>
+              </div>
+            <?php 
+        }
+        
+        ?>
+
           <?php 
     }
     ?>
@@ -259,7 +274,7 @@ if ( is_array( $oum_custom_fields ) ) {
 if ( !get_option( 'oum_disable_address' ) ) {
     ?>
           <input type="text" id="oum_location_address" name="oum_location_address" placeholder="<?php 
-    echo  __( 'Address', 'open-user-map' ) ;
+    echo  $oum_address_label ;
     ?>" />
         <?php 
 }
@@ -271,7 +286,7 @@ if ( !get_option( 'oum_disable_address' ) ) {
 if ( !get_option( 'oum_disable_description' ) ) {
     ?>
           <textarea id="oum_location_text" name="oum_location_text" placeholder="<?php 
-    echo  __( 'Description', 'open-user-map' ) ;
+    echo  $oum_description_label ;
     echo  ( get_option( 'oum_description_required' ) ? '*' : '' ) ;
     ?>" <?php 
     echo  ( get_option( 'oum_description_required' ) ? 'required' : '' ) ;
@@ -301,7 +316,10 @@ if ( !get_option( 'oum_disable_image' ) || !get_option( 'oum_disable_audio' ) ) 
                 <input type="file" id="oum_location_image" name="oum_location_image" accept="image/*" multiple="false" <?php 
         echo  ( get_option( 'oum_image_required' ) ? 'required' : '' ) ;
         ?> />
-                <div class="preview"></div>
+                <div class="preview">
+                  <span></span>
+                  <div id="oum_remove_image" class="remove-upload">&times;</div>
+                </div>
               </div>
             <?php 
     }
@@ -322,7 +340,10 @@ if ( !get_option( 'oum_disable_image' ) || !get_option( 'oum_disable_audio' ) ) 
                 <input type="file" id="oum_location_audio" name="oum_location_audio" accept="audio/mp3, audio/wav, audio/mp4" multiple="false" <?php 
         echo  ( get_option( 'oum_audio_required' ) ? 'required' : '' ) ;
         ?> />
-                <div class="preview"></div>
+                <div class="preview">
+                  <span></span>
+                  <div id="oum_remove_audio" class="remove-upload">&times;</div>
+                </div>
               </div>
             <?php 
     }
@@ -337,7 +358,7 @@ if ( !get_option( 'oum_disable_image' ) || !get_option( 'oum_disable_audio' ) ) 
         <?php 
 ?>
 
-        <input type="submit" style="background-color: <?php 
+        <input type="submit" id="oum_submit_btn" style="background-color: <?php 
 echo  $oum_ui_color ;
 ?>" value="<?php 
 echo  ( get_option( 'oum_submit_button_label' ) ? get_option( 'oum_submit_button_label' ) : __( 'Submit location for review', 'open-user-map' ) ) ;
@@ -356,7 +377,7 @@ echo  ( $thankyou_text ? $thankyou_text : __( 'We will check your location sugge
         <button id="oum_add_another_location" style="background-color: <?php 
 echo  $oum_ui_color ;
 ?>" type="button"><?php 
-echo  __( 'Add another location', 'open-user-map' ) ;
+echo  $oum_addanother_label ;
 ?></button>
       </div>
     </div>

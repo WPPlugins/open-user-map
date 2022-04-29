@@ -12,6 +12,13 @@ class BaseController
     public  $plugin_version ;
     public  $plugin ;
     public  $post_status ;
+    public  $oum_title_label_default ;
+    public  $oum_map_label_default ;
+    public  $oum_searchaddress_label_default ;
+    public  $oum_marker_types_label_default ;
+    public  $oum_address_label_default ;
+    public  $oum_description_label_default ;
+    public  $oum_addanother_label_default ;
     public  $map_styles = array(
         "Stamen.TonerLite"     => "TonerLite (Stamen)",
         "Esri.WorldStreetMap"  => "WorldStreetMap (Esri)",
@@ -50,8 +57,8 @@ class BaseController
         "checkbox" => "Checkbox [PRO]",
         "radio"    => "Radio [PRO]",
         "select"   => "Select [PRO]",
+        "html"     => "HTML [PRO]",
     ) ;
-    public  $oum_marker_types_label_default = 'Type' ;
     public  $oum_title_required_default = true ;
     public function __construct()
     {
@@ -61,6 +68,14 @@ class BaseController
             'Version' => 'Version',
         ) )['Version'];
         $this->plugin = plugin_basename( dirname( dirname( dirname( __FILE__ ) ) ) ) . '/open-user-map.php';
+        //Default labels
+        $this->oum_title_label_default = __( 'Title', 'open-user-map' );
+        $this->oum_map_label_default = __( 'Click on the map to set a marker', 'open-user-map' );
+        $this->oum_searchaddress_label_default = __( 'Enter address', 'open-user-map' );
+        $this->oum_marker_types_label_default = __( 'Type', 'open-user-map' );
+        $this->oum_address_label_default = __( 'Address', 'open-user-map' );
+        $this->oum_description_label_default = __( 'Description', 'open-user-map' );
+        $this->oum_addanother_label_default = __( 'Add another location', 'open-user-map' );
         add_action( 'init', array( $this, 'oum_init' ) );
     }
     
@@ -394,15 +409,18 @@ class BaseController
                             switch ( $data['oum_location_image_ext'] ) {
                                 case 'png':
                                     $img_thumb = imagescale( imagecreatefrompng( $oum_location_image_path ), 500 );
+                                    $img_thumb = $this->correctImageOrientation( $oum_location_image_path, $img_thumb );
                                     imagepng( $img_thumb, $uploads_dir . $post_id . '_thumb.' . $data['oum_location_image_ext'] );
                                     break;
                                 case 'jpg':
                                 case 'jpeg':
                                     $img_thumb = imagescale( imagecreatefromjpeg( $oum_location_image_path ), 500 );
+                                    $img_thumb = $this->correctImageOrientation( $oum_location_image_path, $img_thumb );
                                     imagejpeg( $img_thumb, $uploads_dir . $post_id . '_thumb.' . $data['oum_location_image_ext'] );
                                     break;
                                 case 'gif':
                                     $img_thumb = imagescale( imagecreatefromgif( $oum_location_image_path ), 500 );
+                                    $img_thumb = $this->correctImageOrientation( $oum_location_image_path, $img_thumb );
                                     imagegif( $img_thumb, $uploads_dir . $post_id . '_thumb.' . $data['oum_location_image_ext'] );
                                     break;
                                 default:
@@ -445,6 +463,36 @@ class BaseController
         
         die;
         //necessary for correct ajax return in WordPress plugins
+    }
+    
+    public function correctImageOrientation( $filename, $img )
+    {
+        $exif = @exif_read_data( $filename );
+        
+        if ( $exif && isset( $exif['Orientation'] ) ) {
+            $orientation = $exif['Orientation'];
+            
+            if ( $orientation != 1 ) {
+                $deg = 0;
+                switch ( $orientation ) {
+                    case 3:
+                        $deg = 180;
+                        break;
+                    case 6:
+                        $deg = 270;
+                        break;
+                    case 8:
+                        $deg = 90;
+                        break;
+                }
+                if ( $deg ) {
+                    $img = imagerotate( $img, $deg, 0 );
+                }
+            }
+        
+        }
+        
+        return $img;
     }
 
 }

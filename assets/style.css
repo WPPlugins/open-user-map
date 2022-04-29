@@ -145,6 +145,11 @@
   }
 }
 
+.post-php.post-type-oum-location #oum_location_image_preview .remove-upload,
+.post-new-php.post-type-oum-location #oum_location_image_preview .remove-upload {
+  display: none;
+}
+
 .post-php.post-type-oum-location #oum_location_image_preview.has-image,
 .post-new-php.post-type-oum-location #oum_location_image_preview.has-image {
   width: 400px;
@@ -167,12 +172,68 @@
      object-position: top center;
 }
 
+.post-php.post-type-oum-location #oum_location_image_preview.has-image .remove-upload,
+.post-new-php.post-type-oum-location #oum_location_image_preview.has-image .remove-upload {
+  position: absolute;
+  display: block;
+  z-index: 10;
+  top: 15px;
+  right: 15px;
+  cursor: pointer;
+  opacity: 0.8;
+  width: 20px;
+  height: 20px;
+  border-radius: 100px;
+  line-height: 18px;
+  text-align: center;
+  background: indianred;
+  color: #fff;
+  font-family: sans-serif;
+  font-size: 17px;
+}
+
+.post-php.post-type-oum-location #oum_location_image_preview.has-image .remove-upload:hover,
+.post-new-php.post-type-oum-location #oum_location_image_preview.has-image .remove-upload:hover {
+  opacity: 1;
+}
+
+.post-php.post-type-oum-location #oum_location_audio_preview .remove-upload,
+.post-new-php.post-type-oum-location #oum_location_audio_preview .remove-upload {
+  display: none;
+}
+
 .post-php.post-type-oum-location #oum_location_audio_preview.has-audio,
 .post-new-php.post-type-oum-location #oum_location_audio_preview.has-audio {
   width: 400px;
   max-width: 100%;
   margin-top: 15px;
   margin-left: 3px;
+  position: relative;
+}
+
+.post-php.post-type-oum-location #oum_location_audio_preview.has-audio .remove-upload,
+.post-new-php.post-type-oum-location #oum_location_audio_preview.has-audio .remove-upload {
+  display: block;
+  position: absolute;
+  z-index: 10;
+  top: 10px;
+  right: -30px;
+  cursor: pointer;
+  opacity: 0.8;
+  width: 20px;
+  height: 20px;
+  border-radius: 100px;
+  line-height: 18px;
+  text-align: center;
+  background: indianred;
+  color: #fff;
+  font-family: sans-serif;
+  font-size: 17px;
+}
+
+.post-php.post-type-oum-location #oum_location_audio_preview.has-audio .remove-upload:hover,
+.post-new-php.post-type-oum-location #oum_location_audio_preview.has-audio .remove-upload:hover {
+  opacity: 1;
 }
 
 .post-php.post-type-oum-location .marker_icons,
@@ -1093,6 +1154,11 @@
 .settings_page_open_user_map .oum_custom_fields_wrapper table thead tr th {
   background: #2271b1;
   color: #fff;
+}
+
+.settings_page_open_user_map .oum_custom_fields_wrapper table tbody tr td .oum-custom-field-allow-empty {
+  display: block;
+  margin-top: 10px;
 }
 
 .settings_page_open_user_map .oum_custom_fields_wrapper table tbody tr td.actions a {

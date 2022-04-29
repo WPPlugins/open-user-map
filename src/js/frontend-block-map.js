@@ -209,6 +209,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
         style: 'bar',
         showMarker: false,
         provider: new GeoSearch.OpenStreetMapProvider(),
+        searchLabel: oum_searchaddress_label
       });
       map2.addControl(search);
 
@@ -321,7 +322,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
       }, 0);
     });
 
-    // Event: notify on publish change
+    // Event: click on "notify on publish"
     if (document.getElementById('oum_location_notification') != null) {
       document.getElementById('oum_location_notification').addEventListener('change', function(event) {
         if (this.checked) {
@@ -339,6 +340,20 @@ document.addEventListener('DOMContentLoaded', function(e) {
       });
     }
 
+    // Event: Remove uploaded image
+    document.getElementById('oum_remove_image').addEventListener('click', function() {
+      document.getElementById('oum_location_image').value = '';
+      document.getElementById('oum_location_image').nextElementSibling.classList.remove('active');
+      document.getElementById('oum_location_image').nextElementSibling.querySelector('span').textContent = '';
+    });
+
+    // Event: Remove uploaded audio
+    document.getElementById('oum_remove_audio').addEventListener('click', function() {
+      document.getElementById('oum_location_audio').value = '';
+      document.getElementById('oum_location_audio').nextElementSibling.classList.remove('active');
+      document.getElementById('oum_location_audio').nextElementSibling.querySelector('span').textContent = '';
+    });
+
     // Event: add another location
     document.getElementById('oum_add_another_location').addEventListener('click', function() {
       document.getElementById('oum_add_location').style.display = 'block';
@@ -353,11 +368,15 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
       //reset media previews
       if(document.getElementById('oum_location_image')) {
-        document.getElementById('oum_location_image').nextElementSibling.textContent = '';
+        document.getElementById('oum_location_image').value = '';
+        document.getElementById('oum_location_image').nextElementSibling.classList.remove('active');
+        document.getElementById('oum_location_image').nextElementSibling.querySelector('span').textContent = '';
       }
 
       if(document.getElementById('oum_location_audio')) {
-        document.getElementById('oum_location_audio').nextElementSibling.textContent = '';
+        document.getElementById('oum_location_audio').value = '';
+        document.getElementById('oum_location_audio').nextElementSibling.classList.remove('active');
+        document.getElementById('oum_location_audio').nextElementSibling.querySelector('span').textContent = '';
       }
     });
 
@@ -370,7 +389,8 @@ document.addEventListener('DOMContentLoaded', function(e) {
     }
 
     function updatePreview() {
-      this.nextElementSibling.textContent = this.files[0].name;
+      this.nextElementSibling.classList.add('active');
+      this.nextElementSibling.querySelector('span').textContent = this.files[0].name;
     }
   }
 

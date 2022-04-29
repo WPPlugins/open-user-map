@@ -55,6 +55,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
           style: 'bar',
           showMarker: false,
           provider: new GeoSearch.OpenStreetMapProvider(),
+          searchLabel: oum_searchaddress_label
       });
       map.addControl(search);
     

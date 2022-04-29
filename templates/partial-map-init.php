@@ -24,6 +24,12 @@ $oum_enable_currentlocation = ( get_option( 'oum_enable_currentlocation' ) ? 'tr
 $oum_ui_color = ( get_option( 'oum_ui_color' ) ? get_option( 'oum_ui_color' ) : $this->oum_ui_color_default );
 $oum_plus_button_label = ( get_option( 'oum_plus_button_label' ) ? get_option( 'oum_plus_button_label' ) : __( 'Add location', 'open-user-map' ) );
 $oum_marker_types_label = ( get_option( 'oum_marker_types_label' ) ? get_option( 'oum_marker_types_label' ) : $this->oum_marker_types_label_default );
+$oum_title_label = ( get_option( 'oum_title_label' ) ? get_option( 'oum_title_label' ) : $this->oum_title_label_default );
+$oum_map_label = ( get_option( 'oum_map_label' ) ? get_option( 'oum_map_label' ) : $this->oum_map_label_default );
+$oum_searchaddress_label = ( get_option( 'oum_searchaddress_label' ) ? get_option( 'oum_searchaddress_label' ) : $this->oum_searchaddress_label_default );
+$oum_address_label = ( get_option( 'oum_address_label' ) ? get_option( 'oum_address_label' ) : $this->oum_address_label_default );
+$oum_description_label = ( get_option( 'oum_description_label' ) ? get_option( 'oum_description_label' ) : $this->oum_description_label_default );
+$oum_addanother_label = ( get_option( 'oum_addanother_label' ) ? get_option( 'oum_addanother_label' ) : $this->oum_addanother_label_default );
 $types = get_terms( array(
     'taxonomy'   => 'oum-type',
     'hide_empty' => false,
@@ -60,8 +66,19 @@ foreach ( $locations as $post_id ) {
     $address = ( isset( $location_meta['address'] ) ? str_replace( "'", "\\'", preg_replace( '/\\r|\\n/', '', $location_meta['address'] ) ) : '' );
     $text = ( isset( $location_meta["text"] ) ? str_replace( "'", "\\'", str_replace( array( "\r\n", "\r", "\n" ), "<br>", $location_meta["text"] ) ) : '' );
     $image = get_post_meta( $post_id, '_oum_location_image', true );
-    $image_thumb = get_post_meta( $post_id, '_oum_location_image_thumb', true );
-    if ( $image_thumb ) {
+    
+    if ( stristr( $image, 'oum-useruploads' ) ) {
+        //image uploaded from frontend
+        $image_thumb = get_post_meta( $post_id, '_oum_location_image_thumb', true );
+    } else {
+        //image uploaded from backend
+        $image_id = attachment_url_to_postid( $image );
+        if ( $image_id > 0 ) {
+            $image_thumb = wp_get_attachment_image_url( $image_id, 'medium' );
+        }
+    }
+    
+    if ( isset( $image_thumb ) ) {
         //use thumbnail if available
         $image = $image_thumb;
     }

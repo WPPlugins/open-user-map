@@ -105,13 +105,13 @@
         let fieldHTML = `
           <tr>
             <td>
-              <input type="text" name="oum_custom_fields[${index}][label]" placeholder="Enter label" value="" />
+              <input type="text" class="field-type-text field-type-link field-type-checkbox field-type-radio field-type-select" name="oum_custom_fields[${index}][label]" placeholder="Enter label" value="" />
             </td>
             <td>
-              <input class="oum-switch" id="oum_custom_fields_${index}" type="checkbox" name="oum_custom_fields[${index}][required]"><label for="oum_custom_fields_${index}"></label>
+              <input class="oum-switch field-type-text field-type-link field-type-checkbox field-type-radio field-type-select" id="oum_custom_fields_${index}" type="checkbox" name="oum_custom_fields[${index}][required]"><label class="field-type-text field-type-link field-type-checkbox field-type-radio field-type-select" for="oum_custom_fields_${index}"></label>
             </td>
             <td>
-              <input class="small-text oum-custom-field-maxlength" type="number" min="0" name="oum_custom_fields[${index}][maxlength]" />
+              <input class="small-text field-type-text field-type-link" type="number" min="0" name="oum_custom_fields[${index}][maxlength]" />
             </td>
             <td>
               <select class="oum-custom-field-fieldtype" name="oum_custom_fields[${index}][fieldtype]">                         
@@ -124,11 +124,12 @@
               </select>
             </td>
             <td>
-              <input type="text" class="oum-custom-field-options" name="oum_custom_fields[${index}][options]" placeholder="Red|Blue|Green" value="" style="visibility: hidden;" /><br><br>
-              <label class="oum-custom-field-options oum-custom-field-allow-empty" style="visibility: hidden;"><input type="checkbox" name="oum_custom_fields[${index}][emptyoption]" />add empty option</label>
+              <input type="text" class="regular-text field-type-checkbox field-type-radio field-type-select" name="oum_custom_fields[${index}][options]" placeholder="Red|Blue|Green" value="" style="display: none;" />
+              <label class="field-type-select oum-custom-field-allow-empty" style="display: none;"><input class="field-type-select" type="checkbox" name="oum_custom_fields[${index}][emptyoption]" />add empty option</label>
+              <textarea class="regular-text field-type-html" name="oum_custom_fields[${index}][html]" placeholder="Enter HTML here" style="display: none;"></textarea>
             </td>
             <td>
-              <input type="text" name="oum_custom_fields[${index}][description]" placeholder="Enter description (optional)" value="" />
+              <input type="text" class="field-type-text field-type-link field-type-checkbox field-type-radio field-type-select" name="oum_custom_fields[${index}][description]" placeholder="Enter description (optional)" value="" />
             </td>
             <td class="actions">
               <a class="up" href="#"><span class="dashicons dashicons-arrow-up"></span></a>
@@ -150,18 +151,36 @@
   });
 
   function updateCustomFieldRow(el) {
-    if(jQuery(el).val() == 'text' || jQuery(el).val() == 'link') {
-      jQuery(el).closest('tr').find('.oum-custom-field-options').css("visibility", "hidden");
-      jQuery(el).closest('tr').find('.oum-custom-field-maxlength').css("visibility", "visible");
-    }else{
-      jQuery(el).closest('tr').find('.oum-custom-field-options').css("visibility", "visible");
-      jQuery(el).closest('tr').find('.oum-custom-field-maxlength').css("visibility", "hidden");
+    jQuery(el).closest('tr').find('[class*="field-type-"]').hide();
 
-      if(jQuery(el).val() == 'select') {
-        jQuery(el).closest('tr').find('.oum-custom-field-allow-empty').css("visibility", "visible");
-      }else{
-        jQuery(el).closest('tr').find('.oum-custom-field-allow-empty').css("visibility", "hidden");
-      }
+    if(jQuery(el).val() == 'text') {
+      jQuery(el).closest('tr').find('.field-type-text').show();
+      return;
+    }
+
+    if(jQuery(el).val() == 'link') {
+      jQuery(el).closest('tr').find('.field-type-link').show();
+      return;
+    }
+
+    if(jQuery(el).val() == 'checkbox') {
+      jQuery(el).closest('tr').find('.field-type-checkbox').show();
+      return;
+    }
+
+    if(jQuery(el).val() == 'radio') {
+      jQuery(el).closest('tr').find('.field-type-radio').show();
+      return;
+    }
+
+    if(jQuery(el).val() == 'select') {
+      jQuery(el).closest('tr').find('.field-type-select').show();
+      return;
+    }
+
+    if(jQuery(el).val() == 'html') {
+      jQuery(el).closest('tr').find('.field-type-html').show();
+      return;
     }
   }
 
