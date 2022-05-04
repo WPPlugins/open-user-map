@@ -74,30 +74,42 @@ class LocationController extends BaseController
         $roles = array( 'editor', 'administrator' );
         foreach ( $roles as $the_role ) {
             $role = get_role( $the_role );
-            $role->add_cap( 'read_oum-location' );
-            $role->add_cap( 'read_private_oum-locations' );
-            $role->add_cap( 'edit_oum-location' );
-            $role->add_cap( 'edit_oum-locations' );
-            $role->add_cap( 'edit_others_oum-locations' );
-            $role->add_cap( 'edit_published_oum-locations' );
-            $role->add_cap( 'edit_private_oum-locations' );
-            $role->add_cap( 'publish_oum-locations' );
-            $role->add_cap( 'delete_oum-locations' );
-            $role->add_cap( 'delete_others_oum-locations' );
-            $role->add_cap( 'delete_private_oum-locations' );
-            $role->add_cap( 'delete_published_oum-locations' );
+            
+            if ( !is_null( $role ) ) {
+                $role->add_cap( 'read_oum-location' );
+                $role->add_cap( 'read_private_oum-locations' );
+                $role->add_cap( 'edit_oum-location' );
+                $role->add_cap( 'edit_oum-locations' );
+                $role->add_cap( 'edit_others_oum-locations' );
+                $role->add_cap( 'edit_published_oum-locations' );
+                $role->add_cap( 'edit_private_oum-locations' );
+                $role->add_cap( 'publish_oum-locations' );
+                $role->add_cap( 'delete_oum-locations' );
+                $role->add_cap( 'delete_others_oum-locations' );
+                $role->add_cap( 'delete_private_oum-locations' );
+                $role->add_cap( 'delete_published_oum-locations' );
+            }
+        
         }
         // Author
         $role = get_role( 'author' );
-        $role->add_cap( 'edit_oum-locations' );
-        $role->add_cap( 'edit_published_oum-locations' );
-        $role->add_cap( 'publish_oum-locations' );
-        $role->add_cap( 'delete_oum-locations' );
-        $role->add_cap( 'delete_published_oum-locations' );
+        
+        if ( !is_null( $role ) ) {
+            $role->add_cap( 'edit_oum-locations' );
+            $role->add_cap( 'edit_published_oum-locations' );
+            $role->add_cap( 'publish_oum-locations' );
+            $role->add_cap( 'delete_oum-locations' );
+            $role->add_cap( 'delete_published_oum-locations' );
+        }
+        
         // Contributor
-        $role = get_role( 'contributor' );
-        $role->add_cap( 'edit_oum-locations' );
-        $role->add_cap( 'delete_oum-locations' );
+        
+        if ( !is_null( $role ) ) {
+            $role = get_role( 'contributor' );
+            $role->add_cap( 'edit_oum-locations' );
+            $role->add_cap( 'delete_oum-locations' );
+        }
+    
     }
     
     public function add_meta_box()

@@ -4,7 +4,7 @@ Tags: map, location, collaborative, leaflet, user, marker
 Requires at least: 4.6
 Tested up to: 5.9
 Requires PHP: 5.6
-Stable tag: 1.2.14
+Stable tag: 1.2.15
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -205,6 +205,11 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.15 =
+* Bugfix: Admin notification failed sometimes
+* Bugfix: Error on missing default roles
+* Feature Request: Better "Show me where I am"-Icon
 
 = 1.2.14 =
 * Bugfix: JS error in the backend (color-picker & custom fields)

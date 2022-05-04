@@ -263,6 +263,16 @@
   margin-left: 3px;
 }
 
+.open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-control-locate-location-arrow {
+  -webkit-mask-image: none;
+          mask-image: none;
+  background-image: url(images/ico_mylocation.svg);
+  background-color: transparent;
+  background-size: contain;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
 .open-user-map .box-wrap .map-wrap .open-add-location-overlay {
   -webkit-box-sizing: border-box;
           box-sizing: border-box;

@@ -273,6 +273,15 @@
           }
         }
       }
+
+      .leaflet-control-locate-location-arrow {
+        mask-image: none;
+        background-image: url(images/ico_mylocation.svg);
+        background-color: transparent;
+        background-size: contain;
+        background-position: center center;
+        background-repeat: no-repeat;
+      }
     }
 
     .open-add-location-overlay {

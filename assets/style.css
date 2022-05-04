@@ -90,6 +90,17 @@
           filter: sepia(0) contrast(1) invert(1) brightness(2);
 }
 
+.post-php.post-type-oum-location .geo-coordinates-wrap .map-wrap #mapGetLocation .leaflet-control-locate-location-arrow,
+.post-new-php.post-type-oum-location .geo-coordinates-wrap .map-wrap #mapGetLocation .leaflet-control-locate-location-arrow {
+  -webkit-mask-image: none;
+          mask-image: none;
+  background-image: url(images/ico_mylocation.svg);
+  background-color: transparent;
+  background-size: contain;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
 .post-php.post-type-oum-location .geo-coordinates-wrap .input-wrap,
 .post-new-php.post-type-oum-location .geo-coordinates-wrap .input-wrap {
   width: 50%;
