@@ -117,7 +117,7 @@ class Settings extends BaseController
 
         // Render the notice's HTML.
         echo '<div class="notice oum-getting-started-notice notice-success is-dismissible">';
-        echo sprintf( __( '<h3>Getting started</h3><ol><li>Create your first <a href="%s">location</a></li><li>Use the Gutenberg Block "Open User Map" or the shortcode <code>[open-user-map]</code> to place the map within your content</li></ol>', 'open-user-map' ), '/wp-admin/post-new.php?post_type=oum-location' );
+        echo sprintf( __( '<h3>Getting started</h3><ol><li>Use the Gutenberg Block "Open User Map" or the shortcode <code>[open-user-map]</code> to place the map within your content</li><li>You can <a href="%s">manage locations</a> in the “Open User Map” menu.</li></ol>', 'open-user-map' ), '/wp-admin/edit.php?post_type=oum-location' );
         echo '</div>';
     }
 

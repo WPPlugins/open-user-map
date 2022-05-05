@@ -111,7 +111,7 @@ foreach ( $locations as $post_id ) {
         $marker_user_icon = get_term_meta( $type->term_id, 'oum_marker_user_icon', true );
     } else {
         //get icon from settings
-        $marker_icon = get_option( 'oum_marker_icon' );
+        $marker_icon = ( get_option( 'oum_marker_icon' ) ? get_option( 'oum_marker_icon' ) : 'default' );
         $marker_user_icon = get_option( 'oum_marker_user_icon' );
     }
     

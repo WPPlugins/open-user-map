@@ -746,6 +746,11 @@
 
   .form-table td {
     vertical-align: top;
+    padding-bottom: 60px;
+
+    &.top-padding-20 {
+      padding-top: 20px;
+    }
   }
 
   .oum_2cols {

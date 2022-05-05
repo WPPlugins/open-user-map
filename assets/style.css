@@ -826,6 +826,11 @@
 
 .settings_page_open_user_map .form-table td {
   vertical-align: top;
+  padding-bottom: 60px;
+}
+
+.settings_page_open_user_map .form-table td.top-padding-20 {
+  padding-top: 20px;
 }
 
 .settings_page_open_user_map .oum_2cols {

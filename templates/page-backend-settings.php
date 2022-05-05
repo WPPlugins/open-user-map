@@ -273,7 +273,7 @@ if ( !oum_fs()->can_use_premium_code() ) {
           <tr class="top">
             <th scope="row">
               <label for="lat"><?php 
-echo  __( 'Initial Map Focus', 'open-user-map' ) ;
+echo  __( 'Set initial map view', 'open-user-map' ) ;
 ?></label>
             </th>
             <td>
@@ -1306,10 +1306,23 @@ echo  $oum_thankyou_redirect ;
           </tr> -->
 
           <tr valign="top">
+            <th scope="row">
+              <?php 
+echo  __( 'Gutenberg Block', 'open-user-map' ) ;
+?>
+            </th>
+            <td class="top-padding-20">
+              <?php 
+echo  __( 'Use the Gutenberg Block “Open User Map” to integrate the map inside your page.', 'open-user-map' ) ;
+?>
+            </td>
+          </tr>
+
+          <tr valign="top">
             <th scope="row"><?php 
 echo  __( 'Place the shortcode anywhere in your content or integrate it within your theme template with PHP', 'open-user-map' ) ;
 ?></th>
-            <td>
+            <td class="top-padding-20">
               <strong>Shortcode:</strong><br><br>
               <code>[open-user-map]</code><br><br>
               <strong><?php 
@@ -1321,6 +1334,19 @@ echo  __( 'Set an individual map position with lat, long and zoom. Filter locati
 ?></p><br><br>
               <strong>PHP:</strong><br><br>
               <code>&lt;?php echo do_shortcode('[open-user-map]'); ?&gt;</code>
+            </td>
+          </tr>
+
+          <tr valign="top">
+            <th scope="row">
+              <?php 
+echo  __( 'Troubleshooting', 'open-user-map' ) ;
+?>
+            </th>
+            <td class="top-padding-20">
+              <?php 
+echo  __( 'Please have a look at the <a href="https://wordpress.org/plugins/open-user-map/#faq" target="_blank">FAQ</a>. We keep it up to date.', 'open-user-map' ) ;
+?>
             </td>
           </tr>
 

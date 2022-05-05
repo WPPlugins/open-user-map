@@ -4,7 +4,7 @@ Tags: map, location, collaborative, leaflet, user, marker
 Requires at least: 4.6
 Tested up to: 5.9
 Requires PHP: 5.6
-Stable tag: 1.2.15
+Stable tag: 1.2.16
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -116,8 +116,8 @@ From your WordPress dashboard
 1. Visit Plugins > Add New
 2. Search for “Open User Map”
 3. Install and activate Open User Map from your Plugins page
-4. Click on the new menu item “Open User Map” and create your first location!
-5. Use the Gutenberg Block "Open User Map" (category "Widgets") or just use the shortcode `[open-user-map]` to show the map on your site.
+4. Use the Gutenberg Block "Open User Map" (category "Widgets") or just use the shortcode `[open-user-map]` to show the map on your site.
+5. You can manage locations in the “Open User Map” menu.
 
 == Frequently Asked Questions ==
 = Do I need an API Key or some external registration? =
@@ -205,6 +205,11 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.16 =
+* Bugfix: Default marker icon
+* better on-boarding
+* optimized backend style
 
 = 1.2.15 =
 * Bugfix: Admin notification failed sometimes
