@@ -95,9 +95,6 @@ class BaseController
      */
     public function render_block_map( $block_attributes, $content )
     {
-        error_log( print_r( $block_attributes, true ) );
-        // error_log(print_r($content, true));
-        ob_start();
         wp_enqueue_style(
             'oum_frontend_css',
             $this->plugin_url . 'assets/frontend.css',
@@ -206,7 +203,6 @@ class BaseController
             $this->plugin_version
         );
         //https://github.com/ghybs/Leaflet.FeatureGroup.SubGroup
-        require_once "{$this->plugin_path}/templates/block-map.php";
         wp_enqueue_script(
             'oum_frontend_block_map_js',
             $this->plugin_url . 'src/js/frontend-block-map.js',
@@ -222,6 +218,8 @@ class BaseController
         wp_localize_script( 'oum_frontend_ajax_js', 'oum_ajax', array(
             'ajaxurl' => admin_url( 'admin-ajax.php' ),
         ) );
+        ob_start();
+        require_once "{$this->plugin_path}/templates/block-map.php";
         return ob_get_clean();
     }
     

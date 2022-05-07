@@ -15,7 +15,6 @@ document.addEventListener('DOMContentLoaded', function(e) {
   }
 
   const enableFullscreen = (!iOS() && !oum_disable_fullscreen) ? true : false;
-  const enableCurrentLocation = oum_enable_currentlocation ? true : false;
 
   const map = L.map(map_el, {
     gestureHandling: true,
@@ -79,12 +78,12 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
     // Control: Legend (toggle marker subgroups)
     const legendControl = L.control.layers(null, null, {
-      collapsed: false,
+      collapsed: oum_collapse_filter,
       position: 'bottomright'
     });
 
     // Control: get current location
-    if (enableCurrentLocation) {
+    if (oum_enable_currentlocation) {
       L.control.locate({
         flyTo: true,
         initialZoomLevel: 12,
@@ -214,7 +213,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
       map2.addControl(search);
 
       // Add control: get current location
-      if (enableCurrentLocation) {
+      if (oum_enable_currentlocation) {
         L.control.locate({
           flyTo: true,
           initialZoomLevel: 12,
@@ -303,8 +302,6 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
       //set address field
       function setAddress(label) {
-        console.log(label);
-
         jQuery('#oum_location_address').val(label);
       }
 
@@ -341,50 +338,56 @@ document.addEventListener('DOMContentLoaded', function(e) {
     }
 
     // Event: Remove uploaded image
-    document.getElementById('oum_remove_image').addEventListener('click', function() {
-      document.getElementById('oum_location_image').value = '';
-      document.getElementById('oum_location_image').nextElementSibling.classList.remove('active');
-      document.getElementById('oum_location_image').nextElementSibling.querySelector('span').textContent = '';
-    });
-
-    // Event: Remove uploaded audio
-    document.getElementById('oum_remove_audio').addEventListener('click', function() {
-      document.getElementById('oum_location_audio').value = '';
-      document.getElementById('oum_location_audio').nextElementSibling.classList.remove('active');
-      document.getElementById('oum_location_audio').nextElementSibling.querySelector('span').textContent = '';
-    });
-
-    // Event: add another location
-    document.getElementById('oum_add_another_location').addEventListener('click', function() {
-      document.getElementById('oum_add_location').style.display = 'block';
-      document.getElementById('oum_add_location_error').style.display = 'none';
-      document.getElementById('oum_add_location_thankyou').style.display = 'none';
-
-      //reposition map
-      setTimeout(function() {
-        map2.invalidateSize();
-        map2.setView([start_lat, start_lng], start_zoom);
-      }, 0);
-
-      //reset media previews
-      if(document.getElementById('oum_location_image')) {
+    if (document.getElementById('oum_remove_image') != null) {
+      document.getElementById('oum_remove_image').addEventListener('click', function() {
         document.getElementById('oum_location_image').value = '';
         document.getElementById('oum_location_image').nextElementSibling.classList.remove('active');
         document.getElementById('oum_location_image').nextElementSibling.querySelector('span').textContent = '';
-      }
+      });
+    }
 
-      if(document.getElementById('oum_location_audio')) {
+    // Event: Remove uploaded audio
+    if (document.getElementById('oum_remove_audio') != null) {
+      document.getElementById('oum_remove_audio').addEventListener('click', function() {
         document.getElementById('oum_location_audio').value = '';
         document.getElementById('oum_location_audio').nextElementSibling.classList.remove('active');
         document.getElementById('oum_location_audio').nextElementSibling.querySelector('span').textContent = '';
-      }
-    });
+      });
+    }
 
-    if(document.getElementById('oum_location_image')) {
+    // Event: add another location
+    if (document.getElementById('oum_add_another_location') != null) {
+      document.getElementById('oum_add_another_location').addEventListener('click', function() {
+        document.getElementById('oum_add_location').style.display = 'block';
+        document.getElementById('oum_add_location_error').style.display = 'none';
+        document.getElementById('oum_add_location_thankyou').style.display = 'none';
+  
+        //reposition map
+        setTimeout(function() {
+          map2.invalidateSize();
+          map2.setView([start_lat, start_lng], start_zoom);
+        }, 0);
+  
+        //reset media previews
+        if(document.getElementById('oum_location_image')) {
+          document.getElementById('oum_location_image').value = '';
+          document.getElementById('oum_location_image').nextElementSibling.classList.remove('active');
+          document.getElementById('oum_location_image').nextElementSibling.querySelector('span').textContent = '';
+        }
+  
+        if(document.getElementById('oum_location_audio')) {
+          document.getElementById('oum_location_audio').value = '';
+          document.getElementById('oum_location_audio').nextElementSibling.classList.remove('active');
+          document.getElementById('oum_location_audio').nextElementSibling.querySelector('span').textContent = '';
+        }
+      });
+    }
+
+    if(document.getElementById('oum_location_image') != null) {
       document.getElementById('oum_location_image').addEventListener('change', updatePreview);
     }
 
-    if(document.getElementById('oum_location_audio')) {
+    if(document.getElementById('oum_location_audio') != null) {
       document.getElementById('oum_location_audio').addEventListener('change', updatePreview)
     }
 

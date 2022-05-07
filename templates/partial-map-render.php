@@ -69,6 +69,9 @@ echo  $oum_disable_fullscreen ;
           var oum_enable_currentlocation = <?php 
 echo  $oum_enable_currentlocation ;
 ?>;
+          var oum_collapse_filter = <?php 
+echo  $oum_collapse_filter ;
+?>;
           var oum_action_after_submit = `<?php 
 echo  $oum_action_after_submit ;
 ?>`;

@@ -178,6 +178,21 @@ echo  ( $oum_disable_cluster ? 'checked' : '' ) ;
             </td>
           </tr>
 
+          <tr valign="top">
+            <?php 
+$oum_disable_fullscreen = get_option( 'oum_disable_fullscreen' );
+?>
+            <th scope="row"><?php 
+echo  __( 'Disable fullscreen control', 'open-user-map' ) ;
+?></th>
+            <td>
+              <input class="oum-switch" type="checkbox" name="oum_disable_fullscreen" id="oum_disable_fullscreen" <?php 
+echo  ( $oum_disable_fullscreen ? 'checked' : '' ) ;
+?>>
+              <label for="oum_disable_fullscreen"></label><br><br>
+            </td>
+          </tr>
+
           <?php 
 ?>
 
@@ -216,21 +231,6 @@ if ( !oum_fs()->can_use_premium_code() ) {
 }
 
 ?>
-
-          <tr valign="top">
-            <?php 
-$oum_disable_fullscreen = get_option( 'oum_disable_fullscreen' );
-?>
-            <th scope="row"><?php 
-echo  __( 'Disable fullscreen control', 'open-user-map' ) ;
-?></th>
-            <td>
-              <input class="oum-switch" type="checkbox" name="oum_disable_fullscreen" id="oum_disable_fullscreen" <?php 
-echo  ( $oum_disable_fullscreen ? 'checked' : '' ) ;
-?>>
-              <label for="oum_disable_fullscreen"></label><br><br>
-            </td>
-          </tr>
 
           <?php 
 ?>
@@ -738,7 +738,7 @@ if ( !oum_fs()->can_use_premium_code() ) {
             <tr valign="top" class="oum-gopro-tr">
               <th scope="row">
                 <?php 
-    echo  __( '"Types" field (marker categories with individual marker icons)', 'open-user-map' ) ;
+    echo  __( '"Types" filter (marker categories with individual marker icons)', 'open-user-map' ) ;
     ?>
                 <br><span class="oum-pro">PRO</span><br>
                 <a class="oum-gopro-text" href="<?php 
@@ -751,6 +751,12 @@ if ( !oum_fs()->can_use_premium_code() ) {
                 <input class="oum-switch" type="checkbox" disabled>
                 <label><?php 
     echo  __( 'Enable', 'open-user-map' ) ;
+    ?></label>
+                <br>
+                <br>
+                <input class="oum-switch" type="checkbox" disabled>
+                <label><?php 
+    echo  __( 'collapsed filterbox design (on map)', 'open-user-map' ) ;
     ?></label>
                 <br>
                 <br>
