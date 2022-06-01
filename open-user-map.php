@@ -8,7 +8,7 @@ Plugin Name: Open User Map | Everybody can add locations
 Plugin URI: https://wordpress.org/plugins/open-user-map/
 Description: Let your visitors add locations directly from within the map. They drop a marker on the map and provide some location details. After submit the location proposal will be "pending" and wait for your review approval to get published.
 Author: 100plugins
-Version: 1.2.17
+Version: 1.2.18
 Author URI: https://www.open-user-map.com/
 License: GPLv3 or later
 Text Domain: open-user-map
@@ -139,6 +139,12 @@ if ( function_exists( 'oum_fs' ) ) {
      * Initialize all the core classes of the plugin
      */
     if ( class_exists( 'OpenUserMapPlugin\\Init' ) ) {
-        OpenUserMapPlugin\Init::register_services();
+        // OpenUserMapPlugin\Init::register_services();
+        try {
+            OpenUserMapPlugin\Init::register_services();
+        } catch ( \Error $e ) {
+            return 'An error has occurred. Please look in the settings under Open User Map > Help > Debug Info.';
+            error_log( $e->getMessage() . '(' . $e->getFile() . ' Line: ' . $e->getLine() . ')' );
+        }
     }
 }

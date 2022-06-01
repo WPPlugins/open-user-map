@@ -367,6 +367,40 @@ wp_enqueue_script(
 
           <tr valign="top">
             <?php 
+$oum_enable_fixed_map_bounds = get_option( 'oum_enable_fixed_map_bounds' );
+?>
+            <th scope="row">
+              <?php 
+echo  __( 'Keep map focus in fixed position', 'open-user-map' ) ;
+?>
+            </th>
+            <td>
+              <input class="oum-switch" type="checkbox" id="oum_enable_fixed_map_bounds" name="oum_enable_fixed_map_bounds" <?php 
+echo  ( $oum_enable_fixed_map_bounds == 'on' ? 'checked' : '' ) ;
+?>>
+              <label for="oum_enable_fixed_map_bounds"></label><br><br>
+            </td>
+          </tr>
+
+          <tr valign="top">
+            <?php 
+$oum_minimum_zoom_level = get_option( 'oum_minimum_zoom_level' );
+?>
+            <th scope="row"><?php 
+echo  __( 'Minimum zoom level', 'open-user-map' ) ;
+?></th>
+            <td>
+              <input class="small-text" type="number" min="1" max="15" name="oum_minimum_zoom_level" id="oum_minimum_zoom_level" value="<?php 
+echo  $oum_minimum_zoom_level ;
+?>"></input><br><br>
+              <span class="description"><?php 
+echo  __( 'Set a value between 1 (far away) and 15 (very close).', 'open-user-map' ) ;
+?></span><br>
+            </td>
+          </tr>
+
+          <tr valign="top">
+            <?php 
 $oum_disable_add_location = get_option( 'oum_disable_add_location' );
 ?>
             <th scope="row">
@@ -812,6 +846,9 @@ echo  __( 'Label', 'open-user-map' ) ;
 echo  __( 'Required', 'open-user-map' ) ;
 ?></th>
                       <th><?php 
+echo  __( 'Private', 'open-user-map' ) ;
+?></th>
+                      <th><?php 
 echo  __( 'Max. length', 'open-user-map' ) ;
 ?></th>
                       <th><?php 
@@ -848,13 +885,24 @@ if ( is_array( $oum_custom_fields ) ) {
                         <td>
                           <input class="oum-switch field-type-text field-type-link field-type-checkbox field-type-radio field-type-select" id="oum_custom_fields_<?php 
         echo  $index ;
-        ?>" type="checkbox" name="oum_custom_fields[<?php 
+        ?>_required" type="checkbox" name="oum_custom_fields[<?php 
         echo  $index ;
         ?>][required]" <?php 
         echo  ( isset( $custom_field['required'] ) ? 'checked' : '' ) ;
         ?> /><label class="field-type-text field-type-link field-type-checkbox field-type-radio field-type-select" for="oum_custom_fields_<?php 
         echo  $index ;
-        ?>"></label>
+        ?>_required"></label>
+                        </td>
+                        <td>
+                          <input class="oum-switch field-type-text field-type-link field-type-checkbox field-type-radio field-type-select" id="oum_custom_fields_<?php 
+        echo  $index ;
+        ?>_private" type="checkbox" name="oum_custom_fields[<?php 
+        echo  $index ;
+        ?>][private]" <?php 
+        echo  ( isset( $custom_field['private'] ) ? 'checked' : '' ) ;
+        ?> /><label class="field-type-text field-type-link field-type-checkbox field-type-radio field-type-select" for="oum_custom_fields_<?php 
+        echo  $index ;
+        ?>_private"></label>
                         </td>
                         <td>
                           <input class="small-text field-type-text field-type-link" type="number" min="0" name="oum_custom_fields[<?php 
@@ -1344,6 +1392,28 @@ echo  __( 'Set an individual map position with lat, long and zoom. Filter locati
           </tr>
 
           <tr valign="top">
+            <th scope="row"><?php 
+echo  __( 'Additional Shortcodes', 'open-user-map' ) ;
+?></th>
+            <td class="top-padding-20">
+              <span class="oum-pro">PRO</span> <code>[open-user-map-gallery]</code> <span class="hint"><?php 
+echo  __( 'Get a nice gallery view of all the location images. Each image is linked to the location marker on the map. Both shortcodes need to be on the same page.', 'open-user-map' ) ;
+?></span><br><br>
+            </td>
+          </tr>
+
+          <tr valign="top">
+            <th scope="row"><?php 
+echo  __( 'URL parameters', 'open-user-map' ) ;
+?></th>
+            <td class="top-padding-20">
+              <code>?markerid=123</code> <span class="hint"><?php 
+echo  __( '123 can be the post_id of any public location. Add the parameter to the URL to auto-open a specific location.', 'open-user-map' ) ;
+?></span><br><br>
+            </td>
+          </tr>
+
+          <tr valign="top">
             <th scope="row">
               <?php 
 echo  __( 'Troubleshooting', 'open-user-map' ) ;
@@ -1353,6 +1423,66 @@ echo  __( 'Troubleshooting', 'open-user-map' ) ;
               <?php 
 echo  __( 'Please have a look at the <a href="https://wordpress.org/plugins/open-user-map/#faq" target="_blank">FAQ</a>. We keep it up to date.', 'open-user-map' ) ;
 ?>
+            </td>
+          </tr>
+
+          <tr valign="top">
+            <th scope="row">
+              <?php 
+echo  __( 'Debug Info', 'open-user-map' ) ;
+?>
+            </th>
+            <td class="top-padding-20">
+              <?php 
+echo  __( 'You can copy & paste this info and send it as email to our support in case we need to debug something:', 'open-user-map' ) ;
+?><br><br>
+              <div class="oum-debug-info">
+                <ul>
+                  <li>Plugin: <?php 
+echo  get_plugin_data( $this->plugin_path . 'open-user-map.php', false )['Name'] ;
+?></li>
+                  <li>Plugin version: <?php 
+echo  $this->plugin_version ;
+?></li>
+                  <li>Server: <?php 
+echo  $_SERVER['SERVER_NAME'] ;
+?></li>
+                  <li>Server Software: <?php 
+echo  $_SERVER['SERVER_SOFTWARE'] ;
+?></li>
+                  <li>PHP version: <?php 
+echo  phpversion() ;
+?></li>
+                  <li>log_errors: <?php 
+echo  ini_get( 'log_errors' ) ;
+?></li>
+                  <li>output_buffering: <?php 
+echo  ini_get( 'output_buffering' ) ;
+?></li>
+                  <li>memory_limit: <?php 
+echo  ini_get( 'memory_limit' ) ;
+?></li>
+                  <li>upload_max_filesize: <?php 
+echo  ini_get( 'upload_max_filesize' ) ;
+?></li>
+                  <li>max_file_uploads: <?php 
+echo  ini_get( 'max_file_uploads' ) ;
+?></li>
+                  <li>max_input_vars: <?php 
+echo  ini_get( 'max_input_vars' ) ;
+?></li>
+                  <li>post_max_size: <?php 
+echo  ini_get( 'post_max_size' ) ;
+?></li>
+                  <li>
+                    <br>
+                    Last PHP error/warning:
+                    <pre><?php 
+print_r( error_get_last() );
+?></pre>
+                  </li>
+                </ul>
+              </div>
             </td>
           </tr>
 

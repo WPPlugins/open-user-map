@@ -17,7 +17,8 @@ document.addEventListener('DOMContentLoaded', function(e) {
   if(document.getElementById('mapGetLocation') != null) {
     //init map
     const map = L.map('mapGetLocation', {
-      gestureHandling: true
+      gestureHandling: true,
+      minZoom: (oum_minimum_zoom_level) ? oum_minimum_zoom_level : '',
     });
 
     const enableCurrentLocation = oum_enable_currentlocation ? true : false;
@@ -78,6 +79,11 @@ document.addEventListener('DOMContentLoaded', function(e) {
       
       //initial map view
       map.setView([start_lat, start_lng], start_zoom);
+
+      // Bound map to fixed position
+      if (oum_enable_fixed_map_bounds) {
+        map.setMaxBounds(map.getBounds());
+      }
 
       // Add control: get current location
       if(enableCurrentLocation) {

@@ -4,7 +4,7 @@ Tags: map, location, collaborative, leaflet, user, marker
 Requires at least: 4.6
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 1.2.17
+Stable tag: 1.2.18
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -38,7 +38,9 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 - multiple map styles
 - multiple marker styles
 - full width map size
+- keep map focus in fixed position (stay in an area)
 - locations with custom fields! 🥳
+- private custom fields
 - "address", "description", "image", "audio" and even "title" fields can be disabled
 - "address"-field links to google route
 - every text bit can be customized
@@ -47,7 +49,9 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 - Gutenberg Block with custom settings
 - marker clustering
 - fullscreen option
+- address search
 - refresh, redirection or thank you message after submit
+- add URL-Parameter &markerid=123 to auto-open specific location
 
 === 🚀 PRO ===
 The Open User Map plugin is also available in a professional version which includes more styles, more funtionality and more flexibility!
@@ -90,6 +94,9 @@ You can limit the locations to be shown by marker categories and by post ids. So
 
 - **Single pages for locations**
 Per default locations will not have a single page. This should ensure that all the locations wont negatively affect your SEO. But if you'd like to add more content to locations you can easily enable it in the PRO version.
+
+- **Show all location images as gallery**
+Use the shortcode [open-user-map-gallery] to get a nice gallery view of all the location images. Each image is linked to the location marker on the map.
 
 - **Allow registered users to edit their locations**
 Open User Map PRO extends WordPress capabilities to allow backend access. If assigned to the user role registered users get access to read, edit and delete their locations from within the backend.
@@ -166,7 +173,7 @@ Yes! There is a fullscreen control button on the top left of the map. You can di
 Yes, we encourage you to do so. This plugin is supposed to be developer friendly. Feel free to override the .open-user-map class in css to create your own awesome design.
 
 = Can my users upload audio files? =
-Yes! This is a new fun feature. Your visitors can upload mp3, wav and mp4 files and after your approval little audio players will be attached to the locations. The world needs soundmaps!
+Yes! This is a new fun feature. Your visitors can upload mp3, wav, mp4 and m4a files and after your approval little audio players will be attached to the locations. The world needs soundmaps!
 
 = Is there a max. filesize for image/audio uploads? =
 Yes, per default it is 10MB. You customize that with the PRO version. Be aware that that you may need to increase **upload_max_filesize** and **post_max_size** on your server accordingly as they set the general limit for uploading files.
@@ -183,6 +190,9 @@ All location fields are stored as meta values. You can find the most recent list
 = How to allow registered users to manage their locations? =
 Make use of these capabilities: 'edit_oum-locations', 'edit_published_oum-locations' and 'delete_oum-locations'. Additionally you need to ensure the user has 'upload_files' capability if you want them to edit/upload images in the backend.
 You can assign them to any user role with plugins like e.g. User Role Manager.
+
+= Can I automatically open a location? =
+Add ?markerid=123 to the URL to auto-open a specific location. 123 can be the post_id of any public location.
 
 = I want to submit a feature request. =
 Please do so! You can use the support forum to let us know about your ideas helping to make this plugin better. 
@@ -205,6 +215,17 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.18 =
+* Add debug info under Settings > Open User Map > Help
+* Feature Request: Allow comments for single pages
+* Feature Request: Custom fields should get option to be private
+* Feature Request: custom min zoom, custom map bounds
+* Feature Request: support m4a audio format
+* Feature Request: address search field on map
+* Feature Request: shortcode [open-user-map-gallery] to render all images as gallery
+* Feature Request: URL-Parameter &markerid=123 to auto-open specific location
+* Bugfix: automatic scroll to top of form
 
 = 1.2.17 =
 * Bugfix: issues with output buffer

@@ -1259,6 +1259,15 @@
   opacity: 0.65;
 }
 
+.settings_page_open_user_map .oum-debug-info {
+  opacity: 0.5;
+}
+
+.settings_page_open_user_map .oum-debug-info ul {
+  margin: 0;
+  padding: 0;
+}
+
 .wp-block-open-user-map-map {
   background: url(images/block-bg.jpg) top center no-repeat;
   background-size: cover;

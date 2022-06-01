@@ -35,6 +35,8 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_start_lat', array('sanitize_callback' => array($this, 'validate_geocoordinate')));
         register_setting('open-user-map-settings-group', 'oum_start_lng', array('sanitize_callback' => array($this, 'validate_geocoordinate')));
         register_setting('open-user-map-settings-group', 'oum_start_zoom', array('sanitize_callback' => 'intval'));
+        register_setting('open-user-map-settings-group', 'oum_enable_fixed_map_bounds');
+        register_setting('open-user-map-settings-group', 'oum_minimum_zoom_level');
         register_setting('open-user-map-settings-group', 'oum_disable_title');
         register_setting('open-user-map-settings-group', 'oum_title_required');
         register_setting('open-user-map-settings-group', 'oum_title_maxlength');

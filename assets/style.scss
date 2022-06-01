@@ -1181,6 +1181,15 @@
   .oum-gopro-tr td {
     opacity: 0.65;
   }
+
+  .oum-debug-info {
+    opacity: 0.5;
+
+    ul {
+      margin: 0;
+      padding: 0;
+    }
+  }
 }
 
 // Gutenberg Editor

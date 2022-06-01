@@ -309,7 +309,12 @@ class BaseController
             
             
             if ( isset( $_FILES['oum_location_audio']['name'] ) && $_FILES['oum_location_audio']['name'] != '' ) {
-                $valid_extensions = array( 'mp3', 'wav', 'mp4' );
+                $valid_extensions = array(
+                    'mp3',
+                    'wav',
+                    'mp4',
+                    'm4a'
+                );
                 // valid extensions
                 $img = sanitize_file_name( $_FILES['oum_location_audio']['name'] );
                 $tmp = sanitize_text_field( $_FILES['oum_location_audio']['tmp_name'] );
@@ -326,7 +331,7 @@ class BaseController
                     $data['oum_location_audio_src'] = $tmp;
                     $data['oum_location_audio_ext'] = $ext;
                 } else {
-                    $error->add( '004', 'Invalid audio file extension. Please use .mp3, .wav or .mp4.' );
+                    $error->add( '004', 'Invalid audio file extension. Please use .mp3, .wav, .mp4 or .m4a.' );
                 }
                 
                 // check maximum filesize

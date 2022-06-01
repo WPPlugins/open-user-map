@@ -78,6 +78,21 @@ echo  $oum_action_after_submit ;
           var thankyou_redirect = `<?php 
 echo  $thankyou_redirect ;
 ?>`;
+          var start_lat = `<?php 
+echo  esc_attr( $start_lat ) ;
+?>`;
+          var start_lng = `<?php 
+echo  esc_attr( $start_lng ) ;
+?>`;
+          var start_zoom = `<?php 
+echo  esc_attr( $start_zoom ) ;
+?>`;
+          var oum_enable_fixed_map_bounds = `<?php 
+echo  $oum_enable_fixed_map_bounds ;
+?>`;
+          var oum_minimum_zoom_level = `<?php 
+echo  $oum_minimum_zoom_level ;
+?>`;
           var oum_location = {};
           var locations_without_type = [];
           var locations_by_type = [];
@@ -171,7 +186,7 @@ foreach ( $locations_list as $location ) {
         $img_tag = '';
     }
     
-    $audio_tag = ( $location['audio'] ? do_shortcode( '[audio mp3="' . esc_attr( $location['audio'] ) . '"][/audio]' ) : '' );
+    $audio_tag = ( $location['audio'] ? '<audio controls="controls" style="width:100%"><source type="audio/mp4" src="' . $location['audio'] . '"><source type="audio/mpeg" src="' . $location['audio'] . '"><source type="audio/wav" src="' . $location['audio'] . '"></audio>' : '' );
     
     if ( !get_option( 'oum_disable_address' ) ) {
         $address_tag = ( $location['address'] && !get_option( 'oum_hide_address' ) ? esc_attr( $location['address'] ) : '' );
@@ -271,6 +286,9 @@ foreach ( $locations_list as $location ) {
               type: `<?php 
     echo  ( isset( $location["type_term_id"] ) ? esc_attr( $location["type_term_id"] ) : '' ) ;
     ?>`,
+              post_id: `<?php 
+    echo  esc_attr( $location["post_id"] ) ;
+    ?>`,
             };
 
             <?php 
@@ -309,16 +327,6 @@ foreach ( $locations_list as $location ) {
 ?>
 
           //console.log(locations_by_type);
-
-          var start_lat = `<?php 
-echo  esc_attr( $start_lat ) ;
-?>`;
-          var start_lng = `<?php 
-echo  esc_attr( $start_lng ) ;
-?>`;
-          var start_zoom = `<?php 
-echo  esc_attr( $start_zoom ) ;
-?>`;
         }
 
       </script>

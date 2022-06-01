@@ -31,6 +31,8 @@ $oum_searchaddress_label = ( get_option( 'oum_searchaddress_label' ) ? get_optio
 $oum_address_label = ( get_option( 'oum_address_label' ) ? get_option( 'oum_address_label' ) : $this->oum_address_label_default );
 $oum_description_label = ( get_option( 'oum_description_label' ) ? get_option( 'oum_description_label' ) : $this->oum_description_label_default );
 $oum_addanother_label = ( get_option( 'oum_addanother_label' ) ? get_option( 'oum_addanother_label' ) : $this->oum_addanother_label_default );
+$oum_enable_fixed_map_bounds = get_option( 'oum_enable_fixed_map_bounds' );
+$oum_minimum_zoom_level = get_option( 'oum_minimum_zoom_level' );
 $types = get_terms( array(
     'taxonomy'   => 'oum-type',
     'hide_empty' => false,
@@ -91,6 +93,10 @@ foreach ( $locations as $post_id ) {
     $active_custom_fields = get_option( 'oum_custom_fields' );
     if ( is_array( $meta_custom_fields ) && is_array( $active_custom_fields ) ) {
         foreach ( $active_custom_fields as $index => $active_custom_field ) {
+            //don't add if private
+            if ( isset( $active_custom_field['private'] ) ) {
+                continue;
+            }
             if ( isset( $meta_custom_fields[$index] ) ) {
                 array_push( $custom_fields, array(
                     'label' => $active_custom_field['label'],

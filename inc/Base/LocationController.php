@@ -137,7 +137,7 @@ class LocationController extends BaseController
         $image_tag = ( $has_image ? '<img src="' . esc_attr( $image ) . '" style="width: 100%;">' : '' );
         $audio = get_post_meta( $post->ID, '_oum_location_audio', true );
         $has_audio = ( isset( $audio ) && $audio != '' ? 'has-audio' : '' );
-        $audio_tag = ( $has_audio ? do_shortcode( '[audio mp3="' . esc_attr( $audio ) . '"][/audio]' ) : '' );
+        $audio_tag = ( $has_audio ? '<audio controls="controls" style="width:100%"><source type="audio/mp4" src="' . esc_attr( $audio ) . '"><source type="audio/mpeg" src="' . esc_attr( $audio ) . '"><source type="audio/wav" src="' . esc_attr( $audio ) . '"></audio>' : '' );
         $notification = ( isset( $data['notification'] ) ? $data['notification'] : '' );
         $author_name = ( isset( $data['author_name'] ) ? $data['author_name'] : '' );
         $author_email = ( isset( $data['author_email'] ) ? $data['author_email'] : '' );

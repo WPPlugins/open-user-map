@@ -14,27 +14,47 @@ document.addEventListener('DOMContentLoaded', function(e) {
       (navigator.userAgent.includes("Mac") && "ontouchend" in document)
   }
 
+  function getParameterByName(name) {
+    name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+    const regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
+        results = regex.exec(location.search);
+    return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
+  }
+
+  const POPUP_MARKER_ID = getParameterByName('markerid');
+
+  console.log(POPUP_MARKER_ID, 'POPUP_MARKER_ID');
+
   const enableFullscreen = (!iOS() && !oum_disable_fullscreen) ? true : false;
 
   const map = L.map(map_el, {
     gestureHandling: true,
+    minZoom: (oum_minimum_zoom_level) ? oum_minimum_zoom_level : '',
     fullscreenControl: enableFullscreen,
     fullscreenControlOptions: {
       position: 'topleft',
       fullscreenElement: document.getElementById('add-location-overlay').parentNode
     }
   });
-  const mapWidth = document.getElementById(map_el).offsetWidth;
-  const zoomOffset = 1.5;
+  const mapWidth578Ratio = document.getElementById(map_el).offsetWidth / 578;
+  const mapHeight408Ratio = document.getElementById(map_el).offsetHeight / 408;
+  const zoomOffset = 1.2;
+  let inititalMapBounds = [];
 
   // Render map
   (function() {
-    //adjust zoom relative to map width 570
-    let mapZoom = mapWidth / 570 + start_zoom - zoomOffset;
+    let mapZoom = parseFloat(start_zoom) + parseFloat(Math.min(mapWidth578Ratio, mapHeight408Ratio)) - parseFloat(zoomOffset);
     mapZoom = mapZoom > 20 ? 20 : mapZoom < 0 ? 0 : mapZoom
 
     // Center map
-    map.setView([start_lat, start_lng], start_zoom);
+    map.setView([start_lat, start_lng], mapZoom);
+
+    inititalMapBounds = map.getBounds();
+
+    // Bound map to fixed position
+    if (oum_enable_fixed_map_bounds) {
+      map.setMaxBounds(inititalMapBounds);
+    }
 
     // Set map style
     if (mapStyle == 'Custom1') {
@@ -92,6 +112,32 @@ document.addEventListener('DOMContentLoaded', function(e) {
       }).addTo(map);
     }
 
+    // Control: search address
+    const searchControl = new GeoSearch.GeoSearchControl({
+      style: 'bar',
+      showMarker: false,
+      provider: new GeoSearch.OpenStreetMapProvider(),
+      searchLabel: oum_searchaddress_label,
+      updateMap: false,
+    });
+    map.addControl(searchControl);
+
+    //Event: click on geosearch result
+    map.on('geosearch/showlocation', function(e) {
+      let isInBounds = inititalMapBounds.contains(e.marker._latlng);
+      const searchBar = document.querySelector(`#${map_el} .leaflet-geosearch-bar form`);
+
+      if(!isInBounds && oum_enable_fixed_map_bounds) {
+        console.log('This search result is out of reach.');
+        searchBar.style.boxShadow = "0 0 10px rgb(255, 111, 105)";
+        setTimeout(function() {
+          searchBar.style.boxShadow = "0 1px 5px rgba(255, 255, 255, 0.65)";
+        }, 2000);
+      }else{
+        map.flyToBounds(e.location.bounds);
+      }
+    });
+
     // Handle locations grouped by types
     if(locations_by_type.length > 0) {
 
@@ -115,6 +161,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
               typeGroup.locations[i].lat,
               typeGroup.locations[i].lng
             ], {
+              post_id: typeGroup.locations[i].post_id,
               icon: L.icon({
                 iconUrl: typeGroup.locations[i].icon,
                 iconSize: [26, 41],
@@ -132,6 +179,18 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
         //add marker group to map
         markerGroups[index].addTo(map);
+
+        //open marker popup on ?markerid=123
+        markerGroups[index].eachLayer(function(layer){
+          if(layer.options.post_id && layer.options.post_id == POPUP_MARKER_ID){
+            if(!layer._icon) {
+              map.fitBounds(layer.__parent._bounds);
+            }else{
+              map.setView(layer.getLatLng(), 9);
+            }
+            layer.openPopup();
+          }
+        });
       });
 
     }
@@ -146,6 +205,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
             locations_without_type[i].lat,
             locations_without_type[i].lng
           ], {
+            post_id: locations_without_type[i].post_id,
             icon: L.icon({
               iconUrl: locations_without_type[i].icon,
               iconSize: [26, 41],
@@ -163,6 +223,18 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
       //add marker group to map
       markerGroup.addTo(map);
+
+      //open marker popup on ?markerid=123
+      markerGroup.eachLayer(function(layer){
+        if(layer.options.post_id && layer.options.post_id == POPUP_MARKER_ID){
+          if(!layer._icon) {
+            map.fitBounds(layer.__parent._bounds);
+          }else{
+            map.setView(layer.getLatLng(), 9);
+          }
+          layer.openPopup();
+        }
+      });
     }
 
 
@@ -172,7 +244,8 @@ document.addEventListener('DOMContentLoaded', function(e) {
   if (document.getElementById('open-add-location-overlay') != null) {
     //init map
     const map2 = L.map('mapGetLocation', {
-      gestureHandling: true
+      gestureHandling: true,
+      minZoom: (oum_minimum_zoom_level) ? oum_minimum_zoom_level : '',
     });
 
     // Activate Map inside overlay
@@ -208,7 +281,8 @@ document.addEventListener('DOMContentLoaded', function(e) {
         style: 'bar',
         showMarker: false,
         provider: new GeoSearch.OpenStreetMapProvider(),
-        searchLabel: oum_searchaddress_label
+        searchLabel: oum_searchaddress_label,
+        updateMap: false,
       });
       map2.addControl(search);
 
@@ -244,6 +318,11 @@ document.addEventListener('DOMContentLoaded', function(e) {
       //initial map view
       map2.setView([start_lat, start_lng], start_zoom);
 
+      // Bound map to fixed position
+      if (oum_enable_fixed_map_bounds) {
+        map2.setMaxBounds(inititalMapBounds);
+      }
+
       //Event: click on map to set marker OR location found
       map2.on('click locationfound', function(e) {
         let coords = e.latlng;
@@ -262,16 +341,28 @@ document.addEventListener('DOMContentLoaded', function(e) {
       map2.on('geosearch/showlocation', function(e) {
         let coords = e.marker._latlng;
         let label = e.location.label;
+        let isInBounds = inititalMapBounds.contains(coords);
+        const searchBar = document.querySelector(`#mapGetLocation .leaflet-geosearch-bar form`);
 
-        locationMarker.setLatLng(coords);
+        if(!isInBounds && oum_enable_fixed_map_bounds) {
+          console.log('This search result is out of reach.');
+          searchBar.style.boxShadow = "0 0 10px rgb(255, 111, 105)";
+          setTimeout(function() {
+            searchBar.style.boxShadow = "0 1px 5px rgba(255, 255, 255, 0.65)";
+          }, 2000);
+        }else{
+          map2.flyToBounds(e.location.bounds);
+          
+          locationMarker.setLatLng(coords);
 
-        if (!markerIsVisible) {
-          locationMarker.addTo(map2);
-          markerIsVisible = true;
+          if (!markerIsVisible) {
+            locationMarker.addTo(map2);
+            markerIsVisible = true;
+          }
+
+          setLocationLatLng(coords);
+          setAddress(label);
         }
-
-        setLocationLatLng(coords);
-        setAddress(label);
       });
 
       //Event: drag marker
@@ -311,6 +402,9 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
       // show overlay
       document.getElementById('add-location-overlay').classList.add('active');
+
+      // scroll to top of overlay
+      window.scrollTo(0, document.getElementById('add-location-overlay').getBoundingClientRect().top + scrollY);
 
       //reposition map
       setTimeout(function() {
