@@ -337,7 +337,7 @@ if ( !get_option( 'oum_disable_image' ) || !get_option( 'oum_disable_audio' ) ) 
         ?>"><span class="dashicons dashicons-format-audio"></span><?php 
         echo  ( get_option( 'oum_audio_required' ) ? '*' : '' ) ;
         ?></label>
-                <input type="file" id="oum_location_audio" name="oum_location_audio" accept="audio/*" multiple="false" <?php 
+                <input type="file" id="oum_location_audio" name="oum_location_audio" accept="audio/mp3,audio/mpeg3,audio/wav,audio/mp4,audio/mpeg,audio/x-m4a" multiple="false" <?php 
         echo  ( get_option( 'oum_audio_required' ) ? 'required' : '' ) ;
         ?> />
                 <div class="preview">

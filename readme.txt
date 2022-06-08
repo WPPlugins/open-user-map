@@ -4,7 +4,7 @@ Tags: map, location, collaborative, leaflet, user, marker
 Requires at least: 4.6
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 1.2.18
+Stable tag: 1.2.19
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -215,6 +215,9 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.19 =
+* Bugfix: Audio Upload on iPhone
 
 = 1.2.18 =
 * Add debug info under Settings > Open User Map > Help
