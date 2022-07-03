@@ -66,6 +66,9 @@ echo  $oum_disable_cluster ;
           var oum_disable_fullscreen = <?php 
 echo  $oum_disable_fullscreen ;
 ?>;
+          var oum_disable_searchaddress = <?php 
+echo  $oum_disable_searchaddress ;
+?>;
           var oum_enable_currentlocation = <?php 
 echo  $oum_enable_currentlocation ;
 ?>;
@@ -97,6 +100,7 @@ echo  $oum_minimum_zoom_level ;
           var locations_without_type = [];
           var locations_by_type = [];
           var custom_css = '';
+          var oumMap;
           
           
           <?php 
@@ -187,6 +191,7 @@ foreach ( $locations_list as $location ) {
     }
     
     $audio_tag = ( $location['audio'] ? '<audio controls="controls" style="width:100%"><source type="audio/mp4" src="' . $location['audio'] . '"><source type="audio/mpeg" src="' . $location['audio'] . '"><source type="audio/wav" src="' . $location['audio'] . '"></audio>' : '' );
+    $address_tag = '';
     
     if ( !get_option( 'oum_disable_address' ) ) {
         $address_tag = ( $location['address'] && !get_option( 'oum_hide_address' ) ? esc_attr( $location['address'] ) : '' );
@@ -195,7 +200,7 @@ foreach ( $locations_list as $location ) {
         }
     }
     
-    $address_tag = ( isset( $address_tag ) ? '<div class="oum_location_address">' . $address_tag . '</div>' : '' );
+    $address_tag = ( $address_tag != '' ? '<div class="oum_location_address">' . $address_tag . '</div>' : '' );
     
     if ( !get_option( 'oum_disable_description' ) ) {
         $description_tag = '<div>' . wp_kses_post( $location['text'] ) . '</div>';
@@ -268,6 +273,8 @@ foreach ( $locations_list as $location ) {
     $content .= $audio_tag;
     $content .= $link_tag;
     $content .= '</div>';
+    //escape ` symbol
+    $content = str_replace( '`', '\\`', $content );
     ?>
 
             oum_location = {

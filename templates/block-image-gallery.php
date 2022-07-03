@@ -7,9 +7,9 @@ $query = array(
   'fields' => 'ids',
 );
 
-//TODO: filter query with $block_attributes
-
 $locations = get_posts($query);
+
+$target_url = (isset($block_attributes['url']) && $block_attributes['url'] != '') ? $block_attributes['url'] : '';
 
 foreach($locations as $post_id) {
   $image = get_post_meta($post_id, '_oum_location_image', true);
@@ -49,6 +49,11 @@ foreach($locations as $post_id) {
   }
 
   $image_list[] = $data;
+
+  // limit images by shortcode attribute
+  if(isset($block_attributes['number']) && $block_attributes['number'] != '' && is_numeric($block_attributes['number'])) {
+    if(count($image_list) >= intval($block_attributes['number'])) break;
+  };
 }
 ?>
 
@@ -62,7 +67,7 @@ foreach($locations as $post_id) {
     ?>
 
     <div class="oum-gallery-item">
-      <a href="?<?php echo $new_query_string; ?>">
+      <a href="<?php echo $target_url; ?>?<?php echo $new_query_string; ?>">
         <img src="<?php echo $image['image_thumb_url']; ?>" data-image-orig-url="<?php echo $image['image_orig_url']; ?>" data-post-id="<?php echo $image['post_id']; ?>">
       </a>
     </div>

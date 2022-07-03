@@ -4,7 +4,7 @@ Tags: map, location, collaborative, leaflet, user, marker
 Requires at least: 4.6
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 1.2.19
+Stable tag: 1.2.20
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -194,6 +194,9 @@ You can assign them to any user role with plugins like e.g. User Role Manager.
 = Can I automatically open a location? =
 Add ?markerid=123 to the URL to auto-open a specific location. 123 can be the post_id of any public location.
 
+= The map doesn't show up with content preloading. =
+Some themes/plugins make use of content preloading. This can break the loading of the OUM map. In this rare case please disable preloading for the map section. Alternatively you could manually trigger the oumMap.invalidateSize() method after the content has been loaded. This reinits the OUM map.
+
 = I want to submit a feature request. =
 Please do so! You can use the support forum to let us know about your ideas helping to make this plugin better. 
 
@@ -215,6 +218,15 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.20 =
+* Bugfix: Make map globally available to lazy loading triggers (use oumMap.invalidateSize())
+* Bugfix: Shaking map on fixed position
+* Bugfix: oum-location post type not showing up in Elementor
+* Bugfix: & symbol in title results in &amp;
+* Bugfix: `symbol in title or description breaks the code
+* Feature Request: address searchbar should be optional
+* Add gallery shortcode attributes (url, number)
 
 = 1.2.19 =
 * Bugfix: Audio Upload on iPhone

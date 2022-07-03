@@ -432,6 +432,21 @@ echo  $oum_plus_button_label ;
             </td>
           </tr>
 
+          <tr valign="top">
+            <?php 
+$oum_disable_searchaddress = get_option( 'oum_disable_searchaddress' );
+?>
+            <th scope="row"><?php 
+echo  __( 'Disable "Search address" searchbar', 'open-user-map' ) ;
+?></th>
+            <td>
+              <input class="oum-switch" type="checkbox" name="oum_disable_searchaddress" id="oum_disable_searchaddress" <?php 
+echo  ( $oum_disable_searchaddress ? 'checked' : '' ) ;
+?>>
+              <label for="oum_disable_searchaddress"></label><br><br>
+            </td>
+          </tr>
+
           <?php 
 ?>
 
@@ -1396,8 +1411,8 @@ echo  __( 'Set an individual map position with lat, long and zoom. Filter locati
 echo  __( 'Additional Shortcodes', 'open-user-map' ) ;
 ?></th>
             <td class="top-padding-20">
-              <span class="oum-pro">PRO</span> <code>[open-user-map-gallery]</code> <span class="hint"><?php 
-echo  __( 'Get a nice gallery view of all the location images. Each image is linked to the location marker on the map. Both shortcodes need to be on the same page.', 'open-user-map' ) ;
+              <span class="oum-pro">PRO</span> <code>[open-user-map-gallery url="https://mysite.com/" number="10"]</code> <span class="hint"><?php 
+echo  __( 'Get a nice gallery view of all the location images. Each image is linked to the location marker on the map. Use the URL attribute to link the images to another page. Use the NUMBER attribute to limit the number of images. Both attributes are optional.', 'open-user-map' ) ;
 ?></span><br><br>
             </td>
           </tr>

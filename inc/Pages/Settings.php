@@ -57,6 +57,7 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_custom_fields');
         register_setting('open-user-map-settings-group', 'oum_disable_cluster');
         register_setting('open-user-map-settings-group', 'oum_disable_fullscreen');
+        register_setting('open-user-map-settings-group', 'oum_disable_searchaddress');
         register_setting('open-user-map-settings-group', 'oum_enable_currentlocation');
         register_setting('open-user-map-settings-group', 'oum_max_image_filesize');
         register_setting('open-user-map-settings-group', 'oum_max_audio_filesize');

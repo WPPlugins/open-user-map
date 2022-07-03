@@ -36,6 +36,10 @@ document.addEventListener('DOMContentLoaded', function(e) {
       fullscreenElement: document.getElementById('add-location-overlay').parentNode
     }
   });
+
+  //make map reloadable (oumMap.invalidateSize()) after some preloader is ready
+  oumMap = map;
+
   const mapWidth578Ratio = document.getElementById(map_el).offsetWidth / 578;
   const mapHeight408Ratio = document.getElementById(map_el).offsetHeight / 408;
   const zoomOffset = 1.2;
@@ -49,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
     // Center map
     map.setView([start_lat, start_lng], mapZoom);
 
-    inititalMapBounds = map.getBounds();
+    inititalMapBounds = map.getBounds().pad(0.1); //+10% tolerance
 
     // Bound map to fixed position
     if (oum_enable_fixed_map_bounds) {
@@ -113,14 +117,16 @@ document.addEventListener('DOMContentLoaded', function(e) {
     }
 
     // Control: search address
-    const searchControl = new GeoSearch.GeoSearchControl({
-      style: 'bar',
-      showMarker: false,
-      provider: new GeoSearch.OpenStreetMapProvider(),
-      searchLabel: oum_searchaddress_label,
-      updateMap: false,
-    });
-    map.addControl(searchControl);
+    if (!oum_disable_searchaddress) {
+      const searchControl = new GeoSearch.GeoSearchControl({
+        style: 'bar',
+        showMarker: false,
+        provider: new GeoSearch.OpenStreetMapProvider(),
+        searchLabel: oum_searchaddress_label,
+        updateMap: false,
+      });
+      map.addControl(searchControl);
+    }
 
     //Event: click on geosearch result
     map.on('geosearch/showlocation', function(e) {
