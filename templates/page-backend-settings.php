@@ -437,7 +437,7 @@ echo  $oum_plus_button_label ;
 $oum_disable_searchaddress = get_option( 'oum_disable_searchaddress' );
 ?>
             <th scope="row"><?php 
-echo  __( 'Disable "Search address" searchbar', 'open-user-map' ) ;
+echo  __( 'Disable "Enter address" searchbar', 'open-user-map' ) ;
 ?></th>
             <td>
               <input class="oum-switch" type="checkbox" name="oum_disable_searchaddress" id="oum_disable_searchaddress" <?php 
@@ -446,6 +446,43 @@ echo  ( $oum_disable_searchaddress ? 'checked' : '' ) ;
               <label for="oum_disable_searchaddress"></label><br><br>
             </td>
           </tr>
+
+          <?php 
+?>
+
+          <?php 
+
+if ( !oum_fs()->can_use_premium_code() ) {
+    ?>
+            
+            <tr valign="top" class="oum-gopro-tr">
+              <th scope="row">
+                <?php 
+    echo  __( 'Public pages for locations (Single pages)', 'open-user-map' ) ;
+    ?>
+                <br><span class="oum-pro">PRO</span><br>
+                <a class="oum-gopro-text" href="<?php 
+    echo  oum_fs()->get_upgrade_url() ;
+    ?>"><?php 
+    echo  __( 'Upgrade to PRO to enable single pages.', 'open-user-map' ) ;
+    ?></a>
+              </th>
+              <td>
+                <input class="oum-switch" type="checkbox" disabled>
+                <label></label><br><br>
+                <span class="description"><?php 
+    echo  __( 'This will add a "Read more"-Button to the location bubble. It will link to the location\'s single page.', 'open-user-map' ) ;
+    ?></span><br>
+                <span class="description"><?php 
+    echo  __( 'In the backend on the "Edit location" page an additional content editor will become available. You can use shortcodes to display individual values of a location. <strong>See the Help section for details.</strong>', 'open-user-map' ) ;
+    ?></span><br><br>
+              </td>
+            </tr>
+
+          <?php 
+}
+
+?>
 
           <?php 
 ?>
@@ -575,40 +612,6 @@ if ( !oum_fs()->can_use_premium_code() ) {
               <td>
                 <input class="oum-switch" type="checkbox" disabled>
                 <label></label>
-              </td>
-            </tr>
-
-          <?php 
-}
-
-?>
-
-          <?php 
-?>
-
-          <?php 
-
-if ( !oum_fs()->can_use_premium_code() ) {
-    ?>
-            
-            <tr valign="top" class="oum-gopro-tr">
-              <th scope="row">
-                <?php 
-    echo  __( 'Public pages for locations', 'open-user-map' ) ;
-    ?>
-                <br><span class="oum-pro">PRO</span><br>
-                <a class="oum-gopro-text" href="<?php 
-    echo  oum_fs()->get_upgrade_url() ;
-    ?>"><?php 
-    echo  __( 'Upgrade to PRO to enable single pages.', 'open-user-map' ) ;
-    ?></a>
-              </th>
-              <td>
-                <input class="oum-switch" type="checkbox" disabled>
-                <label></label><br><br>
-                <span class="description"><?php 
-    echo  __( 'This will add a "Read more"-Button to the location bubble. It will link to the location\'s single page. A content editor will become available.', 'open-user-map' ) ;
-    ?></span><br><br>
               </td>
             </tr>
 
@@ -1393,7 +1396,12 @@ echo  __( 'Place the shortcode anywhere in your content or integrate it within y
 ?></th>
             <td class="top-padding-20">
               <strong>Shortcode:</strong><br><br>
-              <code>[open-user-map]</code><br><br>
+              <code>[open-user-map]</code>
+              <br><br>
+              <span class="hint"><?php 
+echo  __( 'Displays the Map with all locations.', 'open-user-map' ) ;
+?></span>
+              <br><br>
               <strong><?php 
 echo  __( 'you can also override the initial map focus with shortcode attributes:', 'open-user-map' ) ;
 ?></strong><br><br>
@@ -1411,9 +1419,37 @@ echo  __( 'Set an individual map position with lat, long and zoom. Filter locati
 echo  __( 'Additional Shortcodes', 'open-user-map' ) ;
 ?></th>
             <td class="top-padding-20">
-              <span class="oum-pro">PRO</span> <code>[open-user-map-gallery url="https://mysite.com/" number="10"]</code> <span class="hint"><?php 
+              <span class="oum-pro">PRO</span> <code>[open-user-map-location value="Favorite color" post_id="12345"]</code> 
+              <br><br>
+              <span class="hint"><?php 
+echo  __( 'Display specific values from a location. The POST_ID attribute is optional. Alternatively use the PHP function <code>oum_get_location_value( $value, $post_id )</code> in case you just want to return the value.', 'open-user-map' ) ;
+?></span>
+              <br><br>
+              <strong><?php 
+echo  __( 'These values are available:', 'open-user-map' ) ;
+?></strong>
+              <ul>
+                <li>title</li>
+                <li>image</li>
+                <li>audio</li>
+                <li>type</li>
+                <li>map</li>
+                <li>address</li>
+                <li>lat</li>
+                <li>lng</li>
+                <li>text</li>
+                <li>author_name</li>
+                <li>author_email</li>
+                <li>user_id</li>
+                <li>CUSTOM FIELD LABEL</li>
+              </ul>
+              <br><br><br>
+              <span class="oum-pro">PRO</span> <code>[open-user-map-gallery url="https://mysite.com/" number="10"]</code> 
+              <br><br>
+              <span class="hint"><?php 
 echo  __( 'Get a nice gallery view of all the location images. Each image is linked to the location marker on the map. Use the URL attribute to link the images to another page. Use the NUMBER attribute to limit the number of images. Both attributes are optional.', 'open-user-map' ) ;
-?></span><br><br>
+?></span>
+              <br><br>
             </td>
           </tr>
 

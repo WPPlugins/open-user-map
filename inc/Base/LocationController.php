@@ -68,7 +68,7 @@ class LocationController extends BaseController
     /**
      * Assign default capabilities to default user roles (same as 'post')
      */
-    public static function oum_capabilities()
+    public function oum_capabilities()
     {
         // Administrator, Editor
         $roles = array( 'editor', 'administrator' );
@@ -157,7 +157,7 @@ class LocationController extends BaseController
         require_once "{$this->plugin_path}/templates/page-backend-location.php";
     }
     
-    public static function save_custom_fields( $post_id )
+    public function save_custom_fields( $post_id )
     {
         // Dont save without nonce
         if ( !isset( $_POST['oum_location_nonce'] ) ) {
@@ -216,7 +216,7 @@ class LocationController extends BaseController
     
     }
     
-    public static function set_custom_location_columns( $columns )
+    public function set_custom_location_columns( $columns )
     {
         // preserve default columns
         $title = $columns['title'];
@@ -230,7 +230,7 @@ class LocationController extends BaseController
         return $columns;
     }
     
-    public static function set_custom_location_columns_data( $column, $post_id )
+    public function set_custom_location_columns_data( $column, $post_id )
     {
         $data = get_post_meta( $post_id, '_oum_location_key', true );
         $text = ( isset( $data['text'] ) ? $data['text'] : '' );
@@ -274,6 +274,74 @@ class LocationController extends BaseController
             $menu[$menu_item_position][0] .= ' <span class="awaiting-mod">' . $count . '</span>';
         }
     
+    }
+    
+    /**
+     * Get a value from a location
+     */
+    public static function get_location_value( $attr, $post_id )
+    {
+        $location = get_post_meta( $post_id, '_oum_location_key', true );
+        $custom_field_ids = get_option( 'oum_custom_fields', array() );
+        // get all available custom fields
+        $types = get_terms( array(
+            'taxonomy'   => 'oum-type',
+            'hide_empty' => false,
+        ) );
+        // get all available types
+        $value = '';
+        
+        if ( $attr == 'title' ) {
+            // GET TITLE
+            $value = get_the_title( $post_id );
+        } elseif ( $attr == 'image' ) {
+            // GET IMAGE
+            $image = get_post_meta( $post_id, '_oum_location_image', true );
+            $has_image = ( isset( $image ) && $image != '' ? 'has-image' : '' );
+            $value = ( $has_image ? '<img src="' . esc_attr( $image ) . '">' : '' );
+        } elseif ( $attr == 'audio' ) {
+            // GET AUDIO
+            $audio = get_post_meta( $post_id, '_oum_location_audio', true );
+            $has_audio = ( isset( $audio ) && $audio != '' ? 'has-audio' : '' );
+            $value = ( $has_audio ? '<audio controls="controls" style="width:100%"><source type="audio/mp4" src="' . esc_attr( $audio ) . '"><source type="audio/mpeg" src="' . esc_attr( $audio ) . '"><source type="audio/wav" src="' . esc_attr( $audio ) . '"></audio>' : '' );
+        } elseif ( $attr == 'type' ) {
+            // GET TYPE
+            $type = ( get_the_terms( $post_id, 'oum-type' ) && !is_wp_error( get_the_terms( $post_id, 'oum-type' ) ) ? get_the_terms( $post_id, 'oum-type' ) : false );
+            if ( $type && isset( $type[0] ) ) {
+                $value = $type[0]->name;
+            }
+        } elseif ( $attr == 'map' ) {
+            // GET MAP
+            $plugin_url = plugin_dir_url( dirname( dirname( __FILE__ ) ) );
+            $map_style = ( get_option( 'oum_map_style' ) ? get_option( 'oum_map_style' ) : 'Esri.WorldStreetMap' );
+            $lat = $location['lat'];
+            $lng = $location['lng'];
+            $zoom = '13';
+            $marker_icon = ( get_option( 'oum_marker_icon' ) ? get_option( 'oum_marker_icon' ) : 'default' );
+            $marker_user_icon = get_option( 'oum_marker_user_icon' );
+            $marker_icon_url = ( $marker_icon == 'user1' && $marker_user_icon ? esc_url( $marker_user_icon ) : esc_url( $plugin_url ) . 'src/leaflet/images/marker-icon_' . esc_attr( $marker_icon ) . '-2x.png' );
+            $marker_shadow_url = esc_url( $plugin_url ) . 'src/leaflet/images/marker-shadow.png';
+            $value = '<div id="mapRenderLocation" data-lat="' . $lat . '" data-lng="' . $lng . '" data-zoom="' . $zoom . '" data-mapstyle="' . $map_style . '" data-marker_icon_url="' . $marker_icon_url . '" data-marker_shadow_url="' . $marker_shadow_url . '" class="open-user-map-location-map leaflet-map map-style_' . $map_style . '"></div>';
+        } elseif ( isset( $location[$attr] ) ) {
+            // GET DEFAULT FIELD
+            $value = $location[$attr];
+        } else {
+            // GET CUSTOM FIELD
+            foreach ( $custom_field_ids as $custom_field_id => $custom_field ) {
+                
+                if ( strtolower( $custom_field['label'] ) == strtolower( $attr ) ) {
+                    $value = $location['custom_fields'][$custom_field_id];
+                    break;
+                }
+            
+            }
+        }
+        
+        //change array to list
+        if ( is_array( $value ) ) {
+            $value = implode( ', ', $value );
+        }
+        return $value;
     }
 
 }

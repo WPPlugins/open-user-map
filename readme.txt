@@ -4,7 +4,7 @@ Tags: map, location, collaborative, leaflet, user, marker
 Requires at least: 4.6
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 1.2.20
+Stable tag: 1.2.21
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -12,25 +12,23 @@ Let your visitors add new markers to a map (without registration). New locations
 
 == Description ==
 
-🚀 Let your visitors add new markers to a map (without registration). New locations will wait for your approval before getting published. The map is based on Leaflet.js (no API keys - it's free!).
+= 🗺 📍 What does it do? =
+
+Let your visitors add new markers to a map (without registration). New locations will wait for your approval before getting published. The map is based on [Leaflet JS](https://leafletjs.com/) and offers you many free map and marker styles. So you do not need an API Key, Access Token or any other external registration. There are no API request limits. 
 
 [Demo](https://www.open-user-map.com/demo/) | [More Info](https://www.open-user-map.com/)
 
-Adding locations (backend and frontend) is as simple as dropping a marker on a map. **Search for addresses** worldwide to quickly find the right spots. Add custom fields and descriptions to the form to get the data you need.
+Adding locations (backend and frontend) is as simple as dropping a marker on a map. Your visitors can **search for addresses** worldwide to quickly find the right spots. Add custom fields and descriptions to the form to get the data you need. Image and audio uploads are possible and much more.
 
-The map is based on [Leaflet JS](https://leafletjs.com/) and offers you many free map and marker styles. So you do not need an API Key, Access Token or any other external registration. There are no API request limits. 
+= More than 60 options to customize =
+Use the **Gutenberg Block** to integrate your map or place the shortcode anywhere on your site. Close by locations will group together in clusters. Make use of Custom Fields to create the form accoding to your needs.
 
-Use the **Gutenberg Block** to integrate your map or place the shortcode anywhere on your site. Close by locations will group together in clusters. Make use of Custom Fields to create the form accoding to your needs. In total there are **more than 60 options** to customize the map.
-
-**FUN feature:**
-Let your visitors upload sound to their locations. After your approval audio players will show up. 🎵
-
-=== Howto add a new marker: ===
+= How to add a new marker: =
 Just by clicking a "+"-Button a form will popup to let the visitor enter location details the same comfortable way you do it in the backend. After submit the location proposal will be "pending" and wait for your review approval to get published.
 
 https://www.youtube.com/watch?v=kvIBY48yNgA
 
-=== Free Features: ===
+= Free Features: =
 - frontend adding (can be disabled)
 - admin approval for pending locations
 - based on Leaflet
@@ -51,7 +49,8 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 - fullscreen option
 - address search
 - refresh, redirection or thank you message after submit
-- add URL-Parameter &markerid=123 to auto-open specific location
+- use URL-Parameter &markerid=123 to highlight a specific marker on the map
+- get a specific value from a location by using the PHP function oum_get_location_value( 'YOUR VALUE', $post_id )
 
 === 🚀 PRO ===
 The Open User Map plugin is also available in a professional version which includes more styles, more funtionality and more flexibility!
@@ -95,6 +94,9 @@ You can limit the locations to be shown by marker categories and by post ids. So
 - **Single pages for locations**
 Per default locations will not have a single page. This should ensure that all the locations wont negatively affect your SEO. But if you'd like to add more content to locations you can easily enable it in the PRO version.
 
+- **Shortcodes for single location values**
+Use the shortcode [open-user-map-location value="YOUR VALUE" post_id="POST ID (optional)"] to easily display a value from a location. You will need this when creating single pages for locations. See all the available values in the Help section of the plugin settings (Settings > Open User Map > Help).
+
 - **Show all location images as gallery**
 Use the shortcode [open-user-map-gallery] to get a nice gallery view of all the location images. Each image is linked to the location marker on the map.
 
@@ -106,16 +108,18 @@ Open User Map PRO extends WordPress capabilities to allow backend access. If ass
 
 [Get a 7-day PRO trial (no credit card)](https://checkout.freemius.com/mode/dialog/plugin/9083/plan/16065/?trial=free)
 
-=== A possible use case: ===
-You want to build a map service where your visitors can add locations on their own. This could be a travel blog or a something like our [map with 500+ kite and windsurfing spots worldwide](https://surfspots.locations-and-areas.com).
+=== Use Cases ===
 
-=== Another use case: ===
-Offer your audience a soundmap. The page visitors can not only upload text and images to their locations but audio as well! This way e.g urban (or remote) areas can be discovered by its specific soundscape. 
+= 🍕 Bar and restaurant guide =
+You want to build a collaborative map service where your visitors can add locations on their own. This could be a travel blog or a something like a bar and restaurtant guide. Where are the top locations for food and drinks in your city? Ask your audience for their recommendations! Prepare some categories like food, drinks, music etc. and let them drop the markers right in the frontend. Watch your map grow fast!
+
+= 👭👬 Community building =
+Extend the WordPress user registration form with an "Add location" input. Your new users can drop a marker on the map to share their location. Use it to build an awesome user map and help your audience connecting.
+
+= 🎤🎸 Sound map =
+Get your audience a soundmap. Your visitors can not only upload text and images to their locations but audio as well! This way e.g urban (or remote) areas can be discovered by its specific soundscape.
 
 **The possibilities are endless. We are very curious about what you are building with the help of our plugin. Please don't hesitate to let us know or ask for feature requests in the support forum. As this plugin is under constant development we are keen to know what are the features that you need? Contact us!**
-
-== Thanks: ==
-neophytexx, dbark9, bergblume, angie77, stom1, opnavisuals, Krystian and many more for your feature requests that turned into actual functionality.
 
 == Installation ==
 From your WordPress dashboard
@@ -185,7 +189,11 @@ Yes, all default form fields can be disabled. You can use custom fields.
 Yes. They need to be separated with the | symbol.
 
 = How can I access field values of a location? =
-All location fields are stored as meta values. You can find the most recent list of currently availabe meta fields on [https://www.open-user-map.com/how-can-i-access-field-values-of-a-location/](https://www.open-user-map.com/how-can-i-access-field-values-of-a-location/).
+Use this shortcode (PRO)
+
+`[open-user-map-location value="YOUR VALUE" post_id="POST ID (optional)"]` 
+
+to display a value from a location. You will need this when creating single pages for locations. See all the available values in the Help section of the plugin settings (Settings > Open User Map > Help).
 
 = How to allow registered users to manage their locations? =
 Make use of these capabilities: 'edit_oum-locations', 'edit_published_oum-locations' and 'delete_oum-locations'. Additionally you need to ensure the user has 'upload_files' capability if you want them to edit/upload images in the backend.
@@ -218,6 +226,11 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.21 =
+* Feature: Shortcodes for single location values
+* Feature: Archive pages (when single page are enabled)
+* Freemius SDK update
 
 = 1.2.20 =
 * Bugfix: Make map globally available to lazy loading triggers (use oumMap.invalidateSize())

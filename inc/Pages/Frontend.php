@@ -15,10 +15,11 @@ class Frontend extends BaseController
     }
     
     /**
-     * Setup Shortcode
+     * Setup Shortcodes
      */
     public function set_shortcodes()
     {
+        // Render Map
         add_shortcode( 'open-user-map', array( $this, 'render_block_map' ) );
     }
 

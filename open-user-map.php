@@ -6,9 +6,9 @@
 /*
 Plugin Name: Open User Map | Everybody can add locations
 Plugin URI: https://wordpress.org/plugins/open-user-map/
-Description: Let your visitors add locations directly from within the map. They drop a marker on the map and provide some location details. After submit the location proposal will be "pending" and wait for your review approval to get published.
+Description: Let your visitors add new markers to a map (without registration). New locations will wait for your approval before getting published. The map is based on Leaflet JS and offers you many free map and marker styles. So you do not need an API Key, Access Token or any other external registration. There are no API request limits.
 Author: 100plugins
-Version: 1.2.20
+Version: 1.2.21
 Author URI: https://www.open-user-map.com/
 License: GPLv3 or later
 Text Domain: open-user-map
@@ -147,4 +147,27 @@ if ( function_exists( 'oum_fs' ) ) {
             error_log( $e->getMessage() . '(' . $e->getFile() . ' Line: ' . $e->getLine() . ')' );
         }
     }
+    /**
+     * Get a value from a location (public function)
+     * 
+     * possible attributes: 
+     * - title
+     * - image
+     * - audio
+     * - type
+     * - map
+     * - address
+     * - lat
+     * - lng
+     * - text
+     * - author_name
+     * - author_email
+     * - user_id
+     * - CUSTOM FIELD LABEL
+     */
+    function oum_get_location_value( $attr, $post_id )
+    {
+        return OpenUserMapPlugin\Base\LocationController::get_location_value( $attr, $post_id );
+    }
+
 }
