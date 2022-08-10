@@ -329,7 +329,7 @@ class LocationController extends BaseController
             // GET CUSTOM FIELD
             foreach ( $custom_field_ids as $custom_field_id => $custom_field ) {
                 
-                if ( strtolower( $custom_field['label'] ) == strtolower( $attr ) ) {
+                if ( strtolower( $custom_field['label'] ) == strtolower( $attr ) && isset( $location['custom_fields'][$custom_field_id] ) ) {
                     $value = $location['custom_fields'][$custom_field_id];
                     break;
                 }

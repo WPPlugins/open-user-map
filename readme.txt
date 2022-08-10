@@ -4,7 +4,7 @@ Tags: map, location, collaborative, leaflet, user, marker
 Requires at least: 4.6
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 1.2.21
+Stable tag: 1.2.22
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -16,7 +16,7 @@ Let your visitors add new markers to a map (without registration). New locations
 
 Let your visitors add new markers to a map (without registration). New locations will wait for your approval before getting published. The map is based on [Leaflet JS](https://leafletjs.com/) and offers you many free map and marker styles. So you do not need an API Key, Access Token or any other external registration. There are no API request limits. 
 
-[Demo](https://www.open-user-map.com/demo/) | [More Info](https://www.open-user-map.com/)
+[Demo](https://www.open-user-map.com/demo/) | [Start 7-day PRO trial (no credit card)](https://checkout.freemius.com/mode/dialog/plugin/9083/plan/16065/?trial=free) | [More Info](https://www.open-user-map.com/)
 
 Adding locations (backend and frontend) is as simple as dropping a marker on a map. Your visitors can **search for addresses** worldwide to quickly find the right spots. Add custom fields and descriptions to the form to get the data you need. Image and audio uploads are possible and much more.
 
@@ -226,6 +226,9 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.22 =
+* Bugfix: Get custom field value
 
 = 1.2.21 =
 * Feature: Shortcodes for single location values
