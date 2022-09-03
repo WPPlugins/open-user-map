@@ -808,7 +808,13 @@ if ( !oum_fs()->can_use_premium_code() ) {
                 <br>
                 <input class="oum-switch" type="checkbox" disabled>
                 <label><?php 
-    echo  __( 'collapsed filterbox design (on map)', 'open-user-map' ) ;
+    echo  __( 'Allow empty type', 'open-user-map' ) ;
+    ?></label>
+                <br>
+                <br>
+                <input class="oum-switch" type="checkbox" disabled>
+                <label><?php 
+    echo  __( 'Collapsed filterbox design (on map)', 'open-user-map' ) ;
     ?></label>
                 <br>
                 <br>

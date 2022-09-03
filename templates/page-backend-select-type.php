@@ -1,4 +1,14 @@
 <div class="marker_icons">
+  <?php
+  $selected = (!$currentType) ? 'checked' : '';
+  $marker_icon = 'default';
+  $name = __('Default', 'open-user-map');
+  $val = '';
+  ?>
+  
+  <label class="<?php echo $selected; ?>"><div class="marker_icon_preview" data-style="<?php echo $marker_icon; ?>"></div><div class="name"><?php echo $name; ?></div><input type="radio" name="oum_marker_icon" <?php echo $selected; ?> value="<?php echo $val; ?>"></label>
+
+
   <?php foreach($terms as $tag): ?>
 
     <?php

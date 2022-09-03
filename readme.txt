@@ -1,30 +1,30 @@
 === Open User Map | Everybody can add locations ===
-Contributors: 100plugins , freemius
-Tags: map, location, collaborative, leaflet, user, marker
+Contributors: 100plugins
+Tags: map, interactive map, leaflet map, leaflet
 Requires at least: 4.6
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 1.2.22
+Stable tag: 1.2.23
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Let your visitors add new markers to a map (without registration). New locations will wait for your approval before getting published. The map is based on Leaflet.js (no API keys - it's free!).
+Let your visitors add markers to an interactive map (without registration). New locations will wait for your approval before getting published. The map is based on Leaflet.js (no API keys - it's free!).
 
 == Description ==
 
-= 🗺 📍 What does it do? =
+Let your visitors add markers to an interactive map (without registration). New locations will wait for your approval before getting published. The map is based on [Leaflet Map JS](https://leafletjs.com/?target=_blank) and offers you many free map and marker styles. You do not need an API Key, Access Token or any other external registration (like Google). There are no API request limits. 
 
-Let your visitors add new markers to a map (without registration). New locations will wait for your approval before getting published. The map is based on [Leaflet JS](https://leafletjs.com/) and offers you many free map and marker styles. So you do not need an API Key, Access Token or any other external registration. There are no API request limits. 
+[Demo Map](https://www.open-user-map.com/demo/?target=_blank) | [Start 7-day PRO trial (no credit card)](https://checkout.freemius.com/mode/dialog/plugin/9083/plan/16065/?trial=free&target=_blank) | [More Info](https://www.open-user-map.com/?target=_blank)
 
-[Demo](https://www.open-user-map.com/demo/) | [Start 7-day PRO trial (no credit card)](https://checkout.freemius.com/mode/dialog/plugin/9083/plan/16065/?trial=free) | [More Info](https://www.open-user-map.com/)
+= 👩🏾‍🚀🤵👩🏻‍🎤👩🏽‍🌾👩🏿‍💻 Grow your community! =
 
-Adding locations (backend and frontend) is as simple as dropping a marker on a map. Your visitors can **search for addresses** worldwide to quickly find the right spots. Add custom fields and descriptions to the form to get the data you need. Image and audio uploads are possible and much more.
+Adding locations is as simple as dropping a marker on a map. Your visitors can **search for addresses** worldwide to quickly find the right spots. You can add **custom fields** and descriptions to the form to collect the data you need. Image and audio uploads are possible and much more. Let your users collaborate!
 
 = More than 60 options to customize =
 Use the **Gutenberg Block** to integrate your map or place the shortcode anywhere on your site. Close by locations will group together in clusters. Make use of Custom Fields to create the form accoding to your needs.
 
 = How to add a new marker: =
-Just by clicking a "+"-Button a form will popup to let the visitor enter location details the same comfortable way you do it in the backend. After submit the location proposal will be "pending" and wait for your review approval to get published.
+Just by clicking a "+"-Button a form will popup to let the visitor enter location details the same comfortable way you can do it in the backend. After submit the location proposal will be "pending" and wait for your review approval to get published.
 
 https://www.youtube.com/watch?v=kvIBY48yNgA
 
@@ -106,7 +106,7 @@ Open User Map PRO extends WordPress capabilities to allow backend access. If ass
 - **Submit your feature requests (high priority!)**
 [Suggest features](https://www.open-user-map.com/) that you want to have and we will target these with high priority.
 
-[Get a 7-day PRO trial (no credit card)](https://checkout.freemius.com/mode/dialog/plugin/9083/plan/16065/?trial=free)
+[Get a 7-day PRO trial (no credit card)](https://checkout.freemius.com/mode/dialog/plugin/9083/plan/16065/?trial=free&target=_blank)
 
 === Use Cases ===
 
@@ -199,11 +199,14 @@ to display a value from a location. You will need this when creating single page
 Make use of these capabilities: 'edit_oum-locations', 'edit_published_oum-locations' and 'delete_oum-locations'. Additionally you need to ensure the user has 'upload_files' capability if you want them to edit/upload images in the backend.
 You can assign them to any user role with plugins like e.g. User Role Manager.
 
-= Can I automatically open a location? =
+= Can I automatically open a location (eg. for sharing)? =
 Add ?markerid=123 to the URL to auto-open a specific location. 123 can be the post_id of any public location.
 
 = The map doesn't show up with content preloading. =
 Some themes/plugins make use of content preloading. This can break the loading of the OUM map. In this rare case please disable preloading for the map section. Alternatively you could manually trigger the oumMap.invalidateSize() method after the content has been loaded. This reinits the OUM map.
+
+= How can I export all locations to CSV? =
+The import & export feature is still in the making and will be available soon. However there is a temporary solution on [how to export all locations to a CSV file](https://www.open-user-map.com/how-can-i-export-all-locations-to-csv/).  It requires a little bit of coding experience though.
 
 = I want to submit a feature request. =
 Please do so! You can use the support forum to let us know about your ideas helping to make this plugin better. 
@@ -226,6 +229,11 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.23 =
+* Ensure overlay compatibility with nested page sections
+* FR: Option to allow empty type selection
+* Readme Info: How to export locations
 
 = 1.2.22 =
 * Bugfix: Get custom field value
