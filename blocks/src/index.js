@@ -64,7 +64,7 @@ registerBlockType( 'open-user-map/map', {
                             placeholder="e.g. 13"
                         />
                         <TextControl 
-                            label="Filter by Types [PRO]"
+                            label="Filter by Marker Categories [PRO]"
                             value={attributes.types}
                             onChange={(val) => setAttributes({ types: val })}
                             placeholder="separate multiple slugs with |"

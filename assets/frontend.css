@@ -130,13 +130,24 @@
   padding: 15px;
 }
 
+.open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text .oum_location_date {
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
 .open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text .oum_location_address {
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 11px;
   margin-bottom: 10px;
-  color: #666;
 }
 
 .open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text .oum_location_name {
-  font-size: 1rem;
+  font-size: 20px;
   font-weight: bold;
   margin-top: 0;
   margin-bottom: 10px;
@@ -144,6 +155,8 @@
 
 .open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text .oum_location_custom_fields {
   margin-bottom: 10px;
+  font-size: 14px;
+  opacity: 0.8;
 }
 
 .open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text .oum_location_custom_fields a {
@@ -226,6 +239,11 @@
   background-size: contain;
   text-indent: -9999px;
   margin: 6px 0;
+}
+
+.open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text .oum_location_description {
+  font-size: 14px;
+  opacity: 0.8;
 }
 
 .open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text audio {
@@ -373,6 +391,7 @@
 }
 
 .open-user-map .add-location .location-overlay-content {
+  position: relative;
   width: 768px;
   max-width: 80%;
   display: -webkit-box;
@@ -392,6 +411,28 @@
   .open-user-map .add-location .location-overlay-content {
     max-width: 100%;
     padding: 15px;
+  }
+}
+
+.open-user-map .add-location .location-overlay-content #close-add-location-overlay {
+  position: absolute;
+  top: 23px;
+  right: 30px;
+  font-size: 30px;
+  line-height: 1;
+  display: inline-block;
+  color: #333;
+  cursor: pointer;
+}
+
+.open-user-map .add-location .location-overlay-content #close-add-location-overlay:hover {
+  color: #2271b1;
+}
+
+@media screen and (max-width: 768px) {
+  .open-user-map .add-location .location-overlay-content #close-add-location-overlay {
+    top: 16px;
+    right: 16px;
   }
 }
 
@@ -754,29 +795,6 @@
 .open-user-map .add-location .location-overlay-content #oum_add_location_thankyou button:hover, .open-user-map .add-location .location-overlay-content #oum_add_location_thankyou button:active {
   color: white;
   background-color: #1a5686;
-}
-
-.open-user-map .add-location #close-add-location-overlay {
-  color: #fff;
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  font-size: 50px;
-  line-height: 1;
-  display: inline-block;
-  cursor: pointer;
-}
-
-.open-user-map .add-location #close-add-location-overlay:hover {
-  color: #2271b1;
-}
-
-@media screen and (max-width: 768px) {
-  .open-user-map .add-location #close-add-location-overlay {
-    color: #333;
-    top: 7px;
-    right: 16px;
-  }
 }
 
 .open-user-map .add-location.active {

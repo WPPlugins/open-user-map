@@ -12,7 +12,7 @@ echo  esc_attr( $map_style ) ;
       
       <?php 
 
-if ( $oum_disable_add_location != 'on' ) {
+if ( $oum_enable_add_location === 'on' ) {
     ?>
       
         <?php 
@@ -60,14 +60,14 @@ echo  ( $marker_icon == 'user1' && $marker_user_icon ? esc_url( $marker_user_ico
           var marker_shadow_url = `<?php 
 echo  esc_url( $this->plugin_url ) ;
 ?>src/leaflet/images/marker-shadow.png`;
-          var oum_disable_cluster = <?php 
-echo  $oum_disable_cluster ;
+          var oum_enable_cluster = <?php 
+echo  $oum_enable_cluster ;
 ?>;
-          var oum_disable_fullscreen = <?php 
-echo  $oum_disable_fullscreen ;
+          var oum_enable_fullscreen = <?php 
+echo  $oum_enable_fullscreen ;
 ?>;
-          var oum_disable_searchaddress = <?php 
-echo  $oum_disable_searchaddress ;
+          var oum_enable_searchaddress = <?php 
+echo  $oum_enable_searchaddress ;
 ?>;
           var oum_enable_currentlocation = <?php 
 echo  $oum_enable_currentlocation ;
@@ -172,7 +172,14 @@ if ( $oum_map_height_mobile ) {
 foreach ( $locations_list as $location ) {
     ?>
             <?php 
-    $name_tag = ( !get_option( 'oum_disable_title' ) ? '<h3 class="oum_location_name">' . esc_attr( $location['name'] ) . '</h3>' : '' );
+    
+    if ( get_option( 'oum_enable_location_date' ) === 'on' ) {
+        $date_tag = '<div class="oum_location_date">' . wp_kses_post( $location['date'] ) . '</div>';
+    } else {
+        $date_tag = '';
+    }
+    
+    $name_tag = ( get_option( 'oum_enable_title', 'on' ) == 'on' ? '<h3 class="oum_location_name">' . esc_attr( $location['name'] ) . '</h3>' : '' );
     
     if ( $location['image'] ) {
         //try to get image height to preset height of image container (depends on SSL)
@@ -193,17 +200,17 @@ foreach ( $locations_list as $location ) {
     $audio_tag = ( $location['audio'] ? '<audio controls="controls" style="width:100%"><source type="audio/mp4" src="' . $location['audio'] . '"><source type="audio/mpeg" src="' . $location['audio'] . '"><source type="audio/wav" src="' . $location['audio'] . '"></audio>' : '' );
     $address_tag = '';
     
-    if ( !get_option( 'oum_disable_address' ) ) {
+    if ( get_option( 'oum_enable_address', 'on' ) === 'on' ) {
         $address_tag = ( $location['address'] && !get_option( 'oum_hide_address' ) ? esc_attr( $location['address'] ) : '' );
-        if ( !$oum_disable_gmaps_link && $address_tag ) {
+        if ( $oum_enable_gmaps_link === 'on' && $address_tag ) {
             $address_tag = '<a title="' . __( 'go to Google Maps', 'open-user-map' ) . '" href="https://www.google.com/maps/search/?api=1&amp;query=' . esc_attr( $location['lat'] ) . '%2C' . esc_attr( $location['lng'] ) . '" target="_blank">' . $address_tag . '</a>';
         }
     }
     
     $address_tag = ( $address_tag != '' ? '<div class="oum_location_address">' . $address_tag . '</div>' : '' );
     
-    if ( !get_option( 'oum_disable_description' ) ) {
-        $description_tag = '<div>' . wp_kses_post( $location['text'] ) . '</div>';
+    if ( get_option( 'oum_enable_description', 'on' ) === 'on' ) {
+        $description_tag = '<div class="oum_location_description">' . wp_kses_post( $location['text'] ) . '</div>';
     } else {
         $description_tag = '';
     }
@@ -266,6 +273,7 @@ foreach ( $locations_list as $location ) {
     // building bubble block
     $content = $img_tag;
     $content .= '<div class="oum_location_text">';
+    $content .= $date_tag;
     $content .= $address_tag;
     $content .= $name_tag;
     $content .= $custom_fields;

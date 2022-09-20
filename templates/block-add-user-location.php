@@ -21,8 +21,8 @@
       var marker_shadow_url = `<?php echo esc_url($this->plugin_url); ?>src/leaflet/images/marker-shadow.png`;
       var mapStyle = `<?php echo esc_attr($map_style); ?>`;
       var oum_searchaddress_label = `<?php echo esc_attr($oum_searchaddress_label); ?>`;
-      var oum_disable_cluster = <?php echo $oum_disable_cluster; ?>;
-      var oum_disable_fullscreen = <?php echo $oum_disable_fullscreen; ?>;
+      var oum_enable_cluster = <?php echo $oum_enable_cluster; ?>;
+      var oum_enable_fullscreen = <?php echo $oum_enable_fullscreen; ?>;
       var oum_enable_currentlocation = <?php echo $oum_enable_currentlocation; ?>;
       var start_lat = `<?php echo esc_attr($start_lat); ?>`;
       var start_lng = `<?php echo esc_attr($start_lng); ?>`;

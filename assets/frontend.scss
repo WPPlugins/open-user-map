@@ -128,13 +128,24 @@
           .oum_location_text {
             padding: 15px;
 
+            .oum_location_date {
+              opacity: 0.8;
+              text-transform: uppercase;
+              letter-spacing: 1px;
+              font-size: 11px;
+              margin-bottom: 5px;
+            }
+
             .oum_location_address {
+              opacity: 0.8;
+              text-transform: uppercase;
+              letter-spacing: 1px;
+              font-size: 11px;
               margin-bottom: 10px;
-              color: #666;
             }
 
             .oum_location_name {
-              font-size: 1rem;
+              font-size: 20px;
               font-weight: bold;
               margin-top: 0;
               margin-bottom: 10px;
@@ -142,6 +153,9 @@
 
             .oum_location_custom_fields {
               margin-bottom: 10px;
+              font-size: 14px;
+              opacity: 0.8;
+
               a {
                 display: block;
               }
@@ -223,6 +237,11 @@
                 text-indent: -9999px;
                 margin: 6px 0;
               }
+            }
+
+            .oum_location_description {
+              font-size: 14px;
+              opacity: 0.8;
             }
 
             audio {
@@ -366,6 +385,7 @@
     }
 
     .location-overlay-content {
+      position: relative;
       width: 768px;
       max-width: 80%;
       display: flex;
@@ -378,6 +398,26 @@
       @media screen and (max-width: 768px) {
         max-width: 100%;
         padding: 15px;
+      }
+
+      #close-add-location-overlay {
+        position: absolute;
+        top: 23px;
+        right: 30px;
+        font-size: 30px;
+        line-height: 1;
+        display: inline-block;
+        color: #333;
+        cursor: pointer;
+  
+        &:hover {
+          color: map-get($colors, "primary");
+        }
+  
+        @media screen and (max-width: 768px) {
+          top: 16px;
+          right: 16px;
+        }
       }
 
       #oum_add_location {
@@ -732,27 +772,6 @@
             background-color: darken(map-get($colors, "primary"), 10%);
           }
         }
-      }
-    }
-
-    #close-add-location-overlay {
-      color: #fff;
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      font-size: 50px;
-      line-height: 1;
-      display: inline-block;
-      cursor: pointer;
-
-      &:hover {
-        color: map-get($colors, "primary");
-      }
-
-      @media screen and (max-width: 768px) {
-        color: #333;
-        top: 7px;
-        right: 16px;
       }
     }
 

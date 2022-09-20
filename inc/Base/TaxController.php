@@ -30,21 +30,21 @@ class TaxController extends BaseController
     public static function type_tax()
     {
         $labels = array(
-            'name' => __('Types', 'open-user-map'),
-            'singular_name' => __('Type', 'open-user-map'),
-            'menu_name' => __('Types', 'open-user-map'),
-            'all_items' => __('All Types', 'open-user-map'),
-            'edit_item' => __('Edit Type', 'open-user-map'),
-            'view_item' => __('Show Type', 'open-user-map'),
-            'update_item' => __('Update Type', 'open-user-map'),
-            'add_new_item' => __('Add new Type', 'open-user-map'),
+            'name' => __('Marker Categories', 'open-user-map'),
+            'singular_name' => __('Marker Category', 'open-user-map'),
+            'menu_name' => __('Marker Categories', 'open-user-map'),
+            'all_items' => __('All Marker Categories', 'open-user-map'),
+            'edit_item' => __('Edit Marker Category', 'open-user-map'),
+            'view_item' => __('Show Marker Category', 'open-user-map'),
+            'update_item' => __('Update Marker Category', 'open-user-map'),
+            'add_new_item' => __('Add new Marker Category', 'open-user-map'),
             'new_item_name' => __('New Type name', 'open-user-map'),
-            'search_items' => __('Search Types', 'open-user-map'),
-            'choose_from_most_used' => __('Choose from the most used Types', 'open-user-map'),
-            'popular_items' => __('Popular Types', 'open-user-map'),
-            'add_or_remove_items' => __('Add or remove Types', 'open-user-map'),
-            'separate_items_with_commas' => __('Separate Types with commas', 'open-user-map'),
-            'back_to_items' => __('Back to Types', 'open-user-map'),
+            'search_items' => __('Search Marker Categories', 'open-user-map'),
+            'choose_from_most_used' => __('Choose from the most used Marker Categories', 'open-user-map'),
+            'popular_items' => __('Popular Marker Categories', 'open-user-map'),
+            'add_or_remove_items' => __('Add or remove Marker Categories', 'open-user-map'),
+            'separate_items_with_commas' => __('Separate Marker Categories with commas', 'open-user-map'),
+            'back_to_items' => __('Back to Marker Categories', 'open-user-map'),
         );
 
         $args = array(

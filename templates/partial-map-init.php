@@ -1,9 +1,9 @@
 <?php
 
 // Settings
-$oum_disable_cluster = ( get_option( 'oum_disable_cluster' ) ? 'true' : 'false' );
-$oum_disable_fullscreen = ( get_option( 'oum_disable_fullscreen' ) ? 'true' : 'false' );
-$oum_disable_gmaps_link = get_option( 'oum_disable_gmaps_link' );
+$oum_enable_cluster = ( get_option( 'oum_enable_cluster', 'on' ) === 'on' ? 'true' : 'false' );
+$oum_enable_fullscreen = ( get_option( 'oum_enable_fullscreen', 'on' ) === 'on' ? 'true' : 'false' );
+$oum_enable_gmaps_link = get_option( 'oum_enable_gmaps_link', 'on' );
 $map_style = ( get_option( 'oum_map_style' ) ? get_option( 'oum_map_style' ) : 'Esri.WorldStreetMap' );
 $marker_icon = ( get_option( 'oum_marker_icon' ) ? get_option( 'oum_marker_icon' ) : 'default' );
 $marker_user_icon = get_option( 'oum_marker_user_icon' );
@@ -15,7 +15,7 @@ $oum_action_after_submit = get_option( 'oum_action_after_submit' );
 $thankyou_headline = get_option( 'oum_thankyou_headline' );
 $thankyou_text = get_option( 'oum_thankyou_text' );
 $thankyou_redirect = get_option( 'oum_thankyou_redirect' );
-$oum_disable_add_location = get_option( 'oum_disable_add_location' );
+$oum_enable_add_location = get_option( 'oum_enable_add_location', 'on' );
 $oum_enable_user_notification = get_option( 'oum_enable_user_notification' );
 $text_notify_me_on_publish_label = __( 'notify me on publish', 'open-user-map' );
 $text_notify_me_on_publish_name = __( 'Your name', 'open-user-map' );
@@ -27,7 +27,7 @@ $oum_plus_button_label = ( get_option( 'oum_plus_button_label' ) ? get_option( '
 $oum_marker_types_label = ( get_option( 'oum_marker_types_label' ) ? get_option( 'oum_marker_types_label' ) : $this->oum_marker_types_label_default );
 $oum_title_label = ( get_option( 'oum_title_label' ) ? get_option( 'oum_title_label' ) : $this->oum_title_label_default );
 $oum_map_label = ( get_option( 'oum_map_label' ) ? get_option( 'oum_map_label' ) : $this->oum_map_label_default );
-$oum_disable_searchaddress = ( get_option( 'oum_disable_searchaddress' ) ? 'true' : 'false' );
+$oum_enable_searchaddress = ( get_option( 'oum_enable_searchaddress', 'on' ) === 'on' ? 'true' : 'false' );
 $oum_searchaddress_label = ( get_option( 'oum_searchaddress_label' ) ? get_option( 'oum_searchaddress_label' ) : $this->oum_searchaddress_label_default );
 $oum_address_label = ( get_option( 'oum_address_label' ) ? get_option( 'oum_address_label' ) : $this->oum_address_label_default );
 $oum_description_label = ( get_option( 'oum_description_label' ) ? get_option( 'oum_description_label' ) : $this->oum_description_label_default );
@@ -46,12 +46,17 @@ $query = array(
 // Filter for types
 
 if ( isset( $block_attributes['types'] ) && $block_attributes['types'] != '' ) {
-    $selected_types = explode( '|', $block_attributes['types'] );
+    $selected_types_slugs = explode( '|', $block_attributes['types'] );
     $query['tax_query'] = array( array(
         'taxonomy' => 'oum-type',
         'field'    => 'slug',
-        'terms'    => $selected_types,
+        'terms'    => $selected_types_slugs,
     ) );
+    //overwrite types with filtered types
+    $types = [];
+    foreach ( $selected_types_slugs as $slug ) {
+        $types[] = get_term_by( 'slug', $slug, 'oum-type' );
+    }
 }
 
 // Filter for ids
@@ -134,6 +139,7 @@ foreach ( $locations as $post_id ) {
     // collect locations for JS use
     $location = array(
         'post_id'       => $post_id,
+        'date'          => get_the_modified_date( '', $post_id ),
         'name'          => $name,
         'address'       => $address,
         'lat'           => $geolocation['lat'],

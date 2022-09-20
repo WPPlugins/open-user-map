@@ -12,16 +12,16 @@ do_settings_sections( 'open-user-map-settings-group' );
     <!-- NAV -->
     <nav class="nav-tab-wrapper">
       <a href="#tab-1" class="nav-tab nav-tab-active"><?php 
-echo  __( 'Design', 'open-user-map' ) ;
+echo  __( 'Map Settings', 'open-user-map' ) ;
 ?></a>
       <a href="#tab-2" class="nav-tab"><?php 
-echo  __( 'General', 'open-user-map' ) ;
-?></a>
-      <a href="#tab-3" class="nav-tab"><?php 
 echo  __( 'Form Settings', 'open-user-map' ) ;
 ?></a>
+      <a href="#tab-3" class="nav-tab"><?php 
+echo  __( 'Advanced', 'open-user-map' ) ;
+?></a>
       <a href="#tab-4" class="nav-tab"><?php 
-echo  __( 'Help', 'open-user-map' ) ;
+echo  __( 'Help & Getting Started', 'open-user-map' ) ;
 ?></a>
     </nav>
 
@@ -31,6 +31,43 @@ echo  __( 'Help', 'open-user-map' ) ;
       
       <div id="tab-1" class="tab-pane active">
         <table class="form-table">
+
+          <tr valign="top">
+            <?php 
+$oum_enable_add_location = get_option( 'oum_enable_add_location', 'on' );
+$oum_plus_button_label = get_option( 'oum_plus_button_label' );
+?>
+            <th scope="row">
+              <?php 
+echo  __( 'Show „Add location“ Button', 'open-user-map' ) ;
+?>
+            </th>
+            <td>
+              <input class="oum-switch" type="checkbox" id="oum_enable_add_location" name="oum_enable_add_location" <?php 
+echo  ( $oum_enable_add_location == 'on' ? 'checked' : '' ) ;
+?>>
+              <label for="oum_enable_add_location"></label><br><br>
+              <span class="description"><?php 
+echo  __( 'This is the main feature of Open User Map. It enables your visitors to add new locations to your map.', 'open-user-map' ) ;
+?></span><br>
+              <span class="description"><?php 
+echo  __( 'However, you can always disable it and add locations just by yourself.', 'open-user-map' ) ;
+?></span><br>
+              <span class="description"><?php 
+echo  __( 'All Locations can be managed <a href="edit-tags.php?taxonomy=oum-type&post_type=oum-location">here</a>.', 'open-user-map' ) ;
+?></span><br><br>
+              <div id="plus_button_label">
+                <strong><?php 
+echo  __( 'Custom Label:', 'open-user-map' ) ;
+?></strong><br>
+                <input class="regular-text" type="text" name="oum_plus_button_label" id="oum_plus_button_label" placeholder="<?php 
+echo  __( 'Add location', 'open-user-map' ) ;
+?>" value="<?php 
+echo  $oum_plus_button_label ;
+?>"></input><br>
+              </div>              
+            </td>
+          </tr>
 
           <tr valign="top">
             <th scope="row">
@@ -107,6 +144,45 @@ if ( !oum_fs()->can_use_premium_code() ) {
             </td>
           </tr>
 
+          <?php 
+?>
+
+          <?php 
+
+if ( !oum_fs()->can_use_premium_code() ) {
+    ?>
+
+            <tr valign="top" class="oum-gopro-tr">
+              <?php 
+    $oum_ui_color = $this->oum_ui_color_default;
+    ?>
+              <th scope="row">
+                <?php 
+    echo  __( 'UI Elements color', 'open-user-map' ) ;
+    ?>
+                <br><span class="oum-pro">PRO</span><br>
+                <a class="oum-gopro-text" href="<?php 
+    echo  oum_fs()->get_upgrade_url() ;
+    ?>"><?php 
+    echo  __( 'Upgrade to PRO to set a custom color for buttons and icons.', 'open-user-map' ) ;
+    ?></a>
+              </th>
+              <td>
+                <div id="oum_ui_color_wrap">
+                  <input disabled type="text" class="oum_colorpicker" value="<?php 
+    echo  esc_attr( $oum_ui_color ) ;
+    ?>" placeholder="<?php 
+    echo  esc_attr( $oum_ui_color ) ;
+    ?>"></input>
+                </div>
+              </td>
+            </tr>
+
+          <?php 
+}
+
+?>
+
           <tr valign="top">
             <th scope="row">
               <?php 
@@ -162,113 +238,6 @@ echo  esc_attr( $oum_map_height_mobile ) ;
 ?>">
             </td>
           </tr>
-
-          <tr valign="top">
-            <?php 
-$oum_disable_cluster = get_option( 'oum_disable_cluster' );
-?>
-            <th scope="row"><?php 
-echo  __( 'Don\'t group markers that are close to each other (Clustering). ', 'open-user-map' ) ;
-?></th>
-            <td>
-              <input class="oum-switch" type="checkbox" name="oum_disable_cluster" id="oum_disable_cluster" <?php 
-echo  ( $oum_disable_cluster ? 'checked' : '' ) ;
-?>>
-              <label for="oum_disable_cluster"></label><br><br>
-            </td>
-          </tr>
-
-          <tr valign="top">
-            <?php 
-$oum_disable_fullscreen = get_option( 'oum_disable_fullscreen' );
-?>
-            <th scope="row"><?php 
-echo  __( 'Disable fullscreen control', 'open-user-map' ) ;
-?></th>
-            <td>
-              <input class="oum-switch" type="checkbox" name="oum_disable_fullscreen" id="oum_disable_fullscreen" <?php 
-echo  ( $oum_disable_fullscreen ? 'checked' : '' ) ;
-?>>
-              <label for="oum_disable_fullscreen"></label><br><br>
-            </td>
-          </tr>
-
-          <?php 
-?>
-
-          <?php 
-
-if ( !oum_fs()->can_use_premium_code() ) {
-    ?>
-
-            <tr valign="top" class="oum-gopro-tr">
-              <?php 
-    $oum_ui_color = $this->oum_ui_color_default;
-    ?>
-              <th scope="row">
-                <?php 
-    echo  __( 'UI Elements color', 'open-user-map' ) ;
-    ?>
-                <br><span class="oum-pro">PRO</span><br>
-                <a class="oum-gopro-text" href="<?php 
-    echo  oum_fs()->get_upgrade_url() ;
-    ?>"><?php 
-    echo  __( 'Upgrade to PRO to set a custom color for buttons and icons.', 'open-user-map' ) ;
-    ?></a>
-              </th>
-              <td>
-                <div id="oum_ui_color_wrap">
-                  <input disabled type="text" class="oum_colorpicker" value="<?php 
-    echo  esc_attr( $oum_ui_color ) ;
-    ?>" placeholder="<?php 
-    echo  esc_attr( $oum_ui_color ) ;
-    ?>"></input>
-                </div>
-              </td>
-            </tr>
-
-          <?php 
-}
-
-?>
-
-          <?php 
-?>
-
-          <?php 
-
-if ( !oum_fs()->can_use_premium_code() ) {
-    ?>
-
-            <tr valign="top" class="oum-gopro-tr">
-              <th scope="row">
-                <?php 
-    echo  __( 'Enable current user location control', 'open-user-map' ) ;
-    ?>
-                <br><span class="oum-pro">PRO</span><br>
-                <a class="oum-gopro-text" href="<?php 
-    echo  oum_fs()->get_upgrade_url() ;
-    ?>"><?php 
-    echo  __( 'Upgrade to PRO and display a button to get the users current location.', 'open-user-map' ) ;
-    ?></a>
-              </th>
-              <td>
-                <input class="oum-switch" type="checkbox" disabled>
-                <label></label>
-              </td>
-            </tr>
-
-          <?php 
-}
-
-?>
-
-        </table>
-      </div>
-      
-      <div id="tab-2" class="tab-pane">
-
-        <table class="form-table">
 
           <tr class="top">
             <th scope="row">
@@ -379,6 +348,9 @@ echo  __( 'Keep map focus in fixed position', 'open-user-map' ) ;
 echo  ( $oum_enable_fixed_map_bounds == 'on' ? 'checked' : '' ) ;
 ?>>
               <label for="oum_enable_fixed_map_bounds"></label><br><br>
+              <span class="description"><?php 
+echo  __( 'If enabled, the visible map will try to stay in the boundaries like set above (Initial Map View).', 'open-user-map' ) ;
+?></span><br>
             </td>
           </tr>
 
@@ -401,49 +373,31 @@ echo  __( 'Set a value between 1 (far away) and 15 (very close).', 'open-user-ma
 
           <tr valign="top">
             <?php 
-$oum_disable_add_location = get_option( 'oum_disable_add_location' );
+$oum_enable_cluster = get_option( 'oum_enable_cluster', 'on' );
 ?>
-            <th scope="row">
-              <?php 
-echo  __( 'Disable „Add location“ in the frontend', 'open-user-map' ) ;
-?>
-            </th>
+            <th scope="row"><?php 
+echo  __( 'Pins Clustering (group nearby markers)', 'open-user-map' ) ;
+?></th>
             <td>
-              <input class="oum-switch" type="checkbox" id="oum_disable_add_location" name="oum_disable_add_location" <?php 
-echo  ( $oum_disable_add_location == 'on' ? 'checked' : '' ) ;
+              <input class="oum-switch" type="checkbox" name="oum_enable_cluster" id="oum_enable_cluster" <?php 
+echo  ( $oum_enable_cluster === 'on' ? 'checked' : '' ) ;
 ?>>
-              <label for="oum_disable_add_location"></label><br><br>
+              <label for="oum_enable_cluster"></label><br><br>
             </td>
           </tr>
 
           <tr valign="top">
             <?php 
-$oum_plus_button_label = get_option( 'oum_plus_button_label' );
+$oum_enable_fullscreen = get_option( 'oum_enable_fullscreen', 'on' );
 ?>
             <th scope="row"><?php 
-echo  __( '„Add location“-Button text"', 'open-user-map' ) ;
+echo  __( 'Full Screen Button', 'open-user-map' ) ;
 ?></th>
             <td>
-              <input class="regular-text" type="text" name="oum_plus_button_label" id="oum_plus_button_label" placeholder="<?php 
-echo  __( 'Add location', 'open-user-map' ) ;
-?>" value="<?php 
-echo  $oum_plus_button_label ;
-?>"></input><br>
-            </td>
-          </tr>
-
-          <tr valign="top">
-            <?php 
-$oum_disable_searchaddress = get_option( 'oum_disable_searchaddress' );
-?>
-            <th scope="row"><?php 
-echo  __( 'Disable "Enter address" searchbar', 'open-user-map' ) ;
-?></th>
-            <td>
-              <input class="oum-switch" type="checkbox" name="oum_disable_searchaddress" id="oum_disable_searchaddress" <?php 
-echo  ( $oum_disable_searchaddress ? 'checked' : '' ) ;
+              <input class="oum-switch" type="checkbox" name="oum_enable_fullscreen" id="oum_enable_fullscreen" <?php 
+echo  ( $oum_enable_fullscreen === 'on' ? 'checked' : '' ) ;
 ?>>
-              <label for="oum_disable_searchaddress"></label><br><br>
+              <label for="oum_enable_fullscreen"></label><br><br>
             </td>
           </tr>
 
@@ -454,159 +408,17 @@ echo  ( $oum_disable_searchaddress ? 'checked' : '' ) ;
 
 if ( !oum_fs()->can_use_premium_code() ) {
     ?>
-            
+
             <tr valign="top" class="oum-gopro-tr">
               <th scope="row">
                 <?php 
-    echo  __( 'Public pages for locations (Single pages)', 'open-user-map' ) ;
+    echo  __( '"Show me where I am" Button', 'open-user-map' ) ;
     ?>
                 <br><span class="oum-pro">PRO</span><br>
                 <a class="oum-gopro-text" href="<?php 
     echo  oum_fs()->get_upgrade_url() ;
     ?>"><?php 
-    echo  __( 'Upgrade to PRO to enable single pages.', 'open-user-map' ) ;
-    ?></a>
-              </th>
-              <td>
-                <input class="oum-switch" type="checkbox" disabled>
-                <label></label><br><br>
-                <span class="description"><?php 
-    echo  __( 'This will add a "Read more"-Button to the location bubble. It will link to the location\'s single page.', 'open-user-map' ) ;
-    ?></span><br>
-                <span class="description"><?php 
-    echo  __( 'In the backend on the "Edit location" page an additional content editor will become available. You can use shortcodes to display individual values of a location. <strong>See the Help section for details.</strong>', 'open-user-map' ) ;
-    ?></span><br><br>
-              </td>
-            </tr>
-
-          <?php 
-}
-
-?>
-
-          <?php 
-?>
-
-          <?php 
-
-if ( !oum_fs()->can_use_premium_code() ) {
-    ?>
-            
-            <tr valign="top" class="oum-gopro-tr">
-              <th scope="row">
-                <?php 
-    echo  __( 'Restrict „Add location“ to registered users only', 'open-user-map' ) ;
-    ?>
-                <br><span class="oum-pro">PRO</span><br>
-                <a class="oum-gopro-text" href="<?php 
-    echo  oum_fs()->get_upgrade_url() ;
-    ?>"><?php 
-    echo  __( 'Upgrade to PRO to enable the „Add location“ feature only to logged in users!', 'open-user-map' ) ;
-    ?></a>
-              </th>
-              <td>
-                <input class="oum-switch" type="checkbox" disabled>
-                <label></label><br><br>
-                <input class="oum-switch" type="checkbox" disabled>
-                <label><?php 
-    echo  __( 'Redirect „Add location“-Button to registration page' ) ;
-    ?></label><br><br>
-              </td>
-            </tr>
-
-          <?php 
-}
-
-?>
-
-          <?php 
-?>
-
-          <?php 
-
-if ( !oum_fs()->can_use_premium_code() ) {
-    ?>
-            
-            <tr valign="top" class="oum-gopro-tr">
-              <th scope="row">
-                <?php 
-    echo  __( 'Auto-publish for registered users', 'open-user-map' ) ;
-    ?>
-                <br><span class="oum-pro">PRO</span><br>
-                <a class="oum-gopro-text" href="<?php 
-    echo  oum_fs()->get_upgrade_url() ;
-    ?>"><?php 
-    echo  __( 'Upgrade to PRO to auto-publish location proposals from registered users without your approval!', 'open-user-map' ) ;
-    ?></a>
-              </th>
-              <td>
-                <input class="oum-switch" type="checkbox" disabled>
-                <label></label><br><br>
-                <span class="description"><?php 
-    echo  __( 'This works only for users with "edit posts" capabilities.', 'open-user-map' ) ;
-    ?></span><br><br>
-              </td>
-            </tr>
-
-          <?php 
-}
-
-?>
-
-          <?php 
-?>
-
-          <?php 
-
-if ( !oum_fs()->can_use_premium_code() ) {
-    ?>
-            
-            <tr valign="top" class="oum-gopro-tr">
-              <th scope="row">
-                <?php 
-    echo  __( 'Auto-publish for registered users', 'open-user-map' ) ;
-    ?>
-                <br><span class="oum-pro">PRO</span><br>
-                <a class="oum-gopro-text" href="<?php 
-    echo  oum_fs()->get_upgrade_url() ;
-    ?>"><?php 
-    echo  __( 'Upgrade to PRO to auto-publish location proposals from unregistered users without your approval!', 'open-user-map' ) ;
-    ?></a>
-              </th>
-              <td>
-                <input class="oum-switch" type="checkbox" disabled>
-                <label></label><br><br>
-                <span class="description"><strong><?php 
-    echo  __( 'USE WITH CAUTION!', 'open-user-map' ) ;
-    ?></strong> <?php 
-    echo  __( 'Every location proposal will be published directly without your verification. No user registration is necessary.', 'open-user-map' ) ;
-    ?></span><br><br>
-              </td>
-            </tr>
-
-          <?php 
-}
-
-?>
-
-          <?php 
-?>
-
-          <?php 
-
-if ( !oum_fs()->can_use_premium_code() ) {
-    ?>
-            
-            <tr valign="top" class="oum-gopro-tr">
-              <th scope="row">
-                <?php 
-    echo  __( 'Extend WordPress user registration form with „Add location“ map', 'open-user-map' ) ;
-    ?>
-                <br><span class="oum-pro">PRO</span><br>
-                <a class="oum-gopro-text" href="<?php 
-    echo  oum_fs()->get_upgrade_url() ;
-    ?>"><?php 
-    echo  __( 'Upgrade to PRO to allow users to add their location within registration. Create a map of your registered users!', 'open-user-map' ) ;
+    echo  __( 'Upgrade to PRO and display a button to get the users current location.', 'open-user-map' ) ;
     ?></a>
               </th>
               <td>
@@ -620,67 +432,25 @@ if ( !oum_fs()->can_use_premium_code() ) {
 
 ?>
 
-          <?php 
+          <tr valign="top">
+            <?php 
+$oum_enable_searchaddress = get_option( 'oum_enable_searchaddress', 'on' );
 ?>
-
-          <?php 
-
-if ( !oum_fs()->can_use_premium_code() ) {
-    ?>
-            
-            <tr valign="top" class="oum-gopro-tr">
-              <th scope="row">
-                <?php 
-    echo  __( 'Admin email notification', 'open-user-map' ) ;
-    ?>
-                <br><span class="oum-pro">PRO</span><br>
-                <a class="oum-gopro-text" href="<?php 
-    echo  oum_fs()->get_upgrade_url() ;
-    ?>"><?php 
-    echo  __( 'Upgrade to PRO to get notified instantly when a new location proposal has been added!', 'open-user-map' ) ;
-    ?></a>
-              </th>
-              <td>
-                <input class="oum-switch" type="checkbox" disabled>
-                <label></label><br><br>
-                
-                <strong><?php 
-    echo  __( 'Email address' ) ;
-    ?>:</strong><br>
-                <input disabled class="regular-text" type="text" placeholder="<?php 
-    echo  __( 'john@doe.com', 'open-user-map' ) ;
-    ?>"></input><br><br>
-                
-                <strong><?php 
-    echo  __( 'Subject' ) ;
-    ?>:</strong><br>
-                <input disabled class="regular-text" type="text" placeholder="<?php 
-    echo  __( 'New Open User Map location', 'open-user-map' ) ;
-    ?>"></input><br><br>
-
-                <strong><?php 
-    echo  __( 'Message' ) ;
-    ?>:</strong><br>
-                <textarea disabled class="regular-text" rows="8" cols="50" placeholder="<?php 
-    echo  __( 'A new location with the title "%title%" on %website_url% has been added! Please verify and publish or use the "auto-publish" feature.', 'open-user-map' ) ;
-    ?>"></textarea><br><br>
-                <span class="description"><?php 
-    echo  __( 'Available tags' ) ;
-    ?>: %title%, %website_url%, %website_name%</span>
-                <br><br>
-              </td>
-            </tr>
-
-          <?php 
-}
-
-?>
+            <th scope="row"><?php 
+echo  __( '„Enter address“ searchbar', 'open-user-map' ) ;
+?></th>
+            <td>
+              <input class="oum-switch" type="checkbox" name="oum_enable_searchaddress" id="oum_enable_searchaddress" <?php 
+echo  ( $oum_enable_searchaddress === 'on' ? 'checked' : '' ) ;
+?>>
+              <label for="oum_enable_searchaddress"></label><br><br>
+            </td>
+          </tr>
 
         </table>
-
       </div>
 
-      <div id="tab-3" class="tab-pane">
+      <div id="tab-2" class="tab-pane">
 
         <table class="form-table">
 
@@ -702,21 +472,21 @@ echo  $oum_form_headline ;
 
           <tr valign="top">
             <?php 
-$oum_disable_title = get_option( 'oum_disable_title' );
+$oum_enable_title = get_option( 'oum_enable_title', 'on' );
 $oum_title_required = get_option( 'oum_title_required', 'on' );
 $oum_title_label = get_option( 'oum_title_label' );
 ?>
             <th scope="row"><?php 
-echo  __( '"Title" field', 'open-user-map' ) ;
+echo  __( '„Title“ field', 'open-user-map' ) ;
 ?></th>
             <td>
               <div class="oum_2cols">
                 <div>
-                  <input class="oum-switch" type="checkbox" name="oum_disable_title" id="oum_disable_title" <?php 
-echo  ( $oum_disable_title ? 'checked' : '' ) ;
+                  <input class="oum-switch" type="checkbox" name="oum_enable_title" id="oum_enable_title" <?php 
+echo  ( $oum_enable_title == 'on' ? 'checked' : '' ) ;
 ?>>
-                  <label for="oum_disable_title"><?php 
-echo  __( 'Disable', 'open-user-map' ) ;
+                  <label for="oum_enable_title"><?php 
+echo  __( 'Enable', 'open-user-map' ) ;
 ?></label>
                 </div>
                 <div>
@@ -755,7 +525,7 @@ $oum_map_label = get_option( 'oum_map_label' );
 $oum_searchaddress_label = get_option( 'oum_searchaddress_label' );
 ?>
             <th scope="row"><?php 
-echo  __( '"Map" field', 'open-user-map' ) ;
+echo  __( '„Map“ field', 'open-user-map' ) ;
 ?></th>
             <td>
               <strong><?php 
@@ -790,7 +560,7 @@ if ( !oum_fs()->can_use_premium_code() ) {
             <tr valign="top" class="oum-gopro-tr">
               <th scope="row">
                 <?php 
-    echo  __( '"Types" filter (marker categories with individual marker icons)', 'open-user-map' ) ;
+    echo  __( 'Filterable Marker Categories', 'open-user-map' ) ;
     ?>
                 <br><span class="oum-pro">PRO</span><br>
                 <a class="oum-gopro-text" href="<?php 
@@ -808,7 +578,7 @@ if ( !oum_fs()->can_use_premium_code() ) {
                 <br>
                 <input class="oum-switch" type="checkbox" disabled>
                 <label><?php 
-    echo  __( 'Allow empty type', 'open-user-map' ) ;
+    echo  __( 'Allow empty selection', 'open-user-map' ) ;
     ?></label>
                 <br>
                 <br>
@@ -1021,20 +791,20 @@ if ( is_array( $oum_custom_fields ) ) {
 
           <tr valign="top">
             <?php 
-$oum_disable_address = get_option( 'oum_disable_address' );
+$oum_enable_address = get_option( 'oum_enable_address', 'on' );
 $oum_hide_address = get_option( 'oum_hide_address' );
-$oum_disable_gmaps_link = get_option( 'oum_disable_gmaps_link' );
+$oum_enable_gmaps_link = get_option( 'oum_enable_gmaps_link', 'on' );
 $oum_address_label = get_option( 'oum_address_label' );
 ?>
             <th scope="row"><?php 
-echo  __( '"Address" field', 'open-user-map' ) ;
+echo  __( '„Address“ field', 'open-user-map' ) ;
 ?></th>
             <td>
-              <input class="oum-switch" type="checkbox" name="oum_disable_address" id="oum_disable_address" <?php 
-echo  ( $oum_disable_address ? 'checked' : '' ) ;
+              <input class="oum-switch" type="checkbox" name="oum_enable_address" id="oum_enable_address" <?php 
+echo  ( $oum_enable_address === 'on' ? 'checked' : '' ) ;
 ?>>
-              <label for="oum_disable_address"><?php 
-echo  __( 'Disable', 'open-user-map' ) ;
+              <label for="oum_enable_address"><?php 
+echo  __( 'Enable', 'open-user-map' ) ;
 ?></label><br>
 
               <input class="oum-switch" type="checkbox" name="oum_hide_address" id="oum_hide_address" <?php 
@@ -1044,11 +814,11 @@ echo  ( $oum_hide_address ? 'checked' : '' ) ;
 echo  __( 'Don\'t show address inside location info', 'open-user-map' ) ;
 ?></label><br>
               
-              <input class="oum-switch" type="checkbox" name="oum_disable_gmaps_link" id="oum_disable_gmaps_link" <?php 
-echo  ( $oum_disable_gmaps_link ? 'checked' : '' ) ;
+              <input class="oum-switch" type="checkbox" name="oum_enable_gmaps_link" id="oum_enable_gmaps_link" <?php 
+echo  ( $oum_enable_gmaps_link === 'on' ? 'checked' : '' ) ;
 ?>>
-              <label for="oum_disable_gmaps_link"><?php 
-echo  __( 'Don\'t link address to Google Maps', 'open-user-map' ) ;
+              <label for="oum_enable_gmaps_link"><?php 
+echo  __( 'Link address to Google Maps', 'open-user-map' ) ;
 ?></label><br>
 
               <strong><?php 
@@ -1065,21 +835,21 @@ echo  esc_attr( $oum_address_label ) ;
 
           <tr valign="top">
             <?php 
-$oum_disable_description = get_option( 'oum_disable_description' );
+$oum_enable_description = get_option( 'oum_enable_description', 'on' );
 $oum_description_required = get_option( 'oum_description_required' );
 $oum_description_label = get_option( 'oum_description_label' );
 ?>
             <th scope="row"><?php 
-echo  __( '"Description" field', 'open-user-map' ) ;
+echo  __( '„Description“ field', 'open-user-map' ) ;
 ?></th>
             <td>
               <div class="oum_2cols">
                 <div>
-                  <input class="oum-switch" type="checkbox" name="oum_disable_description" id="oum_disable_description" <?php 
-echo  ( $oum_disable_description ? 'checked' : '' ) ;
+                  <input class="oum-switch" type="checkbox" name="oum_enable_description" id="oum_enable_description" <?php 
+echo  ( $oum_enable_description === 'on' ? 'checked' : '' ) ;
 ?>>
-                  <label for="oum_disable_description"><?php 
-echo  __( 'Disable', 'open-user-map' ) ;
+                  <label for="oum_enable_description"><?php 
+echo  __( 'Enable', 'open-user-map' ) ;
 ?></label>
                 </div>
                 <div>
@@ -1106,7 +876,7 @@ echo  esc_attr( $oum_description_label ) ;
 
           <tr valign="top">
             <?php 
-$oum_disable_image = get_option( 'oum_disable_image' );
+$oum_enable_image = get_option( 'oum_enable_image', 'on' );
 $oum_image_required = get_option( 'oum_image_required' );
 ?>
             <th scope="row"><?php 
@@ -1115,11 +885,11 @@ echo  __( 'Image upload', 'open-user-map' ) ;
             <td>
               <div class="oum_2cols">
                 <div>
-                  <input class="oum-switch" type="checkbox" name="oum_disable_image" id="oum_disable_image" <?php 
-echo  ( $oum_disable_image ? 'checked' : '' ) ;
+                  <input class="oum-switch" type="checkbox" name="oum_enable_image" id="oum_enable_image" <?php 
+echo  ( $oum_enable_image === 'on' ? 'checked' : '' ) ;
 ?>>
-                  <label for="oum_disable_image"><?php 
-echo  __( 'Disable', 'open-user-map' ) ;
+                  <label for="oum_enable_image"><?php 
+echo  __( 'Enable', 'open-user-map' ) ;
 ?></label>
                 </div>
                 <div>
@@ -1137,7 +907,7 @@ echo  __( 'Required', 'open-user-map' ) ;
 
           <tr valign="top">
             <?php 
-$oum_disable_audio = get_option( 'oum_disable_audio' );
+$oum_enable_audio = get_option( 'oum_enable_audio', 'on' );
 $oum_audio_required = get_option( 'oum_audio_required' );
 ?>
             <th scope="row"><?php 
@@ -1146,11 +916,11 @@ echo  __( 'Audio upload', 'open-user-map' ) ;
             <td>
               <div class="oum_2cols">
                 <div>
-                  <input class="oum-switch" type="checkbox" name="oum_disable_audio" id="oum_disable_audio" <?php 
-echo  ( $oum_disable_audio ? 'checked' : '' ) ;
+                  <input class="oum-switch" type="checkbox" name="oum_enable_audio" id="oum_enable_audio" <?php 
+echo  ( $oum_enable_audio === 'on' ? 'checked' : '' ) ;
 ?>>
-                  <label for="oum_disable_audio"><?php 
-echo  __( 'Disable', 'open-user-map' ) ;
+                  <label for="oum_enable_audio"><?php 
+echo  __( 'Enable', 'open-user-map' ) ;
 ?></label>
                 </div>
                 <div>
@@ -1264,7 +1034,7 @@ if ( !oum_fs()->can_use_premium_code() ) {
 $oum_submit_button_label = get_option( 'oum_submit_button_label' );
 ?>
             <th scope="row"><?php 
-echo  __( 'Submit-Button text', 'open-user-map' ) ;
+echo  __( '„Submit“-Button text', 'open-user-map' ) ;
 ?></th>
             <td>
               <input class="regular-text" type="text" name="oum_submit_button_label" id="oum_submit_button_label" placeholder="<?php 
@@ -1333,6 +1103,263 @@ echo  $oum_thankyou_redirect ;
         </table>
 
       </div>
+
+      <div id="tab-3" class="tab-pane">
+
+        <table class="form-table">
+
+          <tr valign="top">
+            <?php 
+$oum_enable_location_date = get_option( 'oum_enable_location_date' );
+?>
+            <th scope="row">
+              <?php 
+echo  __( 'Show location date', 'open-user-map' ) ;
+?>
+            </th>
+            <td>
+              <input class="oum-switch" type="checkbox" id="oum_enable_location_date" name="oum_enable_location_date" <?php 
+echo  ( $oum_enable_location_date == 'on' ? 'checked' : '' ) ;
+?>>
+              <label for="oum_enable_location_date"></label><br><br>
+              <span class="description"><?php 
+echo  __( 'Displays the date when the location was published inside the location bubble.', 'open-user-map' ) ;
+?></span><br>
+            </td>
+          </tr>
+
+          <?php 
+?>
+
+          <?php 
+
+if ( !oum_fs()->can_use_premium_code() ) {
+    ?>
+            
+            <tr valign="top" class="oum-gopro-tr">
+              <th scope="row">
+                <?php 
+    echo  __( 'Public pages for locations (Single pages)', 'open-user-map' ) ;
+    ?>
+                <br><span class="oum-pro">PRO</span><br>
+                <a class="oum-gopro-text" href="<?php 
+    echo  oum_fs()->get_upgrade_url() ;
+    ?>"><?php 
+    echo  __( 'Upgrade to PRO to enable single pages.', 'open-user-map' ) ;
+    ?></a>
+              </th>
+              <td>
+                <input class="oum-switch" type="checkbox" disabled>
+                <label></label><br><br>
+                <span class="description"><?php 
+    echo  __( 'This will add a "Read more"-Button to the location bubble. It will link to the location\'s single page.', 'open-user-map' ) ;
+    ?></span><br>
+                <span class="description"><?php 
+    echo  __( 'In the backend on the "Edit location" page an additional content editor will become available. You can use shortcodes to display individual values of a location. <strong>See the Help section for details.</strong>', 'open-user-map' ) ;
+    ?></span><br><br>
+              </td>
+            </tr>
+
+          <?php 
+}
+
+?>
+
+          <?php 
+?>
+
+          <?php 
+
+if ( !oum_fs()->can_use_premium_code() ) {
+    ?>
+            
+            <tr valign="top" class="oum-gopro-tr">
+              <th scope="row">
+                <?php 
+    echo  __( 'Restrict „Add location“ to registered users only', 'open-user-map' ) ;
+    ?>
+                <br><span class="oum-pro">PRO</span><br>
+                <a class="oum-gopro-text" href="<?php 
+    echo  oum_fs()->get_upgrade_url() ;
+    ?>"><?php 
+    echo  __( 'Upgrade to PRO to enable the „Add location“ feature only to logged in users!', 'open-user-map' ) ;
+    ?></a>
+              </th>
+              <td>
+                <input class="oum-switch" type="checkbox" disabled>
+                <label></label><br><br>
+                <input class="oum-switch" type="checkbox" disabled>
+                <label><?php 
+    echo  __( 'Redirect „Add location“-Button to registration page' ) ;
+    ?></label><br><br>
+              </td>
+            </tr>
+
+          <?php 
+}
+
+?>
+
+          <?php 
+?>
+
+          <?php 
+
+if ( !oum_fs()->can_use_premium_code() ) {
+    ?>
+            
+            <tr valign="top" class="oum-gopro-tr">
+              <th scope="row">
+                <?php 
+    echo  __( 'Auto-publish for registered users', 'open-user-map' ) ;
+    ?>
+                <br><span class="oum-pro">PRO</span><br>
+                <a class="oum-gopro-text" href="<?php 
+    echo  oum_fs()->get_upgrade_url() ;
+    ?>"><?php 
+    echo  __( 'Upgrade to PRO to auto-publish location proposals from registered users without your approval!', 'open-user-map' ) ;
+    ?></a>
+              </th>
+              <td>
+                <input class="oum-switch" type="checkbox" disabled>
+                <label></label><br><br>
+                <span class="description"><?php 
+    echo  __( 'This works only for users with "edit posts" capabilities.', 'open-user-map' ) ;
+    ?></span><br><br>
+              </td>
+            </tr>
+
+          <?php 
+}
+
+?>
+
+          <?php 
+?>
+
+          <?php 
+
+if ( !oum_fs()->can_use_premium_code() ) {
+    ?>
+            
+            <tr valign="top" class="oum-gopro-tr">
+              <th scope="row">
+                <?php 
+    echo  __( 'Auto-publish for registered users', 'open-user-map' ) ;
+    ?>
+                <br><span class="oum-pro">PRO</span><br>
+                <a class="oum-gopro-text" href="<?php 
+    echo  oum_fs()->get_upgrade_url() ;
+    ?>"><?php 
+    echo  __( 'Upgrade to PRO to auto-publish location proposals from unregistered users without your approval!', 'open-user-map' ) ;
+    ?></a>
+              </th>
+              <td>
+                <input class="oum-switch" type="checkbox" disabled>
+                <label></label><br><br>
+                <span class="description"><strong><?php 
+    echo  __( 'USE WITH CAUTION!', 'open-user-map' ) ;
+    ?></strong> <?php 
+    echo  __( 'Every location proposal will be published directly without your verification. No user registration is necessary.', 'open-user-map' ) ;
+    ?></span><br><br>
+              </td>
+            </tr>
+
+          <?php 
+}
+
+?>
+
+          <?php 
+?>
+
+          <?php 
+
+if ( !oum_fs()->can_use_premium_code() ) {
+    ?>
+            
+            <tr valign="top" class="oum-gopro-tr">
+              <th scope="row">
+                <?php 
+    echo  __( 'Extend WordPress user registration form with „Add location“ map', 'open-user-map' ) ;
+    ?>
+                <br><span class="oum-pro">PRO</span><br>
+                <a class="oum-gopro-text" href="<?php 
+    echo  oum_fs()->get_upgrade_url() ;
+    ?>"><?php 
+    echo  __( 'Upgrade to PRO to allow users to add their location within registration. Create a map of your registered users!', 'open-user-map' ) ;
+    ?></a>
+              </th>
+              <td>
+                <input class="oum-switch" type="checkbox" disabled>
+                <label></label>
+              </td>
+            </tr>
+
+          <?php 
+}
+
+?>
+
+          <?php 
+?>
+
+          <?php 
+
+if ( !oum_fs()->can_use_premium_code() ) {
+    ?>
+            
+            <tr valign="top" class="oum-gopro-tr">
+              <th scope="row">
+                <?php 
+    echo  __( 'Admin email notification on new location proposals', 'open-user-map' ) ;
+    ?>
+                <br><span class="oum-pro">PRO</span><br>
+                <a class="oum-gopro-text" href="<?php 
+    echo  oum_fs()->get_upgrade_url() ;
+    ?>"><?php 
+    echo  __( 'Upgrade to PRO to get notified instantly when a new location proposal has been added!', 'open-user-map' ) ;
+    ?></a>
+              </th>
+              <td>
+                <input class="oum-switch" type="checkbox" disabled>
+                <label></label><br><br>
+                
+                <strong><?php 
+    echo  __( 'Email address' ) ;
+    ?>:</strong><br>
+                <input disabled class="regular-text" type="text" placeholder="<?php 
+    echo  __( 'john@doe.com', 'open-user-map' ) ;
+    ?>"></input><br><br>
+                
+                <strong><?php 
+    echo  __( 'Subject' ) ;
+    ?>:</strong><br>
+                <input disabled class="regular-text" type="text" placeholder="<?php 
+    echo  __( 'New Open User Map location', 'open-user-map' ) ;
+    ?>"></input><br><br>
+
+                <strong><?php 
+    echo  __( 'Message' ) ;
+    ?>:</strong><br>
+                <textarea disabled class="regular-text" rows="8" cols="50" placeholder="<?php 
+    echo  __( 'A new location with the title "%title%" on %website_url% has been added! Please verify and publish or use the "auto-publish" feature.', 'open-user-map' ) ;
+    ?>"></textarea><br><br>
+                <span class="description"><?php 
+    echo  __( 'Available tags' ) ;
+    ?>: %title%, %website_url%, %website_name%</span>
+                <br><br>
+              </td>
+            </tr>
+
+          <?php 
+}
+
+?>
+
+        </table>
+
+      </div>
       
       <div id="tab-4" class="tab-pane">
 
@@ -1386,6 +1413,19 @@ echo  $oum_thankyou_redirect ;
           <tr valign="top">
             <th scope="row">
               <?php 
+echo  __( 'Getting started', 'open-user-map' ) ;
+?>
+            </th>
+            <td class="top-padding-20">
+              <?php 
+echo  sprintf( __( '<ol><li>Use the Gutenberg Block "Open User Map" or the shortcode <code>[open-user-map]</code> to place the map within your content</li><li>You can <a href="%s">manage locations</a> in the “Open User Map” menu.</li></ol>', 'open-user-map' ), '/wp-admin/edit.php?post_type=oum-location' ) ;
+?>
+            </td>
+          </tr>
+
+          <tr valign="top">
+            <th scope="row">
+              <?php 
 echo  __( 'Gutenberg Block', 'open-user-map' ) ;
 ?>
             </th>
@@ -1413,7 +1453,7 @@ echo  __( 'you can also override the initial map focus with shortcode attributes
 ?></strong><br><br>
               <code>[open-user-map lat="51.50665732176545" long="-0.12752251529432854" zoom="13" types="food|drinks" ids="123"]</code><br><br>
               <p class="hint"><?php 
-echo  __( 'Set an individual map position with lat, long and zoom. Filter locations by Type or <a href="https://gigapress.net/how-to-find-a-page-id-or-post-id-in-wordpress/" target="_blank">Post ID</a>. Separate multiple Types or Post IDs with a | symbol.', 'open-user-map' ) ;
+echo  __( 'Set an individual map position with lat, long and zoom. Filter locations by types (Marker Categories) or <a href="https://gigapress.net/how-to-find-a-page-id-or-post-id-in-wordpress/" target="_blank">Post ID</a>. Separate multiple Types or Post IDs with a | symbol.', 'open-user-map' ) ;
 ?></p><br><br>
               <strong>PHP:</strong><br><br>
               <code>&lt;?php echo do_shortcode('[open-user-map]'); ?&gt;</code>

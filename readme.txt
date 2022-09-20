@@ -1,10 +1,10 @@
 === Open User Map | Everybody can add locations ===
-Contributors: 100plugins
+Contributors: 100plugins, freemius
 Tags: map, interactive map, leaflet map, leaflet
 Requires at least: 4.6
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 1.2.23
+Stable tag: 1.2.24
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -148,7 +148,7 @@ If you want to override the initial map focus (settings) just use the shortcode 
 
 `[open-user-map lat="51.50665732176545" long="-0.12752251529432854" zoom="13"]`
 
-= Can I limit locations to a specific Type only? =
+= Can I limit locations to a specific Marker Category only? =
 Yes, just add the "types" attribute to the shortcode:
 
 `[open-user-map lat="51.50665732176545" long="-0.12752251529432854" zoom="13" types="food|drinks"]`
@@ -229,6 +229,15 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.24 =
+* Rename "Types" to "Marker Catgories"
+* Refactor and Rearrange Plugin Settings
+* Feature Request: Show location date (optional)
+* Feature Request: Relocate Close button & close on backdrop click and on ESC Key
+* Feature Request: Dropdown options for Type now correspond to pre-selection
+* Bugfix: Fullscreen not working
+* Bugfix: PHP notice (undefined index)
 
 = 1.2.23 =
 * Ensure overlay compatibility with nested page sections

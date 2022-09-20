@@ -825,6 +825,11 @@
   padding-top: 20px;
 }
 
+.settings_page_open_user_map .form-table td.top-padding-20 ol {
+  margin-top: 0;
+  margin-left: 20px;
+}
+
 .settings_page_open_user_map .oum_2cols {
   display: -webkit-box;
   display: -ms-flexbox;

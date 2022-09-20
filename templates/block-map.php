@@ -10,7 +10,7 @@
   add_action('wp_footer', function () use (
     $plugin_path, 
     $oum_map_label, 
-    $types, 
+    $types,
     $oum_marker_types_label, 
     $oum_title_label, 
     $oum_address_label, 

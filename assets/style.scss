@@ -744,6 +744,11 @@
 
     &.top-padding-20 {
       padding-top: 20px;
+
+      ol {
+        margin-top: 0;
+        margin-left: 20px;
+      }
     }
   }
 

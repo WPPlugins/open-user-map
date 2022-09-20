@@ -13,6 +13,7 @@ class Settings extends BaseController
     {
         add_action('admin_menu', array($this, 'add_admin_pages'));
         add_action('admin_init', array($this, 'add_plugin_settings'));
+        add_action('init', array($this, 'migrate_deprecated_settings'));
         add_action('admin_notices', array($this, 'show_getting_started_notice'));
         add_action('wp_ajax_oum_dismiss_getting_started_notice', array($this, 'getting_started_dismiss_notice'));
     }
@@ -37,27 +38,27 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_start_zoom', array('sanitize_callback' => 'intval'));
         register_setting('open-user-map-settings-group', 'oum_enable_fixed_map_bounds');
         register_setting('open-user-map-settings-group', 'oum_minimum_zoom_level');
-        register_setting('open-user-map-settings-group', 'oum_disable_title');
+        register_setting('open-user-map-settings-group', 'oum_enable_title');
         register_setting('open-user-map-settings-group', 'oum_title_required');
         register_setting('open-user-map-settings-group', 'oum_title_maxlength');
         register_setting('open-user-map-settings-group', 'oum_title_label');
         register_setting('open-user-map-settings-group', 'oum_map_label');
         register_setting('open-user-map-settings-group', 'oum_searchaddress_label');
         register_setting('open-user-map-settings-group', 'oum_hide_address');
-        register_setting('open-user-map-settings-group', 'oum_disable_gmaps_link');
-        register_setting('open-user-map-settings-group', 'oum_disable_address');
+        register_setting('open-user-map-settings-group', 'oum_enable_address');
+        register_setting('open-user-map-settings-group', 'oum_enable_gmaps_link');
         register_setting('open-user-map-settings-group', 'oum_address_label');
-        register_setting('open-user-map-settings-group', 'oum_disable_description');
+        register_setting('open-user-map-settings-group', 'oum_enable_description');
         register_setting('open-user-map-settings-group', 'oum_description_required');
         register_setting('open-user-map-settings-group', 'oum_description_label');
-        register_setting('open-user-map-settings-group', 'oum_disable_image');
+        register_setting('open-user-map-settings-group', 'oum_enable_image');
         register_setting('open-user-map-settings-group', 'oum_image_required');
-        register_setting('open-user-map-settings-group', 'oum_disable_audio');
+        register_setting('open-user-map-settings-group', 'oum_enable_audio');
         register_setting('open-user-map-settings-group', 'oum_audio_required');
         register_setting('open-user-map-settings-group', 'oum_custom_fields');
-        register_setting('open-user-map-settings-group', 'oum_disable_cluster');
-        register_setting('open-user-map-settings-group', 'oum_disable_fullscreen');
-        register_setting('open-user-map-settings-group', 'oum_disable_searchaddress');
+        register_setting('open-user-map-settings-group', 'oum_enable_cluster');
+        register_setting('open-user-map-settings-group', 'oum_enable_fullscreen');
+        register_setting('open-user-map-settings-group', 'oum_enable_searchaddress');
         register_setting('open-user-map-settings-group', 'oum_enable_currentlocation');
         register_setting('open-user-map-settings-group', 'oum_max_image_filesize');
         register_setting('open-user-map-settings-group', 'oum_max_audio_filesize');
@@ -86,8 +87,49 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_collapse_filter');
         register_setting('open-user-map-settings-group', 'oum_marker_types_label');
         register_setting('open-user-map-settings-group', 'oum_ui_color');
-        register_setting('open-user-map-settings-group', 'oum_disable_add_location');
+        register_setting('open-user-map-settings-group', 'oum_enable_add_location');
         register_setting('open-user-map-settings-group', 'oum_enable_single_page');
+        register_setting('open-user-map-settings-group', 'oum_enable_location_date');
+    }
+
+    public function migrate_deprecated_settings()
+    {
+        $options = array(
+            'oum_disable_add_location' => 'oum_enable_add_location',
+            'oum_disable_title' => 'oum_enable_title',
+            'oum_disable_address' => 'oum_enable_address',
+            'oum_disable_gmaps_link' => 'oum_enable_gmaps_link',
+            'oum_disable_description' => 'oum_enable_description',
+            'oum_disable_image' => 'oum_enable_image',
+            'oum_disable_audio' => 'oum_enable_audio',
+            'oum_disable_cluster' => 'oum_enable_cluster',
+            'oum_disable_fullscreen' => 'oum_enable_fullscreen',
+            'oum_disable_searchaddress' => 'oum_enable_searchaddress',
+        );
+
+        foreach($options as $old_option => $new_option) {
+            $old_setting = get_option($old_option);
+            
+            // do nothing if old option doesnt exist
+            if($old_setting === false) {
+                //error_log('Open User Map: Deprecated option ' . $old_option . ' does not exist. Nothing to do.');
+                continue;
+            }
+
+            if(empty($old_setting)) {
+                $new_setting = 'on';
+            }else{
+                $new_setting = '';
+            }
+            
+            //update (or create) new
+            update_option($new_option, $new_setting);
+            error_log('Open User Map: Update new option ' . $new_option . ' from old option ' . $old_option . '. New Value: ' . $new_setting);
+
+            //delete old
+            delete_option($old_option);
+            error_log('Open User Map: Deleting old option ' . $new_option . '.');
+        }
     }
 
     public function admin_index()

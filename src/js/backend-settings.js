@@ -232,7 +232,7 @@
   //Setting: Redirect to registration
   if(jQuery('#oum_enable_user_restriction').length > 0) {
     
-    redirectToRegistration(jQuery('#oum_enable_user_restriction').checked);
+    redirectToRegistration(jQuery('#oum_enable_user_restriction').is(':checked'));
 
     jQuery('#oum_enable_user_restriction').on('click', function(e){
       redirectToRegistration(this.checked);
@@ -243,6 +243,26 @@
         jQuery('#redirect_to_registration').show();
       }else{
         jQuery('#redirect_to_registration').hide();
+      }
+    }
+  }
+
+  //Setting: "Add Location"-Button text
+  console.log(jQuery('#oum_enable_add_location'));
+  if(jQuery('#oum_enable_add_location').length > 0) {
+
+    plusButtonLabel(jQuery('#oum_enable_add_location').is(':checked'));
+
+    jQuery('#oum_enable_add_location').on('click', function(e){
+      plusButtonLabel(this.checked);
+    });
+
+    function plusButtonLabel(val) {
+      console.log(val);
+      if(val) {
+        jQuery('#plus_button_label').show();
+      }else{
+        jQuery('#plus_button_label').hide();
       }
     }
   }

@@ -22,20 +22,32 @@ document.addEventListener('DOMContentLoaded', function(e) {
   }
 
   const POPUP_MARKER_ID = getParameterByName('markerid');
+  const enableFullscreen = (!iOS() && oum_enable_fullscreen) ? true : false;
 
-  console.log(POPUP_MARKER_ID, 'POPUP_MARKER_ID');
-
-  const enableFullscreen = (!iOS() && !oum_disable_fullscreen) ? true : false;
-
+  // init map and add fulscreen option
   const map = L.map(map_el, {
     gestureHandling: true,
     minZoom: (oum_minimum_zoom_level) ? oum_minimum_zoom_level : '',
     fullscreenControl: enableFullscreen,
     fullscreenControlOptions: {
       position: 'topleft',
-      fullscreenElement: document.getElementById('add-location-overlay').parentNode
+      fullscreenElement: document.querySelector('.open-user-map .map-wrap'),
     }
   });
+
+  // Handle "Add Location" popup DOM placement on fullscreen mode
+  const addLocationPopup = document.querySelector('#add-location-overlay');
+  const originalContainer = addLocationPopup.parentElement;
+  const fullscreenContainer = document.querySelector('.open-user-map .map-wrap');
+
+  map.on('enterFullscreen', function () {
+    fullscreenContainer.appendChild(addLocationPopup);
+  });
+
+  map.on('exitFullscreen', function () {
+    originalContainer.appendChild(addLocationPopup);
+  });
+  
 
   //make map reloadable (oumMap.invalidateSize()) after some preloader is ready
   oumMap = map;
@@ -88,7 +100,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
     // Parent Layer (has subgroups of markers)
     let markers;
-    if (oum_disable_cluster) {
+    if (!oum_enable_cluster) {
       markers = L.layerGroup();
     } else {
       markers = L.markerClusterGroup({
@@ -117,7 +129,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
     }
 
     // Control: search address
-    if (!oum_disable_searchaddress) {
+    if (oum_enable_searchaddress) {
       const searchControl = new GeoSearch.GeoSearchControl({
         style: 'bar',
         showMarker: false,
@@ -248,7 +260,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
   // Event: "Add location" Button click
   if (document.getElementById('open-add-location-overlay') != null) {
-    //init map
+    //init form map
     const map2 = L.map('mapGetLocation', {
       gestureHandling: true,
       minZoom: (oum_minimum_zoom_level) ? oum_minimum_zoom_level : '',
@@ -430,10 +442,26 @@ document.addEventListener('DOMContentLoaded', function(e) {
       });
     }
 
-    // Event: close "Add location" overlay
+    // Events: close "Add location" overlay
     if (document.getElementById('close-add-location-overlay') != null) {
+      
+      // Event: Close "Add location" popup on X
       document.getElementById('close-add-location-overlay').addEventListener('click', function(event) {
         document.getElementById('add-location-overlay').classList.remove('active');
+      });
+
+      // Event: Close "Add location" popup on ESC key
+      document.onkeydown = function(evt) {
+        evt = evt || window.event;
+        if(evt.key === "Escape") {
+            document.getElementById('close-add-location-overlay').click();
+        }
+      };
+
+      // Event: CLose "Add location" popup on click on backdrop
+      document.getElementById('add-location-overlay').addEventListener('click', function(event) {
+        if (event.target !== this) return;
+        document.getElementById('close-add-location-overlay').click();
       });
     }
 
