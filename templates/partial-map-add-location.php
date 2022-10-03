@@ -327,7 +327,7 @@ if ( get_option( 'oum_enable_image', 'on' ) === 'on' || get_option( 'oum_enable_
     ?>
           <?php 
     
-    if ( get_option( 'oum_enable_image', 'on' ) === 'on' ) {
+    if ( get_option( 'oum_enable_audio', 'on' ) === 'on' ) {
         ?>
             <div class="media-upload">
               <label style="color: <?php 

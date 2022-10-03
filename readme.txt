@@ -4,7 +4,7 @@ Tags: map, interactive map, leaflet map, leaflet
 Requires at least: 4.6
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 1.2.24
+Stable tag: 1.2.25
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -14,7 +14,7 @@ Let your visitors add markers to an interactive map (without registration). New 
 
 Let your visitors add markers to an interactive map (without registration). New locations will wait for your approval before getting published. The map is based on [Leaflet Map JS](https://leafletjs.com/?target=_blank) and offers you many free map and marker styles. You do not need an API Key, Access Token or any other external registration (like Google). There are no API request limits. 
 
-[Demo Map](https://www.open-user-map.com/demo/?target=_blank) | [Start 7-day PRO trial (no credit card)](https://checkout.freemius.com/mode/dialog/plugin/9083/plan/16065/?trial=free&target=_blank) | [More Info](https://www.open-user-map.com/?target=_blank)
+[Demo Map](https://www.open-user-map.com/demo/?target=_blank) | [Start 7-day PRO trial (no credit card required)](https://checkout.freemius.com/mode/dialog/plugin/9083/plan/16065/?trial=free&target=_blank) | [More Info](https://www.open-user-map.com/?target=_blank)
 
 = 👩🏾‍🚀🤵👩🏻‍🎤👩🏽‍🌾👩🏿‍💻 Grow your community! =
 
@@ -229,6 +229,12 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.25 =
+* Bugfix: Disable Audio Uploads doesn't work
+* Bugfix: Shortcode in Elementor leads to JS error
+* Design optimization for Gutenberg Block (in Editor Mode)
+* Add chunked loading for very many markers
 
 = 1.2.24 =
 * Rename "Types" to "Marker Catgories"

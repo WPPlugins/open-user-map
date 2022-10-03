@@ -101,12 +101,15 @@ document.addEventListener('DOMContentLoaded', function(e) {
     // Parent Layer (has subgroups of markers)
     let markers;
     if (!oum_enable_cluster) {
-      markers = L.layerGroup();
+      markers = L.layerGroup({
+        chunkedLoading: true
+      });
     } else {
       markers = L.markerClusterGroup({
         showCoverageOnHover: false,
         removeOutsideVisibleBounds: false,
-        maxClusterRadius: 40
+        maxClusterRadius: 40,
+        chunkedLoading: true
       });
     }
 

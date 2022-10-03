@@ -1201,23 +1201,25 @@
 .wp-block-open-user-map-map {
   background: url(images/block-bg.jpg) top center no-repeat;
   background-size: cover;
-  border: 3px solid white;
 
   .hint {
-    background: rgba(255,255,255,0.8);
-    backdrop-filter: blur(5px);
-    width: 75%;
-    margin: 10% auto;
+    //background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(3px);
     position: relative;
-    padding: 30px 40px;
+    padding: 20px 17px;
     text-align: center;
+    color: white;
+
+    a {
+      color: white;
+    }
 
     .link-oum-settings {
       position: absolute;
       top: 20px;
       right: 20px;
       text-decoration: none;
-      font-size: 11px;
+      font-size: 16px;
       line-height: 20px;
       text-transform: uppercase;
 
@@ -1226,18 +1228,55 @@
       }
     }
 
-    .custom-settings-label {
-      text-align: left;
+    h5 {
+      font-size: 22px;
+      margin: 0;
+      padding: 0;
+
+      &::before {
+        content: '';
+        display: block;
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 6px;
+        background: url(images/icon-256x256.png) center center no-repeat;
+        background-size: cover;
+        border: 5px solid #fff;
+        opacity: 0.8;
+      }
     }
 
-    .flex {
-      display: flex;
-      flex-wrap: wrap;
-      text-align: left;
+    .oum-custom-settings {
+      background: rgba(255,255,255,0.7);
+      padding: 10px 30px;
+      color: #333;
+      margin-top: 40px;
 
-      >div {
-        padding: 10px 10px 10px 0;
-        width: 250px;
+      .custom-settings-label {
+        text-align: left;
+        font-size: 12px;
+  
+        strong {
+          text-transform: uppercase;
+          display: block;
+          margin-bottom: 10px;
+        }
+      }
+  
+      .flex {
+        display: flex;
+        flex-wrap: wrap;
+        text-align: left;
+  
+        >div {
+          padding: 10px 10px 10px 0;
+          width: 210px;
+  
+          label {
+            text-transform: uppercase;
+            font-size: 10px;
+          }
+        }
       }
     }
   }
