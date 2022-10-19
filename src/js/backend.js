@@ -85,6 +85,136 @@ jQuery(function($){
     })
     .open();
   });
+
+  // Export CSV
+  $('body').on('click', '.oum_export_csv_button', function(e){
+    e.preventDefault();
+
+    jQuery.ajax({
+        url: ajaxurl,
+        type: 'POST',
+        dataType: 'json',
+        data: {
+            'action': 'oum_csv_export',
+        },
+        success: function (response, textStatus, XMLHttpRequest) {
+            console.log(response);
+            console.log(textStatus);
+
+            // locations from PHP
+            var $locations_list = response;
+
+            const download = function (data) {
+
+              // Creating a Blob for having a csv file format
+              // and passing the data with type
+              const blob = new Blob([data], { type: 'text/csv' });
+
+              // Creating an object for downloading url
+              const url = window.URL.createObjectURL(blob)
+
+              // Creating an anchor(a) tag of HTML
+              const a = document.createElement('a')
+
+              // Passing the blob downloading url
+              a.setAttribute('href', url)
+
+              // Setting the anchor tag attribute for downloading
+              // and passing the download file name
+              a.setAttribute('download', 'download.csv');
+
+              // Performing a download with click
+              a.click()
+
+            }
+
+            const csvmaker = function (data) {
+
+              csvRows = [];
+
+              // Header row
+              let headerValues = '';
+              for (let col of data.header) { headerValues += '"' + col + '"' + ','; }
+              csvRows.push(headerValues.slice(0, -1)); //remove last comma
+
+              // Data rows
+              data.rows.forEach(row => {
+                let locationValues = '';
+                for (let col of row) { locationValues += '"' + col + '"' + ','; }
+                csvRows.push(locationValues.slice(0, -1)); //remove last comma
+              });
+
+              return csvRows.join('\r\n')
+            }
+
+            const get = function () {
+
+              const data = {};
+
+              data.header = Object.keys($locations_list[0]);
+
+              data.rows = [];
+
+              $locations_list.forEach(location_row => {
+                data.rows.push(Object.values(location_row))
+              });
+
+              console.log(data);
+
+              const csvdata = csvmaker(data);
+
+              download(csvdata);
+
+            }
+            
+            get();
+        }
+    });
+
+  });
+
+  // Import CSV
+  $('body').on('click', '.oum_upload_csv_button', function(e){
+    e.preventDefault();
+
+    var button = $(this),
+    csv_uploader = wp.media({
+        title: 'Upload CSV file',
+        library : {
+            type : 'file'
+        },
+        button: {
+            text: 'Use this file'
+        },
+        multiple: false
+    }).on('select', function() {
+        var attachment = csv_uploader.state().get('selection').first().toJSON();
+
+        // Import CSV with PHP
+        jQuery.ajax({
+            url: ajaxurl,
+            type: 'POST',
+            dataType: 'json',
+            data: {
+                'action': 'oum_csv_import',
+                'oum_location_nonce': oum_ajax.oum_location_nonce,
+                'url': attachment.url,
+            },
+            success: function (response, textStatus, XMLHttpRequest) {
+                if(response.success) {
+                    alert(response.data);
+                }else{
+                    alert('Something went wrong. Please see errors in console.');
+                    response.data.forEach((error) => {
+                        console.error(error.code + ': ' + error.message);
+                    });
+                }
+            }
+        });
+
+    })
+    .open();
+  });
 });
 
 function oumRemoveImageUpload() {

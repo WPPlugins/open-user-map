@@ -49,6 +49,10 @@ class Enqueue extends BaseController
             true
         );
 
+        wp_localize_script('oum_script', 'oum_ajax', array(
+            'oum_location_nonce' => wp_create_nonce('oum_location')
+        ));
+
         // add JS translation for admin scripts
         wp_set_script_translations( 
             'oum_script', 

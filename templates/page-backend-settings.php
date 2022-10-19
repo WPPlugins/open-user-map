@@ -20,7 +20,10 @@ echo  __( 'Form Settings', 'open-user-map' ) ;
       <a href="#tab-3" class="nav-tab"><?php 
 echo  __( 'Advanced', 'open-user-map' ) ;
 ?></a>
-      <a href="#tab-4" class="nav-tab"><?php 
+      <a href="#tab-4" class="nav-tab" style="display: none"><?php 
+echo  __( 'Import & Export', 'open-user-map' ) ;
+?></a>
+      <a href="#tab-5" class="nav-tab"><?php 
 echo  __( 'Help & Getting Started', 'open-user-map' ) ;
 ?></a>
     </nav>
@@ -1360,55 +1363,48 @@ if ( !oum_fs()->can_use_premium_code() ) {
         </table>
 
       </div>
-      
-      <div id="tab-4" class="tab-pane">
+
+      <div id="tab-4" class="tab-pane" style="display: none">
 
         <table class="form-table">
 
-          <!-- <tr valign="top">
+          <tr valign="top">
             <th scope="row"><?php 
-// echo __('Export all locations', 'open-user-map');
+echo  __( 'Export all Locations', 'open-user-map' ) ;
 ?></th>
             <td>
-              <?php 
-// $all_oum_locations = get_posts(array(
-//   'post_type' => 'oum-location',
-//   'posts_per_page' => -1,
-//   'fields' => 'ids',
-// ));
-// $locations_list = array();
-// foreach ($all_oum_locations as $post_id) {
-//   // Prepare data
-//   $location_meta = get_post_meta($post_id, '_oum_location_key', true);
-//   $name = str_replace("'", "\'", htmlentities(get_the_title($post_id)));
-//   $address = isset($location_meta['address'])? str_replace("'", "\'", (preg_replace('/\r|\n/', '', $location_meta['address']))) : '';
-//   $text = isset($location_meta["text"])? str_replace("'", "\'", str_replace(array("\r\n", "\r", "\n"),"<br>",$location_meta["text"])) : '';
-//   $image = get_post_meta($post_id, '_oum_location_image', true);
-//   $audio = get_post_meta($post_id, '_oum_location_audio', true);
-//   if (!isset($location_meta['lat']) && !isset($location_meta['lng'])) {
-//       continue;
-//   }
-//   $geolocation = array(
-//       'lat' => $location_meta['lat'],
-//       'lng' => $location_meta['lng'],
-//   );
-//   // collect locations for JS use
-//   $locations_list[] = array(
-//       'post_id' => $post_id,
-//       'name' => $name,
-//       'address' => $address,
-//       'lat' => $geolocation['lat'],
-//       'lng' => $geolocation['lng'],
-//       'text' => $text,
-//       'image' => $image,
-//       'audio' => $audio,
-//   );
-// }
-// error_log(print_r($locations_list, true));
-?>
+              <a href="#" class="oum_export_csv_button button button-secondary"><?php 
+echo  __( 'Export to CSV', 'open-user-map' ) ;
+?></a>
+              <br><br>
+              <span class="description">write some hints here</span>
 
             </td>
-          </tr> -->
+          </tr>
+
+          <tr valign="top">
+            <th scope="row"><?php 
+echo  __( 'Import all Locations', 'open-user-map' ) ;
+?></th>
+            <td>
+              <div class="csv_upload">
+                <a href="#" class="oum_upload_csv_button button button-secondary"><?php 
+echo  __( 'Upload CSV & Import', 'open-user-map' ) ;
+?></a>
+                <br><br>
+                <span class="description">Be aware that every location with matching POST ID will be overwritten. Consider creating a DB Backup before. Multiselect values need to be written like so: [Red|Green|Blue]</span>
+              </div>
+
+            </td>
+          </tr>
+
+        </table>
+
+      </div>
+      
+      <div id="tab-5" class="tab-pane">
+
+        <table class="form-table">
 
           <tr valign="top">
             <th scope="row">
@@ -1418,7 +1414,7 @@ echo  __( 'Getting started', 'open-user-map' ) ;
             </th>
             <td class="top-padding-20">
               <?php 
-echo  sprintf( __( '<ol><li>Use the Gutenberg Block "Open User Map" or the shortcode <code>[open-user-map]</code> to place the map within your content</li><li>You can <a href="%s">manage locations</a> in the “Open User Map” menu.</li></ol>', 'open-user-map' ), '/wp-admin/edit.php?post_type=oum-location' ) ;
+echo  sprintf( __( '<ol><li>Use Gutenberg or Elementor to insert the Block/Widget <b>Open User Map</b> into a page. A shortcode <code>[open-user-map]</code> is also available.</li><li>You can <a href="%s">manage locations</a> in the “Open User Map” menu.</li><li>Configure styles and features in <a href="%s">Settings > Open User Map</a> in the “Open User Map” menu.</li></ol>', 'open-user-map' ), 'edit.php?post_type=oum-location', 'options-general.php?page=open_user_map' ) ;
 ?>
             </td>
           </tr>
@@ -1431,7 +1427,20 @@ echo  __( 'Gutenberg Block', 'open-user-map' ) ;
             </th>
             <td class="top-padding-20">
               <?php 
-echo  __( 'Use the Gutenberg Block “Open User Map” to integrate the map inside your page.', 'open-user-map' ) ;
+echo  __( 'Use the Gutenberg Block “Open User Map” to integrate the map inside your page. <br>You can set custom map position and filter for categories and locations inside the block settings.', 'open-user-map' ) ;
+?>
+            </td>
+          </tr>
+
+          <tr valign="top">
+            <th scope="row">
+              <?php 
+echo  __( 'Elementor Widget', 'open-user-map' ) ;
+?>
+            </th>
+            <td class="top-padding-20">
+              <?php 
+echo  __( 'Use the Elementor Widget “Open User Map” to integrate the map inside your page. <br>You can set custom map position and filter for categories and locations inside the widget settings.', 'open-user-map' ) ;
 ?>
             </td>
           </tr>

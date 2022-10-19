@@ -12,6 +12,9 @@ class BlockController extends BaseController
     public function register() {
         // Gutenberg Blocks
         add_action('init', array($this, 'set_gutenberg_blocks'));
+
+        // Elementor Widgets
+        add_action('plugins_loaded', array($this, 'set_elementor_widgets'));
     }
 
     /**
@@ -47,5 +50,18 @@ class BlockController extends BaseController
             'open-user-map', 
             $this->plugin_path . 'languages' 
         );
+    }
+
+    /**
+     * Setup Elementor Widgets
+     */
+    public function set_elementor_widgets($widgets_manager)
+    {
+        //require_once "$this->plugin_path/elementor/elementor-oum-addon.php";
+
+        require_once "$this->plugin_path/elementor/includes/plugin.php";
+
+        // Run the plugin
+        \Elementor_OUM_Addon\Plugin::instance();
     }
 }

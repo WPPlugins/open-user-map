@@ -15,7 +15,7 @@ class LocationController extends BaseController
         add_action( 'init', array( $this, 'location_cpt' ) );
         add_action( 'admin_init', array( $this, 'oum_capabilities' ) );
         add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
-        add_action( 'save_post', array( $this, 'save_custom_fields' ) );
+        add_action( 'save_post', array( $this, 'save_fields' ) );
         add_action( 'manage_oum-location_posts_columns', array( $this, 'set_custom_location_columns' ) );
         add_action(
             'manage_oum-location_posts_custom_column',
@@ -157,8 +157,12 @@ class LocationController extends BaseController
         require_once "{$this->plugin_path}/templates/page-backend-location.php";
     }
     
-    public function save_custom_fields( $post_id )
+    public static function save_fields( $post_id, $fields = array() )
     {
+        // Set data source ($_POST or $fields)
+        if ( !empty($fields) ) {
+            $_POST = $fields;
+        }
         // Dont save without nonce
         if ( !isset( $_POST['oum_location_nonce'] ) ) {
             return $post_id;
@@ -177,14 +181,8 @@ class LocationController extends BaseController
             return $post_id;
         }
         // Validation
-        $lat_validated = floatval( str_replace( ',', '.', sanitize_text_field( $_POST['oum_location_lat'] ) ) );
-        if ( !$lat_validated ) {
-            $lat_validated = '';
-        }
-        $lng_validated = floatval( str_replace( ',', '.', sanitize_text_field( $_POST['oum_location_lng'] ) ) );
-        if ( !$lng_validated ) {
-            $lng_validated = '';
-        }
+        $lat_validated = ( isset( $_POST['oum_location_lat'] ) ? floatval( str_replace( ',', '.', sanitize_text_field( $_POST['oum_location_lat'] ) ) ) : '' );
+        $lng_validated = ( isset( $_POST['oum_location_lng'] ) ? floatval( str_replace( ',', '.', sanitize_text_field( $_POST['oum_location_lng'] ) ) ) : '' );
         $data = array(
             'address'      => ( isset( $_POST['oum_location_address'] ) ? sanitize_text_field( $_POST['oum_location_address'] ) : '' ),
             'lat'          => $lat_validated,
@@ -279,7 +277,7 @@ class LocationController extends BaseController
     /**
      * Get a value from a location
      */
-    public static function get_location_value( $attr, $post_id )
+    public static function get_location_value( $attr, $post_id, $raw = false )
     {
         $location = get_post_meta( $post_id, '_oum_location_key', true );
         $custom_field_ids = get_option( 'oum_custom_fields', array() );
@@ -298,12 +296,24 @@ class LocationController extends BaseController
             // GET IMAGE
             $image = get_post_meta( $post_id, '_oum_location_image', true );
             $has_image = ( isset( $image ) && $image != '' ? 'has-image' : '' );
-            $value = ( $has_image ? '<img src="' . esc_attr( $image ) . '">' : '' );
+            
+            if ( !$raw ) {
+                $value = ( $has_image ? '<img src="' . esc_attr( $image ) . '">' : '' );
+            } else {
+                $value = ( $has_image ? esc_attr( $image ) : '' );
+            }
+        
         } elseif ( $attr == 'audio' ) {
             // GET AUDIO
             $audio = get_post_meta( $post_id, '_oum_location_audio', true );
             $has_audio = ( isset( $audio ) && $audio != '' ? 'has-audio' : '' );
-            $value = ( $has_audio ? '<audio controls="controls" style="width:100%"><source type="audio/mp4" src="' . esc_attr( $audio ) . '"><source type="audio/mpeg" src="' . esc_attr( $audio ) . '"><source type="audio/wav" src="' . esc_attr( $audio ) . '"></audio>' : '' );
+            
+            if ( !$raw ) {
+                $value = ( $has_audio ? '<audio controls="controls" style="width:100%"><source type="audio/mp4" src="' . esc_attr( $audio ) . '"><source type="audio/mpeg" src="' . esc_attr( $audio ) . '"><source type="audio/wav" src="' . esc_attr( $audio ) . '"></audio>' : '' );
+            } else {
+                $value = ( $has_audio ? esc_attr( $audio ) : '' );
+            }
+        
         } elseif ( $attr == 'type' ) {
             // GET TYPE
             $type = ( get_the_terms( $post_id, 'oum-type' ) && !is_wp_error( get_the_terms( $post_id, 'oum-type' ) ) ? get_the_terms( $post_id, 'oum-type' ) : false );
@@ -337,9 +347,11 @@ class LocationController extends BaseController
             }
         }
         
-        //change array to list
-        if ( is_array( $value ) ) {
-            $value = implode( ', ', $value );
+        if ( !$raw ) {
+            //change array to list
+            if ( is_array( $value ) ) {
+                $value = implode( ', ', $value );
+            }
         }
         return $value;
     }

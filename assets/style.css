@@ -1273,12 +1273,16 @@
   padding: 0;
 }
 
-.wp-block-open-user-map-map {
+.wp-block-open-user-map-map,
+.elementor-editor-active .elementor-widget-open_user_map_widget .elementor-widget-container,
+.elementor-editor-preview .elementor-widget-open_user_map_widget .elementor-widget-container {
   background: url(images/block-bg.jpg) top center no-repeat;
   background-size: cover;
 }
 
-.wp-block-open-user-map-map .hint {
+.wp-block-open-user-map-map .hint,
+.elementor-editor-active .elementor-widget-open_user_map_widget .elementor-widget-container .hint,
+.elementor-editor-preview .elementor-widget-open_user_map_widget .elementor-widget-container .hint {
   -webkit-backdrop-filter: blur(3px);
           backdrop-filter: blur(3px);
   position: relative;
@@ -1287,11 +1291,15 @@
   color: white;
 }
 
-.wp-block-open-user-map-map .hint a {
+.wp-block-open-user-map-map .hint a,
+.elementor-editor-active .elementor-widget-open_user_map_widget .elementor-widget-container .hint a,
+.elementor-editor-preview .elementor-widget-open_user_map_widget .elementor-widget-container .hint a {
   color: white;
 }
 
-.wp-block-open-user-map-map .hint .link-oum-settings {
+.wp-block-open-user-map-map .hint .link-oum-settings,
+.elementor-editor-active .elementor-widget-open_user_map_widget .elementor-widget-container .hint .link-oum-settings,
+.elementor-editor-preview .elementor-widget-open_user_map_widget .elementor-widget-container .hint .link-oum-settings {
   position: absolute;
   top: 20px;
   right: 20px;
@@ -1301,17 +1309,23 @@
   text-transform: uppercase;
 }
 
-.wp-block-open-user-map-map .hint .link-oum-settings span {
+.wp-block-open-user-map-map .hint .link-oum-settings span,
+.elementor-editor-active .elementor-widget-open_user_map_widget .elementor-widget-container .hint .link-oum-settings span,
+.elementor-editor-preview .elementor-widget-open_user_map_widget .elementor-widget-container .hint .link-oum-settings span {
   margin-right: 3px;
 }
 
-.wp-block-open-user-map-map .hint h5 {
+.wp-block-open-user-map-map .hint h5,
+.elementor-editor-active .elementor-widget-open_user_map_widget .elementor-widget-container .hint h5,
+.elementor-editor-preview .elementor-widget-open_user_map_widget .elementor-widget-container .hint h5 {
   font-size: 22px;
   margin: 0;
   padding: 0;
 }
 
-.wp-block-open-user-map-map .hint h5::before {
+.wp-block-open-user-map-map .hint h5::before,
+.elementor-editor-active .elementor-widget-open_user_map_widget .elementor-widget-container .hint h5::before,
+.elementor-editor-preview .elementor-widget-open_user_map_widget .elementor-widget-container .hint h5::before {
   content: '';
   display: block;
   width: 100px;
@@ -1323,40 +1337,67 @@
   opacity: 0.8;
 }
 
-.wp-block-open-user-map-map .hint .oum-custom-settings {
+.wp-block-open-user-map-map .hint .oum-custom-settings,
+.elementor-editor-active .elementor-widget-open_user_map_widget .elementor-widget-container .hint .oum-custom-settings,
+.elementor-editor-preview .elementor-widget-open_user_map_widget .elementor-widget-container .hint .oum-custom-settings {
   background: rgba(255, 255, 255, 0.7);
   padding: 10px 30px;
   color: #333;
-  margin-top: 40px;
+  max-width: 710px;
+  margin: 40px auto 0;
 }
 
-.wp-block-open-user-map-map .hint .oum-custom-settings .custom-settings-label {
+.wp-block-open-user-map-map .hint .oum-custom-settings .custom-settings-label,
+.elementor-editor-active .elementor-widget-open_user_map_widget .elementor-widget-container .hint .oum-custom-settings .custom-settings-label,
+.elementor-editor-preview .elementor-widget-open_user_map_widget .elementor-widget-container .hint .oum-custom-settings .custom-settings-label {
   text-align: left;
   font-size: 12px;
 }
 
-.wp-block-open-user-map-map .hint .oum-custom-settings .custom-settings-label strong {
+.wp-block-open-user-map-map .hint .oum-custom-settings .custom-settings-label strong,
+.elementor-editor-active .elementor-widget-open_user_map_widget .elementor-widget-container .hint .oum-custom-settings .custom-settings-label strong,
+.elementor-editor-preview .elementor-widget-open_user_map_widget .elementor-widget-container .hint .oum-custom-settings .custom-settings-label strong {
   text-transform: uppercase;
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 0;
 }
 
-.wp-block-open-user-map-map .hint .oum-custom-settings .flex {
+.wp-block-open-user-map-map .hint .oum-custom-settings .custom-settings-label a,
+.elementor-editor-active .elementor-widget-open_user_map_widget .elementor-widget-container .hint .oum-custom-settings .custom-settings-label a,
+.elementor-editor-preview .elementor-widget-open_user_map_widget .elementor-widget-container .hint .oum-custom-settings .custom-settings-label a {
+  color: #000;
+}
+
+.wp-block-open-user-map-map .hint .oum-custom-settings .flex,
+.elementor-editor-active .elementor-widget-open_user_map_widget .elementor-widget-container .hint .oum-custom-settings .flex,
+.elementor-editor-preview .elementor-widget-open_user_map_widget .elementor-widget-container .hint .oum-custom-settings .flex {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   -ms-flex-wrap: wrap;
       flex-wrap: wrap;
   text-align: left;
+  gap: 10px;
+  margin-top: -10px;
+  margin-bottom: 30px;
 }
 
-.wp-block-open-user-map-map .hint .oum-custom-settings .flex > div {
-  padding: 10px 10px 10px 0;
+.wp-block-open-user-map-map .hint .oum-custom-settings .flex > div,
+.elementor-editor-active .elementor-widget-open_user_map_widget .elementor-widget-container .hint .oum-custom-settings .flex > div,
+.elementor-editor-preview .elementor-widget-open_user_map_widget .elementor-widget-container .hint .oum-custom-settings .flex > div {
   width: 210px;
 }
 
-.wp-block-open-user-map-map .hint .oum-custom-settings .flex > div label {
+.wp-block-open-user-map-map .hint .oum-custom-settings .flex > div label,
+.elementor-editor-active .elementor-widget-open_user_map_widget .elementor-widget-container .hint .oum-custom-settings .flex > div label,
+.elementor-editor-preview .elementor-widget-open_user_map_widget .elementor-widget-container .hint .oum-custom-settings .flex > div label {
   text-transform: uppercase;
   font-size: 10px;
+}
+
+.wp-block-open-user-map-map .hint .oum-custom-settings .flex > div input,
+.elementor-editor-active .elementor-widget-open_user_map_widget .elementor-widget-container .hint .oum-custom-settings .flex > div input,
+.elementor-editor-preview .elementor-widget-open_user_map_widget .elementor-widget-container .hint .oum-custom-settings .flex > div input {
+  width: 100%;
 }
 /*# sourceMappingURL=style.css.map */

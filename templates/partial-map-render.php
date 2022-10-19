@@ -40,7 +40,7 @@ if ( $oum_enable_add_location === 'on' ) {
 ?>
 
       <script>
-        // INFO: The following JS code does not work with IE11 because of template literals
+        /* INFO: The following JS code does not work with IE11 because of template literals */
 
         var map_el = `map-<?php 
 echo  $unique_id ;
@@ -108,7 +108,7 @@ echo  $oum_minimum_zoom_level ;
 if ( $oum_ui_color ) {
     ?>
 
-            //custom color
+            /* custom color */
             custom_css += `
               .open-user-map .add-location #close-add-location-overlay:hover {color: <?php 
     echo  $oum_ui_color ;
@@ -130,7 +130,7 @@ if ( $oum_ui_color ) {
 if ( $oum_map_height ) {
     ?>
 
-            //custom map height
+            /* custom map height */
             custom_css += `
               .open-user-map .box-wrap .map-wrap {padding: 0 !important; height: <?php 
     echo  esc_attr( $oum_map_height ) ;
@@ -146,7 +146,7 @@ if ( $oum_map_height ) {
 if ( $oum_map_height_mobile ) {
     ?>
 
-            //custom map height
+            /* custom map height */
             custom_css += `
               @media screen and (max-width: 768px) {.open-user-map .box-wrap .map-wrap {padding: 0 !important; height: <?php 
     echo  esc_attr( $oum_map_height_mobile ) ;
@@ -341,7 +341,6 @@ foreach ( $locations_list as $location ) {
 }
 ?>
 
-          //console.log(locations_by_type);
         }
 
       </script>

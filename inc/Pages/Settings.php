@@ -16,6 +16,8 @@ class Settings extends BaseController
         add_action('init', array($this, 'migrate_deprecated_settings'));
         add_action('admin_notices', array($this, 'show_getting_started_notice'));
         add_action('wp_ajax_oum_dismiss_getting_started_notice', array($this, 'getting_started_dismiss_notice'));
+        add_action('wp_ajax_oum_csv_export', array($this, 'csv_export'));
+        add_action('wp_ajax_oum_csv_import', array($this, 'csv_import'));
     }
 
     public function add_admin_pages()
@@ -164,12 +166,212 @@ class Settings extends BaseController
 
         // Render the notice's HTML.
         echo '<div class="notice oum-getting-started-notice notice-success is-dismissible">';
-        echo sprintf( __( '<h3>Getting started</h3><ol><li>Use the Gutenberg Block "Open User Map" or the shortcode <code>[open-user-map]</code> to place the map within your content</li><li>You can <a href="%s">manage locations</a> in the “Open User Map” menu.</li></ol>', 'open-user-map' ), '/wp-admin/edit.php?post_type=oum-location' );
+        echo sprintf( __( '<h3>Getting started with Open User Map</h3><ol><li>Use Gutenberg or Elementor to insert the Block/Widget <b>Open User Map</b> into a page. A shortcode <code>[open-user-map]</code> is also available.</li><li>You can <a href="%s">manage locations</a> in the “Open User Map” menu.</li><li>Configure styles and features in <a href="%s">Settings > Open User Map</a> in the “Open User Map” menu.</li></ol>', 'open-user-map' ), 'edit.php?post_type=oum-location', 'options-general.php?page=open_user_map' );
         echo '</div>';
     }
 
     public static function getting_started_dismiss_notice() 
     {
         update_option( 'oum_getting_started_notice_dismissed', 1 );
+    }
+
+    public static function csv_export()
+    {
+
+        if(isset($_POST['action']) && $_POST['action'] == 'oum_csv_export') {
+
+            // Initialize error handling
+            $error = new \WP_Error;
+
+            // TODO: Exit if no nonce
+
+            if($error->has_errors()) {
+
+                // Return errors
+                wp_send_json_error( $error );
+
+            } else {
+
+                // EXPORT
+                $all_oum_locations = get_posts(array(
+                    'post_type' => 'oum-location',
+                    'posts_per_page' => -1,
+                    'fields' => 'ids',
+                ));
+    
+                $locations_list = array();
+    
+                foreach ($all_oum_locations as $post_id) {
+    
+                    // get fields
+                    $location = array(
+                        'post_id' => $post_id,
+                        'title' => oum_get_location_value('title', $post_id),
+                        'image' => oum_get_location_value('image', $post_id, true),
+                        'audio' => oum_get_location_value('audio', $post_id, true),
+                        'type' => oum_get_location_value('type', $post_id),
+                        'address' => oum_get_location_value('address', $post_id),
+                        'lat' => oum_get_location_value('lat', $post_id),
+                        'lng' => oum_get_location_value('lng', $post_id),
+                        'text' => oum_get_location_value('text', $post_id),
+                        'author_name' => oum_get_location_value('author_name', $post_id),
+                        'author_email' => oum_get_location_value('author_email', $post_id),
+                        'user_id' => oum_get_location_value('user_id', $post_id),
+                    );
+
+                    //get custom fields
+                    $location_customfields = array();
+                    $available_custom_fields = get_option('oum_custom_fields', array()); // all available custom fields
+
+                    foreach($available_custom_fields as $custom_field_id => $custom_field) {
+                        $value = oum_get_location_value($custom_field['label'], $post_id, true);
+
+                        // transform array to [A|B|C] (also empty array)
+                        if(is_array($value)) {
+                            $value = '[' . implode('|', $value) . ']';
+                        }
+
+                        $location_customfields['CUSTOMFIELD_' . $custom_field_id . '_' . $custom_field['label']] = $value;
+                    }
+                    
+                    $location_data = array_merge($location, $location_customfields);
+    
+                    $locations_list[] = $location_data;
+                }
+    
+                //preparing values for CSV
+                foreach($locations_list as $i => $row) {
+                    foreach($row as $j => $val) {
+                        //escape "
+                        $locations_list[$i][$j] = str_replace('"', '""', $val);
+                    }
+                }
+
+                echo json_encode($locations_list);
+                die();
+            }
+        }
+    }
+
+    public static function csv_import()
+    {
+
+        // works, but try this one: https://www.php.net/manual/de/function.str-getcsv.php#111665
+        
+        if(isset($_POST['action']) && $_POST['action'] == 'oum_csv_import') {
+            
+            // Initialize error handling
+            $error = new \WP_Error;
+
+            // Dont save without nonce
+            if (!isset($_POST['oum_location_nonce'])) {
+                $error->add('002', 'Not allowed');
+            }
+
+            // Dont save if nonce is incorrect
+            $nonce = $_POST['oum_location_nonce'];
+            if (!wp_verify_nonce($nonce, 'oum_location')) {
+                $error->add('002', 'Not allowed');
+            }
+
+            // Exit if no file
+            if (!isset($_POST['url'])) {
+                $error->add('001', 'File upload failed.');
+            }
+
+            // TODO: Exit if no CSV filetype
+            
+
+            if($error->has_errors()) {
+
+                // Return errors
+                wp_send_json_error( $error );
+
+            } else {
+
+                // IMPORT 
+
+                $csv_file = get_home_path() . wp_make_link_relative($_POST['url']);
+
+                // parse csv file and build list of assoziative arrays
+                $locations = array_map('str_getcsv', file($csv_file));
+                array_walk($locations, function(&$a) use ($locations) {
+                    $a = array_combine($locations[0], $a);
+                });
+                array_shift($locations); # remove column header
+
+
+                // Create or Update the posts
+
+                $cnt_imported_locations = 0;
+
+                foreach($locations as $location) {
+
+                    // Marker categories
+                    $types = array($location['type']);
+
+                    // update or insert post
+                    if($location['post_id'] == '') {
+                        $location['post_id'] = 0;
+                    }
+
+                    $insert_post = wp_insert_post(array(
+                        'ID' => $location['post_id'],
+                        'post_type' => 'oum-location',
+                        'post_title' => $location['title'],
+                        'post_name' => sanitize_title($location['title']),
+                        'tax_input' => array(
+                            'oum-type' => $types
+                        )
+                    ));
+
+                    if($insert_post) {
+
+                        // Add fields
+
+                        $fields = array(
+                            'oum_location_nonce' => $nonce,
+                            'oum_location_image' => $location['image'],
+                            'oum_location_audio' => $location['audio'],
+                            'oum_location_address' => $location['address'],
+                            'oum_location_lat' => $location['lat'],
+                            'oum_location_lng' => $location['lng'],
+                            'oum_location_text' => $location['text'],
+                            'oum_location_author_name' => $location['author_name'],
+                            'oum_location_author_email' => $location['author_email'],
+                        );
+
+
+                        // Add custom fields
+
+                        $customfields = array_filter($location, function($val, $key) {
+                            return strpos($key, 'CUSTOMFIELD') === 0;
+                        }, ARRAY_FILTER_USE_BOTH);
+
+                        foreach($customfields as $key => $val) {
+                            $id = explode('_', $key)[1];
+
+                            // transform [A|B|C] to array
+                            if( (strpos($val, '[', 0) !== false) && (strpos($val, ']', -1) !== false) ) {
+                                $val = substr($val, 1, -1);
+                                $val = explode('|', $val);
+                            }
+
+                            $fields['oum_location_custom_fields'][$id] = $val;
+                        }
+
+                        // Validate and Save
+                        \OpenUserMapPlugin\Base\LocationController::save_fields($insert_post, $fields);
+
+                        $cnt_imported_locations++;
+                    }
+
+                }
+
+                // return success message
+                wp_send_json_success($cnt_imported_locations . ' Locations have been imported successfully.');
+            }
+        }
+        
     }
 }

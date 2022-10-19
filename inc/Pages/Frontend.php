@@ -19,14 +19,16 @@ class Frontend extends BaseController
      */
     public function set_shortcodes()
     {
-        // don't render shortcodes inside Elementor Editor (iFrame)
-        $elementor_editor_active = isset( $_GET['elementor-preview'] );
+        // EXIT if inside Elementor Backend
+        // Check if Elementor installed and activated
+        if ( did_action( 'elementor/loaded' ) ) {
+            
+            if ( \Elementor_OUM_Addon\Plugin::is_elementor_backend() ) {
+                error_log( 'OUM: prevented shortcode rendering inside Elementor' );
+                return;
+            }
         
-        if ( $elementor_editor_active ) {
-            error_log( 'OUM: prevented shortcode rendering inside Elementor' );
-            return;
         }
-        
         // Render Map
         add_shortcode( 'open-user-map', array( $this, 'render_block_map' ) );
     }

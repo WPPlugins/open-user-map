@@ -44,7 +44,7 @@ registerBlockType( 'open-user-map/map', {
                     <div class="oum-custom-settings">
                         <p class="custom-settings-label">
                             <strong>{ __('Custom settings (optional):', 'open-user-map') }</strong>
-                            { __('Feel free to customize initial map position (Latitude, Longitude & Zoom) or filter locations by categories or ids. This will override the general configuration from the settings.', 'open-user-map') }
+                            { __('Feel free to customize initial map position (Latitude, Longitude & Zoom) or filter locations by categories or ids. This will override the general configuration from the', 'open-user-map') } <a href="options-general.php?page=open_user_map">{ __('settings', 'open-user-map') }</a>.<br /><br />
                         </p>
                         <div class="flex">
                             <TextControl 

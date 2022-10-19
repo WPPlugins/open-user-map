@@ -4,7 +4,7 @@ Tags: map, interactive map, leaflet map, leaflet
 Requires at least: 4.6
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 1.2.25
+Stable tag: 1.2.26
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -21,7 +21,7 @@ Let your visitors add markers to an interactive map (without registration). New 
 Adding locations is as simple as dropping a marker on a map. Your visitors can **search for addresses** worldwide to quickly find the right spots. You can add **custom fields** and descriptions to the form to collect the data you need. Image and audio uploads are possible and much more. Let your users collaborate!
 
 = More than 60 options to customize =
-Use the **Gutenberg Block** to integrate your map or place the shortcode anywhere on your site. Close by locations will group together in clusters. Make use of Custom Fields to create the form accoding to your needs.
+Use the **Gutenberg Block** or **Elementor Widget** to integrate your map or place the shortcode anywhere on your site. Close by locations will group together in clusters. Make use of Custom Fields to create the form accoding to your needs.
 
 = How to add a new marker: =
 Just by clicking a "+"-Button a form will popup to let the visitor enter location details the same comfortable way you can do it in the backend. After submit the location proposal will be "pending" and wait for your review approval to get published.
@@ -127,15 +127,16 @@ From your WordPress dashboard
 1. Visit Plugins > Add New
 2. Search for “Open User Map”
 3. Install and activate Open User Map from your Plugins page
-4. Use the Gutenberg Block "Open User Map" (category "Widgets") or just use the shortcode `[open-user-map]` to show the map on your site.
+4. Use the Gutenberg Block or Elementor Widget "Open User Map" or just use the shortcode `[open-user-map]` to show the map on your site.
 5. You can manage locations in the “Open User Map” menu.
+6. You can manage styles and features under "Settings > Open User Map".
 
 == Frequently Asked Questions ==
 = Do I need an API Key or some external registration? =
 No, the plugin is based on Leaflet.js and offers you free map styles that don’t need any kind of registration.
 
 = How to integrate the map? =
-Use the Gutenberg Block "Open User Map" or just place the shortcode `[open-user-map]` anywhere in your content or integrate it within your theme template with PHP:
+Use the Gutenberg Block or Elementor Widget "Open User Map" or just place the shortcode `[open-user-map]` anywhere in your content or integrate it within your theme template with PHP:
 
 `echo do_shortcode("[open-user-map]")`
 
@@ -166,6 +167,9 @@ Yes. You can add custom fields in the settings and use them instead of "address"
 
 = Can I use Gutenberg? =
 Yes! You will find the "Open User Map"-Block under widgets.
+
+= Can I use Elementor? =
+Yes! You will find the "Open User Map"-Widget. The minimum required Elementor version is 3.7.0. PHP needs to be at least version 7.3.
 
 = Can I use marker clustering? =
 Yes! This is enabled by default. You can disable it in the settings.
@@ -229,6 +233,11 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.2.26 =
+* Bugfix: JS comments could break minification (3rd party plugins)
+* Bugfix: PHP warning
+* Feature: Elementor Widget
 
 = 1.2.25 =
 * Bugfix: Disable Audio Uploads doesn't work
