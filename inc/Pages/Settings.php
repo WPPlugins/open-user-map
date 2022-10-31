@@ -11,9 +11,10 @@ class Settings extends BaseController
 {
     public function register()
     {
+        add_action('init', array($this, 'migrate_deprecated_settings'));
         add_action('admin_menu', array($this, 'add_admin_pages'));
         add_action('admin_init', array($this, 'add_plugin_settings'));
-        add_action('init', array($this, 'migrate_deprecated_settings'));
+        add_action('admin_init', array($this, 'add_oum_wizard'));
         add_action('admin_notices', array($this, 'show_getting_started_notice'));
         add_action('wp_ajax_oum_dismiss_getting_started_notice', array($this, 'getting_started_dismiss_notice'));
         add_action('wp_ajax_oum_csv_export', array($this, 'csv_export'));
@@ -92,6 +93,9 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_enable_add_location');
         register_setting('open-user-map-settings-group', 'oum_enable_single_page');
         register_setting('open-user-map-settings-group', 'oum_enable_location_date');
+        register_setting('open-user-map-settings-group-wizard-1', 'oum_wizard_usecase', array('sanitize_callback' => array($this, 'process_wizard_usecase')));
+        register_setting('open-user-map-settings-group-wizard-1', 'oum_wizard_usecase_done');
+        register_setting('open-user-map-settings-group-wizard-2', 'oum_wizard_finish_done');
     }
 
     public function migrate_deprecated_settings()
@@ -134,6 +138,17 @@ class Settings extends BaseController
         }
     }
 
+    public function add_oum_wizard()
+    {
+        if((!get_option( 'oum_wizard_usecase_done' ) || !get_option( 'oum_wizard_finish_done' )) && !get_option('oum_enable_add_location')) {
+            add_action('admin_body_class', function ($class) {
+                $class .= ' oum-settings-wizard';
+      
+                return $class;
+            });
+        }
+    }
+
     public function admin_index()
     {
         require_once $this->plugin_path . 'templates/page-backend-settings.php';
@@ -166,7 +181,7 @@ class Settings extends BaseController
 
         // Render the notice's HTML.
         echo '<div class="notice oum-getting-started-notice notice-success is-dismissible">';
-        echo sprintf( __( '<h3>Getting started with Open User Map</h3><ol><li>Use Gutenberg or Elementor to insert the Block/Widget <b>Open User Map</b> into a page. A shortcode <code>[open-user-map]</code> is also available.</li><li>You can <a href="%s">manage locations</a> in the “Open User Map” menu.</li><li>Configure styles and features in <a href="%s">Settings > Open User Map</a> in the “Open User Map” menu.</li></ol>', 'open-user-map' ), 'edit.php?post_type=oum-location', 'options-general.php?page=open_user_map' );
+        echo sprintf( __( '<h3>Getting started with Open User Map</h3><ol><li>Use Gutenberg or Elementor to insert the Block/Widget <b>Open User Map</b> into a page. A shortcode <code>[open-user-map]</code> is also available.</li><li>You can <a href="%s">manage locations</a> in the “OUM Locations” menu.</li><li>Configure styles and features in <a href="%s">Settings > Open User Map</a></li></ol>', 'open-user-map' ), 'edit.php?post_type=oum-location', 'options-general.php?page=open_user_map' );
         echo '</div>';
     }
 
@@ -175,7 +190,27 @@ class Settings extends BaseController
         update_option( 'oum_getting_started_notice_dismissed', 1 );
     }
 
-    public static function csv_export()
+    public function process_wizard_usecase($input)
+    {
+        
+        // Adjust OUM settings based on the wizard
+        if($input == 1) {
+            
+            // everybody
+            update_option('oum_enable_add_location', 'on');
+
+        }elseif($input == 2) {
+            
+            //just me
+            update_option('oum_enable_add_location', '');
+
+        }
+
+
+        return $input;
+    }
+
+    public function csv_export()
     {
 
         if(isset($_POST['action']) && $_POST['action'] == 'oum_csv_export') {
@@ -214,6 +249,7 @@ class Settings extends BaseController
                         'lat' => oum_get_location_value('lat', $post_id),
                         'lng' => oum_get_location_value('lng', $post_id),
                         'text' => oum_get_location_value('text', $post_id),
+                        'notification' => oum_get_location_value('notification', $post_id),
                         'author_name' => oum_get_location_value('author_name', $post_id),
                         'author_email' => oum_get_location_value('author_email', $post_id),
                         'user_id' => oum_get_location_value('user_id', $post_id),
@@ -253,10 +289,27 @@ class Settings extends BaseController
         }
     }
 
-    public static function csv_import()
+    public function detectDelimiter($csvFile)
     {
+        $delimiters = array(
+            ';' => 0,
+            ',' => 0,
+            "\t" => 0,
+            "|" => 0
+        );
 
-        // works, but try this one: https://www.php.net/manual/de/function.str-getcsv.php#111665
+        $handle = fopen($csvFile, "r");
+        $firstLine = fgets($handle);
+        fclose($handle); 
+        foreach ($delimiters as $delimiter => &$count) {
+            $count = count(str_getcsv($firstLine, $delimiter));
+        }
+
+        return array_search(max($delimiters), $delimiters);
+    }
+
+    public function csv_import()
+    {
         
         if(isset($_POST['action']) && $_POST['action'] == 'oum_csv_import') {
             
@@ -292,13 +345,21 @@ class Settings extends BaseController
                 // IMPORT 
 
                 $csv_file = get_home_path() . wp_make_link_relative($_POST['url']);
+                $delimiter = $this->detectDelimiter($csv_file);
 
-                // parse csv file and build list of assoziative arrays
-                $locations = array_map('str_getcsv', file($csv_file));
-                array_walk($locations, function(&$a) use ($locations) {
-                    $a = array_combine($locations[0], $a);
+                // parse csv file to array
+                $file_to_read = fopen($csv_file, 'r');
+                while (!feof($file_to_read) ) {
+                    $rows[] = fgetcsv($file_to_read, 1000, $delimiter);
+                }            
+                fclose($file_to_read);
+
+                // build assoziative array
+                array_walk($rows, function(&$a) use ($rows) {
+                    $a = array_combine($rows[0], $a);
                 });
-                array_shift($locations); # remove column header
+                array_shift($rows); # remove column header
+                $locations = $rows;
 
 
                 // Create or Update the posts
@@ -308,7 +369,7 @@ class Settings extends BaseController
                 foreach($locations as $location) {
 
                     // Marker categories
-                    $types = array($location['type']);
+                    $types = implode(',', array($location['type']));
 
                     // update or insert post
                     if($location['post_id'] == '') {
@@ -337,6 +398,7 @@ class Settings extends BaseController
                             'oum_location_lat' => $location['lat'],
                             'oum_location_lng' => $location['lng'],
                             'oum_location_text' => $location['text'],
+                            'oum_location_notification' => $location['notification'],
                             'oum_location_author_name' => $location['author_name'],
                             'oum_location_author_email' => $location['author_email'],
                         );

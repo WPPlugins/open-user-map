@@ -1,10 +1,10 @@
 === Open User Map | Everybody can add locations ===
-Contributors: 100plugins, freemius
+Contributors: 100plugins
 Tags: map, interactive map, leaflet map, leaflet
 Requires at least: 4.6
-Tested up to: 6.0
+Tested up to: 6.1
 Requires PHP: 5.6
-Stable tag: 1.2.26
+Stable tag: 1.3.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -39,12 +39,14 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 - keep map focus in fixed position (stay in an area)
 - locations with custom fields! 🥳
 - private custom fields
+- conditional fields (🪄 experimental, please see Help section)
 - "address", "description", "image", "audio" and even "title" fields can be disabled
 - "address"-field links to google route
 - every text bit can be customized
 - locations with images & audio
 - Shortcode with with custom settings
 - Gutenberg Block with custom settings
+- Elementor Widget with custom settings
 - marker clustering
 - fullscreen option
 - address search
@@ -57,6 +59,9 @@ The Open User Map plugin is also available in a professional version which inclu
 
 - **More custom field types**
 Add custom fields like links, radio buttons, checkboxes, dropdowns and even HTML. Social media links will automatically be rendered as icons.
+
+- **Export & Import locations**
+Maybe you already have a list of places you need to show on the map. No problem - just make use of the CSV Export & Import feature. This also comes in handy for bulk editing a lot of locations.
 
 - **Email user notification**
 Users get notified by email after their location has been approved.
@@ -128,7 +133,7 @@ From your WordPress dashboard
 2. Search for “Open User Map”
 3. Install and activate Open User Map from your Plugins page
 4. Use the Gutenberg Block or Elementor Widget "Open User Map" or just use the shortcode `[open-user-map]` to show the map on your site.
-5. You can manage locations in the “Open User Map” menu.
+5. You can manage locations in the “OUM Locations” menu.
 6. You can manage styles and features under "Settings > Open User Map".
 
 == Frequently Asked Questions ==
@@ -209,8 +214,11 @@ Add ?markerid=123 to the URL to auto-open a specific location. 123 can be the po
 = The map doesn't show up with content preloading. =
 Some themes/plugins make use of content preloading. This can break the loading of the OUM map. In this rare case please disable preloading for the map section. Alternatively you could manually trigger the oumMap.invalidateSize() method after the content has been loaded. This reinits the OUM map.
 
-= How can I export all locations to CSV? =
-The import & export feature is still in the making and will be available soon. However there is a temporary solution on [how to export all locations to a CSV file](https://www.open-user-map.com/how-can-i-export-all-locations-to-csv/).  It requires a little bit of coding experience though.
+= How can I import/export locations to CSV? =
+There is a Import & Export feature available in the PRO version. 
+
+= Can I use condtionial fields? =
+Yes, there is an (experimental) feature available. It can be done with a Javascript function. Find more details in the Help section (Settings > Open User Map > Help).
 
 = I want to submit a feature request. =
 Please do so! You can use the support forum to let us know about your ideas helping to make this plugin better. 
@@ -233,6 +241,15 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.3.0 =
+* Ensure WordPress 6.1 compatibility
+* Renaming Menu "Open User Map" to "OUM Locations"
+* Add Wizard on initial setup
+* Map Size & Height as Block Attributes (Elementor, Gutenberg, Shortcode)
+* Bugfix: Catch error when EXIF PHP library is missing
+* Feature Request: CSV import/export for locations
+* Experimental Feature: Conditional Fields via JS (see Help section)
 
 = 1.2.26 =
 * Bugfix: JS comments could break minification (3rd party plugins)

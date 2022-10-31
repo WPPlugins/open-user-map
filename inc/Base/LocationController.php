@@ -45,7 +45,7 @@ class LocationController extends BaseController
             'not_found'          => __( 'No locations found', 'open-user-map' ),
             'not_found_in_trash' => __( 'No location in trash', 'open-user-map' ),
             'parent_item_colon'  => '',
-            'menu_name'          => __( 'Open User Map', 'open-user-map' ),
+            'menu_name'          => __( 'OUM Locations', 'open-user-map' ),
         );
         $args = array(
             'labels'              => $labels,

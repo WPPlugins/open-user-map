@@ -462,50 +462,38 @@
   opacity: 0.8;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard {
+.settings_page_open_user_map.oum-settings-wizard {
   background: #fff;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #adminmenu li#menu-settings a::after {
-  border-right-color: #26aee7;
+.settings_page_open_user_map.oum-settings-wizard #adminmenu li#menu-settings a::after {
+  border-right-color: #6dbde6;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap {
+.settings_page_open_user_map.oum-settings-wizard #wpwrap {
   height: 100%;
-  min-height: 100%;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent {
+.settings_page_open_user_map.oum-settings-wizard #wpwrap #wpbody {
   height: 100%;
-  min-height: 100%;
-  padding-left: 0;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody {
-  height: 100%;
-  min-height: 100%;
-}
-
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard {
+  position: absolute;
+  z-index: 999;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: -20px;
   padding: 0;
-  height: 100%;
-  padding-bottom: 0;
-}
-
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content #screen-meta,
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .clear {
-  display: none;
-}
-
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper {
+  background: #fff;
   display: -ms-grid;
   display: grid;
   -ms-grid-columns: (1fr)[2];
       grid-template-columns: repeat(2, 1fr);
-  height: 100%;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper > * {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard > * {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -513,39 +501,101 @@
   -webkit-box-direction: normal;
       -ms-flex-direction: column;
           flex-direction: column;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-  padding: 9%;
+  padding: 30vh 9% 9% 9%;
   -webkit-box-sizing: border-box;
           box-sizing: border-box;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper .oum-optin-hero {
-  background: url(images/optin-bg-map.jpg) no-repeat center #26aee7;
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .hero {
+  background: url(images/block-bg.jpg) no-repeat center #26aee7;
   background-size: cover;
   color: white;
   width: 100%;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .hero .logo {
+  background: url(images/icon-256x256.png) no-repeat top left transparent;
+  background-size: 50px;
+  width: 330px;
+  height: 50px;
+  margin-bottom: 30px;
+  padding-left: 60px;
+  position: absolute;
+  top: 50px;
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 50px;
+  letter-spacing: -1px;
+}
+
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .hero ul.steps {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 15px;
+  position: absolute;
+  top: 85vh;
+  left: 22%;
+}
+
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .hero ul.steps li {
+  display: block;
+  border: 2px solid #fff;
+  border-radius: 100px;
+  width: 8px;
+  height: 8px;
+  background: none;
+}
+
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .hero ul.steps li.done {
+  background: #fff;
+}
+
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .hero .overline {
+  font-weight: bold;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 22px;
+  opacity: 0.7;
+  margin-bottom: 30px;
+}
+
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .hero h1 {
+  color: #fff;
+  font-size: 70px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  line-height: 1;
+  margin: 0;
+}
+
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content {
   width: 100%;
   max-width: 900px;
   margin: 0;
-  -webkit-box-shadow: none;
-          box-shadow: none;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-visual {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content .intro {
+  margin-bottom: 30px;
+}
+
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect {
+  -webkit-box-shadow: none;
+          box-shadow: none;
+  width: auto;
+}
+
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-visual {
   display: none;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-content {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-content {
   padding: 0;
   margin-bottom: 30px;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-content > p span {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-content > p span {
   display: block;
   font-size: 25px;
   font-weight: 700;
@@ -553,7 +603,7 @@
   margin-bottom: 20px;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-actions {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-actions {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -562,17 +612,17 @@
   background: transparent;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-actions .button {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-actions .button {
   height: 49px;
   line-height: 49px;
   padding: 0 20px !important;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-actions .button-primary {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-actions .button-primary {
   margin-right: 15px;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-actions #skip_activation {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-actions #skip_activation {
   -webkit-box-ordinal-group: 3;
       -ms-flex-order: 2;
           order: 2;
@@ -581,34 +631,34 @@
   border-color: transparent;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-actions #skip_activation:hover {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-actions #skip_activation:hover {
   border-color: #0071a1;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions {
   padding: 0 0 30px 0;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions .fs-trigger {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions .fs-trigger {
   text-align: left;
   text-decoration: underline;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions .fs-trigger:focus {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions .fs-trigger:focus {
   outline: none;
   -webkit-box-shadow: none;
           box-shadow: none;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions ul {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions ul {
   display: none;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions ul li {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions ul li {
   margin-bottom: 0;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions ul li i.dashicons {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions ul li i.dashicons {
   font-size: 18px;
   width: 18px;
   height: 18px;
@@ -616,45 +666,45 @@
   color: #23282d;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions ul li div {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions ul li div {
   margin-left: 0;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions ul li div span {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions ul li div span {
   text-transform: capitalize;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions ul li div p {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions ul li div p {
   margin-top: 8px;
   font-size: 12px;
   opacity: 0.7;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions ul li:nth-child(1) {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions ul li:nth-child(1) {
   -webkit-box-ordinal-group: 2;
       -ms-flex-order: 1;
           order: 1;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions ul li:nth-child(2) {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions ul li:nth-child(2) {
   -webkit-box-ordinal-group: 5;
       -ms-flex-order: 4;
           order: 4;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions ul li:nth-child(3) {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions ul li:nth-child(3) {
   -webkit-box-ordinal-group: 4;
       -ms-flex-order: 3;
           order: 3;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions ul li:nth-child(4) {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions ul li:nth-child(4) {
   -webkit-box-ordinal-group: 3;
       -ms-flex-order: 2;
           order: 2;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions.fs-open ul {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions.fs-open ul {
   display: -ms-grid;
   display: grid;
   -ms-grid-columns: (minmax(auto, 280px))[2];
@@ -666,7 +716,7 @@
   border-top: 1px dashed #ddd;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions .fs-switch {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions .fs-switch {
   width: 25px;
   height: 16px;
   top: 1px;
@@ -681,7 +731,7 @@
   border: 2px solid #555d66;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions .fs-switch .fs-toggle {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions .fs-switch .fs-toggle {
   -webkit-box-sizing: border-box;
           box-sizing: border-box;
   border: none;
@@ -694,39 +744,39 @@
   transition: all 0.1s linear;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions .fs-switch.fs-off {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions .fs-switch.fs-off {
   background: transparent;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions .fs-switch.fs-off .fs-toggle {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions .fs-switch.fs-off .fs-toggle {
   left: 1px;
   background: #555d66;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions .fs-switch.fs-on {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions .fs-switch.fs-on {
   border-color: #0085ba;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-permissions .fs-switch.fs-on .fs-toggle {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-permissions .fs-switch.fs-on .fs-toggle {
   left: 10px;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-terms {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-terms {
   display: none;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect.require-license-key .fs-license-key-container {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect.require-license-key .fs-license-key-container {
   width: 100%;
   margin: 30px 0 0 0;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect.require-license-key .fs-license-key-container input[type=text] {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect.require-license-key .fs-license-key-container input[type=text] {
   min-height: 49px;
   padding: 0 12px;
   line-height: initial;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect.require-license-key .fs-license-key-container .dashicons {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect.require-license-key .fs-license-key-container .dashicons {
   top: 17px;
   right: 10px;
   font-size: 16px;
@@ -734,36 +784,36 @@
   width: 16px;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect.require-license-key .fs-license-key-container .show-license-resend-modal {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect.require-license-key .fs-license-key-container .show-license-resend-modal {
   font-size: 0.9em;
   margin-top: 10px;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect.require-license-key .fs-actions {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect.require-license-key .fs-actions {
   -ms-flex-wrap: wrap;
       flex-wrap: wrap;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect.require-license-key .fs-actions form {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect.require-license-key .fs-actions form {
   width: 100%;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect.require-license-key .fs-actions #license_issues_link {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect.require-license-key .fs-actions #license_issues_link {
   -webkit-box-flex: 1;
       -ms-flex: 1 1 auto;
           flex: 1 1 auto;
   text-align: left;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect.require-license-key .fs-permissions p {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect.require-license-key .fs-permissions p {
   text-align: left;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect.require-license-key .fs-permissions p:last-of-type {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect.require-license-key .fs-permissions p:last-of-type {
   margin-bottom: 0;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect #fs_marketing_optin {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect #fs_marketing_optin {
   border: none;
   padding: 30px 0;
   margin: 30px 0 0 0;
@@ -773,27 +823,72 @@
   border-bottom: 1px dashed #ddd;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect #fs_marketing_optin.error {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect #fs_marketing_optin.error {
   background: transparent;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect #fs_marketing_optin .fs-input-label {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect #fs_marketing_optin .fs-input-label {
   margin-left: 22px;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-freemium-licensing {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-freemium-licensing {
   border-top: 1px dashed #ddd;
   padding: 30px 0;
   background: transparent;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-freemium-licensing p {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-freemium-licensing p {
   text-align: left;
   color: #444;
 }
 
-.settings_page_open_user_map.oum-fs-optin-dashboard #wpwrap #wpcontent #wpbody #wpbody-content .oum-optin-wrapper #fs_connect .fs-freemium-licensing p a {
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content #fs_connect .fs-freemium-licensing p a {
   color: #0073aa;
+}
+
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content .option {
+  margin-bottom: 30px;
+}
+
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content .option label {
+  display: block;
+  position: relative;
+  padding: 5px 10px 5px 50px;
+}
+
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content .option label input {
+  position: absolute;
+  left: 15px;
+  top: 43%;
+}
+
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content .option label:has(input:checked) {
+  -webkit-box-shadow: 0 0 1px #2271b1;
+          box-shadow: 0 0 1px #2271b1;
+  opacity: 1;
+}
+
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content .option label:has(input:not(:checked)) {
+  opacity: 0.6;
+}
+
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content .option label:has(input:not(:checked)):hover {
+  opacity: 1;
+}
+
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content .next-steps {
+  margin-bottom: 30px;
+}
+
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content .next-steps li {
+  margin-bottom: 20px;
+}
+
+.settings_page_open_user_map.oum-settings-wizard .oum-wizard .step-content .button-primary {
+  font-size: 16px;
+  height: 49px;
+  line-height: 49px;
+  padding: 0 20px !important;
 }
 
 .settings_page_open_user_map .nav-tab-wrapper .nav-tab {
@@ -840,8 +935,19 @@
   margin-right: 15px;
 }
 
-.settings_page_open_user_map span.description {
+.settings_page_open_user_map code.block {
+  white-space: pre-line;
+  display: inherit;
+  padding: 15px;
+}
+
+.settings_page_open_user_map .description {
   font-style: italic;
+}
+
+.settings_page_open_user_map .description ul {
+  list-style: disc;
+  padding: 0 15px;
 }
 
 .settings_page_open_user_map .map_styles {

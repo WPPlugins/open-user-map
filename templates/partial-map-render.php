@@ -40,8 +40,7 @@ if ( $oum_enable_add_location === 'on' ) {
 ?>
 
       <script>
-        /* INFO: The following JS code does not work with IE11 because of template literals */
-
+        
         var map_el = `map-<?php 
 echo  $unique_id ;
 ?>`;
@@ -101,6 +100,35 @@ echo  $oum_minimum_zoom_level ;
           var locations_by_type = [];
           var custom_css = '';
           var oumMap;
+
+          /**
+           * Experimental: Conditional Fields
+           * 
+           * Show or Hide a Custom Field based on the selected value of a field
+           * 
+           * Example: oumConditionalField('[name="oum_marker_icon"]', '[name="oum_location_custom_fields[1645650268221]"]', ['30', '31'], ['']);
+           **/
+          var oumConditionalField = (sourceField, targetField, condShow, condHide) => {
+            const sourceElement = document.querySelector(sourceField);
+            const targetElement = document.querySelector(targetField).parentElement; /* works with custom fields only */
+
+            /* trigger on change */
+            sourceElement.onchange = function(e) {
+              const val = this.value;
+              
+              console.log('OUM: run condition', {val, sourceField, targetField, condShow, condHide});
+              
+              if(condShow.includes(val)) {
+                targetElement.style.display = 'block';
+              }else if(condHide.includes(this.value)) {
+                targetElement.style.display = 'none';
+              }
+            }
+
+            /* trigger initially */
+            let changeEvent = new Event('change');
+            sourceElement.dispatchEvent(changeEvent);
+          };
           
           
           <?php 

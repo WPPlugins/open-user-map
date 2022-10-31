@@ -470,6 +470,10 @@ class BaseController
     
     public function correctImageOrientation( $filename, $img )
     {
+        if ( !function_exists( 'exif_read_data' ) ) {
+            //exit, if EXIF PHP Library is not available
+            return $img;
+        }
         $exif = @exif_read_data( $filename );
         
         if ( $exif && isset( $exif['Orientation'] ) ) {

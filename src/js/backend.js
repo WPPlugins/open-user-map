@@ -104,6 +104,13 @@ jQuery(function($){
             // locations from PHP
             var $locations_list = response;
 
+            // EXIT, if no locations
+            if($locations_list.length === 0) {
+                alert('Something went wrong. Please see errors in console.');
+                console.error('OUM: No public locations available to export.');
+                return;
+            } 
+
             const download = function (data) {
 
               // Creating a Blob for having a csv file format

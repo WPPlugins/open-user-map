@@ -34,6 +34,22 @@ $oum_description_label = ( get_option( 'oum_description_label' ) ? get_option( '
 $oum_addanother_label = ( get_option( 'oum_addanother_label' ) ? get_option( 'oum_addanother_label' ) : $this->oum_addanother_label_default );
 $oum_enable_fixed_map_bounds = get_option( 'oum_enable_fixed_map_bounds' );
 $oum_minimum_zoom_level = get_option( 'oum_minimum_zoom_level' );
+// Custom Attribute: Map Size
+if ( isset( $block_attributes['size'] ) && $block_attributes['size'] != '' ) {
+    $map_size = $block_attributes['size'];
+}
+// Custom Attribute: Map Size (Mobile)
+if ( isset( $block_attributes['size_mobile'] ) && $block_attributes['size_mobile'] != '' ) {
+    $map_size_mobile = $block_attributes['size_mobile'];
+}
+// Custom Attribute: Height
+if ( isset( $block_attributes['height'] ) && $block_attributes['height'] != '' ) {
+    $oum_map_height = $block_attributes['height'];
+}
+// Custom Attribute: Height (Mobile)
+if ( isset( $block_attributes['height_mobile'] ) && $block_attributes['height_mobile'] != '' ) {
+    $oum_map_height_mobile = $block_attributes['height_mobile'];
+}
 $types = get_terms( array(
     'taxonomy'   => 'oum-type',
     'hide_empty' => false,
@@ -43,7 +59,7 @@ $query = array(
     'posts_per_page' => -1,
     'fields'         => 'ids',
 );
-// Filter for types
+// Custom Attribute: Filter for types
 
 if ( isset( $block_attributes['types'] ) && $block_attributes['types'] != '' ) {
     $selected_types_slugs = explode( '|', $block_attributes['types'] );
@@ -59,7 +75,7 @@ if ( isset( $block_attributes['types'] ) && $block_attributes['types'] != '' ) {
     }
 }
 
-// Filter for ids
+// Custom Attribute: Filter for ids
 
 if ( isset( $block_attributes['ids'] ) && $block_attributes['ids'] != '' ) {
     $selected_ids = explode( '|', $block_attributes['ids'] );

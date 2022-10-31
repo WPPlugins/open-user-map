@@ -105,7 +105,6 @@ class Elementor_Open_User_Map_Widget extends \Elementor\Widget_Base {
 
 		$this->end_controls_section();
 
-
 		$this->start_controls_section(
 			'section_custom_locations',
 			[
@@ -149,26 +148,60 @@ class Elementor_Open_User_Map_Widget extends \Elementor\Widget_Base {
 
 		// Style Tab Start
 
-		// $this->start_controls_section(
-		// 	'section_title_style',
-		// 	[
-		// 		'label' => esc_html__( 'Title', 'open-user-map' ),
-		// 		'tab' => \Elementor\Controls_Manager::TAB_STYLE,
-		// 	]
-		// );
+		$this->start_controls_section(
+			'section_title_style',
+			[
+				'label' => esc_html__( 'Custom Size', 'open-user-map' ),
+				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
 
-		// $this->add_control(
-		// 	'title_color',
-		// 	[
-		// 		'label' => esc_html__( 'Text Color', 'open-user-map' ),
-		// 		'type' => \Elementor\Controls_Manager::COLOR,
-		// 		'selectors' => [
-		// 			'{{WRAPPER}} .hello-world' => 'color: {{VALUE}};',
-		// 		],
-		// 	]
-		// );
+		$this->add_control(
+			'oum_map_size',
+			[
+				'label' => esc_html__( 'Map Size', 'open-user-map' ),
+				'type' => \Elementor\Controls_Manager::SELECT,
+				'options' => [
+					''  => '',
+					'default'  => esc_html__( 'Content width', 'open-user-map' ),
+					'fullwidth' => esc_html__( 'Full width', 'open-user-map' ),
+				],
+			]
+		);
 
-		// $this->end_controls_section();
+		$this->add_control(
+			'oum_map_size_mobile',
+			[
+				'label' => esc_html__( 'Map Size (Mobile)', 'open-user-map' ),
+				'type' => \Elementor\Controls_Manager::SELECT,
+				'options' => [
+					''  => '',
+					'square'  => esc_html__( 'Square', 'open-user-map' ),
+					'landscape' => esc_html__( 'Landscape', 'open-user-map' ),
+					'portrait' => esc_html__( 'Portrait', 'open-user-map' ),
+				],
+			]
+		);
+
+		$this->add_control(
+			'oum_map_height',
+			[
+				'label' => esc_html__( 'Height', 'open-user-map' ),
+				'type' => \Elementor\Controls_Manager::NUMBER,
+				'placeholder' => 'px',
+			]
+		);
+
+		$this->add_control(
+			'oum_map_height_mobile',
+			[
+				'label' => esc_html__( 'Height (Mobile)', 'open-user-map' ),
+				'type' => \Elementor\Controls_Manager::NUMBER,
+				'placeholder' => 'px',
+			]
+		);
+
+		$this->end_controls_section();
 
 		// Style Tab End
 
@@ -185,7 +218,7 @@ class Elementor_Open_User_Map_Widget extends \Elementor\Widget_Base {
 
 			<!-- Backend Block -->
 			
-			<div class="hint">
+			<div class="hint" style="height: <?php echo $settings['oum_map_height']; ?>px">
 				<h5><?php echo __('Open User Map', 'open-user-map'); ?></h5>
 				<p>
 					<?php echo __('This block will show your Locations on a map in the front end.', 'open-user-map'); ?>
@@ -254,7 +287,13 @@ class Elementor_Open_User_Map_Widget extends \Elementor\Widget_Base {
 			$types = $settings['types'] ? 'types="'.$settings['types'].'"' : '';
 			$ids = $settings['ids'] ? 'ids="'.$settings['ids'].'"' : '';
 			
-			echo do_shortcode('[open-user-map '. $lat . ' ' . $long . ' ' . $zoom . ' '. $types . ' '. $ids . ']'); 
+			$size = $settings['oum_map_size'] ? 'size="'.$settings['oum_map_size'].'"' : '';
+			$size_mobile = $settings['oum_map_size_mobile'] ? 'size_mobile="'.$settings['oum_map_size_mobile'].'"' : '';
+
+			$height = $settings['oum_map_height'] ? 'height="'.$settings['oum_map_height'].'px"' : '';
+			$height_mobile = $settings['oum_map_height_mobile'] ? 'height_mobile="'.$settings['oum_map_height_mobile'].'px"' : '';
+			
+			echo do_shortcode('[open-user-map '. $lat . ' ' . $long . ' ' . $zoom . ' '. $types . ' '. $ids . ' '. $size .' '. $size_mobile .' '. $height .' '. $height_mobile .']'); 
 			?>
 
 		<?php endif; ?>

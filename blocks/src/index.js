@@ -5,6 +5,7 @@ import { useBlockProps } from '@wordpress/block-editor';
 import { Dashicon } from '@wordpress/components';
 
 const { TextControl } = wp.components;
+const { SelectControl } = wp.components;
 
 registerBlockType( 'open-user-map/map', {
     apiVersion: 2,
@@ -27,6 +28,18 @@ registerBlockType( 'open-user-map/map', {
             type: 'string',
         },
         ids: {
+            type: 'string',
+        },
+        size: {
+            type: 'string',
+        },
+        size_mobile: {
+            type: 'string',
+        },
+        height: {
+            type: 'string',
+        },
+        height_mobile: {
             type: 'string',
         },
     },
@@ -78,6 +91,43 @@ registerBlockType( 'open-user-map/map', {
                                 value={attributes.ids}
                                 onChange={(val) => setAttributes({ ids: val })}
                                 placeholder="separate multiple IDs with |"
+                            />
+                        </div>
+                        <div class="flex">
+                            <SelectControl 
+                                label="Size"
+                                value={attributes.size}
+                                onChange={(val) => setAttributes({ size: val })}
+                                options={ [
+                                    { label: '', value: '' },
+                                    { label: 'Content Width', value: 'default' },
+                                    { label: 'Full Width', value: 'fullwidth' },
+                                ] }
+                            />
+                            <SelectControl 
+                                label="Size (mobile)"
+                                value={attributes.size_mobile}
+                                onChange={(val) => setAttributes({ size_mobile: val })}
+                                options={ [
+                                    { label: '', value: '' },
+                                    { label: 'Square', value: 'square' },
+                                    { label: 'Landscape', value: 'landscape' },
+                                    { label: 'Portrait', value: 'portrait' },
+                                ] }
+                            />
+                        </div>
+                        <div class="flex">
+                            <TextControl 
+                                label="Height"
+                                value={attributes.height}
+                                onChange={(val) => setAttributes({ height: val })}
+                                placeholder="px"
+                            />
+                            <TextControl 
+                                label="Height (mobile)"
+                                value={attributes.height_mobile}
+                                onChange={(val) => setAttributes({ height_mobile: val })}
+                                placeholder="px"
                             />
                         </div>
                     </div>

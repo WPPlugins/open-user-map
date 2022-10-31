@@ -417,299 +417,394 @@
 
 // Settings Page
 .settings_page_open_user_map {
-  &.oum-fs-optin-dashboard {
+
+  &.oum-settings-wizard {
     background: #fff;
 
     #adminmenu li#menu-settings a::after {
-      border-right-color: #26aee7;
+      border-right-color: rgb(109,189,230);
     }
 
     #wpwrap {
       height: 100%;
-      min-height: 100%;
-
-      #wpcontent {
+  
+      #wpbody {
         height: 100%;
-        min-height: 100%;
-        padding-left: 0;
+      }
+    }
+
+    .oum-wizard {
+      position: absolute;
+      z-index: 999;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: -20px;
+      padding: 0;
+      background: #fff;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
   
-        #wpbody {
-          height: 100%;
-          min-height: 100%;
+      >* {
+        display: flex;
+        flex-direction: column;
+        padding: 30vh 9% 9% 9%;
+        box-sizing: border-box;
+      }
   
-          #wpbody-content {
+      .hero {
+        background: url(images/block-bg.jpg) no-repeat center #26aee7;
+        background-size: cover;
+        color: white;
+        width: 100%;
+  
+        .logo {
+          background: url(images/icon-256x256.png) no-repeat top left transparent;
+          background-size: 50px;
+          width: 330px;
+          height: 50px;
+          margin-bottom: 30px;
+          padding-left: 60px;
+          position: absolute;
+          top: 50px;
+          font-size: 24px;
+          font-weight: bold;
+          line-height: 50px;
+          letter-spacing: -1px;
+        }
+  
+        ul.steps {
+          display: flex;
+          gap: 15px;
+          position: absolute;
+          top: 85vh;
+          left: 22%;
+  
+          li {
+            display: block;
+            border: 2px solid #fff;
+            border-radius: 100px;
+            width: 8px;
+            height: 8px;
+            background: none;
+  
+            &.done {
+              background: #fff;
+            }
+          }
+        }
+  
+        .overline {
+          font-weight: bold;
+          color: #fff;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          font-size: 22px;
+          opacity: 0.7;
+          margin-bottom: 30px;
+        }
+  
+        h1 {
+          color: #fff;
+          font-size: 70px;
+          font-weight: bold;
+          letter-spacing: 4px;
+          line-height: 1;
+          margin: 0;
+        }
+      }
+  
+      .step-content {
+        width: 100%;
+        max-width: 900px;
+        margin: 0;
+
+        .intro {
+          margin-bottom: 30px;
+        }
+  
+        #fs_connect {
+          box-shadow: none;
+          width: auto;
+  
+          .fs-visual {
+            display: none;
+          }
+  
+          .fs-content {
             padding: 0;
-            height: 100%;
-            padding-bottom: 0;
+            margin-bottom: 30px;
   
-            #screen-meta,
-            .clear {
-              display: none;
+            >p span {
+              display: block;
+              font-size: 25px;
+              font-weight: 700;
+              color: #23282d;
+              margin-bottom: 20px;
+            }
+          }
+  
+          .fs-actions {
+            display: flex;
+            padding: 0;
+            margin-bottom: 20px;
+            background: transparent;
+  
+            .button {
+              height: 49px;
+              line-height: 49px;
+              padding: 0 20px !important;
             }
   
-            .oum-optin-wrapper {
-              display: grid;
-              grid-template-columns: repeat(2, 1fr);
-              height: 100%;
+            .button-primary {
+              margin-right: 15px;
+            }
   
-              >* {
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                padding: 9%;
-                box-sizing: border-box;
-              }
+            #skip_activation {
+              order: 2;
+              float: none;
+              background: transparent;
+              border-color: transparent;
   
-              .oum-optin-hero {
-                background: url(images/optin-bg-map.jpg) no-repeat center #26aee7;
-                background-size: cover;
-                color: white;
-                width: 100%;
-              }
-  
-              #fs_connect {
-                width: 100%;
-                max-width: 900px;
-                margin: 0;
-                box-shadow: none;
-  
-                .fs-visual {
-                  display: none;
-                }
-  
-                .fs-content {
-                  padding: 0;
-                  margin-bottom: 30px;
-  
-                  >p span {
-                    display: block;
-                    font-size: 25px;
-                    font-weight: 700;
-                    color: #23282d;
-                    margin-bottom: 20px;
-                  }
-                }
-  
-                .fs-actions {
-                  display: flex;
-                  padding: 0;
-                  margin-bottom: 20px;
-                  background: transparent;
-  
-                  .button {
-                    height: 49px;
-                    line-height: 49px;
-                    padding: 0 20px !important;
-                  }
-  
-                  .button-primary {
-                    margin-right: 15px;
-                  }
-  
-                  #skip_activation {
-                    order: 2;
-                    float: none;
-                    background: transparent;
-                    border-color: transparent;
-  
-                    &:hover {
-                      border-color: #0071a1;
-                    }
-                  }
-                }
-  
-                .fs-permissions {
-                  padding: 0 0 30px 0
-                }
-  
-                .fs-permissions .fs-trigger {
-                  text-align: left;
-                  text-decoration: underline
-                }
-  
-                .fs-permissions .fs-trigger:focus {
-                  outline: none;
-                  box-shadow: none
-                }
-  
-                .fs-permissions ul {
-                  display: none
-                }
-  
-                .fs-permissions ul li {
-                  margin-bottom: 0
-                }
-  
-                .fs-permissions ul li i.dashicons {
-                  font-size: 18px;
-                  width: 18px;
-                  height: 18px;
-                  margin-right: 8px;
-                  color: #23282d
-                }
-  
-                .fs-permissions ul li div {
-                  margin-left: 0
-                }
-  
-                .fs-permissions ul li div span {
-                  text-transform: capitalize
-                }
-  
-                .fs-permissions ul li div p {
-                  margin-top: 8px;
-                  font-size: 12px;
-                  opacity: 0.7
-                }
-  
-                .fs-permissions ul li:nth-child(1) {
-                  order: 1
-                }
-  
-                .fs-permissions ul li:nth-child(2) {
-                  order: 4
-                }
-  
-                .fs-permissions ul li:nth-child(3) {
-                  order: 3
-                }
-  
-                .fs-permissions ul li:nth-child(4) {
-                  order: 2
-                }
-  
-                .fs-permissions.fs-open ul {
-                  display: grid;
-                  grid-template-columns: repeat(2, minmax(auto, 280px));
-                  grid-column-gap: 30px;
-                  grid-row-gap: 30px;
-                  margin: 20px 0 0 0;
-                  padding-top: 30px;
-                  border-top: 1px dashed #ddd
-                }
-  
-                .fs-permissions .fs-switch {
-                  width: 25px;
-                  height: 16px;
-                  top: 1px;
-                  right: 20px;
-                  padding: 0;
-                  box-shadow: none;
-                  box-sizing: border-box;
-                  transition: all 0.1s linear;
-                  border: 2px solid #555d66
-                }
-  
-                .fs-permissions .fs-switch .fs-toggle {
-                  box-sizing: border-box;
-                  border: none;
-                  top: 1px;
-                  width: 10px;
-                  height: 10px;
-                  box-shadow: none;
-                  transition: all 0.1s linear
-                }
-  
-                .fs-permissions .fs-switch.fs-off {
-                  background: transparent
-                }
-  
-                .fs-permissions .fs-switch.fs-off .fs-toggle {
-                  left: 1px;
-                  background: #555d66
-                }
-  
-                .fs-permissions .fs-switch.fs-on {
-                  border-color: #0085ba
-                }
-  
-                .fs-permissions .fs-switch.fs-on .fs-toggle {
-                  left: 10px
-                }
-  
-                .fs-terms {
-                  display: none
-                }
-  
-                &.require-license-key .fs-license-key-container {
-                  width: 100%;
-                  margin: 30px 0 0 0
-                }
-  
-                &.require-license-key .fs-license-key-container input[type=text] {
-                  min-height: 49px;
-                  padding: 0 12px;
-                  line-height: initial
-                }
-  
-                &.require-license-key .fs-license-key-container .dashicons {
-                  top: 17px;
-                  right: 10px;
-                  font-size: 16px;
-                  height: 16px;
-                  width: 16px
-                }
-  
-                &.require-license-key .fs-license-key-container .show-license-resend-modal {
-                  font-size: 0.9em;
-                  margin-top: 10px
-                }
-  
-                &.require-license-key .fs-actions {
-                  flex-wrap: wrap
-                }
-  
-                &.require-license-key .fs-actions form {
-                  width: 100%
-                }
-  
-                &.require-license-key .fs-actions #license_issues_link {
-                  flex: 1 1 auto;
-                  text-align: left
-                }
-  
-                &.require-license-key .fs-permissions p {
-                  text-align: left
-                }
-  
-                &.require-license-key .fs-permissions p:last-of-type {
-                  margin-bottom: 0
-                }
-  
-                #fs_marketing_optin {
-                  border: none;
-                  padding: 30px 0;
-                  margin: 30px 0 0 0;
-                  box-shadow: none;
-                  border-top: 1px dashed #ddd;
-                  border-bottom: 1px dashed #ddd
-                }
-  
-                #fs_marketing_optin.error {
-                  background: transparent
-                }
-  
-                #fs_marketing_optin .fs-input-label {
-                  margin-left: 22px
-                }
-  
-                .fs-freemium-licensing {
-                  border-top: 1px dashed #ddd;
-                  padding: 30px 0;
-                  background: transparent
-                }
-  
-                .fs-freemium-licensing p {
-                  text-align: left;
-                  color: #444
-                }
-  
-                .fs-freemium-licensing p a {
-                  color: #0073aa
-                }
+              &:hover {
+                border-color: #0071a1;
               }
             }
           }
+  
+          .fs-permissions {
+            padding: 0 0 30px 0
+          }
+  
+          .fs-permissions .fs-trigger {
+            text-align: left;
+            text-decoration: underline
+          }
+  
+          .fs-permissions .fs-trigger:focus {
+            outline: none;
+            box-shadow: none
+          }
+  
+          .fs-permissions ul {
+            display: none
+          }
+  
+          .fs-permissions ul li {
+            margin-bottom: 0
+          }
+  
+          .fs-permissions ul li i.dashicons {
+            font-size: 18px;
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+            color: #23282d
+          }
+  
+          .fs-permissions ul li div {
+            margin-left: 0
+          }
+  
+          .fs-permissions ul li div span {
+            text-transform: capitalize
+          }
+  
+          .fs-permissions ul li div p {
+            margin-top: 8px;
+            font-size: 12px;
+            opacity: 0.7
+          }
+  
+          .fs-permissions ul li:nth-child(1) {
+            order: 1
+          }
+  
+          .fs-permissions ul li:nth-child(2) {
+            order: 4
+          }
+  
+          .fs-permissions ul li:nth-child(3) {
+            order: 3
+          }
+  
+          .fs-permissions ul li:nth-child(4) {
+            order: 2
+          }
+  
+          .fs-permissions.fs-open ul {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(auto, 280px));
+            grid-column-gap: 30px;
+            grid-row-gap: 30px;
+            margin: 20px 0 0 0;
+            padding-top: 30px;
+            border-top: 1px dashed #ddd
+          }
+  
+          .fs-permissions .fs-switch {
+            width: 25px;
+            height: 16px;
+            top: 1px;
+            right: 20px;
+            padding: 0;
+            box-shadow: none;
+            box-sizing: border-box;
+            transition: all 0.1s linear;
+            border: 2px solid #555d66
+          }
+  
+          .fs-permissions .fs-switch .fs-toggle {
+            box-sizing: border-box;
+            border: none;
+            top: 1px;
+            width: 10px;
+            height: 10px;
+            box-shadow: none;
+            transition: all 0.1s linear
+          }
+  
+          .fs-permissions .fs-switch.fs-off {
+            background: transparent
+          }
+  
+          .fs-permissions .fs-switch.fs-off .fs-toggle {
+            left: 1px;
+            background: #555d66
+          }
+  
+          .fs-permissions .fs-switch.fs-on {
+            border-color: #0085ba
+          }
+  
+          .fs-permissions .fs-switch.fs-on .fs-toggle {
+            left: 10px
+          }
+  
+          .fs-terms {
+            display: none
+          }
+  
+          &.require-license-key .fs-license-key-container {
+            width: 100%;
+            margin: 30px 0 0 0
+          }
+  
+          &.require-license-key .fs-license-key-container input[type=text] {
+            min-height: 49px;
+            padding: 0 12px;
+            line-height: initial
+          }
+  
+          &.require-license-key .fs-license-key-container .dashicons {
+            top: 17px;
+            right: 10px;
+            font-size: 16px;
+            height: 16px;
+            width: 16px
+          }
+  
+          &.require-license-key .fs-license-key-container .show-license-resend-modal {
+            font-size: 0.9em;
+            margin-top: 10px
+          }
+  
+          &.require-license-key .fs-actions {
+            flex-wrap: wrap
+          }
+  
+          &.require-license-key .fs-actions form {
+            width: 100%
+          }
+  
+          &.require-license-key .fs-actions #license_issues_link {
+            flex: 1 1 auto;
+            text-align: left
+          }
+  
+          &.require-license-key .fs-permissions p {
+            text-align: left
+          }
+  
+          &.require-license-key .fs-permissions p:last-of-type {
+            margin-bottom: 0
+          }
+  
+          #fs_marketing_optin {
+            border: none;
+            padding: 30px 0;
+            margin: 30px 0 0 0;
+            box-shadow: none;
+            border-top: 1px dashed #ddd;
+            border-bottom: 1px dashed #ddd
+          }
+  
+          #fs_marketing_optin.error {
+            background: transparent
+          }
+  
+          #fs_marketing_optin .fs-input-label {
+            margin-left: 22px
+          }
+  
+          .fs-freemium-licensing {
+            border-top: 1px dashed #ddd;
+            padding: 30px 0;
+            background: transparent
+          }
+  
+          .fs-freemium-licensing p {
+            text-align: left;
+            color: #444
+          }
+  
+          .fs-freemium-licensing p a {
+            color: #0073aa
+          }
+        }
+  
+        .option {
+          margin-bottom: 30px;
+  
+          label {
+            display: block;
+            position: relative;
+            padding: 5px 10px 5px 50px;
+  
+            input {
+              position: absolute;
+              left: 15px;
+              top: 43%;
+            }
+  
+            &:has(input:checked) {
+              box-shadow: 0 0 1px #2271b1;
+              opacity: 1;
+            }
+  
+            &:has(input:not(:checked)) {
+              opacity: 0.6;
+  
+              &:hover {
+                opacity: 1;
+              }
+            }
+          }
+        }
+
+        .next-steps {
+          margin-bottom: 30px;
+
+          li {
+            margin-bottom: 20px;
+          }
+        }
+  
+        .button-primary {
+          font-size: 16px;
+          height: 49px;
+          line-height: 49px;
+          padding: 0 20px !important;
         }
       }
     }
@@ -760,8 +855,19 @@
     }
   }
 
-  span.description {
+  code.block {
+    white-space: pre-line;
+    display: inherit;
+    padding: 15px;
+  }
+
+  .description {
     font-style: italic;
+
+    ul {
+      list-style: disc;
+      padding: 0 15px;
+    }
   }
 
   .map_styles {
