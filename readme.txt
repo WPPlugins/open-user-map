@@ -4,7 +4,7 @@ Tags: map, interactive map, leaflet map, leaflet
 Requires at least: 4.6
 Tested up to: 6.1
 Requires PHP: 5.6
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -241,6 +241,12 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.3.1 =
+* Better map focus and default min zoom
+* Update: Leaflet v1.9.3 and add-ons
+* Bugfix: Translation Handling
+* Feature Request: Location date info now uses publish_date instead of last_modified_date
 
 = 1.3.0 =
 * Ensure WordPress 6.1 compatibility

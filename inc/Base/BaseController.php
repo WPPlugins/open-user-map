@@ -131,7 +131,7 @@ class BaseController
             array(),
             $this->plugin_version
         );
-        //https://unpkg.com/leaflet-geosearch@3.1.0/dist/geosearch.css
+        //https://unpkg.com/leaflet-geosearch@3.7.0/
         wp_enqueue_style(
             'oum_leaflet_fullscreen_css',
             $this->plugin_url . 'src/leaflet/control.fullscreen.css',
@@ -182,7 +182,7 @@ class BaseController
             array( 'oum_leaflet_polyfill_unfetch_js' ),
             $this->plugin_version
         );
-        //https://unpkg.com/leaflet-geosearch@3.1.0/dist/bundle.min.js
+        //https://unpkg.com/leaflet-geosearch@3.7.0/
         wp_enqueue_script(
             'oum_leaflet_fullscreen_js',
             $this->plugin_url . 'src/leaflet/control.fullscreen.js',

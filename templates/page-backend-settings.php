@@ -385,7 +385,7 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
     ?>"></div>
                     </div>
                     <div class="input-wrap">
-                        <div class="latlng-wrap" style="display: none">
+                        <div class="latlng-wrap">
                             <div class="form-field lat-wrap">
                                 <label class="meta-label" for="lat">
                                     <?php 
@@ -1338,7 +1338,7 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
               <tr valign="top" class="oum-gopro-tr">
                 <th scope="row">
                   <?php 
-        echo  __( 'Auto-publish for registered users', 'open-user-map' ) ;
+        echo  __( 'Auto-Publish for registered users', 'open-user-map' ) ;
         ?>
                   <br><span class="oum-pro">PRO</span><br>
                   <a class="oum-gopro-text" href="<?php 
@@ -1372,7 +1372,7 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
               <tr valign="top" class="oum-gopro-tr">
                 <th scope="row">
                   <?php 
-        echo  __( 'Auto-publish for registered users', 'open-user-map' ) ;
+        echo  __( 'Auto-Publish for unregistered users', 'open-user-map' ) ;
         ?>
                   <br><span class="oum-pro">PRO</span><br>
                   <a class="oum-gopro-text" href="<?php 

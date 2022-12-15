@@ -1,6 +1,8 @@
 (function(){
   const map = L.map('mapGetInitial', {
-      scrollWheelZoom: false
+      scrollWheelZoom: false,
+      zoomSnap: 0.4,
+      zoomDelta: 0.4,
   });
 
   // Tabs

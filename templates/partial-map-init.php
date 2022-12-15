@@ -155,7 +155,7 @@ foreach ( $locations as $post_id ) {
     // collect locations for JS use
     $location = array(
         'post_id'       => $post_id,
-        'date'          => get_the_modified_date( '', $post_id ),
+        'date'          => get_the_date( '', $post_id ),
         'name'          => $name,
         'address'       => $address,
         'lat'           => $geolocation['lat'],
@@ -187,13 +187,13 @@ if ( isset( $block_attributes['lat'] ) && $block_attributes['lat'] != '' && isse
     $start_lat = get_option( 'oum_start_lat' );
     $start_lng = get_option( 'oum_start_lng' );
     $start_zoom = get_option( 'oum_start_zoom' );
-} elseif ( count( $locations_list ) > 0 ) {
-    //get from first location
+} elseif ( count( $locations_list ) == 1 ) {
+    //get from single location
     $start_lat = $locations_list[0]['lat'];
     $start_lng = $locations_list[0]['lng'];
     $start_zoom = '5';
 } else {
-    //default
+    //default worldview
     $start_lat = '0';
     $start_lng = '0';
     $start_zoom = '1';

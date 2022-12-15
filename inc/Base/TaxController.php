@@ -131,7 +131,7 @@ class TaxController extends BaseController
     {
         add_meta_box(
             'taxonomy_box', 
-            __('Type', 'content-hub'), 
+            __('Type', 'open-user-map'), 
             array($this, 'render_type_tax_meta_box'), 
             'oum-location',
             'side'

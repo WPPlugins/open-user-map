@@ -27,7 +27,6 @@ document.addEventListener('DOMContentLoaded', function(e) {
   // init map and add fulscreen option
   const map = L.map(map_el, {
     gestureHandling: true,
-    minZoom: (oum_minimum_zoom_level) ? oum_minimum_zoom_level : '',
     fullscreenControl: enableFullscreen,
     fullscreenControlOptions: {
       position: 'topleft',
@@ -67,9 +66,14 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
     inititalMapBounds = map.getBounds().pad(0.1); //+10% tolerance
 
-    // Bound map to fixed position
     if (oum_enable_fixed_map_bounds) {
+      // Bound map to fixed position
       map.setMaxBounds(inititalMapBounds);
+      // Set min zoom
+      map.setMinZoom(map.getBoundsZoom( inititalMapBounds ) + 1);
+    }else{
+      // Set min zoom
+      map.setMinZoom((oum_minimum_zoom_level) ? oum_minimum_zoom_level : 1);
     }
 
     // Set map style
@@ -266,7 +270,6 @@ document.addEventListener('DOMContentLoaded', function(e) {
     //init form map
     const map2 = L.map('mapGetLocation', {
       gestureHandling: true,
-      minZoom: (oum_minimum_zoom_level) ? oum_minimum_zoom_level : '',
     });
 
     // Activate Map inside overlay
@@ -339,9 +342,14 @@ document.addEventListener('DOMContentLoaded', function(e) {
       //initial map view
       map2.setView([start_lat, start_lng], start_zoom);
 
-      // Bound map to fixed position
       if (oum_enable_fixed_map_bounds) {
+        // Bound map to fixed position
         map2.setMaxBounds(inititalMapBounds);
+        // Set min zoom
+        map2.setMinZoom(map2.getBoundsZoom( inititalMapBounds ) + 1);
+      }else{
+        // Set min zoom
+        map2.setMinZoom((oum_minimum_zoom_level) ? oum_minimum_zoom_level : 1);
       }
 
       //Event: click on map to set marker OR location found
