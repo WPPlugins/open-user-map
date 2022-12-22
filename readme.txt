@@ -4,7 +4,7 @@ Tags: map, interactive map, leaflet map, leaflet
 Requires at least: 4.6
 Tested up to: 6.1
 Requires PHP: 5.6
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -53,6 +53,7 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 - refresh, redirection or thank you message after submit
 - use URL-Parameter &markerid=123 to highlight a specific marker on the map
 - get a specific value from a location by using the PHP function oum_get_location_value( 'YOUR VALUE', $post_id )
+- use WordPress Hooks to extend the plugin functionality with your own code
 
 === 🚀 PRO ===
 The Open User Map plugin is also available in a professional version which includes more styles, more funtionality and more flexibility!
@@ -218,7 +219,13 @@ Some themes/plugins make use of content preloading. This can break the loading o
 There is a Import & Export feature available in the PRO version. 
 
 = Can I use condtionial fields? =
-Yes, there is an (experimental) feature available. It can be done with a Javascript function. Find more details in the Help section (Settings > Open User Map > Help).
+Yes, there is an (experimental) feature available. It can be done with a Javascript function. Find more details in the Help section (Settings > Open User Map > Help & Getting Started).
+
+= How do I use WordPress Hooks? =
+Open User Map includes Hooks to let you customize the code. Please see details and examples in the Help section (Settings > Open User Map > Help & Getting Started).
+
+= Can I use ACF fields? =
+Yes, you could use the Advanced Custom Fields plugin to extend the WordPress user registration form with your own fields. Please see Settings > Open User Map > Help & Getting Started > Hooks to learn how to show these field values inside the location bubble.
 
 = I want to submit a feature request. =
 Please do so! You can use the support forum to let us know about your ideas helping to make this plugin better. 
@@ -241,6 +248,11 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.3.2 =
+* Add .pot file for translation
+* CSS resets
+* Feature Request: WordPress Hooks (see Help section)
 
 = 1.3.1 =
 * Better map focus and default min zoom

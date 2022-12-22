@@ -1754,6 +1754,30 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
             <tr valign="top">
               <th scope="row">
                 <?php 
+    echo  __( 'Hooks', 'open-user-map' ) ;
+    ?>
+              </th>
+              <td class="top-padding-20">
+                <span class="hint"><?php 
+    echo  __( 'Make use of filter hooks to extend the functionality of the Open User Map plugin.', 'open-user-map' ) ;
+    ?></span><br><br>
+                <strong><?php 
+    echo  __( 'Customize location bubble content:', 'open-user-map' ) ;
+    ?></strong><br><br>
+                <code class="block"><pre>add_filter('oum_location_bubble_content', function ( $content, $location ) {
+
+  // extend or change content
+  $content .= 'Post ID: ' . $location['post_id'];
+
+  return $content;
+}, 10, 2);</pre></code>
+                <br><br><br>
+              </td>
+            </tr>
+
+            <tr valign="top">
+              <th scope="row">
+                <?php 
     echo  __( 'Troubleshooting', 'open-user-map' ) ;
     ?>
               </th>

@@ -311,6 +311,8 @@ foreach ( $locations_list as $location ) {
     $content .= '</div>';
     //escape ` symbol
     $content = str_replace( '`', '\\`', $content );
+    //HOOK: modify location bubble content
+    $content = apply_filters( 'oum_location_bubble_content', $content, $location );
     ?>
 
             oum_location = {

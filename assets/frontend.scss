@@ -1,4 +1,38 @@
 .open-user-map {
+  /* resets */
+  img {
+    display: inherit;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    max-width: inherit;
+  }
+
+  input[type="radio"], 
+  input[type="checkbox"] {
+    margin: inherit;
+    padding: inherit;
+  }
+
+  input[type=text] {
+    background-color: #fff;
+    color: #333;
+    border-radius: 0;
+  }
+
+  h1, h2, h3, h4 {
+    margin: 0;
+    padding: 0;
+    display: inherit;
+  }
+
+  button {
+    margin: 0;
+    padding: 0;
+  }
+  /* end resets */
+
   $marker_size: 22px;
   $info_width: 320px;
 
@@ -855,6 +889,17 @@
 }
 
 .open-user-map-image-gallery {
+  /* resets */
+  img {
+    display: inherit;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    max-width: inherit;
+  }
+  /* end resets */
+
   display: grid;
   grid-template-columns: repeat(4, 1fr);
 
