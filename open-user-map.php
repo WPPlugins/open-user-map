@@ -8,7 +8,7 @@ Plugin Name: Open User Map | Everybody can add locations
 Plugin URI: https://wordpress.org/plugins/open-user-map/
 Description: Let your visitors add new markers to a map (without registration). New locations will wait for your approval before getting published. The map is based on Leaflet JS and offers you many free map and marker styles. So you do not need an API Key, Access Token or any other external registration. There are no API request limits.
 Author: 100plugins
-Version: 1.3.2
+Version: 1.3.4
 Author URI: https://www.open-user-map.com/
 License: GPLv3 or later
 Text Domain: open-user-map
@@ -27,7 +27,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-Copyright 2022 100plugins
+Copyright 2023 100plugins
 */
 defined( 'ABSPATH' ) or die( 'Direct access is not allowed.' );
 

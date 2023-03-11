@@ -1,10 +1,10 @@
 === Open User Map | Everybody can add locations ===
-Contributors: 100plugins
+Contributors: 100plugins, freemius
 Tags: map, interactive map, leaflet map, leaflet
 Requires at least: 4.6
-Tested up to: 6.1
+Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 1.3.2
+Stable tag: 1.3.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -37,6 +37,8 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 - multiple marker styles
 - full width map size
 - keep map focus in fixed position (stay in an area)
+- Search for Markers
+- Search for Address (OSM geosearch)
 - locations with custom fields! 🥳
 - private custom fields
 - conditional fields (🪄 experimental, please see Help section)
@@ -49,7 +51,6 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 - Elementor Widget with custom settings
 - marker clustering
 - fullscreen option
-- address search
 - refresh, redirection or thank you message after submit
 - use URL-Parameter &markerid=123 to highlight a specific marker on the map
 - get a specific value from a location by using the PHP function oum_get_location_value( 'YOUR VALUE', $post_id )
@@ -248,6 +249,21 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.3.4 =
+* Feature Request: Search for markers
+* Feature Request: Better UI on small screens
+* Feature Request: Tags for multiple custom field values
+* Feature Request: IDs for backend sections
+* Bugfix: Apostrophe in title
+* Bugfix: error message on empty select custom field
+* Bugfix: SSL related error (very slow page loading)
+* Bugfix: Import CSV on WordPress Multisite
+* Bugfix: name & email (Notification Feature) should be mandatory
+* Bugfix: Submit button background color
+* Freemius SDK Update
+* UI Updates (settings page)
+* .pot Update
 
 = 1.3.2 =
 * Add .pot file for translation

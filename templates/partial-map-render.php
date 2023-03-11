@@ -11,6 +11,14 @@ echo  esc_attr( $map_style ) ;
 ?>"></div>
       
       <?php 
+if ( $oum_enable_searchbar === 'true' && $oum_searchbar_type == 'markers' ) {
+    ?>
+        <div id="oum_search_marker"></div>
+      <?php 
+}
+?>
+
+      <?php 
 
 if ( $oum_enable_add_location === 'on' ) {
     ?>
@@ -50,9 +58,6 @@ echo  $unique_id ;
           var mapStyle = `<?php 
 echo  esc_attr( $map_style ) ;
 ?>`;
-          var oum_searchaddress_label = `<?php 
-echo  esc_attr( $oum_searchaddress_label ) ;
-?>`;
           var marker_icon_url = `<?php 
 echo  ( $marker_icon == 'user1' && $marker_user_icon ? esc_url( $marker_user_icon ) : esc_url( $this->plugin_url ) . 'src/leaflet/images/marker-icon_' . esc_attr( $marker_icon ) . '-2x.png' ) ;
 ?>`;
@@ -65,9 +70,28 @@ echo  $oum_enable_cluster ;
           var oum_enable_fullscreen = <?php 
 echo  $oum_enable_fullscreen ;
 ?>;
-          var oum_enable_searchaddress = <?php 
-echo  $oum_enable_searchaddress ;
+
+          var oum_enable_searchbar = <?php 
+echo  $oum_enable_searchbar ;
 ?>;
+          var oum_searchbar_type = `<?php 
+echo  $oum_searchbar_type ;
+?>`;
+          
+          var oum_enable_searchaddress_button = <?php 
+echo  $oum_enable_searchaddress_button ;
+?>;
+          var oum_searchaddress_label = `<?php 
+echo  esc_attr( $oum_searchaddress_label ) ;
+?>`;
+
+          var oum_enable_searchmarkers_button = <?php 
+echo  $oum_enable_searchmarkers_button ;
+?>;
+          var oum_searchmarkers_label = `<?php 
+echo  esc_attr( $oum_searchmarkers_label ) ;
+?>`;
+
           var oum_enable_currentlocation = <?php 
 echo  $oum_enable_currentlocation ;
 ?>;
@@ -145,6 +169,9 @@ if ( $oum_ui_color ) {
     echo  $oum_ui_color ;
     ?> !important}
               .open-user-map .add-location .location-overlay-content #oum_add_location_thankyou h3 {color: <?php 
+    echo  $oum_ui_color ;
+    ?> !important}
+              .open-user-map .oum_location_text a {color: <?php 
     echo  $oum_ui_color ;
     ?> !important}`;
 
@@ -253,7 +280,10 @@ foreach ( $locations_list as $location ) {
             }
             
             if ( is_array( $custom_field['val'] ) ) {
-                $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> ' . implode( ', ', $custom_field['val'] ) . '</div>';
+                array_walk( $custom_field['val'], function ( &$x ) {
+                    $x = '<span>' . $x . '</span>';
+                } );
+                $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> ' . implode( '', $custom_field['val'] ) . '</div>';
             } else {
                 
                 if ( stristr( $custom_field['val'], '|' ) ) {
@@ -267,7 +297,7 @@ foreach ( $locations_list as $location ) {
                             $custom_fields .= '<a href="' . $entry . '">' . $entry . '</a> ';
                         } else {
                             //Text
-                            $custom_fields .= $entry . ' ';
+                            $custom_fields .= '<span>' . $entry . '</span>';
                         }
                     
                     }
@@ -293,7 +323,7 @@ foreach ( $locations_list as $location ) {
     
     
     if ( get_option( 'oum_enable_single_page' ) ) {
-        $link_tag = '<div><a href="' . get_the_permalink( $location['post_id'] ) . '">' . __( 'Read more', 'open-user-map' ) . '</a></div>';
+        $link_tag = '<div class="oum_read_more"><a href="' . get_the_permalink( $location['post_id'] ) . '">' . __( 'Read more', 'open-user-map' ) . '</a></div>';
     } else {
         $link_tag = '';
     }
@@ -316,6 +346,9 @@ foreach ( $locations_list as $location ) {
     ?>
 
             oum_location = {
+              title: `<?php 
+    echo  esc_attr( $location['name'] ) ;
+    ?>`,
               lat: `<?php 
     echo  esc_attr( $location["lat"] ) ;
     ?>`,

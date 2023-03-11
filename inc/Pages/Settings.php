@@ -46,9 +46,14 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_title_maxlength');
         register_setting('open-user-map-settings-group', 'oum_title_label');
         register_setting('open-user-map-settings-group', 'oum_map_label');
-        register_setting('open-user-map-settings-group', 'oum_searchaddress_label');
         register_setting('open-user-map-settings-group', 'oum_hide_address');
         register_setting('open-user-map-settings-group', 'oum_enable_address');
+        register_setting('open-user-map-settings-group', 'oum_enable_searchbar');
+        register_setting('open-user-map-settings-group', 'oum_searchbar_type');
+        register_setting('open-user-map-settings-group', 'oum_enable_searchaddress_button');
+        register_setting('open-user-map-settings-group', 'oum_searchaddress_label');
+        register_setting('open-user-map-settings-group', 'oum_enable_searchmarkers_button');
+        register_setting('open-user-map-settings-group', 'oum_searchmarkers_label');
         register_setting('open-user-map-settings-group', 'oum_enable_gmaps_link');
         register_setting('open-user-map-settings-group', 'oum_address_label');
         register_setting('open-user-map-settings-group', 'oum_enable_description');
@@ -61,7 +66,6 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_custom_fields');
         register_setting('open-user-map-settings-group', 'oum_enable_cluster');
         register_setting('open-user-map-settings-group', 'oum_enable_fullscreen');
-        register_setting('open-user-map-settings-group', 'oum_enable_searchaddress');
         register_setting('open-user-map-settings-group', 'oum_enable_currentlocation');
         register_setting('open-user-map-settings-group', 'oum_max_image_filesize');
         register_setting('open-user-map-settings-group', 'oum_max_audio_filesize');
@@ -100,6 +104,8 @@ class Settings extends BaseController
 
     public function migrate_deprecated_settings()
     {
+        // Variant 1: invert old settings
+        
         $options = array(
             'oum_disable_add_location' => 'oum_enable_add_location',
             'oum_disable_title' => 'oum_enable_title',
@@ -110,7 +116,7 @@ class Settings extends BaseController
             'oum_disable_audio' => 'oum_enable_audio',
             'oum_disable_cluster' => 'oum_enable_cluster',
             'oum_disable_fullscreen' => 'oum_enable_fullscreen',
-            'oum_disable_searchaddress' => 'oum_enable_searchaddress',
+            'oum_disable_searchaddress' => 'oum_enable_searchaddress_button',
         );
 
         foreach($options as $old_option => $new_option) {
@@ -131,6 +137,31 @@ class Settings extends BaseController
             //update (or create) new
             update_option($new_option, $new_setting);
             error_log('Open User Map: Update new option ' . $new_option . ' from old option ' . $old_option . '. New Value: ' . $new_setting);
+
+            //delete old
+            delete_option($old_option);
+            error_log('Open User Map: Deleting old option ' . $new_option . '.');
+        }
+
+
+        // Variant 2: rename settings (keep value)
+
+        $options = array(
+            'oum_enable_searchaddress' => 'oum_enable_searchbar',
+        );
+
+        foreach($options as $old_option => $new_option) {
+            $old_setting = get_option($old_option);
+            
+            // do nothing if old option doesnt exist
+            if($old_setting === false) {
+                //error_log('Open User Map: Deprecated option ' . $old_option . ' does not exist. Nothing to do.');
+                continue;
+            }
+            
+            //update (or create) new
+            update_option($new_option, $old_setting);
+            error_log('Open User Map: Update new option ' . $new_option . ' from old option ' . $old_option . '. New Value: ' . $old_setting);
 
             //delete old
             delete_option($old_option);
@@ -343,8 +374,7 @@ class Settings extends BaseController
             } else {
 
                 // IMPORT 
-
-                $csv_file = get_home_path() . wp_make_link_relative($_POST['url']);
+                $csv_file = ABSPATH . str_replace(get_home_url() . '/', '', $_POST['url']);
                 $delimiter = $this->detectDelimiter($csv_file);
 
                 // parse csv file to array

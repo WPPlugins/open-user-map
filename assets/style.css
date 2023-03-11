@@ -54,10 +54,39 @@
   left: 0;
 }
 
-.post-php.post-type-oum-location .geo-coordinates-wrap .map-wrap #mapGetLocation input.glass,
-.post-new-php.post-type-oum-location .geo-coordinates-wrap .map-wrap #mapGetLocation input.glass {
+.post-php.post-type-oum-location .geo-coordinates-wrap .map-wrap #mapGetLocation .leaflet-control-geosearch.leaflet-geosearch-bar form,
+.post-new-php.post-type-oum-location .geo-coordinates-wrap .map-wrap #mapGetLocation .leaflet-control-geosearch.leaflet-geosearch-bar form {
+  background-image: url(images/ico_search_address_2.png);
+  background-position: right 1px;
+  background-repeat: no-repeat;
+  background-size: 30px;
+  background-color: #fff;
+}
+
+.post-php.post-type-oum-location .geo-coordinates-wrap .map-wrap #mapGetLocation .leaflet-control-geosearch.leaflet-geosearch-bar form input[type=text],
+.post-new-php.post-type-oum-location .geo-coordinates-wrap .map-wrap #mapGetLocation .leaflet-control-geosearch.leaflet-geosearch-bar form input[type=text] {
+  width: calc(100% - 35px);
+  padding: 9px 13px 9px 0;
+  min-width: unset;
+  min-height: unset;
+  border: none !important;
   -webkit-box-shadow: none !important;
           box-shadow: none !important;
+  margin: 0 !important;
+  outline: none !important;
+  font-size: 14px;
+}
+
+@media screen and (max-width: 768px) {
+  .post-php.post-type-oum-location .geo-coordinates-wrap .map-wrap #mapGetLocation .leaflet-control-geosearch.leaflet-geosearch-bar form input[type=text],
+  .post-new-php.post-type-oum-location .geo-coordinates-wrap .map-wrap #mapGetLocation .leaflet-control-geosearch.leaflet-geosearch-bar form input[type=text] {
+    font-size: 16px;
+  }
+}
+
+.post-php.post-type-oum-location .geo-coordinates-wrap .map-wrap #mapGetLocation .leaflet-control-geosearch.leaflet-geosearch-bar form button.reset,
+.post-new-php.post-type-oum-location .geo-coordinates-wrap .map-wrap #mapGetLocation .leaflet-control-geosearch.leaflet-geosearch-bar form button.reset {
+  right: 25px;
 }
 
 .post-php.post-type-oum-location .geo-coordinates-wrap .map-wrap #mapGetLocation.map-style_Custom1 .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile,
@@ -1181,10 +1210,35 @@
   left: 0;
 }
 
-.settings_page_open_user_map .geo-coordinates-wrap .map-wrap #mapGetInitial input.glass {
+.settings_page_open_user_map .geo-coordinates-wrap .map-wrap #mapGetInitial .leaflet-control-geosearch.leaflet-geosearch-bar form {
+  background-image: url(images/ico_search_address_2.png);
+  background-position: right 1px;
+  background-repeat: no-repeat;
+  background-size: 30px;
+  background-color: #fff;
+}
+
+.settings_page_open_user_map .geo-coordinates-wrap .map-wrap #mapGetInitial .leaflet-control-geosearch.leaflet-geosearch-bar form input[type=text] {
+  width: calc(100% - 35px);
+  padding: 9px 13px 9px 0;
+  min-width: unset;
+  min-height: unset;
+  border: none !important;
   -webkit-box-shadow: none !important;
           box-shadow: none !important;
-  border: none !important;
+  margin: 0 !important;
+  outline: none !important;
+  font-size: 14px;
+}
+
+@media screen and (max-width: 768px) {
+  .settings_page_open_user_map .geo-coordinates-wrap .map-wrap #mapGetInitial .leaflet-control-geosearch.leaflet-geosearch-bar form input[type=text] {
+    font-size: 16px;
+  }
+}
+
+.settings_page_open_user_map .geo-coordinates-wrap .map-wrap #mapGetInitial .leaflet-control-geosearch.leaflet-geosearch-bar form button.reset {
+  right: 25px;
 }
 
 .settings_page_open_user_map .geo-coordinates-wrap .map-wrap #mapGetInitial.map-style_Custom1 .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {

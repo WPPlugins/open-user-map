@@ -19,6 +19,7 @@
     background-color: #fff;
     color: #333;
     border-radius: 0;
+    font-size: 16px;
   }
 
   h1, h2, h3, h4 {
@@ -38,6 +39,8 @@
 
   $colors: (primary : #2271b1,
       highlight: red);
+
+  $search_input_width: 320px;
 
   input.oum-switch[type="checkbox"] {
     position: relative;
@@ -151,16 +154,26 @@
         .leaflet-popup-content {
           margin: 0;
           min-width: 250px;
+          max-height: 400px;
+          overflow: auto;
 
           .oum_location_image {
+            background-color: #eee;
+    
             img {
-              width: 100%;
-              height: auto;
+              max-height: 220px;
+              max-width: 100%;
+              aspect-ratio: unset;
+              margin: 0 auto;
             }
           }
 
           .oum_location_text {
             padding: 15px;
+
+            a {
+              color: map-get($colors, "primary");
+            }
 
             .oum_location_date {
               opacity: 0.8;
@@ -271,6 +284,15 @@
                 text-indent: -9999px;
                 margin: 6px 0;
               }
+
+              .oum_custom_field span {
+                background:rgba(0, 0, 0, 0.1);
+                display: inline-block;
+                padding: 3px 5px;
+                border-radius: 5px;
+                margin-right: 5px;
+                font-size: 13px;
+              }
             }
 
             .oum_location_description {
@@ -280,6 +302,10 @@
 
             audio {
               margin-top: 15px;
+            }
+
+            .oum_read_more {
+              margin-top: 10px;
             }
           }
         }
@@ -317,6 +343,16 @@
         }
       }
 
+      .leaflet-popup-close-button {
+        background: #fff;
+        border-radius: 99px;
+        font-size: 20px;
+        line-height: 22px;
+        text-align: center;
+        top: 5px;
+        right: 5px;
+      }
+
       .leaflet-control-layers-overlays {
         label {
           img {
@@ -334,6 +370,152 @@
         background-size: contain;
         background-position: center center;
         background-repeat: no-repeat;
+      }
+
+      .leaflet-control-search {
+        height: 34px;
+        box-sizing: border-box;
+        
+        &.search-exp {
+          width: $search_input_width;
+          max-width: 70vw;
+        }
+
+        .search-input {
+          box-sizing: border-box;
+          width: calc(100% - 34px);
+          min-width: unset;
+          min-height: unset;
+          border: none !important;
+          box-shadow: none !important;
+          outline: none !important;
+          font-size: 14px;
+
+          @media screen and (max-width: 768px) {
+            font-size: 16px;
+          }
+        }
+
+        .search-button {
+          background: url(images/ico_search_marker.png) 0 0 no-repeat #fff;
+          background-size: contain;
+        }
+
+        .search-tooltip {
+          width: 100%;
+          margin: 0;
+          padding: 0;
+          list-style: none;
+
+          .search-tip {
+            font-size: 12px;
+            line-height: 24px;
+            border-radius: 0;
+            padding-left: 8px;
+            padding-right: 8px;
+            display: flex;
+
+            img {
+              width: 20px;
+              height: 20px;
+              margin-right: 5px;
+              object-fit: contain;
+            }
+          }
+        }
+      }
+
+      .leaflet-control-geosearch {
+        &.leaflet-geosearch-button {
+          display: flex;
+          flex-wrap: nowrap;
+
+          &.active {
+            width: $search_input_width;
+            max-width: 70vw;
+          }
+  
+          form {
+            position: relative;
+            left: 0;
+            box-shadow: none;
+            border-radius: 0;
+            padding: 0;
+            width: calc(100% - 30px);
+            max-width: 100%;
+  
+            input[type=text] {
+              width: calc(100% - 20px);
+              margin: 0 20px 0 0 !important;
+              min-width: unset;
+              min-height: unset;
+              border: none !important;
+              box-shadow: none !important;
+              outline: none !important;
+              font-size: 14px;
+
+              @media screen and (max-width: 768px) {
+                font-size: 16px;
+              }
+            }
+  
+            .results.active {
+              width: calc(100% + 30px);
+  
+              &::after {
+                display: none;
+              }
+            }
+          }
+  
+          a.leaflet-bar-part {
+            flex: 0 0 30px;
+            width: 30px;
+            mask-image: none;
+            background-image: url(images/ico_search_address_2.png);
+            background-color: #fff;
+            background-size: contain;
+            background-position: center center;
+            background-repeat: no-repeat;
+            border-radius: 0;
+  
+            &::before,
+            &::after {
+              display: none;
+            }
+          }
+        }
+
+        &.leaflet-geosearch-bar {
+          form {
+            background-image: url(images/ico_search_address_2.png);
+            background-position: right 1px;
+            background-repeat: no-repeat;
+            background-size: 30px;
+            background-color: #fff;
+
+            input[type=text] {
+              width: calc(100% - 35px);
+              padding: 9px 13px 9px 0;
+              min-width: unset;
+              min-height: unset;
+              border: none !important;
+              box-shadow: none !important;
+              margin: 0 !important;
+              outline: none !important;
+              font-size: 14px;
+
+              @media screen and (max-width: 768px) {
+                padding: 0;
+                font-size: 16px;
+              }
+            }
+  
+            button.reset {
+              right: 25px;
+            }
+          }
+        }
       }
     }
 
@@ -391,6 +573,68 @@
           opacity: 1;
           transition: opacity 0.1s ease-in;
           transition-delay: 0.05s;
+        }
+      }
+    }
+
+    #oum_search_marker {
+      z-index: 400;
+      position: absolute !important;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+
+
+      .leaflet-control-search {
+        box-sizing: border-box;
+        height: 34px;
+        
+        &.search-exp {
+          width: $search_input_width;
+          max-width: 50vw;
+        }
+
+        .search-input {
+          box-sizing: border-box;
+          width: calc(100% - 34px);
+          min-width: unset;
+          min-height: unset;
+          border: none !important;
+          box-shadow: none !important;
+          outline: none !important;
+          font-size: 14px;
+
+          @media screen and (max-width: 768px) {
+            font-size: 16px;
+          }
+        }
+
+        .search-button {
+          background: url(images/ico_search_marker.png) 0 0 no-repeat #fff;
+          background-size: contain;
+        }
+
+        .search-tooltip {
+          width: 100%;
+          margin: 0;
+          padding: 0;
+          list-style: none;
+
+          .search-tip {
+            font-size: 12px;
+            line-height: 24px;
+            border-radius: 0;
+            padding-left: 8px;
+            padding-right: 8px;
+            display: flex;
+
+            img {
+              width: 20px;
+              height: 20px;
+              margin-right: 5px;
+              object-fit: contain;
+            }
+          }
         }
       }
     }
@@ -563,19 +807,39 @@
             a {
               text-decoration: none !important;
             }
-    
-            input.glass {
-              border: none !important;
-              box-shadow: none !important;
-              margin: 0 !important;
-              outline: none !important;
-              font-size: 14px;
 
-              @media screen and (max-width: 768px) {
-                padding: 0;
-                font-size: 16px;
+            .leaflet-control-geosearch {
+              &.leaflet-geosearch-bar {
+                form {
+                  background-image: url(images/ico_search_address_2.png);
+                  background-position: right 1px;
+                  background-repeat: no-repeat;
+                  background-size: 30px;
+                  background-color: #fff;
+      
+                  input[type=text] {
+                    width: calc(100% - 35px);
+                    padding: 9px 13px 9px 0;
+                    min-width: unset;
+                    min-height: unset;
+                    border: none !important;
+                    box-shadow: none !important;
+                    margin: 0 !important;
+                    outline: none !important;
+                    font-size: 14px;
+  
+                    @media screen and (max-width: 768px) {
+                      font-size: 16px;
+                    }
+                  }
+        
+                  button.reset {
+                    right: 25px;
+                  }
+                }
               }
             }
+            
 
             &.map-style_Custom1 {
               // map tiles
@@ -607,6 +871,15 @@
               .leaflet-tile-pane .leaflet-layer:nth-child(2) .leaflet-tile {
                 filter: sepia(0) contrast(1) invert(1) brightness(2);
               }
+            }
+
+            .leaflet-control-locate-location-arrow {
+              mask-image: none;
+              background-image: url(images/ico_mylocation.svg);
+              background-color: transparent;
+              background-size: contain;
+              background-position: center center;
+              background-repeat: no-repeat;
             }
           }
         }
@@ -744,7 +1017,7 @@
           cursor: pointer;
           font-size: 19px;
           margin: 40px 0 10px;
-          background-color: map-get($colors, "primary");
+          background: map-get($colors, "primary");
           padding: 15px 30px;
           line-height: 1;
           border: none;
@@ -767,7 +1040,7 @@
           &:hover, 
           &:active {
             color: white;
-            background-color: darken(map-get($colors, "primary"), 10%);
+            background: darken(map-get($colors, "primary"), 10%);
           }
 
           @media screen and (max-width: 768px) {
@@ -793,7 +1066,7 @@
           cursor: pointer;
           font-size: 19px;
           margin: 40px 0 10px;
-          background-color: map-get($colors, "primary");
+          background: map-get($colors, "primary");
           padding: 15px 30px;
           line-height: 1;
           border: none;
@@ -803,7 +1076,7 @@
           &:hover, 
           &:active {
             color: white;
-            background-color: darken(map-get($colors, "primary"), 10%);
+            background: darken(map-get($colors, "primary"), 10%);
           }
         }
       }
@@ -839,17 +1112,48 @@
           }
         }
 
-        input.glass {
-          border: none !important;
-          box-shadow: none !important;
-          margin: 0 !important;
-          outline: none !important;
-          font-size: 14px;
+        .leaflet-control-geosearch {
+          &.leaflet-geosearch-bar {
+            max-width: calc(100% - 67px);
+            margin: 10px 10px 0 auto;
 
-          @media screen and (max-width: 768px) {
-            padding: 0;
-            font-size: 16px;
+            form {
+              background-image: url(images/ico_search_address_2.png);
+              background-position: right 1px;
+              background-repeat: no-repeat;
+              background-size: 30px;
+              background-color: #fff;
+  
+              input[type=text] {
+                width: calc(100% - 35px);
+                padding: 9px 13px 9px 0;
+                min-width: unset;
+                min-height: unset;
+                border: none !important;
+                box-shadow: none !important;
+                margin: 0 !important;
+                outline: none !important;
+                font-size: 14px;
+
+                @media screen and (max-width: 768px) {
+                  font-size: 16px;
+                }
+              }
+    
+              button.reset {
+                right: 25px;
+              }
+            }
           }
+        }
+
+        .leaflet-control-locate-location-arrow {
+          mask-image: none;
+          background-image: url(images/ico_mylocation.svg);
+          background-color: transparent;
+          background-size: contain;
+          background-position: center center;
+          background-repeat: no-repeat;
         }
 
         &.map-style_Custom1 {
@@ -886,6 +1190,200 @@
       }
     }
   }
+
+  #location-fullscreen-container { 
+    display: none;
+    position: fixed;
+    z-index: 999999;
+    left:0;
+    right: 0;
+    top:0;
+    bottom: 0;
+    overflow: hidden;
+    
+    .location-content-wrap {
+      background-color: #fff;
+      height: 100%;
+      overflow: auto;
+
+      .oum_location_image {
+        background-color: #eee;
+
+        img {
+          max-height: 70vw;
+          margin: 0 auto;
+        }
+      }
+  
+      .oum_location_text {
+        padding: 35px 20px;
+
+        a {
+          color: map-get($colors, "primary");
+        }
+  
+        .oum_location_date {
+          opacity: 0.8;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          font-size: 11px;
+          margin-bottom: 5px;
+        }
+  
+        .oum_location_address {
+          opacity: 0.8;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          font-size: 11px;
+          margin-bottom: 10px;
+        }
+  
+        .oum_location_name {
+          font-size: 20px;
+          font-weight: bold;
+          margin-top: 0;
+          margin-bottom: 10px;
+        }
+  
+        .oum_location_custom_fields {
+          margin-bottom: 10px;
+          font-size: 14px;
+          opacity: 0.8;
+  
+          a {
+            display: block;
+          }
+  
+          a[href*=facebook] {
+            display: inline-block;
+            margin: 6px 1px;
+            top: -2px;
+            position: relative;
+            width: 20px;
+            height: 20px;
+            background: url(images/ico_facebook_50x50.png) no-repeat center center transparent;
+            background-size: contain;
+            text-indent: -9999px;
+            margin: 6px 0;
+          }
+  
+          a[href*=instagram] {
+            display: inline-block;
+            margin: 6px 1px;
+            top: -2px;
+            position: relative;
+            width: 20px;
+            height: 20px;
+            background: url(images/ico_instagram_50x50.png) no-repeat center center transparent;
+            background-size: contain;
+            text-indent: -9999px;
+            margin: 6px 0;
+          }
+  
+          a[href*=linkedin] {
+            display: inline-block;
+            margin: 6px 1px;
+            top: -2px;
+            position: relative;
+            width: 20px;
+            height: 20px;
+            background: url(images/ico_linkedin_50x50.png) no-repeat center center transparent;
+            background-size: contain;
+            text-indent: -9999px;
+            margin: 6px 0;
+          }
+  
+          a[href*=twitter] {
+            display: inline-block;
+            margin: 6px 1px;
+            top: -2px;
+            position: relative;
+            width: 20px;
+            height: 20px;
+            background: url(images/ico_twitter_50x50.png) no-repeat center center transparent;
+            background-size: contain;
+            text-indent: -9999px;
+            margin: 6px 0;
+          }
+  
+          a[href*=youtube] {
+            display: inline-block;
+            margin: 6px 1px;
+            top: -2px;
+            position: relative;
+            width: 20px;
+            height: 20px;
+            background: url(images/ico_youtube_50x50.png) no-repeat center center transparent;
+            background-size: contain;
+            text-indent: -9999px;
+            margin: 6px 0;
+          }
+  
+          a[href*=soundcloud] {
+            display: inline-block;
+            margin: 6px 1px;
+            top: -2px;
+            position: relative;
+            width: 20px;
+            height: 20px;
+            background: url(images/ico_soundcloud_50x50.png) no-repeat center center transparent;
+            background-size: contain;
+            text-indent: -9999px;
+            margin: 6px 0;
+          }
+
+          .oum_custom_field span {
+            background:rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            padding: 3px 5px;
+            border-radius: 5px;
+            margin-right: 5px;
+            font-size: 13px;
+          }
+        }
+  
+        .oum_location_description {
+          font-size: 14px;
+          opacity: 0.8;
+        }
+  
+        audio {
+          margin-top: 15px;
+        }
+
+        .oum_read_more {
+          margin-top: 10px;
+        }
+      }
+    }
+
+    #close-location-fullscreen {
+      position: absolute;
+      z-index: 1;
+      top: 16px;
+      right: 16px;
+      font-size: 18px;
+      line-height: 24px;
+      display: inline-block;
+      color: #333;
+      background: #fff;
+      border-radius: 99px;
+      width: 24px;
+      height: 24px;
+      text-align: center;
+      cursor: pointer;
+
+      &:hover {
+        color: map-get($colors, "primary");
+      }
+    }
+
+    @media (max-width: 768px) { 
+      &.visible { 
+        display: block;
+      }
+    }
+  }
 }
 
 .open-user-map-image-gallery {
@@ -916,4 +1414,14 @@
 
 .open-user-map-location-map {
   aspect-ratio: 1.5;
+}
+
+body.oum-location-opened {
+  @media (max-width: 768px) {
+    overflow: hidden;
+  }
+}
+
+body.oum-add-location-opened {
+  overflow: hidden;
 }

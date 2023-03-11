@@ -514,6 +514,95 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
             </tr>
 
             <tr valign="top">
+              <th scope="row"><?php 
+    echo  __( 'Searchbar', 'open-user-map' ) ;
+    ?></th>
+              <td>
+                <?php 
+    $oum_enable_searchbar = get_option( 'oum_enable_searchbar', 'on' );
+    ?>
+                <input class="oum-switch" type="checkbox" name="oum_enable_searchbar" id="oum_enable_searchbar" <?php 
+    echo  ( $oum_enable_searchbar === 'on' ? 'checked' : '' ) ;
+    ?>>
+                <label for="oum_enable_searchbar"></label><br><br>
+                <div class="wrap-searchbar-settings">
+                  <strong><?php 
+    echo  __( 'Type of search:', 'open-user-map' ) ;
+    ?></strong><br>
+                  <select name="oum_searchbar_type" id="oum_searchbar_type">
+                    <?php 
+    $oum_searchbar_type = ( get_option( 'oum_searchbar_type' ) ? get_option( 'oum_searchbar_type' ) : 'address' );
+    $items = $this->oum_searchbar_types;
+    foreach ( $items as $val => $label ) {
+        $selected = ( $oum_searchbar_type == $val ? 'selected' : '' );
+        echo  "<option value='{$val}' {$selected}>{$label}</option>" ;
+    }
+    ?>
+                  </select><br><br>
+                  <span class="description"><?php 
+    echo  __( 'If enabled this will automatically hide the button of the selected type and show a searchbar instead.', 'open-user-map' ) ;
+    ?></span><br>
+                </div>
+              </td>
+            </tr>
+
+            <tr valign="top">
+              <th scope="row">
+                <?php 
+    echo  __( 'Search for Address (OSM geosearch)', 'open-user-map' ) ;
+    ?>
+              </th>
+              <td>
+                <?php 
+    $oum_enable_searchaddress_button = get_option( 'oum_enable_searchaddress_button', 'on' );
+    $oum_searchaddress_label = get_option( 'oum_searchaddress_label' );
+    ?>
+                <input class="oum-switch" type="checkbox" name="oum_enable_searchaddress_button" id="oum_enable_searchaddress_button" <?php 
+    echo  ( $oum_enable_searchaddress_button === 'on' ? 'checked' : '' ) ;
+    ?>>
+                <label for="oum_enable_searchaddress_button"><?php 
+    echo  __( 'Button', 'open-user-map' ) ;
+    ?></label><br><br>
+                <strong><?php 
+    echo  __( 'Custom Label:', 'open-user-map' ) ;
+    ?></strong><br>
+                <input class="regular-text" type="text" name="oum_searchaddress_label" id="oum_searchaddress_label" placeholder="<?php 
+    echo  esc_attr( $this->oum_searchaddress_label_default ) ;
+    ?>" value="<?php 
+    echo  esc_attr( $oum_searchaddress_label ) ;
+    ?>">
+              </td>
+            </tr>
+
+            <tr valign="top">
+              <th scope="row">
+                <?php 
+    echo  __( 'Search for Markers (OUM Locations)', 'open-user-map' ) ;
+    ?>
+              </th>
+              <td>
+                <?php 
+    $oum_enable_searchmarkers_button = get_option( 'oum_enable_searchmarkers_button', 'on' );
+    $oum_searchmarkers_label = get_option( 'oum_searchmarkers_label' );
+    ?>
+                <input class="oum-switch" type="checkbox" name="oum_enable_searchmarkers_button" id="oum_enable_searchmarkers_button" <?php 
+    echo  ( $oum_enable_searchmarkers_button === 'on' ? 'checked' : '' ) ;
+    ?>>
+                <label for="oum_enable_searchmarkers_button"><?php 
+    echo  __( 'Button', 'open-user-map' ) ;
+    ?></label><br><br>
+                <strong><?php 
+    echo  __( 'Custom Label:', 'open-user-map' ) ;
+    ?></strong><br>
+                <input class="regular-text" type="text" name="oum_searchmarkers_label" id="oum_searchmarkers_label" placeholder="<?php 
+    echo  esc_attr( $this->oum_searchmarkers_label_default ) ;
+    ?>" value="<?php 
+    echo  esc_attr( $oum_searchmarkers_label ) ;
+    ?>">
+              </td>
+            </tr>
+
+            <tr valign="top">
               <?php 
     $oum_enable_fullscreen = get_option( 'oum_enable_fullscreen', 'on' );
     ?>
@@ -558,21 +647,6 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
     }
     
     ?>
-
-            <tr valign="top">
-              <?php 
-    $oum_enable_searchaddress = get_option( 'oum_enable_searchaddress', 'on' );
-    ?>
-              <th scope="row"><?php 
-    echo  __( '„Enter address“ searchbar', 'open-user-map' ) ;
-    ?></th>
-              <td>
-                <input class="oum-switch" type="checkbox" name="oum_enable_searchaddress" id="oum_enable_searchaddress" <?php 
-    echo  ( $oum_enable_searchaddress === 'on' ? 'checked' : '' ) ;
-    ?>>
-                <label for="oum_enable_searchaddress"></label><br><br>
-              </td>
-            </tr>
 
           </table>
         </div>
@@ -649,7 +723,6 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
             <tr valign="top">
               <?php 
     $oum_map_label = get_option( 'oum_map_label' );
-    $oum_searchaddress_label = get_option( 'oum_searchaddress_label' );
     ?>
               <th scope="row"><?php 
     echo  __( '„Map“ field', 'open-user-map' ) ;
@@ -663,16 +736,6 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
     ?>" value="<?php 
     echo  esc_attr( $oum_map_label ) ;
     ?>">
-                <br><br>
-                <strong><?php 
-    echo  __( 'Custom Label for Search field:', 'open-user-map' ) ;
-    ?></strong><br>
-                <input class="regular-text" type="text" name="oum_searchaddress_label" id="oum_searchaddress_label" placeholder="<?php 
-    echo  esc_attr( $this->oum_searchaddress_label_default ) ;
-    ?>" value="<?php 
-    echo  esc_attr( $oum_searchaddress_label ) ;
-    ?>">
-                <br><br>
               </td>
             </tr>
 
@@ -952,7 +1015,7 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
     echo  __( 'Custom Label:', 'open-user-map' ) ;
     ?></strong><br>
                 <input class="regular-text" type="text" name="oum_address_label" id="oum_address_label" placeholder="<?php 
-    echo  esc_attr( $this->oum_address_label_default ) ;
+    echo  esc_attr( $this->oum_searchaddress_label_default ) ;
     ?>" value="<?php 
     echo  esc_attr( $oum_address_label ) ;
     ?>">

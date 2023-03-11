@@ -13,8 +13,9 @@
     $types,
     $oum_marker_types_label, 
     $oum_title_label, 
-    $oum_address_label, 
+    $oum_address_label,
     $oum_description_label, 
+    $oum_searchaddress_label, 
     $oum_ui_color, 
     $oum_enable_user_notification, 
     $text_notify_me_on_publish_label, 
@@ -26,7 +27,8 @@
     $oum_addanother_label) { 
 
     echo '<div class="open-user-map">';
-    require_once "$plugin_path/templates/partial-map-add-location.php";
+      require_once "$plugin_path/templates/partial-map-add-location.php";
+      echo '<div id="location-fullscreen-container"><div class="location-content-wrap"></div><div id="close-location-fullscreen" onClick="oumMap.closePopup()">✕</div></div>';
     echo '</div>';
   });
   ?>

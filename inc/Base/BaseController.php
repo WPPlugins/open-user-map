@@ -14,10 +14,11 @@ class BaseController
     public  $post_status ;
     public  $oum_title_label_default ;
     public  $oum_map_label_default ;
-    public  $oum_searchaddress_label_default ;
-    public  $oum_marker_types_label_default ;
     public  $oum_address_label_default ;
     public  $oum_description_label_default ;
+    public  $oum_marker_types_label_default ;
+    public  $oum_searchmarkers_label_default ;
+    public  $oum_searchaddress_label_default ;
     public  $oum_addanother_label_default ;
     public  $map_styles = array(
         "Stamen.TonerLite"     => "TonerLite (Stamen)",
@@ -60,6 +61,10 @@ class BaseController
         "html"     => "HTML [PRO]",
     ) ;
     public  $oum_title_required_default = true ;
+    public  $oum_searchbar_types = array(
+        "address" => "Search for Address (OSM geosearch)",
+        "markers" => "Search for Markers (OUM Locations)",
+    ) ;
     public function __construct()
     {
         $this->plugin_path = plugin_dir_path( dirname( dirname( __FILE__ ) ) );
@@ -71,10 +76,11 @@ class BaseController
         //Default labels
         $this->oum_title_label_default = __( 'Title', 'open-user-map' );
         $this->oum_map_label_default = __( 'Click on the map to set a marker', 'open-user-map' );
-        $this->oum_searchaddress_label_default = __( 'Enter address', 'open-user-map' );
-        $this->oum_marker_types_label_default = __( 'Type', 'open-user-map' );
-        $this->oum_address_label_default = __( 'Address', 'open-user-map' );
         $this->oum_description_label_default = __( 'Description', 'open-user-map' );
+        $this->oum_address_label_default = __( 'Address', 'open-user-map' );
+        $this->oum_marker_types_label_default = __( 'Type', 'open-user-map' );
+        $this->oum_searchaddress_label_default = __( 'Enter address', 'open-user-map' );
+        $this->oum_searchmarkers_label_default = __( 'Find marker', 'open-user-map' );
         $this->oum_addanother_label_default = __( 'Add another location', 'open-user-map' );
         add_action( 'init', array( $this, 'oum_init' ) );
     }
@@ -146,6 +152,13 @@ class BaseController
             $this->plugin_version
         );
         //https://github.com/domoritz/leaflet-locatecontrol
+        wp_enqueue_style(
+            'oum_leaflet_search_css',
+            $this->plugin_url . 'src/leaflet/leaflet-search.css',
+            array(),
+            $this->plugin_version
+        );
+        //https://github.com/stefanocudini/leaflet-search
         wp_enqueue_script(
             'oum_leaflet_js',
             $this->plugin_url . 'src/leaflet/leaflet.js',
@@ -203,6 +216,13 @@ class BaseController
             $this->plugin_version
         );
         //https://github.com/ghybs/Leaflet.FeatureGroup.SubGroup
+        wp_enqueue_script(
+            'oum_leaflet_search_js',
+            $this->plugin_url . 'src/leaflet/leaflet-search.js',
+            array( 'oum_leaflet_polyfill_unfetch_js' ),
+            $this->plugin_version
+        );
+        //https://github.com/stefanocudini/leaflet-search
         wp_enqueue_script(
             'oum_frontend_block_map_js',
             $this->plugin_url . 'src/js/frontend-block-map.js',

@@ -250,7 +250,6 @@
   }
 
   //Setting: "Add Location"-Button text
-  console.log(jQuery('#oum_enable_add_location'));
   if(jQuery('#oum_enable_add_location').length > 0) {
 
     plusButtonLabel(jQuery('#oum_enable_add_location').is(':checked'));
@@ -265,6 +264,46 @@
         jQuery('#plus_button_label').show();
       }else{
         jQuery('#plus_button_label').hide();
+      }
+    }
+  }
+
+  //Setting: Enable Filterable Marker Categories
+  if(jQuery('#oum_enable_marker_types').length > 0) {
+    
+    toggleMarkerCategoriesSettings(jQuery('#oum_enable_marker_types').is(':checked'));
+
+    jQuery('#oum_enable_marker_types').on('click', function(e){
+      toggleMarkerCategoriesSettings(this.checked);
+    });
+
+    function toggleMarkerCategoriesSettings(val) {
+      if(val) {
+        // show
+        jQuery('.wrap-marker-categories-settings').show();
+      }else{
+        // hide
+        jQuery('.wrap-marker-categories-settings').hide();
+      }
+    }
+  }
+
+  //Setting: Enable Searchbar
+  if(jQuery('#oum_enable_searchbar').length > 0) {
+    
+    toggleSearchbarSettings(jQuery('#oum_enable_searchbar').is(':checked'));
+
+    jQuery('#oum_enable_searchbar').on('click', function(e){
+      toggleSearchbarSettings(this.checked);
+    });
+
+    function toggleSearchbarSettings(val) {
+      if(val) {
+        // show
+        jQuery('.wrap-searchbar-settings').show();
+      }else{
+        // hide
+        jQuery('.wrap-searchbar-settings').hide();
       }
     }
   }

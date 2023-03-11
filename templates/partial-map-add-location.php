@@ -358,7 +358,7 @@ if ( get_option( 'oum_enable_image', 'on' ) === 'on' || get_option( 'oum_enable_
       <?php 
 ?>
 
-      <input type="submit" id="oum_submit_btn" style="background-color: <?php 
+      <input type="submit" id="oum_submit_btn" style="background: <?php 
 echo  $oum_ui_color ;
 ?>" value="<?php 
 echo  ( get_option( 'oum_submit_button_label' ) ? get_option( 'oum_submit_button_label' ) : __( 'Submit location for review', 'open-user-map' ) ) ;
@@ -374,7 +374,7 @@ echo  ( $thankyou_headline ? $thankyou_headline : __( 'Thank you!', 'open-user-m
       <p><?php 
 echo  ( $thankyou_text ? $thankyou_text : __( 'We will check your location suggestion and release it as soon as possible.', 'open-user-map' ) ) ;
 ?></p>
-      <button id="oum_add_another_location" style="background-color: <?php 
+      <button id="oum_add_another_location" style="background: <?php 
 echo  $oum_ui_color ;
 ?>" type="button"><?php 
 echo  $oum_addanother_label ;

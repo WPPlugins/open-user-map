@@ -27,13 +27,17 @@ $oum_plus_button_label = ( get_option( 'oum_plus_button_label' ) ? get_option( '
 $oum_marker_types_label = ( get_option( 'oum_marker_types_label' ) ? get_option( 'oum_marker_types_label' ) : $this->oum_marker_types_label_default );
 $oum_title_label = ( get_option( 'oum_title_label' ) ? get_option( 'oum_title_label' ) : $this->oum_title_label_default );
 $oum_map_label = ( get_option( 'oum_map_label' ) ? get_option( 'oum_map_label' ) : $this->oum_map_label_default );
-$oum_enable_searchaddress = ( get_option( 'oum_enable_searchaddress', 'on' ) === 'on' ? 'true' : 'false' );
-$oum_searchaddress_label = ( get_option( 'oum_searchaddress_label' ) ? get_option( 'oum_searchaddress_label' ) : $this->oum_searchaddress_label_default );
 $oum_address_label = ( get_option( 'oum_address_label' ) ? get_option( 'oum_address_label' ) : $this->oum_address_label_default );
 $oum_description_label = ( get_option( 'oum_description_label' ) ? get_option( 'oum_description_label' ) : $this->oum_description_label_default );
 $oum_addanother_label = ( get_option( 'oum_addanother_label' ) ? get_option( 'oum_addanother_label' ) : $this->oum_addanother_label_default );
 $oum_enable_fixed_map_bounds = get_option( 'oum_enable_fixed_map_bounds' );
 $oum_minimum_zoom_level = get_option( 'oum_minimum_zoom_level' );
+$oum_enable_searchbar = ( get_option( 'oum_enable_searchbar', 'on' ) === 'on' ? 'true' : 'false' );
+$oum_searchbar_type = ( get_option( 'oum_searchbar_type' ) ? get_option( 'oum_searchbar_type' ) : 'address' );
+$oum_enable_searchmarkers_button = ( get_option( 'oum_enable_searchmarkers_button', 'on' ) === 'on' ? 'true' : 'false' );
+$oum_searchmarkers_label = ( get_option( 'oum_searchmarkers_label' ) ? get_option( 'oum_searchmarkers_label' ) : $this->oum_searchmarkers_label_default );
+$oum_enable_searchaddress_button = ( get_option( 'oum_enable_searchaddress_button', 'on' ) === 'on' ? 'true' : 'false' );
+$oum_searchaddress_label = ( get_option( 'oum_searchaddress_label' ) ? get_option( 'oum_searchaddress_label' ) : $this->oum_searchaddress_label_default );
 // Custom Attribute: Map Size
 if ( isset( $block_attributes['size'] ) && $block_attributes['size'] != '' ) {
     $map_size = $block_attributes['size'];
@@ -87,7 +91,7 @@ $locations_list = array();
 foreach ( $locations as $post_id ) {
     // Prepare data
     $location_meta = get_post_meta( $post_id, '_oum_location_key', true );
-    $name = str_replace( "'", "\\'", htmlentities( get_the_title( $post_id ) ) );
+    $name = str_replace( "'", "\\'", get_the_title( $post_id ) );
     $address = ( isset( $location_meta['address'] ) ? str_replace( "'", "\\'", preg_replace( '/\\r|\\n/', '', $location_meta['address'] ) ) : '' );
     $text = ( isset( $location_meta["text"] ) ? str_replace( "'", "\\'", str_replace( array( "\r\n", "\r", "\n" ), "<br>", $location_meta["text"] ) ) : '' );
     $image = get_post_meta( $post_id, '_oum_location_image', true );
@@ -108,6 +112,8 @@ foreach ( $locations as $post_id ) {
         //use thumbnail if available
         $image = $image_thumb;
     }
+    //make image url relative (bugfix: prevent ssl related error when using getimagesize later)
+    $image = str_replace( get_site_url(), '', $image );
     $audio = get_post_meta( $post_id, '_oum_location_audio', true );
     // custom fields
     $custom_fields = [];

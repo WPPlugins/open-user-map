@@ -1,4 +1,4 @@
-<div class="section geo-coordinates-wrap">
+<div class="section section-id_1 geo-coordinates-wrap">
     <div class="map-wrap">
         <div id="mapGetLocation" class="leaflet-map map-style_<?php 
 echo  esc_attr( $map_style ) ;
@@ -92,7 +92,7 @@ wp_enqueue_script(
 ?>
 </div>
 
-<div class="section">
+<div class="section section-id_2">
     <label class="meta-label" for="oum_location_address">
         <?php 
 echo  __( 'Address', 'open-user-map' ) ;
@@ -103,7 +103,7 @@ echo  esc_attr( $address ) ;
 ?>"></input>
 </div>
 
-<div class="section">
+<div class="section section-id_3">
   <label class="meta-label" for="oum_location_image"><?php 
 echo  __( 'Image', 'open-user-map' ) ;
 ?></label>
@@ -124,7 +124,7 @@ echo  $image_tag ;
 ?><div onclick="oumRemoveImageUpload()" class="remove-upload">&times;</div></div>
 </div>
 
-<div class="section">
+<div class="section section-id_4">
   <label class="meta-label" for="oum_location_audio"><?php 
 echo  __( 'Audio', 'open-user-map' ) ;
 ?></label>
@@ -148,7 +148,7 @@ echo  $audio_tag ;
   </div>
 </div>
 
-<div class="section">
+<div class="section section-id_5">
     <label class="meta-label" for="oum_location_text">
         <?php 
 echo  __( 'Text', 'open-user-map' ) ;
@@ -184,7 +184,9 @@ if ( is_array( $active_custom_fields ) ) {
         
         if ( $custom_field['fieldtype'] == 'text' ) {
             ?>
-            <div class="section">
+            <div class="section section-id_cf-<?php 
+            echo  $index ;
+            ?>">
                 <label class="meta-label"><?php 
             echo  $label ;
             ?></label>
@@ -206,7 +208,9 @@ if ( is_array( $active_custom_fields ) ) {
         
         if ( $custom_field['fieldtype'] == 'link' ) {
             ?>
-            <div class="section">
+            <div class="section section-id_cf-<?php 
+            echo  $index ;
+            ?>">
                 <label class="meta-label"><?php 
             echo  $label ;
             ?></label>
@@ -228,7 +232,9 @@ if ( is_array( $active_custom_fields ) ) {
         
         if ( $custom_field['fieldtype'] == 'checkbox' ) {
             ?>
-            <div class="section">
+            <div class="section section-id_cf-<?php 
+            echo  $index ;
+            ?>">
                 <fieldset>
                     <legend><?php 
             echo  $label ;
@@ -246,7 +252,7 @@ if ( is_array( $active_custom_fields ) ) {
                 ?>][]" value="<?php 
                 echo  esc_attr( $option ) ;
                 ?>" <?php 
-                echo  ( isset( $meta_custom_fields[$index] ) && in_array( esc_attr( $option ), $meta_custom_fields[$index] ) ? 'checked' : '' ) ;
+                echo  ( isset( $meta_custom_fields[$index] ) && is_array( $meta_custom_fields[$index] ) && in_array( esc_attr( $option ), $meta_custom_fields[$index] ) ? 'checked' : '' ) ;
                 ?>>
                                 <span><?php 
                 echo  $option ;
@@ -270,7 +276,9 @@ if ( is_array( $active_custom_fields ) ) {
         
         if ( $custom_field['fieldtype'] == 'radio' ) {
             ?>
-            <div class="section">
+            <div class="section section-id_cf-<?php 
+            echo  $index ;
+            ?>">
                 <fieldset>
                     <legend><?php 
             echo  $label ;
@@ -312,7 +320,9 @@ if ( is_array( $active_custom_fields ) ) {
         
         if ( $custom_field['fieldtype'] == 'select' ) {
             ?>
-            <div class="section">
+            <div class="section section-id_cf-<?php 
+            echo  $index ;
+            ?>">
                 <label class="meta-label"><?php 
             echo  esc_attr( $label ) ;
             ?></label>

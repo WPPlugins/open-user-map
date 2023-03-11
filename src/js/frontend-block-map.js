@@ -46,6 +46,24 @@ document.addEventListener('DOMContentLoaded', function(e) {
   map.on('exitFullscreen', function () {
     originalContainer.appendChild(addLocationPopup);
   });
+
+  // Handle Location Bubble on small screens (show in fullscreen)
+  const locationFullscreenContainer = document.querySelector('.open-user-map #location-fullscreen-container');
+
+  // Event: Open Location Bubble
+  map.on('popupopen', function(locationBubble){
+    var el = locationFullscreenContainer;
+    el.querySelector('.location-content-wrap').innerHTML = locationBubble.popup.getContent();
+    locationFullscreenContainer.classList.add('visible');
+    document.querySelector('body').classList.add('oum-location-opened');
+  });
+
+  // Event: Close Location Bubble
+  map.on('popupclose', function(ev){
+    var el = locationFullscreenContainer;
+    el.classList.remove('visible');
+    document.querySelector('body').classList.remove('oum-location-opened');
+  });
   
 
   //make map reloadable (oumMap.invalidateSize()) after some preloader is ready
@@ -119,11 +137,64 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
     markers.addTo(map);
 
-    // Control: Legend (toggle marker subgroups)
-    const legendControl = L.control.layers(null, null, {
-      collapsed: oum_collapse_filter,
-      position: 'bottomright'
-    });
+    function customAutoSuggestText(text,val) {
+      return '<div><img src="' + val.layer.options.icon.options.iconUrl + '" />' + val.layer.options.title + '</div>';
+    }
+
+    // Control: search markers
+    if (oum_enable_searchmarkers_button && (!oum_enable_searchbar || oum_searchbar_type !== 'markers')) {
+      L.control.search({
+        textPlaceholder: oum_searchmarkers_label,
+        layer: markers,
+        propertyName: 'content',
+        initial: false,
+        buildTip: customAutoSuggestText,
+        firstTipSubmit: true,
+        autoCollapse: true, // resets search field
+        zoom: 5,
+      }).addTo(map);
+    }
+
+    // Searchbar: search markers
+    if (oum_enable_searchbar && oum_searchbar_type == 'markers') {
+      L.control.search({
+        container: 'oum_search_marker',
+        collapsed: false,
+        textPlaceholder: oum_searchmarkers_label,
+        layer: markers,
+        propertyName: 'content',
+        initial: false,
+        buildTip: customAutoSuggestText,
+        firstTipSubmit: true,
+        autoCollapse: true, // resets search field
+        zoom: 5,
+      }).addTo(map);
+    }
+
+
+    // Control: search address
+    if (oum_enable_searchaddress_button && (!oum_enable_searchbar || oum_searchbar_type !== 'address')) {
+      const searchControl = new GeoSearch.GeoSearchControl({
+        style: 'button', //bar, button
+        showMarker: false,
+        provider: new GeoSearch.OpenStreetMapProvider(),
+        searchLabel: oum_searchaddress_label,
+        updateMap: false,
+      });
+      map.addControl(searchControl);
+    }
+
+    // Searchbar: search address
+    if (oum_enable_searchbar && oum_searchbar_type == 'address') {
+      const searchControl = new GeoSearch.GeoSearchControl({
+        style: 'bar', //bar, button
+        showMarker: false,
+        provider: new GeoSearch.OpenStreetMapProvider(),
+        searchLabel: oum_searchaddress_label,
+        updateMap: false,
+      });
+      map.addControl(searchControl);
+    }
 
     // Control: get current location
     if (oum_enable_currentlocation) {
@@ -135,17 +206,11 @@ document.addEventListener('DOMContentLoaded', function(e) {
       }).addTo(map);
     }
 
-    // Control: search address
-    if (oum_enable_searchaddress) {
-      const searchControl = new GeoSearch.GeoSearchControl({
-        style: 'bar',
-        showMarker: false,
-        provider: new GeoSearch.OpenStreetMapProvider(),
-        searchLabel: oum_searchaddress_label,
-        updateMap: false,
-      });
-      map.addControl(searchControl);
-    }
+    // Control: Legend (toggle marker subgroups)
+    const legendControl = L.control.layers(null, null, {
+      collapsed: oum_collapse_filter,
+      position: 'bottomright'
+    });
 
     //Event: click on geosearch result
     map.on('geosearch/showlocation', function(e) {
@@ -186,7 +251,9 @@ document.addEventListener('DOMContentLoaded', function(e) {
               typeGroup.locations[i].lat,
               typeGroup.locations[i].lng
             ], {
+              title: typeGroup.locations[i].title,
               post_id: typeGroup.locations[i].post_id,
+              content: typeGroup.locations[i].title + ' | ' + typeGroup.locations[i].content.replace(/(<([^>]+)>)/gi, " ").replace(/\s\s+/g, " "),
               icon: L.icon({
                 iconUrl: typeGroup.locations[i].icon,
                 iconSize: [26, 41],
@@ -230,7 +297,9 @@ document.addEventListener('DOMContentLoaded', function(e) {
             locations_without_type[i].lat,
             locations_without_type[i].lng
           ], {
+            title: locations_without_type[i].title,
             post_id: locations_without_type[i].post_id,
+            content: locations_without_type[i].title + ' | ' + locations_without_type[i].content.replace(/(<([^>]+)>)/gi, " ").replace(/\s\s+/g, " "),
             icon: L.icon({
               iconUrl: locations_without_type[i].icon,
               iconSize: [26, 41],
@@ -265,7 +334,9 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
   })();
 
-  // Event: "Add location" Button click
+  
+  // Add Location
+
   if (document.getElementById('open-add-location-overlay') != null) {
     //init form map
     const map2 = L.map('mapGetLocation', {
@@ -301,6 +372,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
         L.tileLayer.provider(mapStyle).addTo(map2);
       }
 
+      // Add searchbar: address
       const search = new GeoSearch.GeoSearchControl({
         style: 'bar',
         showMarker: false,
@@ -427,10 +499,14 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
     })();
 
+    // Event: click on "Add location"
     document.getElementById('open-add-location-overlay').addEventListener('click', function(event) {
 
       // show overlay
       document.getElementById('add-location-overlay').classList.add('active');
+
+      // prevent body scrolling
+      document.querySelector('body').classList.add('oum-add-location-opened');
 
       // scroll to top of overlay
       window.scrollTo(0, document.getElementById('add-location-overlay').getBoundingClientRect().top + scrollY);
@@ -447,8 +523,12 @@ document.addEventListener('DOMContentLoaded', function(e) {
       document.getElementById('oum_location_notification').addEventListener('change', function(event) {
         if (this.checked) {
           document.getElementById('oum_author').classList.add('active');
+          document.getElementById('oum_location_author_name').required = true;
+          document.getElementById('oum_location_author_email').required = true;
         } else {
           document.getElementById('oum_author').classList.remove('active');
+          document.getElementById('oum_location_author_name').required = false;
+          document.getElementById('oum_location_author_email').required = false;
         }
       });
     }
@@ -459,6 +539,9 @@ document.addEventListener('DOMContentLoaded', function(e) {
       // Event: Close "Add location" popup on X
       document.getElementById('close-add-location-overlay').addEventListener('click', function(event) {
         document.getElementById('add-location-overlay').classList.remove('active');
+
+        // allow body scrolling
+        document.querySelector('body').classList.remove('oum-add-location-opened');
       });
 
       // Event: Close "Add location" popup on ESC key
