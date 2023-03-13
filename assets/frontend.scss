@@ -171,6 +171,10 @@
           .oum_location_text {
             padding: 15px;
 
+            * {
+              color: #000;
+            }
+
             a {
               color: map-get($colors, "primary");
             }
@@ -1217,6 +1221,10 @@
   
       .oum_location_text {
         padding: 35px 20px;
+
+        * {
+          color: #000;
+        }
 
         a {
           color: map-get($colors, "primary");

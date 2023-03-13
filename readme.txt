@@ -4,7 +4,7 @@ Tags: map, interactive map, leaflet map, leaflet
 Requires at least: 4.6
 Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 1.3.4
+Stable tag: 1.3.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -18,7 +18,7 @@ Let your visitors add markers to an interactive map (without registration). New 
 
 = 👩🏾‍🚀🤵👩🏻‍🎤👩🏽‍🌾👩🏿‍💻 Grow your community! =
 
-Adding locations is as simple as dropping a marker on a map. Your visitors can **search for addresses** worldwide to quickly find the right spots. You can add **custom fields** and descriptions to the form to collect the data you need. Image and audio uploads are possible and much more. Let your users collaborate!
+Adding locations is as simple as dropping a marker on a map. Your visitors can **search for addresses or markers** worldwide to quickly find the right spots. You can add **custom fields** and descriptions to the form to collect the data you need. Image and audio uploads are possible and much more. Let your users collaborate!
 
 = More than 60 options to customize =
 Use the **Gutenberg Block** or **Elementor Widget** to integrate your map or place the shortcode anywhere on your site. Close by locations will group together in clusters. Make use of Custom Fields to create the form accoding to your needs.
@@ -37,7 +37,7 @@ https://www.youtube.com/watch?v=kvIBY48yNgA
 - multiple marker styles
 - full width map size
 - keep map focus in fixed position (stay in an area)
-- Search for Markers
+- Search for Markers 🆕
 - Search for Address (OSM geosearch)
 - locations with custom fields! 🥳
 - private custom fields
@@ -181,6 +181,9 @@ Yes! You will find the "Open User Map"-Widget. The minimum required Elementor ve
 = Can I use marker clustering? =
 Yes! This is enabled by default. You can disable it in the settings.
 
+= Can I search for Markers? =
+Yes, you can. Just enable the "Search for Markers" feature which will render a button or full searchbar on the map. It is a fulltext search.
+
 = Can I go fullscreen? =
 Yes! There is a fullscreen control button on the top left of the map. You can disable it in the settings.
 
@@ -249,6 +252,9 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.3.5 =
+* Bugfix: color inside location info
 
 = 1.3.4 =
 * Feature Request: Search for markers

@@ -176,6 +176,10 @@
   padding: 15px;
 }
 
+.open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text * {
+  color: #000;
+}
+
 .open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-popup-content-wrapper .leaflet-popup-content .oum_location_text a {
   color: #2271b1;
 }
@@ -1260,6 +1264,10 @@
 
 .open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text {
   padding: 35px 20px;
+}
+
+.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text * {
+  color: #000;
 }
 
 .open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text a {
