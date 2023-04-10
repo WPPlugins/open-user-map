@@ -112,8 +112,13 @@ foreach ( $locations as $post_id ) {
         //use thumbnail if available
         $image = $image_thumb;
     }
-    //make image url relative (bugfix: prevent ssl related error when using getimagesize later)
-    $image = str_replace( get_site_url(), '', $image );
+    //make image url relative
+    $site_url = 'http://';
+    if ( isset( $_SERVER['HTTPS'] ) && $_SERVER['HTTPS'] === 'on' ) {
+        $site_url = 'https://';
+    }
+    $site_url .= $_SERVER['SERVER_NAME'];
+    $image = str_replace( $site_url, '', $image );
     $audio = get_post_meta( $post_id, '_oum_location_audio', true );
     // custom fields
     $custom_fields = [];

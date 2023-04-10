@@ -247,7 +247,7 @@ foreach ( $locations_list as $location ) {
             $height = '';
         }
         
-        $img_tag = '<div class="oum_location_image" ' . $height . '><img src="' . esc_url_raw( $location['image'] ) . '"></div>';
+        $img_tag = '<div class="oum_location_image" ' . $height . '><img class="skip-lazy" src="' . esc_url_raw( $location['image'] ) . '"></div>';
     } else {
         $img_tag = '';
     }

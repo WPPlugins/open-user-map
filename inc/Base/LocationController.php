@@ -103,9 +103,9 @@ class LocationController extends BaseController
         }
         
         // Contributor
+        $role = get_role( 'contributor' );
         
         if ( !is_null( $role ) ) {
-            $role = get_role( 'contributor' );
             $role->add_cap( 'edit_oum-locations' );
             $role->add_cap( 'delete_oum-locations' );
         }
