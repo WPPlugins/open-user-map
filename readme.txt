@@ -4,7 +4,7 @@ Tags: map, interactive map, leaflet map, leaflet
 Requires at least: 4.6
 Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 1.3.6
+Stable tag: 1.3.7
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -249,6 +249,9 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.3.7 =
+* Feature Request: Single Location template is now available in Site Editor
 
 = 1.3.6 =
 * Feature Request: Location images should always be excluded from Jetpack's Lazy Loading Feature
