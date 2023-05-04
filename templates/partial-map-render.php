@@ -64,6 +64,9 @@ echo  ( $marker_icon == 'user1' && $marker_user_icon ? esc_url( $marker_user_ico
           var marker_shadow_url = `<?php 
 echo  esc_url( $this->plugin_url ) ;
 ?>src/leaflet/images/marker-shadow.png`;
+          var oum_enable_scrollwheel_zoom_map = <?php 
+echo  $oum_enable_scrollwheel_zoom_map ;
+?>;
           var oum_enable_cluster = <?php 
 echo  $oum_enable_cluster ;
 ?>;
@@ -375,8 +378,11 @@ foreach ( $locations_list as $location ) {
         ?>
 
               if(oum_location.type) {
-                if(!locations_by_type.hasOwnProperty(oum_location.type)) {
-                  locations_by_type[oum_location.type] = {
+
+                // add new marker category to array if not exists
+                if(!locations_by_type.find(markercategory => markercategory.id === oum_location.type)) {
+                  let newmarkercategory = {
+                    id: oum_location.type,
                     name: `<?php 
         echo  esc_attr( $location["type_name"] ) ;
         ?>`,
@@ -384,9 +390,14 @@ foreach ( $locations_list as $location ) {
         echo  esc_attr( $location["icon"] ) ;
         ?>`,
                     locations : []
-                  };
+                  }
+                  locations_by_type.push(newmarkercategory);
                 }
-                locations_by_type[oum_location.type].locations.push(oum_location);
+
+                // add location to marker category
+                let markercategory = locations_by_type.find(markercategory => markercategory.id === oum_location.type);
+                markercategory.locations.push(oum_location);
+
               }
 
             <?php 

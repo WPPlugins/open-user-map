@@ -1,6 +1,7 @@
 <?php
 
 // Settings
+$oum_enable_scrollwheel_zoom_map = ( get_option( 'oum_enable_scrollwheel_zoom_map' ) === 'on' ? 'true' : 'false' );
 $oum_enable_cluster = ( get_option( 'oum_enable_cluster', 'on' ) === 'on' ? 'true' : 'false' );
 $oum_enable_fullscreen = ( get_option( 'oum_enable_fullscreen', 'on' ) === 'on' ? 'true' : 'false' );
 $oum_enable_gmaps_link = get_option( 'oum_enable_gmaps_link', 'on' );
@@ -17,7 +18,7 @@ $thankyou_text = get_option( 'oum_thankyou_text' );
 $thankyou_redirect = get_option( 'oum_thankyou_redirect' );
 $oum_enable_add_location = get_option( 'oum_enable_add_location', 'on' );
 $oum_enable_user_notification = get_option( 'oum_enable_user_notification' );
-$text_notify_me_on_publish_label = __( 'notify me on publish', 'open-user-map' );
+$text_notify_me_on_publish_label = ( get_option( 'oum_user_notification_label' ) ? get_option( 'oum_user_notification_label' ) : $this->oum_user_notification_label_default );
 $text_notify_me_on_publish_name = __( 'Your name', 'open-user-map' );
 $text_notify_me_on_publish_email = __( 'Your email', 'open-user-map' );
 $oum_enable_currentlocation = ( get_option( 'oum_enable_currentlocation' ) ? 'true' : 'false' );

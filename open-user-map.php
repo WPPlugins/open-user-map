@@ -8,7 +8,7 @@ Plugin Name: Open User Map | Everybody can add locations
 Plugin URI: https://wordpress.org/plugins/open-user-map/
 Description: Let your visitors add new markers to a map (without registration). New locations will wait for your approval before getting published. The map is based on Leaflet JS and offers you many free map and marker styles. So you do not need an API Key, Access Token or any other external registration. There are no API request limits.
 Author: 100plugins
-Version: 1.3.7
+Version: 1.3.8
 Author URI: https://www.open-user-map.com/
 License: GPLv3 or later
 Text Domain: open-user-map
@@ -95,12 +95,6 @@ if ( function_exists( 'oum_fs' ) ) {
     
     oum_fs()->add_action( 'after_uninstall', 'oum_fs_uninstall_cleanup' );
     // Better Opt-In Screen
-    add_action( 'admin_body_class', function ( $class ) {
-        if ( oum_fs()->is_activation_mode() ) {
-            $class .= ' oum-fs-optin-dashboard';
-        }
-        return $class;
-    } );
     oum_fs()->add_action( 'connect/before', function () {
         echo  '<div class="oum-wizard">
             <div class="hero">
@@ -118,11 +112,14 @@ if ( function_exists( 'oum_fs' ) ) {
     oum_fs()->add_action( 'connect/after', function () {
         echo  '</div></div>' ;
     } );
-    oum_fs()->add_filter( 'connect_message', function ( $text ) {
-        $current_user = wp_get_current_user();
-        $text = 'Never miss an important update - opt in to our security &amp; feature updates notifications, and non-sensitive diagnostic tracking with <a href="https://freemius.com/wordpress/usage-tracking/9083/open-user-map/" target="_blank" rel="noopener" tabindex="1">freemius.com</a>. This helps us a lot to develop a plugin that meets your expectations. Thank you!';
-        return $text;
-    } );
+    // oum_fs()->add_filter(
+    //     'connect_message',
+    //     function ($text) {
+    //         $current_user = wp_get_current_user();
+    //         $text = 'Never miss an important update - opt in to our security &amp; feature updates notifications, and non-sensitive diagnostic tracking with <a href="https://freemius.com/wordpress/usage-tracking/9083/open-user-map/" target="_blank" rel="noopener" tabindex="1">freemius.com</a>. This helps us a lot to develop a plugin that meets your expectations. Thank you!';
+    //         return $text;
+    //     }
+    // );
     // ... Your plugin's main file logic ...
     // Require once the composer autoload
     if ( file_exists( dirname( __FILE__ ) . '/vendor/autoload.php' ) ) {

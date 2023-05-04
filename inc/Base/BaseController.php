@@ -20,6 +20,7 @@ class BaseController
     public  $oum_searchmarkers_label_default ;
     public  $oum_searchaddress_label_default ;
     public  $oum_addanother_label_default ;
+    public  $oum_user_notification_label_default ;
     public  $map_styles = array(
         "Stamen.TonerLite"     => "TonerLite (Stamen)",
         "Esri.WorldStreetMap"  => "WorldStreetMap (Esri)",
@@ -82,6 +83,7 @@ class BaseController
         $this->oum_searchaddress_label_default = __( 'Enter address', 'open-user-map' );
         $this->oum_searchmarkers_label_default = __( 'Find marker', 'open-user-map' );
         $this->oum_addanother_label_default = __( 'Add another location', 'open-user-map' );
+        $this->oum_user_notification_label_default = __( 'notify me on publish', 'open-user-map' );
         add_action( 'init', array( $this, 'oum_init' ) );
     }
     
@@ -261,7 +263,7 @@ class BaseController
             if ( !wp_verify_nonce( $nonce, 'oum_location' ) ) {
                 die;
             }
-            $data['oum_location_title'] = ( isset( $_POST['oum_location_title'] ) ? sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_title'] ) ) : time() );
+            $data['oum_location_title'] = ( isset( $_POST['oum_location_title'] ) && $_POST['oum_location_title'] != '' ? sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_title'] ) ) : time() );
             $data['oum_location_lat'] = sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_lat'] ) );
             $data['oum_location_lng'] = sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_lng'] ) );
             $data['oum_location_address'] = ( isset( $_POST['oum_location_address'] ) ? sanitize_text_field( wp_strip_all_tags( $_POST['oum_location_address'] ) ) : '' );

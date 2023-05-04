@@ -20,7 +20,7 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
         <div class="hero">
           <div class="logo">Open User Map</div>
           <div class="overline">Quick Setup (2/3)</div>
-          <h1>What kind of map do you need?</h1>
+          <h1>What type of map do you need?</h1>
           <ul class="steps">
             <li class="done"></li>
             <li class="done"></li>
@@ -166,14 +166,16 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
     ?>
               <th scope="row">
                 <?php 
-    echo  __( 'Show „Add location“ Button', 'open-user-map' ) ;
+    echo  __( 'Interactive Map', 'open-user-map' ) ;
     ?>
               </th>
               <td>
                 <input class="oum-switch" type="checkbox" id="oum_enable_add_location" name="oum_enable_add_location" <?php 
     echo  ( $oum_enable_add_location == 'on' ? 'checked' : '' ) ;
     ?>>
-                <label for="oum_enable_add_location"></label><br><br>
+                <label for="oum_enable_add_location"><?php 
+    echo  __( 'Show „Add location“ Button', 'open-user-map' ) ;
+    ?></label><br>
                 <span class="description"><?php 
     echo  __( 'This is the main feature of Open User Map. It enables your visitors to add new locations to your map.', 'open-user-map' ) ;
     ?></span><br>
@@ -510,6 +512,21 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
     echo  ( $oum_enable_cluster === 'on' ? 'checked' : '' ) ;
     ?>>
                 <label for="oum_enable_cluster"></label><br><br>
+              </td>
+            </tr>
+
+            <tr valign="top">
+              <?php 
+    $oum_enable_scrollwheel_zoom_map = get_option( 'oum_enable_scrollwheel_zoom_map' );
+    ?>
+              <th scope="row"><?php 
+    echo  __( 'Scroll Wheel Zoom', 'open-user-map' ) ;
+    ?></th>
+              <td>
+                <input class="oum-switch" type="checkbox" name="oum_enable_scrollwheel_zoom_map" id="oum_enable_scrollwheel_zoom_map" <?php 
+    echo  ( $oum_enable_scrollwheel_zoom_map === 'on' ? 'checked' : '' ) ;
+    ?>>
+                <label for="oum_enable_scrollwheel_zoom_map"></label><br><br>
               </td>
             </tr>
 

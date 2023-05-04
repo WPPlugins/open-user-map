@@ -64,6 +64,7 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_enable_audio');
         register_setting('open-user-map-settings-group', 'oum_audio_required');
         register_setting('open-user-map-settings-group', 'oum_custom_fields');
+        register_setting('open-user-map-settings-group', 'oum_enable_scrollwheel_zoom_map');
         register_setting('open-user-map-settings-group', 'oum_enable_cluster');
         register_setting('open-user-map-settings-group', 'oum_enable_fullscreen');
         register_setting('open-user-map-settings-group', 'oum_enable_currentlocation');
@@ -78,6 +79,7 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_submit_button_label');
         register_setting('open-user-map-settings-group', 'oum_form_headline');
         register_setting('open-user-map-settings-group', 'oum_enable_user_notification');
+        register_setting('open-user-map-settings-group', 'oum_user_notification_label');
         register_setting('open-user-map-settings-group', 'oum_user_notification_subject');
         register_setting('open-user-map-settings-group', 'oum_user_notification_message');
         register_setting('open-user-map-settings-group', 'oum_enable_admin_notification');
@@ -374,7 +376,9 @@ class Settings extends BaseController
             } else {
 
                 // IMPORT 
-                $csv_file = ABSPATH . str_replace(get_home_url() . '/', '', $_POST['url']);
+                $path_1 = wp_get_upload_dir()['basedir'];
+                $path_2 = explode('/uploads/', $_POST['url'])['1'];
+                $csv_file = $path_1 . '/' . $path_2;
                 $delimiter = $this->detectDelimiter($csv_file);
 
                 // parse csv file to array

@@ -4,7 +4,7 @@ Tags: map, interactive map, leaflet map, leaflet
 Requires at least: 4.6
 Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 1.3.7
+Stable tag: 1.3.8
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -249,6 +249,16 @@ Please do so! You can use the support forum to let us know about your ideas help
 15. Add Custom fields instead of "address" and "description"
 
 == Changelog ==
+
+= 1.3.8 =
+* Feature Request: "notify me on publish" text customizable
+* Feature Request: drop marker on current position
+* Feature Request: Enable scroll wheel zoom (optional)
+* Fix and optimize Quick Setup
+* Freemius SDK Update (2.5.7)
+* Bugfix: automatic popup open fails
+* Bugfix: Title field can't be unrequired
+* Bugfix: Import fails behing reverse proxy
 
 = 1.3.7 =
 * Feature Request: Single Location template is now available in Site Editor

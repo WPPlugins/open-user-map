@@ -23,10 +23,11 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
   const POPUP_MARKER_ID = getParameterByName('markerid');
   const enableFullscreen = (!iOS() && oum_enable_fullscreen) ? true : false;
+  const enableGestureHandlingMap = oum_enable_scrollwheel_zoom_map ? false : true;
 
   // init map and add fulscreen option
   const map = L.map(map_el, {
-    gestureHandling: true,
+    gestureHandling: enableGestureHandlingMap,
     fullscreenControl: enableFullscreen,
     fullscreenControlOptions: {
       position: 'topleft',
@@ -120,13 +121,16 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
     // Render locations
 
-    // Parent Layer (has subgroups of markers)
+    // Parent Layer (has subgroups of markers or all markers)
     let markers;
+
     if (!oum_enable_cluster) {
+      // clustering disabled
       markers = L.layerGroup({
         chunkedLoading: true
       });
     } else {
+      // clustering enabled
       markers = L.markerClusterGroup({
         showCoverageOnHover: false,
         removeOutsideVisibleBounds: false,
@@ -134,8 +138,6 @@ document.addEventListener('DOMContentLoaded', function(e) {
         chunkedLoading: true
       });
     }
-
-    markers.addTo(map);
 
     function customAutoSuggestText(text,val) {
       return '<div><img src="' + val.layer.options.icon.options.iconUrl + '" />' + val.layer.options.title + '</div>';
@@ -202,7 +204,9 @@ document.addEventListener('DOMContentLoaded', function(e) {
         flyTo: true,
         initialZoomLevel: 12,
         drawCircle: false,
-        drawMarker: false
+        drawMarker: false,
+        showCompass: false,
+        showPopup: false
       }).addTo(map);
     }
 
@@ -212,7 +216,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
       position: 'bottomright'
     });
 
-    //Event: click on geosearch result
+    // Event: click on geosearch result
     map.on('geosearch/showlocation', function(e) {
       let isInBounds = inititalMapBounds.contains(e.marker._latlng);
       const searchBar = document.querySelector(`#${map_el} .leaflet-geosearch-bar form`);
@@ -228,23 +232,15 @@ document.addEventListener('DOMContentLoaded', function(e) {
       }
     });
 
-    // Handle locations grouped by types
+
+    // Handle locations grouped by types (marker categories)
     if(locations_by_type.length > 0) {
 
-      let markerGroups = [];
+      locations_by_type.forEach(function(typeGroup) {
 
-      //add legend
-      legendControl.addTo(map);
-      
-      //create marker groups (empty)
-      locations_by_type.forEach(function(typeGroup, index) {
-        markerGroups[index] = L.featureGroup.subGroup(markers); //group1, group2, ...
-        legendControl.addOverlay(markerGroups[index], `<img src="${typeGroup.icon}">${typeGroup.name}`);
-      });
+        let locations = [];
 
-      locations_by_type.forEach(function(typeGroup, index){
-        
-        //add locations to each marker group
+        // create markers
         for (let i = 0; i < typeGroup.locations.length; i++) {
           let marker = L.marker(
             [
@@ -266,31 +262,31 @@ document.addEventListener('DOMContentLoaded', function(e) {
             }
           );
           marker.bindPopup(typeGroup.locations[i].content);
-          marker.addTo(markerGroups[index]);
+          locations.push(marker);
         }
 
-        //add marker group to map
-        markerGroups[index].addTo(map);
+        // build subgroup
+        let subgroup = L.featureGroup.subGroup(markers, locations); 
 
-        //open marker popup on ?markerid=123
-        markerGroups[index].eachLayer(function(layer){
-          if(layer.options.post_id && layer.options.post_id == POPUP_MARKER_ID){
-            if(!layer._icon) {
-              map.fitBounds(layer.__parent._bounds);
-            }else{
-              map.setView(layer.getLatLng(), 9);
-            }
-            layer.openPopup();
-          }
-        });
+        // add subgroup to map
+        subgroup.addTo(map);
+
+        // add subgroup to legend
+        legendControl.addOverlay(subgroup, `<img src="${typeGroup.icon}">${typeGroup.name}`);
+        
       });
+
+      // add legend to map
+      legendControl.addTo(map);
 
     }
 
     // Handle locations without types
     if(locations_without_type.length > 0) {
-      let markerGroup = L.featureGroup.subGroup(markers);
 
+      let locations = [];
+
+      // create markers
       for (let i = 0; i < locations_without_type.length; i++) {
         let marker = L.marker(
           [
@@ -312,25 +308,36 @@ document.addEventListener('DOMContentLoaded', function(e) {
           }
         );
         marker.bindPopup(locations_without_type[i].content);
-        marker.addTo(markerGroup);
+        locations.push(marker);
       }
 
-      //add marker group to map
-      markerGroup.addTo(map);
+      // build subgroup
+      let subgroup = L.featureGroup.subGroup(markers, locations); 
 
-      //open marker popup on ?markerid=123
-      markerGroup.eachLayer(function(layer){
-        if(layer.options.post_id && layer.options.post_id == POPUP_MARKER_ID){
-          if(!layer._icon) {
-            map.fitBounds(layer.__parent._bounds);
-          }else{
-            map.setView(layer.getLatLng(), 9);
-          }
-          layer.openPopup();
-        }
-      });
+      // add subgroup to map
+      subgroup.addTo(map);
+
     }
 
+    // automatically open popup on ?markerid=123
+    markers.eachLayer(function(layer) {
+
+      if(layer.options.post_id && layer.options.post_id === POPUP_MARKER_ID){
+
+        if(oum_enable_cluster) {
+          //marker clustering enabled
+          markers.zoomToShowLayer(layer, function() {
+            map.setView(layer.getLatLng(), 9);
+            layer.openPopup();
+          });
+        }else{
+          //marker clustering is not enabled
+          map.setView(layer.getLatLng(), 9);
+          layer.openPopup();
+        }
+
+      }
+    });
 
   })();
 
@@ -388,7 +395,9 @@ document.addEventListener('DOMContentLoaded', function(e) {
           flyTo: true,
           initialZoomLevel: 12,
           drawCircle: false,
-          drawMarker: false
+          drawMarker: false,
+          showCompass: false,
+          showPopup: false
         }).addTo(map2);
       }
 
