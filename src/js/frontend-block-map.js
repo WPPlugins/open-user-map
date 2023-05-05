@@ -139,6 +139,9 @@ document.addEventListener('DOMContentLoaded', function(e) {
       });
     }
 
+    // Add parent group to map
+    markers.addTo(map);
+
     function customAutoSuggestText(text,val) {
       return '<div><img src="' + val.layer.options.icon.options.iconUrl + '" />' + val.layer.options.title + '</div>';
     }
