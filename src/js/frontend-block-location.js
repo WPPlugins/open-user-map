@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
     // Set map style
     if(mapStyle == 'Custom1') {
-      L.tileLayer('http://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png').addTo(map);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png').addTo(map);
       L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
         tileSize: 512,
         zoomOffset: -1

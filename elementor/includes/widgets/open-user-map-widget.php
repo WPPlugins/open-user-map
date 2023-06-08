@@ -69,7 +69,7 @@ class Elementor_Open_User_Map_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => '',
 				'type' => \Elementor\Controls_Manager::RAW_HTML,
-				'raw' => __('Feel free to customize initial map position (Latitude, Longitude & Zoom).<br><br>This will override the general configuration from the <a href="options-general.php?page=open_user_map">settings</a>.', 'open-user-map'),
+				'raw' => __('Feel free to customize initial map position (Latitude, Longitude, Zoom OR Region).<br><br>This will override the general configuration from the <a href="options-general.php?page=open_user_map">settings</a>.', 'open-user-map'),
 				'content_classes' => 'oum-elementor-howto-description',
 			]
 		);
@@ -100,6 +100,25 @@ class Elementor_Open_User_Map_Widget extends \Elementor\Widget_Base {
 				'placeholder' => 'e.g. 13',
 				'min' => 3,
 				'max' => 15
+			]
+		);
+
+		$this->add_control(
+			'or',
+			[
+				'label' => '',
+				'type' => \Elementor\Controls_Manager::RAW_HTML,
+				'raw' => __('<b>OR</b>', 'open-user-map'),
+				'content_classes' => 'oum-elementor-howto-description',
+			]
+		);
+
+		$this->add_control(
+			'region',
+			[
+				'label' => esc_html__( 'Pre-select Region', 'open-user-map' ),
+				'type' => \Elementor\Controls_Manager::TEXT,
+				'placeholder' => 'e.g. Europe',
 			]
 		);
 
@@ -223,12 +242,14 @@ class Elementor_Open_User_Map_Widget extends \Elementor\Widget_Base {
 				<p>
 					<?php echo __('This block will show your Locations on a map in the front end.', 'open-user-map'); ?>
 				</p>
-				<?php if($settings['latitude'] != '' || $settings['longitude'] != '' || $settings['zoom'] != '' || $settings['types'] != '' || $settings['ids'] != ''): ?>
+				<?php if($settings['latitude'] != '' || $settings['longitude'] != '' || $settings['zoom'] != '' || $settings['region'] != '' || $settings['types'] != '' || $settings['ids'] != ''): ?>
 					<div class="oum-custom-settings">
-						<?php if($settings['latitude'] != '' || $settings['longitude'] != '' || $settings['zoom'] != ''): ?>
+						<?php if($settings['latitude'] != '' || $settings['longitude'] != '' || $settings['zoom'] != '' || $settings['region'] != ''): ?>
 							<p class="custom-settings-label">
 								<strong><?php echo __('Custom Map Position (optional):', 'open-user-map'); ?></strong>
 							</p>
+						<?php endif; ?>
+						<?php if($settings['latitude'] != '' || $settings['longitude'] != '' || $settings['zoom'] != ''): ?>
 							<div class="flex">
 								<div>
 									<div>
@@ -246,6 +267,17 @@ class Elementor_Open_User_Map_Widget extends \Elementor\Widget_Base {
 									<div>
 										<label><?php echo __('Zoom', 'open-user-map'); ?></label><br>
 										<input type="text" value="<?php echo $settings['zoom']; ?>" disabled>
+									</div>
+								</div>
+							</div>
+						<?php endif; ?>
+
+						<?php if($settings['region'] != ''): ?>
+							<div class="flex">
+								<div>
+									<div>
+										<label><?php echo __('Pre-select Region', 'open-user-map'); ?></label><br>
+										<input type="text" value="<?php echo $settings['region']; ?>" disabled>
 									</div>
 								</div>
 							</div>
@@ -284,6 +316,8 @@ class Elementor_Open_User_Map_Widget extends \Elementor\Widget_Base {
 			$long = $settings['longitude'] ? 'long="'.$settings['longitude'].'"' : '';
 			$zoom = $settings['zoom'] ? 'zoom="'.$settings['zoom'].'"' : '';
 
+			$region = $settings['region'] ? 'region="'.$settings['region'].'"' : '';
+
 			$types = $settings['types'] ? 'types="'.$settings['types'].'"' : '';
 			$ids = $settings['ids'] ? 'ids="'.$settings['ids'].'"' : '';
 			
@@ -293,7 +327,7 @@ class Elementor_Open_User_Map_Widget extends \Elementor\Widget_Base {
 			$height = $settings['oum_map_height'] ? 'height="'.$settings['oum_map_height'].'px"' : '';
 			$height_mobile = $settings['oum_map_height_mobile'] ? 'height_mobile="'.$settings['oum_map_height_mobile'].'px"' : '';
 			
-			echo do_shortcode('[open-user-map '. $lat . ' ' . $long . ' ' . $zoom . ' '. $types . ' '. $ids . ' '. $size .' '. $size_mobile .' '. $height .' '. $height_mobile .']'); 
+			echo do_shortcode('[open-user-map '. $lat . ' ' . $long . ' ' . $zoom . ' ' . $region . ' '. $types . ' '. $ids . ' '. $size .' '. $size_mobile .' '. $height .' '. $height_mobile .']'); 
 			?>
 
 		<?php endif; ?>

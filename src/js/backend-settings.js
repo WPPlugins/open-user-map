@@ -1,8 +1,8 @@
 (function(){
   const map = L.map('mapGetInitial', {
       scrollWheelZoom: false,
-      zoomSnap: 0.4,
-      zoomDelta: 0.4,
+      zoomSnap: 0,
+      zoomDelta: 0.5,
   });
 
   // Tabs
@@ -47,7 +47,7 @@
 
   // Set map style
   if(mapStyle == 'Custom1') {
-    L.tileLayer('http://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png').addTo(map);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png').addTo(map);
     L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
       tileSize: 512,
       zoomOffset: -1

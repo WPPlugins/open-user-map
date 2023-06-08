@@ -2,6 +2,8 @@
 
 // Settings
 $oum_enable_scrollwheel_zoom_map = ( get_option( 'oum_enable_scrollwheel_zoom_map' ) === 'on' ? 'true' : 'false' );
+$oum_enable_regions = get_option( 'oum_enable_regions' );
+$oum_regions_layout_style = get_option( 'oum_regions_layout_style', 'layout-1' );
 $oum_enable_cluster = ( get_option( 'oum_enable_cluster', 'on' ) === 'on' ? 'true' : 'false' );
 $oum_enable_fullscreen = ( get_option( 'oum_enable_fullscreen', 'on' ) === 'on' ? 'true' : 'false' );
 $oum_enable_gmaps_link = get_option( 'oum_enable_gmaps_link', 'on' );
@@ -30,6 +32,7 @@ $oum_title_label = ( get_option( 'oum_title_label' ) ? get_option( 'oum_title_la
 $oum_map_label = ( get_option( 'oum_map_label' ) ? get_option( 'oum_map_label' ) : $this->oum_map_label_default );
 $oum_address_label = ( get_option( 'oum_address_label' ) ? get_option( 'oum_address_label' ) : $this->oum_address_label_default );
 $oum_description_label = ( get_option( 'oum_description_label' ) ? get_option( 'oum_description_label' ) : $this->oum_description_label_default );
+$oum_upload_media_label = ( get_option( 'oum_upload_media_label' ) ? get_option( 'oum_upload_media_label' ) : $this->oum_upload_media_label_default );
 $oum_addanother_label = ( get_option( 'oum_addanother_label' ) ? get_option( 'oum_addanother_label' ) : $this->oum_addanother_label_default );
 $oum_enable_fixed_map_bounds = get_option( 'oum_enable_fixed_map_bounds' );
 $oum_minimum_zoom_level = get_option( 'oum_minimum_zoom_level' );
@@ -37,6 +40,7 @@ $oum_enable_searchbar = ( get_option( 'oum_enable_searchbar', 'on' ) === 'on' ? 
 $oum_searchbar_type = ( get_option( 'oum_searchbar_type' ) ? get_option( 'oum_searchbar_type' ) : 'address' );
 $oum_enable_searchmarkers_button = ( get_option( 'oum_enable_searchmarkers_button', 'on' ) === 'on' ? 'true' : 'false' );
 $oum_searchmarkers_label = ( get_option( 'oum_searchmarkers_label' ) ? get_option( 'oum_searchmarkers_label' ) : $this->oum_searchmarkers_label_default );
+$oum_searchmarkers_zoom = ( get_option( 'oum_searchmarkers_zoom' ) ? get_option( 'oum_searchmarkers_zoom' ) : $this->oum_searchmarkers_zoom_default );
 $oum_enable_searchaddress_button = ( get_option( 'oum_enable_searchaddress_button', 'on' ) === 'on' ? 'true' : 'false' );
 $oum_searchaddress_label = ( get_option( 'oum_searchaddress_label' ) ? get_option( 'oum_searchaddress_label' ) : $this->oum_searchaddress_label_default );
 // Custom Attribute: Map Size
@@ -55,6 +59,29 @@ if ( isset( $block_attributes['height'] ) && $block_attributes['height'] != '' )
 if ( isset( $block_attributes['height_mobile'] ) && $block_attributes['height_mobile'] != '' ) {
     $oum_map_height_mobile = $block_attributes['height_mobile'];
 }
+if ( $oum_enable_regions == 'on' ) {
+    // Taxonomy: Regions
+    $regions = get_terms( array(
+        'taxonomy'   => 'oum-region',
+        'hide_empty' => false,
+        'meta_query' => array(
+        'relation' => 'AND',
+        array(
+        'key'     => 'oum_lat',
+        'compare' => 'EXISTS',
+    ),
+        array(
+        'key'     => 'oum_lng',
+        'compare' => 'EXISTS',
+    ),
+        array(
+        'key'     => 'oum_zoom',
+        'compare' => 'EXISTS',
+    ),
+    ),
+    ) );
+}
+// Taxonomy: Types (Marker Categories)
 $types = get_terms( array(
     'taxonomy'   => 'oum-type',
     'hide_empty' => false,
@@ -85,6 +112,18 @@ if ( isset( $block_attributes['types'] ) && $block_attributes['types'] != '' ) {
 if ( isset( $block_attributes['ids'] ) && $block_attributes['ids'] != '' ) {
     $selected_ids = explode( '|', $block_attributes['ids'] );
     $query['include'] = $selected_ids;
+}
+
+// Custom Attribute: Pre-select region
+
+if ( isset( $regions ) && isset( $block_attributes['region'] ) && $block_attributes['region'] != '' ) {
+    $oum_start_region_name = $block_attributes['region'];
+    $regions_filtered = array_filter( $regions, function ( $obj ) use( $oum_start_region_name ) {
+        return $obj->name == $oum_start_region_name;
+    } );
+    if ( !empty($regions_filtered) ) {
+        $oum_start_region = current( $regions_filtered );
+    }
 }
 
 $locations = get_posts( $query );
@@ -186,16 +225,22 @@ foreach ( $locations as $post_id ) {
     
     $locations_list[] = $location;
 }
+$oum_use_settings_start_location = 'false';
 // Set focus for map init
 
 if ( isset( $block_attributes['lat'] ) && $block_attributes['lat'] != '' && isset( $block_attributes['long'] ) && $block_attributes['long'] != '' && isset( $block_attributes['zoom'] ) && $block_attributes['zoom'] != '' ) {
-    //get from shortcode attributes
+    //get lat, long, zoom from shortcode attributes
     $start_lat = str_replace( ',', '.', $block_attributes['lat'] );
     $start_lng = str_replace( ',', '.', $block_attributes['long'] );
     $start_zoom = str_replace( ',', '.', $block_attributes['zoom'] );
+} elseif ( isset( $oum_start_region ) && $oum_start_region != '' ) {
+    //get region from shortcode attribute
+    $start_lat = get_term_meta( $oum_start_region->term_id, 'oum_lat', true );
+    $start_lng = get_term_meta( $oum_start_region->term_id, 'oum_lng', true );
+    $start_zoom = get_term_meta( $oum_start_region->term_id, 'oum_zoom', true );
 } elseif ( get_option( 'oum_start_lat' ) && get_option( 'oum_start_lng' ) && get_option( 'oum_start_zoom' ) ) {
     //get from settings
-    $use_settings_start_location = true;
+    $oum_use_settings_start_location = 'true';
     $start_lat = get_option( 'oum_start_lat' );
     $start_lng = get_option( 'oum_start_lng' );
     $start_zoom = get_option( 'oum_start_zoom' );
@@ -203,7 +248,7 @@ if ( isset( $block_attributes['lat'] ) && $block_attributes['lat'] != '' && isse
     //get from single location
     $start_lat = $locations_list[0]['lat'];
     $start_lng = $locations_list[0]['lng'];
-    $start_zoom = '5';
+    $start_zoom = '8';
 } else {
     //default worldview
     $start_lat = '0';

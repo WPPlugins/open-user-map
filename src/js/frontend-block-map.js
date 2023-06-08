@@ -1,4 +1,6 @@
-document.addEventListener('DOMContentLoaded', function(e) {
+window.addEventListener('load', function(e) {
+
+  // FUNCTIONS
 
   function iOS() {
     return [
@@ -21,35 +23,329 @@ document.addEventListener('DOMContentLoaded', function(e) {
     return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
   }
 
+  function latLngToBounds(lat, lng, zoom, width, height){
+    const EARTH_CIR_METERS = 40075016.686;
+    const degreesPerMeter = 360 / EARTH_CIR_METERS;
+    const metersPerPixelEW = EARTH_CIR_METERS / Math.pow(2, zoom + 8);
+    const metersPerPixelNS = EARTH_CIR_METERS / Math.pow(2, zoom + 8) * Math.cos(lat * Math.PI / 180);
+
+    const shiftMetersEW = width/2 * metersPerPixelEW;
+    const shiftMetersNS = height/2 * metersPerPixelNS;
+
+    const shiftDegreesEW = shiftMetersEW * degreesPerMeter;
+    const shiftDegreesNS = shiftMetersNS * degreesPerMeter;
+
+    // [[south, west], [north, east]]
+    return [[lat-shiftDegreesNS, lng-shiftDegreesEW], [lat+shiftDegreesNS, lng+shiftDegreesEW]];
+  }
+
+  function customAutoSuggestText(text,val) {
+    return '<div><img src="' + val.layer.options.icon.options.iconUrl + '" />' + val.layer.options.title + '</div>';
+  }
+
+  function updatePreview() {
+    this.nextElementSibling.classList.add('active');
+    this.nextElementSibling.querySelector('span').textContent = this.files[0].name;
+  }
+
+
+  // VARIABLES
+
   const POPUP_MARKER_ID = getParameterByName('markerid');
+  const REGION_ID = getParameterByName('region');
   const enableFullscreen = (!iOS() && oum_enable_fullscreen) ? true : false;
   const enableGestureHandlingMap = oum_enable_scrollwheel_zoom_map ? false : true;
-
-  // init map and add fulscreen option
-  const map = L.map(map_el, {
-    gestureHandling: enableGestureHandlingMap,
-    fullscreenControl: enableFullscreen,
-    fullscreenControlOptions: {
-      position: 'topleft',
-      fullscreenElement: document.querySelector('.open-user-map .map-wrap'),
-    }
-  });
 
   // Handle "Add Location" popup DOM placement on fullscreen mode
   const addLocationPopup = document.querySelector('#add-location-overlay');
   const originalContainer = addLocationPopup.parentElement;
   const fullscreenContainer = document.querySelector('.open-user-map .map-wrap');
 
+  // Handle Location Bubble on small screens (show in fullscreen)
+  const locationFullscreenContainer = document.querySelector('.open-user-map #location-fullscreen-container');
+
+
+
+  // SETUP MAIN MAP
+
+  // Init Map
+  const map = L.map(map_el, {
+    gestureHandling: enableGestureHandlingMap,
+    zoomSnap: 0,
+    zoomDelta: 0.5,
+    fullscreenControl: enableFullscreen,
+    fullscreenControlOptions: {
+      position: 'topleft',
+      fullscreenElement: fullscreenContainer,
+    }
+  });
+
+  // make map reloadable (oumMap.invalidateSize()) after some preloader is ready
+  oumMap = map;
+
+  // Get Initial Map Bounds & Zoom
+  let start_bounds = latLngToBounds(parseFloat(start_lat), parseFloat(start_lng), parseFloat(start_zoom), 570, 372);
+  let start_bounds_zoom = map.getBoundsZoom(start_bounds);
+
+  oum_minimum_zoom_level = oum_minimum_zoom_level ? oum_minimum_zoom_level : 1;
+
+  if(oum_use_settings_start_location && !oum_has_regions) {
+
+    // START POSITION FROM SETTINGS AND REGIONS ARE DISABLED
+
+    // Make sure "Minimum zoom level" is lower than start zoom
+    if(oum_minimum_zoom_level > parseFloat(start_zoom)) {
+      oum_minimum_zoom_level = Math.floor(start_bounds_zoom) - 0.1;
+    }
+
+  }else{
+
+    // CUSTOM START POSITION 
+
+    // Disable "Minimum zoom level" setting if start position is not from Settings
+    oum_minimum_zoom_level = 1;
+
+    // Disable "Fixed Map Bounds" from Settings
+    oum_enable_fixed_map_bounds = false;
+  }
+
+  // Set min zoom
+  map.setMinZoom(oum_minimum_zoom_level);
+
+  // Render Map
+  map.setView([start_lat, start_lng], start_bounds_zoom);
+
+  // Bound map to fixed position
+  if(oum_enable_fixed_map_bounds) {  
+    map.setMaxBounds(map.getBounds().pad(0.1));
+  }
+
+  // Create Bounds Object needed for Marker Search
+  let start_bounds_object = map.getBounds();
+
+  // Set map style
+  if (mapStyle == 'Custom1') {
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png').addTo(map);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
+      tileSize: 512,
+      zoomOffset: -1
+    }).addTo(map);
+  } else if (mapStyle == 'Custom2') {
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}.png').addTo(map);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
+      tileSize: 512,
+      zoomOffset: -1
+    }).addTo(map);
+  } else if (mapStyle == 'Custom3') {
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}.png').addTo(map);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
+      tileSize: 512,
+      zoomOffset: -1
+    }).addTo(map);
+  } else {
+    // Default
+    L.tileLayer.provider(mapStyle).addTo(map);
+  }
+
+
+  // ADD LOCATIONS
+
+  // Parent Layer (has subgroups of markers or all markers)
+  let markers;
+
+  if (!oum_enable_cluster) {
+    // clustering disabled
+    markers = L.layerGroup({
+      chunkedLoading: true
+    });
+  } else {
+    // clustering enabled
+    markers = L.markerClusterGroup({
+      showCoverageOnHover: false,
+      removeOutsideVisibleBounds: false,
+      maxClusterRadius: 40,
+      chunkedLoading: true
+    });
+  }
+
+  // Add parent group to map
+  markers.addTo(map);
+
+
+  // Handle locations grouped by types (marker categories)
+  if(locations_by_type.length > 0) {
+
+    // Control: Legend (toggle marker subgroups)
+    const legendControl = L.control.layers(null, null, {
+      collapsed: oum_collapse_filter,
+      position: 'bottomright'
+    });
+
+    locations_by_type.forEach(function(typeGroup) {
+
+      let locations = [];
+
+      // create markers
+      for (let i = 0; i < typeGroup.locations.length; i++) {
+        let marker = L.marker(
+          [
+            typeGroup.locations[i].lat,
+            typeGroup.locations[i].lng
+          ], {
+            title: typeGroup.locations[i].title,
+            post_id: typeGroup.locations[i].post_id,
+            content: typeGroup.locations[i].title + ' | ' + typeGroup.locations[i].content.replace(/(<([^>]+)>)/gi, " ").replace(/\s\s+/g, " "),
+            icon: L.icon({
+              iconUrl: typeGroup.locations[i].icon,
+              iconSize: [26, 41],
+              iconAnchor: [13, 41],
+              popupAnchor: [0, -25],
+              shadowUrl: marker_shadow_url,
+              shadowSize: [41, 41],
+              shadowAnchor: [13, 41]
+            })
+          }
+        );
+        marker.bindPopup(typeGroup.locations[i].content);
+        locations.push(marker);
+      }
+
+      // build subgroup
+      let subgroup = L.featureGroup.subGroup(markers, locations); 
+
+      // add subgroup to map
+      subgroup.addTo(map);
+
+      // add subgroup to legend
+      legendControl.addOverlay(subgroup, `<img src="${typeGroup.icon}">${typeGroup.name}`);
+      
+    });
+
+    // add legend to map
+    legendControl.addTo(map);
+
+  }
+
+  // Handle locations without types
+  if(locations_without_type.length > 0) {
+
+    let locations = [];
+
+    // create markers
+    for (let i = 0; i < locations_without_type.length; i++) {
+      let marker = L.marker(
+        [
+          locations_without_type[i].lat,
+          locations_without_type[i].lng
+        ], {
+          title: locations_without_type[i].title,
+          post_id: locations_without_type[i].post_id,
+          content: locations_without_type[i].title + ' | ' + locations_without_type[i].content.replace(/(<([^>]+)>)/gi, " ").replace(/\s\s+/g, " "),
+          icon: L.icon({
+            iconUrl: locations_without_type[i].icon,
+            iconSize: [26, 41],
+            iconAnchor: [13, 41],
+            popupAnchor: [0, -25],
+            shadowUrl: marker_shadow_url,
+            shadowSize: [41, 41],
+            shadowAnchor: [13, 41]
+          })
+        }
+      );
+      marker.bindPopup(locations_without_type[i].content);
+      locations.push(marker);
+    }
+
+    // build subgroup
+    let subgroup = L.featureGroup.subGroup(markers, locations); 
+
+    // add subgroup to map
+    subgroup.addTo(map);
+
+  }
+
+
+
+  // ADD MAP CONTROLS
+
+  // Control: search markers
+  if (oum_enable_searchmarkers_button && (!oum_enable_searchbar || oum_searchbar_type !== 'markers')) {
+    L.control.search({
+      textPlaceholder: oum_searchmarkers_label,
+      layer: markers,
+      propertyName: 'content',
+      initial: false,
+      buildTip: customAutoSuggestText,
+      firstTipSubmit: true,
+      autoCollapse: true, // resets search field
+      zoom: oum_searchmarkers_zoom,
+    }).addTo(map);
+  }
+
+  // Searchbar: search markers
+  if (oum_enable_searchbar && oum_searchbar_type == 'markers') {
+    L.control.search({
+      container: 'oum_search_marker',
+      collapsed: false,
+      textPlaceholder: oum_searchmarkers_label,
+      layer: markers,
+      propertyName: 'content',
+      initial: false,
+      buildTip: customAutoSuggestText,
+      firstTipSubmit: true,
+      autoCollapse: true, // resets search field
+      zoom: oum_searchmarkers_zoom,
+    }).addTo(map);
+  }
+
+  // Control: search address
+  if (oum_enable_searchaddress_button && (!oum_enable_searchbar || oum_searchbar_type !== 'address')) {
+    const searchControl = new GeoSearch.GeoSearchControl({
+      style: 'button', //bar, button
+      showMarker: false,
+      provider: new GeoSearch.OpenStreetMapProvider(),
+      searchLabel: oum_searchaddress_label,
+      updateMap: false,
+    });
+    map.addControl(searchControl);
+  }
+
+  // Searchbar: search address
+  if (oum_enable_searchbar && oum_searchbar_type == 'address') {
+    const searchControl = new GeoSearch.GeoSearchControl({
+      style: 'bar', //bar, button
+      showMarker: false,
+      provider: new GeoSearch.OpenStreetMapProvider(),
+      searchLabel: oum_searchaddress_label,
+      updateMap: false,
+    });
+    map.addControl(searchControl);
+  }
+
+  // Control: get current location
+  if (oum_enable_currentlocation) {
+    L.control.locate({
+      flyTo: true,
+      initialZoomLevel: 12,
+      drawCircle: false,
+      drawMarker: false,
+      showCompass: false,
+      showPopup: false
+    }).addTo(map);
+  }
+
+
+  // EVENTS
+
+  // Event: Enter Fullscreen
   map.on('enterFullscreen', function () {
     fullscreenContainer.appendChild(addLocationPopup);
   });
 
+  // Event: Exit Fullscreen
   map.on('exitFullscreen', function () {
     originalContainer.appendChild(addLocationPopup);
   });
-
-  // Handle Location Bubble on small screens (show in fullscreen)
-  const locationFullscreenContainer = document.querySelector('.open-user-map #location-fullscreen-container');
 
   // Event: Open Location Bubble
   map.on('popupopen', function(locationBubble){
@@ -65,292 +361,85 @@ document.addEventListener('DOMContentLoaded', function(e) {
     el.classList.remove('visible');
     document.querySelector('body').classList.remove('oum-location-opened');
   });
-  
 
-  //make map reloadable (oumMap.invalidateSize()) after some preloader is ready
-  oumMap = map;
+  // Event: pan or zoom Map
+  map.on('moveend', function(ev) {
+    start_lat = map.getCenter().lat;
+    start_lng = map.getCenter().lng;
+    start_zoom = map.getZoom();
+  });
 
-  const mapWidth578Ratio = document.getElementById(map_el).offsetWidth / 578;
-  const mapHeight408Ratio = document.getElementById(map_el).offsetHeight / 408;
-  const zoomOffset = 1.2;
-  let inititalMapBounds = [];
+  // Event: click on geosearch result
+  map.on('geosearch/showlocation', function(e) {
+    let isInBounds = start_bounds_object.contains(e.marker._latlng);
+    const searchBar = document.querySelector(`#${map_el} .leaflet-geosearch-bar form, #${map_el} .leaflet-geosearch-button form`);
 
-  // Render map
-  (function() {
-    let mapZoom = parseFloat(start_zoom) + parseFloat(Math.min(mapWidth578Ratio, mapHeight408Ratio)) - parseFloat(zoomOffset);
-    mapZoom = mapZoom > 20 ? 20 : mapZoom < 0 ? 0 : mapZoom
-
-    // Center map
-    map.setView([start_lat, start_lng], mapZoom);
-
-    inititalMapBounds = map.getBounds().pad(0.1); //+10% tolerance
-
-    if (oum_enable_fixed_map_bounds) {
-      // Bound map to fixed position
-      map.setMaxBounds(inititalMapBounds);
-      // Set min zoom
-      map.setMinZoom(map.getBoundsZoom( inititalMapBounds ) + 1);
+    if(!isInBounds && oum_enable_fixed_map_bounds) {
+      console.log('This search result is out of reach.');
+      searchBar.style.boxShadow = "0 0 10px rgb(255, 111, 105)";
+      setTimeout(function() {
+        searchBar.style.boxShadow = "0 1px 5px rgba(255, 255, 255, 0.65)";
+      }, 2000);
     }else{
-      // Set min zoom
-      map.setMinZoom((oum_minimum_zoom_level) ? oum_minimum_zoom_level : 1);
+      map.flyToBounds(e.location.bounds);
     }
+  });
 
-    // Set map style
-    if (mapStyle == 'Custom1') {
-      L.tileLayer('http://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png').addTo(map);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
-        tileSize: 512,
-        zoomOffset: -1
-      }).addTo(map);
-    } else if (mapStyle == 'Custom2') {
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}.png').addTo(map);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
-        tileSize: 512,
-        zoomOffset: -1
-      }).addTo(map);
-    } else if (mapStyle == 'Custom3') {
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}.png').addTo(map);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
-        tileSize: 512,
-        zoomOffset: -1
-      }).addTo(map);
-    } else {
-      // Default
-      L.tileLayer.provider(mapStyle).addTo(map);
-    }
+  // Event: automatically open popup on ?markerid=123
+  markers.eachLayer(function(layer) {
 
-    // Render locations
+    if(layer.options.post_id && layer.options.post_id === POPUP_MARKER_ID){
 
-    // Parent Layer (has subgroups of markers or all markers)
-    let markers;
-
-    if (!oum_enable_cluster) {
-      // clustering disabled
-      markers = L.layerGroup({
-        chunkedLoading: true
-      });
-    } else {
-      // clustering enabled
-      markers = L.markerClusterGroup({
-        showCoverageOnHover: false,
-        removeOutsideVisibleBounds: false,
-        maxClusterRadius: 40,
-        chunkedLoading: true
-      });
-    }
-
-    // Add parent group to map
-    markers.addTo(map);
-
-    function customAutoSuggestText(text,val) {
-      return '<div><img src="' + val.layer.options.icon.options.iconUrl + '" />' + val.layer.options.title + '</div>';
-    }
-
-    // Control: search markers
-    if (oum_enable_searchmarkers_button && (!oum_enable_searchbar || oum_searchbar_type !== 'markers')) {
-      L.control.search({
-        textPlaceholder: oum_searchmarkers_label,
-        layer: markers,
-        propertyName: 'content',
-        initial: false,
-        buildTip: customAutoSuggestText,
-        firstTipSubmit: true,
-        autoCollapse: true, // resets search field
-        zoom: 5,
-      }).addTo(map);
-    }
-
-    // Searchbar: search markers
-    if (oum_enable_searchbar && oum_searchbar_type == 'markers') {
-      L.control.search({
-        container: 'oum_search_marker',
-        collapsed: false,
-        textPlaceholder: oum_searchmarkers_label,
-        layer: markers,
-        propertyName: 'content',
-        initial: false,
-        buildTip: customAutoSuggestText,
-        firstTipSubmit: true,
-        autoCollapse: true, // resets search field
-        zoom: 5,
-      }).addTo(map);
-    }
-
-
-    // Control: search address
-    if (oum_enable_searchaddress_button && (!oum_enable_searchbar || oum_searchbar_type !== 'address')) {
-      const searchControl = new GeoSearch.GeoSearchControl({
-        style: 'button', //bar, button
-        showMarker: false,
-        provider: new GeoSearch.OpenStreetMapProvider(),
-        searchLabel: oum_searchaddress_label,
-        updateMap: false,
-      });
-      map.addControl(searchControl);
-    }
-
-    // Searchbar: search address
-    if (oum_enable_searchbar && oum_searchbar_type == 'address') {
-      const searchControl = new GeoSearch.GeoSearchControl({
-        style: 'bar', //bar, button
-        showMarker: false,
-        provider: new GeoSearch.OpenStreetMapProvider(),
-        searchLabel: oum_searchaddress_label,
-        updateMap: false,
-      });
-      map.addControl(searchControl);
-    }
-
-    // Control: get current location
-    if (oum_enable_currentlocation) {
-      L.control.locate({
-        flyTo: true,
-        initialZoomLevel: 12,
-        drawCircle: false,
-        drawMarker: false,
-        showCompass: false,
-        showPopup: false
-      }).addTo(map);
-    }
-
-    // Control: Legend (toggle marker subgroups)
-    const legendControl = L.control.layers(null, null, {
-      collapsed: oum_collapse_filter,
-      position: 'bottomright'
-    });
-
-    // Event: click on geosearch result
-    map.on('geosearch/showlocation', function(e) {
-      let isInBounds = inititalMapBounds.contains(e.marker._latlng);
-      const searchBar = document.querySelector(`#${map_el} .leaflet-geosearch-bar form`);
-
-      if(!isInBounds && oum_enable_fixed_map_bounds) {
-        console.log('This search result is out of reach.');
-        searchBar.style.boxShadow = "0 0 10px rgb(255, 111, 105)";
-        setTimeout(function() {
-          searchBar.style.boxShadow = "0 1px 5px rgba(255, 255, 255, 0.65)";
-        }, 2000);
-      }else{
-        map.flyToBounds(e.location.bounds);
-      }
-    });
-
-
-    // Handle locations grouped by types (marker categories)
-    if(locations_by_type.length > 0) {
-
-      locations_by_type.forEach(function(typeGroup) {
-
-        let locations = [];
-
-        // create markers
-        for (let i = 0; i < typeGroup.locations.length; i++) {
-          let marker = L.marker(
-            [
-              typeGroup.locations[i].lat,
-              typeGroup.locations[i].lng
-            ], {
-              title: typeGroup.locations[i].title,
-              post_id: typeGroup.locations[i].post_id,
-              content: typeGroup.locations[i].title + ' | ' + typeGroup.locations[i].content.replace(/(<([^>]+)>)/gi, " ").replace(/\s\s+/g, " "),
-              icon: L.icon({
-                iconUrl: typeGroup.locations[i].icon,
-                iconSize: [26, 41],
-                iconAnchor: [13, 41],
-                popupAnchor: [0, -25],
-                shadowUrl: marker_shadow_url,
-                shadowSize: [41, 41],
-                shadowAnchor: [13, 41]
-              })
-            }
-          );
-          marker.bindPopup(typeGroup.locations[i].content);
-          locations.push(marker);
-        }
-
-        // build subgroup
-        let subgroup = L.featureGroup.subGroup(markers, locations); 
-
-        // add subgroup to map
-        subgroup.addTo(map);
-
-        // add subgroup to legend
-        legendControl.addOverlay(subgroup, `<img src="${typeGroup.icon}">${typeGroup.name}`);
-        
-      });
-
-      // add legend to map
-      legendControl.addTo(map);
-
-    }
-
-    // Handle locations without types
-    if(locations_without_type.length > 0) {
-
-      let locations = [];
-
-      // create markers
-      for (let i = 0; i < locations_without_type.length; i++) {
-        let marker = L.marker(
-          [
-            locations_without_type[i].lat,
-            locations_without_type[i].lng
-          ], {
-            title: locations_without_type[i].title,
-            post_id: locations_without_type[i].post_id,
-            content: locations_without_type[i].title + ' | ' + locations_without_type[i].content.replace(/(<([^>]+)>)/gi, " ").replace(/\s\s+/g, " "),
-            icon: L.icon({
-              iconUrl: locations_without_type[i].icon,
-              iconSize: [26, 41],
-              iconAnchor: [13, 41],
-              popupAnchor: [0, -25],
-              shadowUrl: marker_shadow_url,
-              shadowSize: [41, 41],
-              shadowAnchor: [13, 41]
-            })
-          }
-        );
-        marker.bindPopup(locations_without_type[i].content);
-        locations.push(marker);
-      }
-
-      // build subgroup
-      let subgroup = L.featureGroup.subGroup(markers, locations); 
-
-      // add subgroup to map
-      subgroup.addTo(map);
-
-    }
-
-    // automatically open popup on ?markerid=123
-    markers.eachLayer(function(layer) {
-
-      if(layer.options.post_id && layer.options.post_id === POPUP_MARKER_ID){
-
-        if(oum_enable_cluster) {
-          //marker clustering enabled
-          markers.zoomToShowLayer(layer, function() {
-            map.setView(layer.getLatLng(), 9);
-            layer.openPopup();
-          });
-        }else{
-          //marker clustering is not enabled
+      if(oum_enable_cluster) {
+        //marker clustering enabled
+        markers.zoomToShowLayer(layer, function() {
           map.setView(layer.getLatLng(), 9);
           layer.openPopup();
-        }
-
+        });
+      }else{
+        //marker clustering is not enabled
+        map.setView(layer.getLatLng(), 9);
+        layer.openPopup();
       }
-    });
 
-  })();
+    }
+  });
+
+  // Event: Change Region
+  document.querySelectorAll('.open-user-map .change_region').forEach(function(btn) {
+    btn.onclick = function(event) {
+      let el = event.currentTarget;
+      let region_lat = el.getAttribute('data-lat');
+      let region_lng = el.getAttribute('data-lng');
+      let region_zoom = el.getAttribute('data-zoom');
+
+      let region_bounds = latLngToBounds(parseFloat(region_lat), parseFloat(region_lng), parseFloat(region_zoom), 570, 372);
+      let region_bounds_zoom = map.getBoundsZoom(region_bounds);
+
+      // Center Map
+      map.flyTo([region_lat, region_lng], region_bounds_zoom);
+
+      document.querySelectorAll('.open-user-map .change_region').forEach(function(el) {
+        el.classList.remove('active');
+      });
+      el.classList.add('active');
+    };
+
+    // Event: Change Region on ?region=Europe
+    if(btn.textContent == REGION_ID) {
+      btn.click();
+    }
+  });
 
   
-  // Add Location
+  // ADD LOCATION
 
   if (document.getElementById('open-add-location-overlay') != null) {
     //init form map
     const map2 = L.map('mapGetLocation', {
       gestureHandling: true,
+      zoomSnap: 0,
+      zoomDelta: 0.5,
     });
 
     // Activate Map inside overlay
@@ -360,7 +449,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
       // Set map style
       if (mapStyle == 'Custom1') {
-        L.tileLayer('http://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png').addTo(map2);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png').addTo(map2);
         L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
           tileSize: 512,
           zoomOffset: -1
@@ -423,17 +512,23 @@ document.addEventListener('DOMContentLoaded', function(e) {
         'draggable': true
       });
 
-      //initial map view
-      map2.setView([start_lat, start_lng], start_zoom);
+      // move "Add Location"-Map to current Main map position
+      start_lat = map.getCenter().lat;
+      start_lng = map.getCenter().lng;
+      start_zoom = map.getZoom();
 
-      if (oum_enable_fixed_map_bounds) {
-        // Bound map to fixed position
-        map2.setMaxBounds(inititalMapBounds);
-        // Set min zoom
-        map2.setMinZoom(map2.getBoundsZoom( inititalMapBounds ) + 1);
-      }else{
-        // Set min zoom
-        map2.setMinZoom((oum_minimum_zoom_level) ? oum_minimum_zoom_level : 1);
+      let main_map_width = document.querySelector(`#${map_el}`).offsetWidth;
+      let main_map_height = document.querySelector(`#${map_el}`).offsetHeight;
+      let start_bounds = latLngToBounds(parseFloat(start_lat), parseFloat(start_lng), parseFloat(start_zoom), main_map_width, main_map_height);
+      let start_bounds_zoom = map2.getBoundsZoom(start_bounds);
+
+      map2.setView([start_lat, start_lng], start_bounds_zoom);
+
+      //map2.fitBounds(start_bounds);
+
+      // Bound map to fixed position
+      if(oum_enable_fixed_map_bounds) {  
+        map2.setMaxBounds(map.getBounds());
       }
 
       //Event: click on map to set marker OR location found
@@ -454,7 +549,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
       map2.on('geosearch/showlocation', function(e) {
         let coords = e.marker._latlng;
         let label = e.location.label;
-        let isInBounds = inititalMapBounds.contains(coords);
+        let isInBounds = start_bounds_object.contains(coords);
         const searchBar = document.querySelector(`#mapGetLocation .leaflet-geosearch-bar form`);
 
         if(!isInBounds && oum_enable_fixed_map_bounds) {
@@ -511,7 +606,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
 
     })();
 
-    // Event: click on "Add location"
+    // Event: click on "+ Add Location" button
     document.getElementById('open-add-location-overlay').addEventListener('click', function(event) {
 
       // show overlay
@@ -526,7 +621,14 @@ document.addEventListener('DOMContentLoaded', function(e) {
       //reposition map
       setTimeout(function() {
         map2.invalidateSize();
-        map2.setView([start_lat, start_lng], start_zoom);
+
+        // move "Add Location"-Map to current Main map position
+        let main_map_width = document.querySelector(`#${map_el}`).offsetWidth;
+        let main_map_height = document.querySelector(`#${map_el}`).offsetHeight;
+        let start_bounds = latLngToBounds(parseFloat(start_lat), parseFloat(start_lng), parseFloat(start_zoom), main_map_width, main_map_height);
+
+        map2.fitBounds(start_bounds);
+        
       }, 0);
     });
 
@@ -624,11 +726,6 @@ document.addEventListener('DOMContentLoaded', function(e) {
     if(document.getElementById('oum_location_audio') != null) {
       document.getElementById('oum_location_audio').addEventListener('change', updatePreview)
     }
-
-    function updatePreview() {
-      this.nextElementSibling.classList.add('active');
-      this.nextElementSibling.querySelector('span').textContent = this.files[0].name;
-    }
   }
 
-});
+}, false);

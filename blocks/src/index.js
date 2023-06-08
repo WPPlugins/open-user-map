@@ -24,6 +24,9 @@ registerBlockType( 'open-user-map/map', {
         zoom: {
             type: 'string',
         },
+        region: {
+            type: 'string',
+        },
         types: {
             type: 'string',
         },
@@ -56,8 +59,8 @@ registerBlockType( 'open-user-map/map', {
                     </p>
                     <div class="oum-custom-settings">
                         <p class="custom-settings-label">
-                            <strong>{ __('Custom settings (optional):', 'open-user-map') }</strong>
-                            { __('Feel free to customize initial map position (Latitude, Longitude & Zoom) or filter locations by categories or ids. This will override the general configuration from the', 'open-user-map') } <a href="options-general.php?page=open_user_map">{ __('settings', 'open-user-map') }</a>.<br /><br />
+                            <strong>{ __('Custom Map Position:', 'open-user-map') }</strong>
+                            { __('This will override the general configuration from the', 'open-user-map') } <a href="options-general.php?page=open_user_map">{ __('settings', 'open-user-map') }</a>.<br /><br />
                         </p>
                         <div class="flex">
                             <TextControl 
@@ -79,20 +82,22 @@ registerBlockType( 'open-user-map/map', {
                                 placeholder="e.g. 13"
                             />
                         </div>
+                        <p class="custom-settings-label">
+                            <strong>{ __('OR', 'open-user-map') }</strong>
+                            <br />
+                        </p>
                         <div class="flex">
                             <TextControl 
-                                label="Filter by Marker Categories [PRO]"
-                                value={attributes.types}
-                                onChange={(val) => setAttributes({ types: val })}
-                                placeholder="separate multiple slugs with |"
-                            />
-                            <TextControl 
-                                label="Filter by Post IDs"
-                                value={attributes.ids}
-                                onChange={(val) => setAttributes({ ids: val })}
-                                placeholder="separate multiple IDs with |"
+                                label="Pre-select region"
+                                value={attributes.region}
+                                onChange={(val) => setAttributes({ region: val })}
+                                placeholder="e.g. Europe"
                             />
                         </div>
+                        <p class="custom-settings-label">
+                            <strong>{ __('Custom style:', 'open-user-map') }</strong>
+                            { __('This will override the general configuration from the', 'open-user-map') } <a href="options-general.php?page=open_user_map">{ __('settings', 'open-user-map') }</a>.<br /><br />
+                        </p>
                         <div class="flex">
                             <SelectControl 
                                 label="Size"
@@ -121,13 +126,33 @@ registerBlockType( 'open-user-map/map', {
                                 label="Height"
                                 value={attributes.height}
                                 onChange={(val) => setAttributes({ height: val })}
-                                placeholder="px"
+                                placeholder="e.g. 400px"
+                                help={ __('Don\'t forget to add a unit like px.', 'open-user-map') }
                             />
                             <TextControl 
                                 label="Height (mobile)"
                                 value={attributes.height_mobile}
                                 onChange={(val) => setAttributes({ height_mobile: val })}
-                                placeholder="px"
+                                placeholder="e.g. 400px"
+                                help={ __('Don\'t forget to add a unit like px.', 'open-user-map') }
+                            />
+                        </div>
+                        <p class="custom-settings-label">
+                            <strong>{ __('Filter Locations:', 'open-user-map') }</strong>
+                            { __('Show only specific markers by filtering for categories or Post IDs. You can separate multiple Categories or IDs with a | symbol.', 'open-user-map') }<br /><br />
+                        </p>
+                        <div class="flex">
+                            <TextControl 
+                                label="Filter by Marker Categories [PRO]"
+                                value={attributes.types}
+                                onChange={(val) => setAttributes({ types: val })}
+                                placeholder="e.g. food|drinks"
+                            />
+                            <TextControl 
+                                label="Filter by Post IDs"
+                                value={attributes.ids}
+                                onChange={(val) => setAttributes({ ids: val })}
+                                placeholder="e.g. 1|2|3"
                             />
                         </div>
                     </div>

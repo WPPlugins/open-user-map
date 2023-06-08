@@ -99,28 +99,39 @@
   margin: 0 0 0 20px;
 }
 
+.open-user-map .box-wrap .tab-wrap .oum-tabs {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+.open-user-map .box-wrap .tab-wrap .oum-tabs .nav-item {
+  font-size: 1.5rem;
+  padding: 3px 15px;
+  border-bottom: 3px solid transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.open-user-map .box-wrap .tab-wrap .oum-tabs .nav-item.active {
+  font-weight: bold;
+  border-color: black;
+  color: black;
+}
+
+.open-user-map .box-wrap .tab-wrap .oum-tabs .nav-item:hover {
+  border-color: black;
+}
+
 .open-user-map .box-wrap .map-wrap {
   position: relative;
-  padding-top: 65%;
-}
-
-@media screen and (max-width: 768px) {
-  .open-user-map .box-wrap .map-wrap {
-    padding-top: 100%;
-  }
-  .open-user-map .box-wrap .map-wrap.map-size-mobile-landscape {
-    padding-top: 65%;
-  }
-  .open-user-map .box-wrap .map-wrap.map-size-mobile-portrait {
-    padding-top: 185%;
-  }
-}
-
-.open-user-map .box-wrap .map-wrap.map-size-fullwidth {
-  width: 100vw;
-  margin-left: 50%;
-  -webkit-transform: translateX(-50%);
-          transform: translateX(-50%);
+  aspect-ratio: 1.53;
 }
 
 .open-user-map .box-wrap .map-wrap .map {
@@ -356,6 +367,7 @@
   height: 30px;
   margin-right: 6px;
   margin-left: 3px;
+  vertical-align: middle;
 }
 
 .open-user-map .box-wrap .map-wrap .leaflet-map .leaflet-control-locate-location-arrow {
@@ -669,6 +681,77 @@
      object-fit: contain;
 }
 
+.open-user-map .box-wrap.map-size-fullwidth {
+  width: 100vw;
+  margin-left: 50%;
+  -webkit-transform: translateX(-50%);
+          transform: translateX(-50%);
+}
+
+.open-user-map .box-wrap.oum-regions-layout-2 {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+}
+
+.open-user-map .box-wrap.oum-regions-layout-2 > .tab-wrap {
+  width: 170px;
+}
+
+.open-user-map .box-wrap.oum-regions-layout-2 > .tab-wrap .oum-tabs {
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  border-bottom: none;
+  border-right: 1px solid rgba(0, 0, 0, 0.5);
+  height: 100%;
+  -webkit-box-pack: unset;
+      -ms-flex-pack: unset;
+          justify-content: unset;
+}
+
+.open-user-map .box-wrap.oum-regions-layout-2 > .tab-wrap .oum-tabs .nav-item {
+  padding: 10px 10px 10px 20px;
+  line-height: 1.1;
+  border-bottom: none;
+  border-right: 3px solid transparent;
+  color: inherit;
+  -webkit-hyphens: auto;
+      -ms-hyphens: auto;
+          hyphens: auto;
+}
+
+.open-user-map .box-wrap.oum-regions-layout-2 > .tab-wrap .oum-tabs .nav-item.active {
+  font-weight: bold;
+  border-color: black;
+  color: black;
+}
+
+.open-user-map .box-wrap.oum-regions-layout-2 > .tab-wrap .oum-tabs .nav-item:hover {
+  border-color: black;
+}
+
+.open-user-map .box-wrap.oum-regions-layout-2 > .map-wrap {
+  width: calc(100% - 150px);
+}
+
+@media screen and (max-width: 768px) {
+  .open-user-map .box-wrap .map-wrap {
+    aspect-ratio: 1;
+  }
+  .open-user-map .box-wrap.map-size-mobile-landscape .map-wrap {
+    aspect-ratio: 1.53;
+  }
+  .open-user-map .box-wrap.map-size-mobile-portrait .map-wrap {
+    aspect-ratio: 0.54;
+  }
+}
+
 .open-user-map .add-location {
   display: none;
   position: fixed;
@@ -760,6 +843,8 @@
 
 .open-user-map .add-location .location-overlay-content #oum_add_location label {
   color: #333;
+  margin-left: 0;
+  margin-right: 0;
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location label.oum-label {
@@ -767,6 +852,7 @@
   font-weight: bold;
   margin: 0 0 10px 0;
   font-size: 16px;
+  line-height: 1.5;
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location input[type=text],
@@ -805,6 +891,7 @@
   margin: 0 0 10px 0;
   font-weight: bold;
   font-size: 16px;
+  line-height: 1.5;
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location fieldset > div {
@@ -833,14 +920,8 @@
 
 .open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap {
   position: relative;
-  padding-top: 50%;
+  aspect-ratio: 1.53;
   margin: 0 2px 15px;
-}
-
-@media screen and (max-width: 768px) {
-  .open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap {
-    padding-top: 100%;
-  }
 }
 
 .open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation {

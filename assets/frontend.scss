@@ -100,19 +100,558 @@
     }
   }
   
-  .box-wrap .map-wrap {
-    position: relative;
-    padding-top: 65%;
-
-    @media screen and (max-width: 768px) {
-      padding-top: 100%;
-
-      &.map-size-mobile-landscape {
-        padding-top: 65%; 
+  .box-wrap {
+    .tab-wrap {
+      .oum-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+    
+        .nav-item {
+          font-size: 1.5rem;
+          padding: 3px 15px;
+          border-bottom: 3px solid transparent;
+          color: inherit;
+          cursor: pointer;
+    
+          &.active {
+            font-weight: bold;
+            border-color: black;
+            color: black;
+          }
+    
+          &:hover {
+            border-color: black;
+          }
+        }
       }
+    }
 
-      &.map-size-mobile-portrait {
-        padding-top: 185%; 
+    .map-wrap {
+      position: relative;
+      aspect-ratio: 1.53;
+  
+      .map {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 100%;
+  
+        img {
+          width: 100%;
+          height: auto;
+        }
+      }
+  
+      .leaflet-map {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 100%;
+  
+        a {
+          text-decoration: none !important;
+        }
+  
+        .leaflet-popup-content-wrapper {
+          border-radius: 0;
+  
+          .leaflet-popup-content {
+            margin: 0;
+            min-width: 250px;
+            max-height: 400px;
+            overflow: auto;
+  
+            .oum_location_image {
+              background-color: #eee;
+      
+              img {
+                max-height: 220px;
+                max-width: 100%;
+                aspect-ratio: unset;
+                margin: 0 auto;
+              }
+            }
+  
+            .oum_location_text {
+              padding: 15px;
+  
+              * {
+                color: #000;
+              }
+  
+              a {
+                color: map-get($colors, "primary");
+              }
+  
+              .oum_location_date {
+                opacity: 0.8;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                font-size: 11px;
+                margin-bottom: 5px;
+              }
+  
+              .oum_location_address {
+                opacity: 0.8;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                font-size: 11px;
+                margin-bottom: 10px;
+              }
+  
+              .oum_location_name {
+                font-size: 20px;
+                font-weight: bold;
+                margin-top: 0;
+                margin-bottom: 10px;
+              }
+  
+              .oum_location_custom_fields {
+                margin-bottom: 10px;
+                font-size: 14px;
+                opacity: 0.8;
+  
+                a {
+                  display: block;
+                }
+  
+                a[href*=facebook] {
+                  display: inline-block;
+                  margin: 6px 1px;
+                  top: -2px;
+                  position: relative;
+                  width: 20px;
+                  height: 20px;
+                  background: url(images/ico_facebook_50x50.png) no-repeat center center transparent;
+                  background-size: contain;
+                  text-indent: -9999px;
+                  margin: 6px 0;
+                }
+  
+                a[href*=instagram] {
+                  display: inline-block;
+                  margin: 6px 1px;
+                  top: -2px;
+                  position: relative;
+                  width: 20px;
+                  height: 20px;
+                  background: url(images/ico_instagram_50x50.png) no-repeat center center transparent;
+                  background-size: contain;
+                  text-indent: -9999px;
+                  margin: 6px 0;
+                }
+  
+                a[href*=linkedin] {
+                  display: inline-block;
+                  margin: 6px 1px;
+                  top: -2px;
+                  position: relative;
+                  width: 20px;
+                  height: 20px;
+                  background: url(images/ico_linkedin_50x50.png) no-repeat center center transparent;
+                  background-size: contain;
+                  text-indent: -9999px;
+                  margin: 6px 0;
+                }
+  
+                a[href*=twitter] {
+                  display: inline-block;
+                  margin: 6px 1px;
+                  top: -2px;
+                  position: relative;
+                  width: 20px;
+                  height: 20px;
+                  background: url(images/ico_twitter_50x50.png) no-repeat center center transparent;
+                  background-size: contain;
+                  text-indent: -9999px;
+                  margin: 6px 0;
+                }
+  
+                a[href*=youtube] {
+                  display: inline-block;
+                  margin: 6px 1px;
+                  top: -2px;
+                  position: relative;
+                  width: 20px;
+                  height: 20px;
+                  background: url(images/ico_youtube_50x50.png) no-repeat center center transparent;
+                  background-size: contain;
+                  text-indent: -9999px;
+                  margin: 6px 0;
+                }
+  
+                a[href*=soundcloud] {
+                  display: inline-block;
+                  margin: 6px 1px;
+                  top: -2px;
+                  position: relative;
+                  width: 20px;
+                  height: 20px;
+                  background: url(images/ico_soundcloud_50x50.png) no-repeat center center transparent;
+                  background-size: contain;
+                  text-indent: -9999px;
+                  margin: 6px 0;
+                }
+  
+                .oum_custom_field span {
+                  background:rgba(0, 0, 0, 0.1);
+                  display: inline-block;
+                  padding: 3px 5px;
+                  border-radius: 5px;
+                  margin-right: 5px;
+                  font-size: 13px;
+                }
+              }
+  
+              .oum_location_description {
+                font-size: 14px;
+                opacity: 0.8;
+              }
+  
+              audio {
+                margin-top: 15px;
+              }
+  
+              .oum_read_more {
+                margin-top: 10px;
+              }
+            }
+          }
+        }
+  
+        &.map-style_Custom1 {
+          // map tiles
+          .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
+            filter: saturate(3);
+          }
+          // label tiles
+        }
+  
+        &.map-style_Custom2 {
+          // map tiles
+          .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
+            filter: sepia(1) invert(0) saturate(28) hue-rotate(-53deg);
+          }
+  
+          // label tiles
+          .leaflet-tile-pane .leaflet-layer:nth-child(2) .leaflet-tile {
+            filter: sepia(0) contrast(1) invert(1) brightness(2);
+          }
+        }
+  
+        &.map-style_Custom3 {
+          // map tiles
+          .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
+            filter: sepia(1) invert(1) saturate(100) brightness(1) hue-rotate(-300deg);
+          }
+  
+          // label tiles
+          .leaflet-tile-pane .leaflet-layer:nth-child(2) .leaflet-tile {
+            filter: sepia(0) contrast(1) invert(1) brightness(2);
+          }
+        }
+  
+        .leaflet-popup-close-button {
+          background: #fff;
+          border-radius: 99px;
+          font-size: 20px;
+          line-height: 22px;
+          text-align: center;
+          top: 5px;
+          right: 5px;
+        }
+  
+        .leaflet-control-layers-overlays {
+          label {
+            img {
+              height: 30px;
+              margin-right: 6px;
+              margin-left: 3px;
+              vertical-align: middle;
+            }
+          }
+        }
+  
+        .leaflet-control-locate-location-arrow {
+          mask-image: none;
+          background-image: url(images/ico_mylocation.svg);
+          background-color: transparent;
+          background-size: contain;
+          background-position: center center;
+          background-repeat: no-repeat;
+        }
+  
+        .leaflet-control-search {
+          height: 34px;
+          box-sizing: border-box;
+          
+          &.search-exp {
+            width: $search_input_width;
+            max-width: 70vw;
+          }
+  
+          .search-input {
+            box-sizing: border-box;
+            width: calc(100% - 34px);
+            min-width: unset;
+            min-height: unset;
+            border: none !important;
+            box-shadow: none !important;
+            outline: none !important;
+            font-size: 14px;
+  
+            @media screen and (max-width: 768px) {
+              font-size: 16px;
+            }
+          }
+  
+          .search-button {
+            background: url(images/ico_search_marker.png) 0 0 no-repeat #fff;
+            background-size: contain;
+          }
+  
+          .search-tooltip {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+  
+            .search-tip {
+              font-size: 12px;
+              line-height: 24px;
+              border-radius: 0;
+              padding-left: 8px;
+              padding-right: 8px;
+              display: flex;
+  
+              img {
+                width: 20px;
+                height: 20px;
+                margin-right: 5px;
+                object-fit: contain;
+              }
+            }
+          }
+        }
+  
+        .leaflet-control-geosearch {
+          &.leaflet-geosearch-button {
+            display: flex;
+            flex-wrap: nowrap;
+  
+            &.active {
+              width: $search_input_width;
+              max-width: 70vw;
+            }
+    
+            form {
+              position: relative;
+              left: 0;
+              box-shadow: none;
+              border-radius: 0;
+              padding: 0;
+              width: calc(100% - 30px);
+              max-width: 100%;
+    
+              input[type=text] {
+                width: calc(100% - 20px);
+                margin: 0 20px 0 0 !important;
+                min-width: unset;
+                min-height: unset;
+                border: none !important;
+                box-shadow: none !important;
+                outline: none !important;
+                font-size: 14px;
+  
+                @media screen and (max-width: 768px) {
+                  font-size: 16px;
+                }
+              }
+    
+              .results.active {
+                width: calc(100% + 30px);
+    
+                &::after {
+                  display: none;
+                }
+              }
+            }
+    
+            a.leaflet-bar-part {
+              flex: 0 0 30px;
+              width: 30px;
+              mask-image: none;
+              background-image: url(images/ico_search_address_2.png);
+              background-color: #fff;
+              background-size: contain;
+              background-position: center center;
+              background-repeat: no-repeat;
+              border-radius: 0;
+    
+              &::before,
+              &::after {
+                display: none;
+              }
+            }
+          }
+  
+          &.leaflet-geosearch-bar {
+            form {
+              background-image: url(images/ico_search_address_2.png);
+              background-position: right 1px;
+              background-repeat: no-repeat;
+              background-size: 30px;
+              background-color: #fff;
+  
+              input[type=text] {
+                width: calc(100% - 35px);
+                padding: 9px 13px 9px 0;
+                min-width: unset;
+                min-height: unset;
+                border: none !important;
+                box-shadow: none !important;
+                margin: 0 !important;
+                outline: none !important;
+                font-size: 14px;
+  
+                @media screen and (max-width: 768px) {
+                  padding: 0;
+                  font-size: 16px;
+                }
+              }
+    
+              button.reset {
+                right: 25px;
+              }
+            }
+          }
+        }
+      }
+  
+      .open-add-location-overlay {
+        box-sizing: border-box;
+        position: absolute;
+        top: 8px;
+        right: 13px;
+        z-index: 9999;
+        background: map-get($colors, "primary");
+        color: white;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        border-radius: 50px;
+        text-align: center;
+        text-decoration: none;
+        height: 50px;
+        cursor: pointer;
+        padding: 0;
+        width: 50px;
+        overflow: hidden;
+        transition: width 0.1s ease-in;
+  
+        span.btn_icon {
+          display: block;
+          position: absolute;
+          z-index: 1;
+          top: calc(50% - 15px);
+          left: 10px;
+          height: 30px;
+          width: 30px;
+          font-family: sans-serif;
+          font-size: 35px;
+          line-height: 25px;
+        }
+  
+        span.btn_text {
+          font-size: 16px;
+          line-height: 1;
+          padding-left: 45px;
+          width: 140px;
+          text-align: left;
+          word-break: keep-all;
+          opacity: 0;
+        }
+  
+        &:hover,
+        &:active {
+          background: darken(map-get($colors, "primary"), 10%);
+          width: 158px;
+  
+          span.btn_text {
+            opacity: 1;
+            transition: opacity 0.1s ease-in;
+            transition-delay: 0.05s;
+          }
+        }
+      }
+  
+      #oum_search_marker {
+        z-index: 400;
+        position: absolute !important;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+  
+  
+        .leaflet-control-search {
+          box-sizing: border-box;
+          height: 34px;
+          
+          &.search-exp {
+            width: $search_input_width;
+            max-width: 50vw;
+          }
+  
+          .search-input {
+            box-sizing: border-box;
+            width: calc(100% - 34px);
+            min-width: unset;
+            min-height: unset;
+            border: none !important;
+            box-shadow: none !important;
+            outline: none !important;
+            font-size: 14px;
+  
+            @media screen and (max-width: 768px) {
+              font-size: 16px;
+            }
+          }
+  
+          .search-button {
+            background: url(images/ico_search_marker.png) 0 0 no-repeat #fff;
+            background-size: contain;
+          }
+  
+          .search-tooltip {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+  
+            .search-tip {
+              font-size: 12px;
+              line-height: 24px;
+              border-radius: 0;
+              padding-left: 8px;
+              padding-right: 8px;
+              display: flex;
+  
+              img {
+                width: 20px;
+                height: 20px;
+                margin-right: 5px;
+                object-fit: contain;
+              }
+            }
+          }
+        }
       }
     }
 
@@ -122,523 +661,60 @@
       transform: translateX(-50%);
     }
 
-    .map {
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      height: 100%;
-
-      img {
-        width: 100%;
-        height: auto;
-      }
-    }
-
-    .leaflet-map {
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      height: 100%;
-
-      a {
-        text-decoration: none !important;
-      }
-
-      .leaflet-popup-content-wrapper {
-        border-radius: 0;
-
-        .leaflet-popup-content {
-          margin: 0;
-          min-width: 250px;
-          max-height: 400px;
-          overflow: auto;
-
-          .oum_location_image {
-            background-color: #eee;
-    
-            img {
-              max-height: 220px;
-              max-width: 100%;
-              aspect-ratio: unset;
-              margin: 0 auto;
-            }
-          }
-
-          .oum_location_text {
-            padding: 15px;
-
-            * {
-              color: #000;
-            }
-
-            a {
-              color: map-get($colors, "primary");
-            }
-
-            .oum_location_date {
-              opacity: 0.8;
-              text-transform: uppercase;
-              letter-spacing: 1px;
-              font-size: 11px;
-              margin-bottom: 5px;
-            }
-
-            .oum_location_address {
-              opacity: 0.8;
-              text-transform: uppercase;
-              letter-spacing: 1px;
-              font-size: 11px;
-              margin-bottom: 10px;
-            }
-
-            .oum_location_name {
-              font-size: 20px;
-              font-weight: bold;
-              margin-top: 0;
-              margin-bottom: 10px;
-            }
-
-            .oum_location_custom_fields {
-              margin-bottom: 10px;
-              font-size: 14px;
-              opacity: 0.8;
-
-              a {
-                display: block;
-              }
-
-              a[href*=facebook] {
-                display: inline-block;
-                margin: 6px 1px;
-                top: -2px;
-                position: relative;
-                width: 20px;
-                height: 20px;
-                background: url(images/ico_facebook_50x50.png) no-repeat center center transparent;
-                background-size: contain;
-                text-indent: -9999px;
-                margin: 6px 0;
-              }
-
-              a[href*=instagram] {
-                display: inline-block;
-                margin: 6px 1px;
-                top: -2px;
-                position: relative;
-                width: 20px;
-                height: 20px;
-                background: url(images/ico_instagram_50x50.png) no-repeat center center transparent;
-                background-size: contain;
-                text-indent: -9999px;
-                margin: 6px 0;
-              }
-
-              a[href*=linkedin] {
-                display: inline-block;
-                margin: 6px 1px;
-                top: -2px;
-                position: relative;
-                width: 20px;
-                height: 20px;
-                background: url(images/ico_linkedin_50x50.png) no-repeat center center transparent;
-                background-size: contain;
-                text-indent: -9999px;
-                margin: 6px 0;
-              }
-
-              a[href*=twitter] {
-                display: inline-block;
-                margin: 6px 1px;
-                top: -2px;
-                position: relative;
-                width: 20px;
-                height: 20px;
-                background: url(images/ico_twitter_50x50.png) no-repeat center center transparent;
-                background-size: contain;
-                text-indent: -9999px;
-                margin: 6px 0;
-              }
-
-              a[href*=youtube] {
-                display: inline-block;
-                margin: 6px 1px;
-                top: -2px;
-                position: relative;
-                width: 20px;
-                height: 20px;
-                background: url(images/ico_youtube_50x50.png) no-repeat center center transparent;
-                background-size: contain;
-                text-indent: -9999px;
-                margin: 6px 0;
-              }
-
-              a[href*=soundcloud] {
-                display: inline-block;
-                margin: 6px 1px;
-                top: -2px;
-                position: relative;
-                width: 20px;
-                height: 20px;
-                background: url(images/ico_soundcloud_50x50.png) no-repeat center center transparent;
-                background-size: contain;
-                text-indent: -9999px;
-                margin: 6px 0;
-              }
-
-              .oum_custom_field span {
-                background:rgba(0, 0, 0, 0.1);
-                display: inline-block;
-                padding: 3px 5px;
-                border-radius: 5px;
-                margin-right: 5px;
-                font-size: 13px;
-              }
-            }
-
-            .oum_location_description {
-              font-size: 14px;
-              opacity: 0.8;
-            }
-
-            audio {
-              margin-top: 15px;
-            }
-
-            .oum_read_more {
-              margin-top: 10px;
-            }
-          }
-        }
-      }
-
-      &.map-style_Custom1 {
-        // map tiles
-        .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
-          filter: saturate(3);
-        }
-        // label tiles
-      }
-
-      &.map-style_Custom2 {
-        // map tiles
-        .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
-          filter: sepia(1) invert(0) saturate(28) hue-rotate(-53deg);
-        }
-
-        // label tiles
-        .leaflet-tile-pane .leaflet-layer:nth-child(2) .leaflet-tile {
-          filter: sepia(0) contrast(1) invert(1) brightness(2);
-        }
-      }
-
-      &.map-style_Custom3 {
-        // map tiles
-        .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
-          filter: sepia(1) invert(1) saturate(100) brightness(1) hue-rotate(-300deg);
-        }
-
-        // label tiles
-        .leaflet-tile-pane .leaflet-layer:nth-child(2) .leaflet-tile {
-          filter: sepia(0) contrast(1) invert(1) brightness(2);
-        }
-      }
-
-      .leaflet-popup-close-button {
-        background: #fff;
-        border-radius: 99px;
-        font-size: 20px;
-        line-height: 22px;
-        text-align: center;
-        top: 5px;
-        right: 5px;
-      }
-
-      .leaflet-control-layers-overlays {
-        label {
-          img {
-            height: 30px;
-            margin-right: 6px;
-            margin-left: 3px;
-          }
-        }
-      }
-
-      .leaflet-control-locate-location-arrow {
-        mask-image: none;
-        background-image: url(images/ico_mylocation.svg);
-        background-color: transparent;
-        background-size: contain;
-        background-position: center center;
-        background-repeat: no-repeat;
-      }
-
-      .leaflet-control-search {
-        height: 34px;
-        box-sizing: border-box;
-        
-        &.search-exp {
-          width: $search_input_width;
-          max-width: 70vw;
-        }
-
-        .search-input {
-          box-sizing: border-box;
-          width: calc(100% - 34px);
-          min-width: unset;
-          min-height: unset;
-          border: none !important;
-          box-shadow: none !important;
-          outline: none !important;
-          font-size: 14px;
-
-          @media screen and (max-width: 768px) {
-            font-size: 16px;
-          }
-        }
-
-        .search-button {
-          background: url(images/ico_search_marker.png) 0 0 no-repeat #fff;
-          background-size: contain;
-        }
-
-        .search-tooltip {
-          width: 100%;
-          margin: 0;
-          padding: 0;
-          list-style: none;
-
-          .search-tip {
-            font-size: 12px;
-            line-height: 24px;
-            border-radius: 0;
-            padding-left: 8px;
-            padding-right: 8px;
-            display: flex;
-
-            img {
-              width: 20px;
-              height: 20px;
-              margin-right: 5px;
-              object-fit: contain;
-            }
-          }
-        }
-      }
-
-      .leaflet-control-geosearch {
-        &.leaflet-geosearch-button {
-          display: flex;
-          flex-wrap: nowrap;
-
-          &.active {
-            width: $search_input_width;
-            max-width: 70vw;
-          }
-  
-          form {
-            position: relative;
-            left: 0;
-            box-shadow: none;
-            border-radius: 0;
-            padding: 0;
-            width: calc(100% - 30px);
-            max-width: 100%;
-  
-            input[type=text] {
-              width: calc(100% - 20px);
-              margin: 0 20px 0 0 !important;
-              min-width: unset;
-              min-height: unset;
-              border: none !important;
-              box-shadow: none !important;
-              outline: none !important;
-              font-size: 14px;
-
-              @media screen and (max-width: 768px) {
-                font-size: 16px;
-              }
-            }
-  
-            .results.active {
-              width: calc(100% + 30px);
-  
-              &::after {
-                display: none;
-              }
-            }
-          }
-  
-          a.leaflet-bar-part {
-            flex: 0 0 30px;
-            width: 30px;
-            mask-image: none;
-            background-image: url(images/ico_search_address_2.png);
-            background-color: #fff;
-            background-size: contain;
-            background-position: center center;
-            background-repeat: no-repeat;
-            border-radius: 0;
-  
-            &::before,
-            &::after {
-              display: none;
-            }
-          }
-        }
-
-        &.leaflet-geosearch-bar {
-          form {
-            background-image: url(images/ico_search_address_2.png);
-            background-position: right 1px;
-            background-repeat: no-repeat;
-            background-size: 30px;
-            background-color: #fff;
-
-            input[type=text] {
-              width: calc(100% - 35px);
-              padding: 9px 13px 9px 0;
-              min-width: unset;
-              min-height: unset;
-              border: none !important;
-              box-shadow: none !important;
-              margin: 0 !important;
-              outline: none !important;
-              font-size: 14px;
-
-              @media screen and (max-width: 768px) {
-                padding: 0;
-                font-size: 16px;
-              }
-            }
-  
-            button.reset {
-              right: 25px;
-            }
-          }
-        }
-      }
-    }
-
-    .open-add-location-overlay {
-      box-sizing: border-box;
-      position: absolute;
-      top: 8px;
-      right: 13px;
-      z-index: 9999;
-      background: map-get($colors, "primary");
-      color: white;
-      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
+    &.oum-regions-layout-2 {
       display: flex;
       flex-direction: row;
-      align-items: center;
-      border-radius: 50px;
-      text-align: center;
-      text-decoration: none;
-      height: 50px;
-      cursor: pointer;
-      padding: 0;
-      width: 50px;
-      overflow: hidden;
-      transition: width 0.1s ease-in;
 
-      span.btn_icon {
-        display: block;
-        position: absolute;
-        z-index: 1;
-        top: calc(50% - 15px);
-        left: 10px;
-        height: 30px;
-        width: 30px;
-        font-family: sans-serif;
-        font-size: 35px;
-        line-height: 25px;
-      }
-
-      span.btn_text {
-        font-size: 16px;
-        line-height: 1;
-        padding-left: 45px;
-        width: 140px;
-        text-align: left;
-        word-break: keep-all;
-        opacity: 0;
-      }
-
-      &:hover,
-      &:active {
-        background: darken(map-get($colors, "primary"), 10%);
-        width: 158px;
-
-        span.btn_text {
-          opacity: 1;
-          transition: opacity 0.1s ease-in;
-          transition-delay: 0.05s;
+      >.tab-wrap {
+        width: 170px;
+  
+        .oum-tabs {
+          flex-direction: column;
+          border-bottom: none;
+          border-right: 1px solid rgba(0, 0, 0, 0.5);
+          height: 100%;
+          justify-content: unset;
+  
+          .nav-item {
+            padding: 10px 10px 10px 20px;
+            line-height: 1.1;
+            border-bottom: none;
+            border-right: 3px solid transparent;
+            color: inherit;
+            hyphens: auto;
+  
+            &.active {
+              font-weight: bold;
+              border-color: black;
+              color: black;
+            }
+  
+            &:hover {
+              border-color: black;
+            }
+          }
         }
+      }
+  
+      >.map-wrap {
+        width: calc(100% - 150px);
       }
     }
 
-    #oum_search_marker {
-      z-index: 400;
-      position: absolute !important;
-      top: 8px;
-      left: 50%;
-      transform: translateX(-50%);
+    @media screen and (max-width: 768px) {
+      .map-wrap {
+        aspect-ratio: 1;
+      }
 
-
-      .leaflet-control-search {
-        box-sizing: border-box;
-        height: 34px;
-        
-        &.search-exp {
-          width: $search_input_width;
-          max-width: 50vw;
+      &.map-size-mobile-landscape {
+        .map-wrap {
+          aspect-ratio: 1.53; 
         }
-
-        .search-input {
-          box-sizing: border-box;
-          width: calc(100% - 34px);
-          min-width: unset;
-          min-height: unset;
-          border: none !important;
-          box-shadow: none !important;
-          outline: none !important;
-          font-size: 14px;
-
-          @media screen and (max-width: 768px) {
-            font-size: 16px;
-          }
-        }
-
-        .search-button {
-          background: url(images/ico_search_marker.png) 0 0 no-repeat #fff;
-          background-size: contain;
-        }
-
-        .search-tooltip {
-          width: 100%;
-          margin: 0;
-          padding: 0;
-          list-style: none;
-
-          .search-tip {
-            font-size: 12px;
-            line-height: 24px;
-            border-radius: 0;
-            padding-left: 8px;
-            padding-right: 8px;
-            display: flex;
-
-            img {
-              width: 20px;
-              height: 20px;
-              margin-right: 5px;
-              object-fit: contain;
-            }
-          }
+      }
+  
+      &.map-size-mobile-portrait {
+        .map-wrap {
+          aspect-ratio: 0.54; 
         }
       }
     }
@@ -716,12 +792,15 @@
 
         label {
           color: #333;
+          margin-left: 0;
+          margin-right: 0;
 
           &.oum-label {
             display: block;
             font-weight: bold;
             margin: 0 0 10px 0;
             font-size: 16px;
+            line-height: 1.5;
           }
         }
 
@@ -757,6 +836,7 @@
             margin: 0 0 10px 0;
             font-weight: bold;
             font-size: 16px;
+            line-height: 1.5;
           }
 
           >div {
@@ -786,12 +866,8 @@
 
         .map-wrap {
           position: relative;
-          padding-top: 50%;
+          aspect-ratio: 1.53;
           margin: 0 2px 15px;
-
-          @media screen and (max-width: 768px) {
-            padding-top: 100%;
-          }
       
           #mapGetLocation {
             position: absolute;

@@ -3,15 +3,22 @@
   let markerIsVisible = false;
 
   const map = L.map('mapGetLocation', {
-      scrollWheelZoom: false
+      scrollWheelZoom: false,
+      zoomSnap: 0,
+      zoomDelta: 0.5,
   });
+
+  // reload map after Gutenberg Editor (Accordion) is ready
+  window.onload = function() {
+    map.invalidateSize();
+  }
 
   const latLngInputs = jQuery('#latLngInputs');
   const showLatLngInputs = jQuery('#showLatLngInputs');
 
   // Set map style
   if(mapStyle == 'Custom1') {
-    L.tileLayer('http://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png').addTo(map);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png').addTo(map);
     L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
       tileSize: 512,
       zoomOffset: -1

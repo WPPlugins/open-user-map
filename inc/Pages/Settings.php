@@ -33,12 +33,12 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_marker_icon');
         register_setting('open-user-map-settings-group', 'oum_marker_user_icon');
         register_setting('open-user-map-settings-group', 'oum_map_size');
-        register_setting('open-user-map-settings-group', 'oum_map_height');
+        register_setting('open-user-map-settings-group', 'oum_map_height', array('sanitize_callback' => array($this, 'validate_size')));
         register_setting('open-user-map-settings-group', 'oum_map_size_mobile');
         register_setting('open-user-map-settings-group', 'oum_map_height_mobile');
         register_setting('open-user-map-settings-group', 'oum_start_lat', array('sanitize_callback' => array($this, 'validate_geocoordinate')));
         register_setting('open-user-map-settings-group', 'oum_start_lng', array('sanitize_callback' => array($this, 'validate_geocoordinate')));
-        register_setting('open-user-map-settings-group', 'oum_start_zoom', array('sanitize_callback' => 'intval'));
+        register_setting('open-user-map-settings-group', 'oum_start_zoom', array('sanitize_callback' => array($this, 'validate_zoom')));
         register_setting('open-user-map-settings-group', 'oum_enable_fixed_map_bounds');
         register_setting('open-user-map-settings-group', 'oum_minimum_zoom_level');
         register_setting('open-user-map-settings-group', 'oum_enable_title');
@@ -54,11 +54,13 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_searchaddress_label');
         register_setting('open-user-map-settings-group', 'oum_enable_searchmarkers_button');
         register_setting('open-user-map-settings-group', 'oum_searchmarkers_label');
+        register_setting('open-user-map-settings-group', 'oum_searchmarkers_zoom');
         register_setting('open-user-map-settings-group', 'oum_enable_gmaps_link');
         register_setting('open-user-map-settings-group', 'oum_address_label');
         register_setting('open-user-map-settings-group', 'oum_enable_description');
         register_setting('open-user-map-settings-group', 'oum_description_required');
         register_setting('open-user-map-settings-group', 'oum_description_label');
+        register_setting('open-user-map-settings-group', 'oum_upload_media_label');
         register_setting('open-user-map-settings-group', 'oum_enable_image');
         register_setting('open-user-map-settings-group', 'oum_image_required');
         register_setting('open-user-map-settings-group', 'oum_enable_audio');
@@ -99,6 +101,8 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_enable_add_location');
         register_setting('open-user-map-settings-group', 'oum_enable_single_page');
         register_setting('open-user-map-settings-group', 'oum_enable_location_date');
+        register_setting('open-user-map-settings-group', 'oum_enable_regions');
+        register_setting('open-user-map-settings-group', 'oum_regions_layout_style');
         register_setting('open-user-map-settings-group-wizard-1', 'oum_wizard_usecase', array('sanitize_callback' => array($this, 'process_wizard_usecase')));
         register_setting('open-user-map-settings-group-wizard-1', 'oum_wizard_usecase_done');
         register_setting('open-user-map-settings-group-wizard-2', 'oum_wizard_finish_done');
@@ -196,6 +200,27 @@ class Settings extends BaseController
         }
 
         return $geocoordinate_validated;
+    }
+
+    public static function validate_zoom($input) 
+    {
+        // Validation
+        $zoom_validated = floatval(str_replace(',', '.', sanitize_text_field($input)));
+        if(!$zoom_validated) {
+            $zoom_validated = '';
+        }
+
+        return $zoom_validated;
+    }
+
+    public static function validate_size($input) 
+    {
+        error_log(print_r($input, true));
+        
+        // Add px if it's missing
+        $size_validated = (is_numeric($input)) ? $input . 'px' : sanitize_text_field($input);
+
+        return $size_validated;
     }
 
     public static function show_getting_started_notice() 

@@ -142,12 +142,15 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
     echo  __( 'Form Settings', 'open-user-map' ) ;
     ?></a>
         <a href="#tab-3" class="nav-tab"><?php 
+    echo  __( 'Regions', 'open-user-map' ) ;
+    ?> <span class="new-feature">NEW</span></a>
+        <a href="#tab-4" class="nav-tab"><?php 
     echo  __( 'Advanced', 'open-user-map' ) ;
     ?></a>
-        <a href="#tab-4" class="nav-tab"><?php 
+        <a href="#tab-5" class="nav-tab"><?php 
     echo  __( 'Import & Export', 'open-user-map' ) ;
     ?></a>
-        <a href="#tab-5" class="nav-tab"><?php 
+        <a href="#tab-6" class="nav-tab"><?php 
     echo  __( 'Help & Getting Started', 'open-user-map' ) ;
     ?></a>
       </nav>
@@ -336,7 +339,10 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
     ?></strong><br>
                 <input class="regular-text" type="text" name="oum_map_height" id="oum_map_height" placeholder="e.g. 400px" value="<?php 
     echo  esc_attr( $oum_map_height ) ;
-    ?>">
+    ?>"><br><br>
+                <div class="description"><?php 
+    echo  __( 'Don\'t forget to add a unit like <b>px</b>.', 'open-user-map' ) ;
+    ?></div>
               </td>
             </tr>
 
@@ -364,21 +370,29 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
     ?></strong><br>
                 <input class="regular-text" type="text" name="oum_map_height_mobile" id="oum_map_height_mobile" placeholder="e.g. 400px" value="<?php 
     echo  esc_attr( $oum_map_height_mobile ) ;
-    ?>">
+    ?>"><br><br>
+                <div class="description"><?php 
+    echo  __( 'Don\'t forget to add a unit like <b>px</b>.', 'open-user-map' ) ;
+    ?></div>
               </td>
             </tr>
 
             <tr class="top">
               <th scope="row">
                 <label for="lat"><?php 
-    echo  __( 'Set initial map view', 'open-user-map' ) ;
-    ?></label>
+    echo  __( 'Initial map view', 'open-user-map' ) ;
+    ?></label><br>
+                <span class="description"><?php 
+    echo  __( 'This can be customized in the Block / Shortcode settings.', 'open-user-map' ) ;
+    ?></span><br>
               </th>
               <td>
                 <?php 
     $start_lat = get_option( 'oum_start_lat' );
     $start_lng = get_option( 'oum_start_lng' );
     $start_zoom = get_option( 'oum_start_zoom' );
+    $oum_enable_fixed_map_bounds = get_option( 'oum_enable_fixed_map_bounds' );
+    $oum_minimum_zoom_level = get_option( 'oum_minimum_zoom_level' );
     ?>
                 <div class="form-field geo-coordinates-wrap">
                     <div class="map-wrap">
@@ -389,7 +403,7 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
                     <div class="input-wrap">
                         <div class="latlng-wrap">
                             <div class="form-field lat-wrap">
-                                <label class="meta-label" for="lat">
+                                <label class="meta-label" for="oum_start_lat">
                                     <?php 
     echo  __( 'Lat', 'open-user-map' ) ;
     ?>
@@ -399,7 +413,7 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
     ?>"></input>
                             </div>
                             <div class="form-field lng-wrap">
-                                <label class="meta-label" for="lng">
+                                <label class="meta-label" for="oum_start_lng">
                                     <?php 
     echo  __( 'Lng', 'open-user-map' ) ;
     ?>
@@ -409,12 +423,12 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
     ?>"></input>
                             </div>
                             <div class="form-field zoom-wrap">
-                                <label class="meta-label" for="zoom">
+                                <label class="meta-label" for="oum_start_zoom">
                                     <?php 
     echo  __( 'Zoom', 'open-user-map' ) ;
     ?>
                                 </label>
-                                <input type="number" readonly min="0" max="19" class="widefat" id="oum_start_zoom" name="oum_start_zoom" value="<?php 
+                                <input type="text" readonly class="widefat" id="oum_start_zoom" name="oum_start_zoom" value="<?php 
     echo  ( esc_attr( $start_zoom ) ? esc_attr( $start_zoom ) : '' ) ;
     ?>"></input>
                             </div>
@@ -432,6 +446,36 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
     echo  __( 'Zoom and move the map to find the perfect view', 'open-user-map' ) ;
     ?></li>
                             </ol>
+                        </div>
+
+                        <div class="additional-map-settings">
+
+                          <input class="oum-switch" type="checkbox" id="oum_enable_fixed_map_bounds" name="oum_enable_fixed_map_bounds" <?php 
+    echo  ( $oum_enable_fixed_map_bounds == 'on' ? 'checked' : '' ) ;
+    ?>>
+                          <label for="oum_enable_fixed_map_bounds"><?php 
+    echo  __( 'Keep map focus in fixed position', 'open-user-map' ) ;
+    ?></label><br>
+                          <span class="description"><?php 
+    echo  __( 'If enabled, the visible map will try to stay in the boundaries. (Initial Map View).', 'open-user-map' ) ;
+    ?> <?php 
+    echo  __( 'This does not work when using Custom Map Positions (e.g. Regions).', 'open-user-map' ) ;
+    ?></span>
+
+                          <br><br><br>
+                          
+                          <strong><?php 
+    echo  __( 'Minimum zoom level', 'open-user-map' ) ;
+    ?></strong><br>
+                          <input class="small-text" type="number" min="1" max="15" name="oum_minimum_zoom_level" id="oum_minimum_zoom_level" value="<?php 
+    echo  $oum_minimum_zoom_level ;
+    ?>"></input><br><br>
+                          <span class="description"><?php 
+    echo  __( 'Set a value between 1 (far away) and 15 (very close).', 'open-user-map' ) ;
+    ?> <?php 
+    echo  __( 'This does not work when using Custom Map Positions (e.g. Regions).', 'open-user-map' ) ;
+    ?></span><br>
+
                         </div>
                     </div>
 
@@ -460,43 +504,6 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
     ?>
                     
                 </div>
-              </td>
-            </tr>
-
-            <tr valign="top">
-              <?php 
-    $oum_enable_fixed_map_bounds = get_option( 'oum_enable_fixed_map_bounds' );
-    ?>
-              <th scope="row">
-                <?php 
-    echo  __( 'Keep map focus in fixed position', 'open-user-map' ) ;
-    ?>
-              </th>
-              <td>
-                <input class="oum-switch" type="checkbox" id="oum_enable_fixed_map_bounds" name="oum_enable_fixed_map_bounds" <?php 
-    echo  ( $oum_enable_fixed_map_bounds == 'on' ? 'checked' : '' ) ;
-    ?>>
-                <label for="oum_enable_fixed_map_bounds"></label><br><br>
-                <span class="description"><?php 
-    echo  __( 'If enabled, the visible map will try to stay in the boundaries like set above (Initial Map View).', 'open-user-map' ) ;
-    ?></span><br>
-              </td>
-            </tr>
-
-            <tr valign="top">
-              <?php 
-    $oum_minimum_zoom_level = get_option( 'oum_minimum_zoom_level' );
-    ?>
-              <th scope="row"><?php 
-    echo  __( 'Minimum zoom level', 'open-user-map' ) ;
-    ?></th>
-              <td>
-                <input class="small-text" type="number" min="1" max="15" name="oum_minimum_zoom_level" id="oum_minimum_zoom_level" value="<?php 
-    echo  $oum_minimum_zoom_level ;
-    ?>"></input><br><br>
-                <span class="description"><?php 
-    echo  __( 'Set a value between 1 (far away) and 15 (very close).', 'open-user-map' ) ;
-    ?></span><br>
               </td>
             </tr>
 
@@ -601,6 +608,7 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
                 <?php 
     $oum_enable_searchmarkers_button = get_option( 'oum_enable_searchmarkers_button', 'on' );
     $oum_searchmarkers_label = get_option( 'oum_searchmarkers_label' );
+    $oum_searchmarkers_zoom = get_option( 'oum_searchmarkers_zoom' );
     ?>
                 <input class="oum-switch" type="checkbox" name="oum_enable_searchmarkers_button" id="oum_enable_searchmarkers_button" <?php 
     echo  ( $oum_enable_searchmarkers_button === 'on' ? 'checked' : '' ) ;
@@ -615,7 +623,18 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
     echo  esc_attr( $this->oum_searchmarkers_label_default ) ;
     ?>" value="<?php 
     echo  esc_attr( $oum_searchmarkers_label ) ;
-    ?>">
+    ?>"><br><br>
+                <strong><?php 
+    echo  __( 'Zoom level:', 'open-user-map' ) ;
+    ?></strong><br>
+                <input class="small-text" type="number" min="1" max="15" name="oum_searchmarkers_zoom" id="oum_searchmarkers_zoom" placeholder="<?php 
+    echo  esc_attr( $this->oum_searchmarkers_zoom_default ) ;
+    ?>" value="<?php 
+    echo  esc_attr( $oum_searchmarkers_zoom ) ;
+    ?>"></input><br><br>
+                <span class="description"><?php 
+    echo  __( 'Set a value between 1 (far away) and 15 (very close).', 'open-user-map' ) ;
+    ?></span><br>
               </td>
             </tr>
 
@@ -693,6 +712,7 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
     $oum_enable_title = get_option( 'oum_enable_title', 'on' );
     $oum_title_required = get_option( 'oum_title_required', 'on' );
     $oum_title_label = get_option( 'oum_title_label' );
+    $oum_title_maxlength = get_option( 'oum_title_maxlength' );
     ?>
               <th scope="row"><?php 
     echo  __( '„Title“ field', 'open-user-map' ) ;
@@ -1085,18 +1105,22 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
               <?php 
     $oum_enable_image = get_option( 'oum_enable_image', 'on' );
     $oum_image_required = get_option( 'oum_image_required' );
+    $oum_enable_audio = get_option( 'oum_enable_audio', 'on' );
+    $oum_audio_required = get_option( 'oum_audio_required' );
+    $oum_upload_media_label = get_option( 'oum_upload_media_label' );
     ?>
               <th scope="row"><?php 
-    echo  __( 'Image upload', 'open-user-map' ) ;
+    echo  __( '„Media upload“ fields', 'open-user-map' ) ;
     ?></th>
               <td>
+
                 <div class="oum_2cols">
                   <div>
                     <input class="oum-switch" type="checkbox" name="oum_enable_image" id="oum_enable_image" <?php 
     echo  ( $oum_enable_image === 'on' ? 'checked' : '' ) ;
     ?>>
                     <label for="oum_enable_image"><?php 
-    echo  __( 'Enable', 'open-user-map' ) ;
+    echo  __( 'Image', 'open-user-map' ) ;
     ?></label>
                   </div>
                   <div>
@@ -1109,25 +1133,14 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
                   </div>
                 </div>
                 <br><br>
-              </td>
-            </tr>
 
-            <tr valign="top">
-              <?php 
-    $oum_enable_audio = get_option( 'oum_enable_audio', 'on' );
-    $oum_audio_required = get_option( 'oum_audio_required' );
-    ?>
-              <th scope="row"><?php 
-    echo  __( 'Audio upload', 'open-user-map' ) ;
-    ?></th>
-              <td>
                 <div class="oum_2cols">
                   <div>
                     <input class="oum-switch" type="checkbox" name="oum_enable_audio" id="oum_enable_audio" <?php 
     echo  ( $oum_enable_audio === 'on' ? 'checked' : '' ) ;
     ?>>
                     <label for="oum_enable_audio"><?php 
-    echo  __( 'Enable', 'open-user-map' ) ;
+    echo  __( 'Audio', 'open-user-map' ) ;
     ?></label>
                   </div>
                   <div>
@@ -1139,6 +1152,15 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
     ?></label>
                   </div>
                 </div>
+                <br><br>
+                <strong><?php 
+    echo  __( 'Custom Label:', 'open-user-map' ) ;
+    ?></strong><br>
+                <input class="regular-text" type="text" name="oum_upload_media_label" id="oum_upload_media_label" placeholder="<?php 
+    echo  esc_attr( $this->oum_upload_media_label_default ) ;
+    ?>" value="<?php 
+    echo  esc_attr( $oum_upload_media_label ) ;
+    ?>">
                 <br><br>
               </td>
             </tr>
@@ -1312,6 +1334,63 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
         </div>
 
         <div id="tab-3" class="tab-pane">
+          <table class="form-table">
+
+            <tr valign="top">
+              <?php 
+    $oum_enable_regions = get_option( 'oum_enable_regions' );
+    ?>
+              <th scope="row">
+                <?php 
+    echo  __( 'Enable', 'open-user-map' ) ;
+    ?>
+              </th>
+              <td>
+                <input class="oum-switch" type="checkbox" name="oum_enable_regions" id="oum_enable_regions" <?php 
+    echo  ( $oum_enable_regions ? 'checked' : '' ) ;
+    ?>>
+                <label for="oum_enable_regions"></label><br><br>
+
+                <?php 
+    
+    if ( $oum_enable_regions ) {
+        ?>
+                  <div class="description"><?php 
+        echo  __( 'You can manage Regions <a href="edit-tags.php?taxonomy=oum-region&post_type=oum-location">here</a>', 'open-user-map' ) ;
+        ?></div>
+                  <br>
+                <?php 
+    }
+    
+    ?>
+              </td>
+            </tr>
+            <tr valign="top">
+              <?php 
+    $oum_regions_layout_style = get_option( 'oum_regions_layout_style', 'layout-1' );
+    $items = $this->oum_regions_layout_styles;
+    ?>
+              <th scope="row">
+                <?php 
+    echo  __( 'Layout', 'open-user-map' ) ;
+    ?>
+              </th>
+              <td>
+                <?php 
+    echo  "<select id='oum_regions_layout_style' name='oum_regions_layout_style'>" ;
+    foreach ( $items as $value => $label ) {
+        $selected = ( $oum_regions_layout_style == $value ? 'selected="selected"' : '' );
+        echo  "<option value='{$value}' {$selected}>{$label}</option>" ;
+    }
+    echo  "</select>" ;
+    ?>
+              </td>
+            </tr>
+
+          </table>
+        </div>
+
+        <div id="tab-4" class="tab-pane">
 
           <table class="form-table">
 
@@ -1550,11 +1629,11 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
         echo  __( 'Message' ) ;
         ?>:</strong><br>
                   <textarea disabled class="regular-text" rows="8" cols="50" placeholder="<?php 
-        echo  __( 'A new location with the title "%title%" on %website_url% has been added! Please verify and publish or use the "auto-publish" feature.', 'open-user-map' ) ;
+        echo  __( 'A new location with the title "%title%" on %website_url% has been added! Please verify and publish or use the "auto-publish" feature. \\n\\n %edit_location_url%', 'open-user-map' ) ;
         ?>"></textarea><br><br>
                   <span class="description"><?php 
         echo  __( 'Available tags' ) ;
-        ?>: %title%, %website_url%, %website_name%</span>
+        ?>: %title%, %website_url%, %website_name%, %edit_location_url%</span>
                   <br><br>
                 </td>
               </tr>
@@ -1568,7 +1647,7 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
 
         </div>
 
-        <div id="tab-4" class="tab-pane">
+        <div id="tab-5" class="tab-pane">
 
           <table class="form-table">
 
@@ -1664,7 +1743,7 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
 
         </div>
         
-        <div id="tab-5" class="tab-pane">
+        <div id="tab-6" class="tab-pane">
 
           <table class="form-table">
 
@@ -1744,7 +1823,14 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
                 
                 <code>height="400px" height_mobile="300px"</code><br>
                 <p class="hint"><?php 
-    echo  __( 'Set a custom height.', 'open-user-map' ) ;
+    echo  __( 'Set a custom height. Don\'t forget to add a unit like <b>px</b>.', 'open-user-map' ) ;
+    ?></p><br><br>
+
+                <code>region="Europe"</code><br>
+                <p class="hint"><?php 
+    echo  __( 'Pre-select a region.', 'open-user-map' ) ;
+    ?> <?php 
+    echo  __( 'This works only if you enabled the regions feature in the settings.', 'open-user-map' ) ;
     ?></p><br><br>
                 
               </td>
@@ -1797,6 +1883,11 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
               <td class="top-padding-20">
                 <code>?markerid=123</code> <span class="hint"><?php 
     echo  __( '123 can be the post_id of any public location. Add the parameter to the URL to auto-open a specific location.', 'open-user-map' ) ;
+    ?></span><br><br>
+                <code>?region=Europe</code> <span class="hint"><?php 
+    echo  __( 'Pre-select a region.', 'open-user-map' ) ;
+    ?> <?php 
+    echo  __( 'This works only if you enabled the regions feature in the settings.', 'open-user-map' ) ;
     ?></span><br><br>
               </td>
             </tr>

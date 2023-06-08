@@ -401,9 +401,7 @@
   top: 0;
   font-size: 11px;
   text-align: center;
-  padding: 1px 5px;
-  font-weight: bold;
-  letter-spacing: 2px;
+  padding: 0px 4px;
 }
 
 .taxonomy-oum-type .marker_icons label.pro-only .oum-gopro-text {
@@ -423,9 +421,7 @@
   top: 0;
   font-size: 11px;
   text-align: center;
-  padding: 1px 5px;
-  font-weight: bold;
-  letter-spacing: 2px;
+  padding: 0px 4px;
 }
 
 .taxonomy-oum-type .marker_icons label.checked, .taxonomy-oum-type .marker_icons label:not(.pro-only):hover {
@@ -489,6 +485,100 @@
   font-style: italic;
   font-size: 11px;
   opacity: 0.8;
+}
+
+.taxonomy-oum-region .term-description-wrap,
+.taxonomy-oum-region .term-slug-wrap {
+  display: none;
+}
+
+.taxonomy-oum-region .geo-coordinates-wrap .map-wrap {
+  position: relative;
+  aspect-ratio: 1.53;
+}
+
+.taxonomy-oum-region .geo-coordinates-wrap .map-wrap #mapGetRegion {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.taxonomy-oum-region .geo-coordinates-wrap .map-wrap #mapGetRegion input.glass {
+  -webkit-box-shadow: none !important;
+          box-shadow: none !important;
+  border: none !important;
+}
+
+.taxonomy-oum-region .geo-coordinates-wrap .map-wrap #mapGetRegion.map-style_Custom1 .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
+  -webkit-filter: saturate(3);
+          filter: saturate(3);
+}
+
+.taxonomy-oum-region .geo-coordinates-wrap .map-wrap #mapGetRegion.map-style_Custom2 .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
+  -webkit-filter: sepia(1) invert(0) saturate(28) hue-rotate(-53deg);
+          filter: sepia(1) invert(0) saturate(28) hue-rotate(-53deg);
+}
+
+.taxonomy-oum-region .geo-coordinates-wrap .map-wrap #mapGetRegion.map-style_Custom2 .leaflet-tile-pane .leaflet-layer:nth-child(2) .leaflet-tile {
+  -webkit-filter: sepia(0) contrast(1) invert(1) brightness(2);
+          filter: sepia(0) contrast(1) invert(1) brightness(2);
+}
+
+.taxonomy-oum-region .geo-coordinates-wrap .map-wrap #mapGetRegion.map-style_Custom3 .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
+  -webkit-filter: sepia(1) invert(1) saturate(100) brightness(1) hue-rotate(-300deg);
+          filter: sepia(1) invert(1) saturate(100) brightness(1) hue-rotate(-300deg);
+}
+
+.taxonomy-oum-region .geo-coordinates-wrap .map-wrap #mapGetRegion.map-style_Custom3 .leaflet-tile-pane .leaflet-layer:nth-child(2) .leaflet-tile {
+  -webkit-filter: sepia(0) contrast(1) invert(1) brightness(2);
+          filter: sepia(0) contrast(1) invert(1) brightness(2);
+}
+
+.taxonomy-oum-region .geo-coordinates-wrap .input-wrap .latlng-wrap {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  padding-top: 1rem;
+}
+
+.taxonomy-oum-region .geo-coordinates-wrap .input-wrap .latlng-wrap > div input {
+  width: 100%;
+}
+
+.taxonomy-oum-region .geo-coordinates-wrap .input-wrap .latlng-wrap > div.zoom-wrap {
+  width: 100px;
+}
+
+.taxonomy-oum-region .geo-coordinates-wrap .input-wrap .geo-coordinates-hint {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  padding: 15px;
+  border: 1px solid lightgrey;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  background-color: floralwhite;
+}
+
+@media (max-width: 768px) {
+  .taxonomy-oum-region .geo-coordinates-wrap {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+  .taxonomy-oum-region .geo-coordinates-wrap .map-wrap,
+  .taxonomy-oum-region .geo-coordinates-wrap .input-wrap {
+    width: 100%;
+  }
+  .taxonomy-oum-region .geo-coordinates-wrap .input-wrap {
+    padding: 0;
+  }
 }
 
 .settings_page_open_user_map.oum-settings-wizard {
@@ -664,6 +754,14 @@
           box-shadow: none;
 }
 
+.settings_page_open_user_map .nav-tab-wrapper .nav-tab .new-feature {
+  display: inline-block;
+  background: #50aa96;
+  color: white;
+  padding: 0px 4px;
+  font-size: 11px;
+}
+
 .settings_page_open_user_map .tab-content .tab-pane {
   display: none;
   padding: 1rem;
@@ -710,6 +808,7 @@
 
 .settings_page_open_user_map .description {
   font-style: italic;
+  font-weight: normal;
 }
 
 .settings_page_open_user_map .description ul {
@@ -750,10 +849,8 @@
   color: white;
   right: 5px;
   bottom: 5px;
-  padding: 1px 5px;
+  padding: 0px 4px;
   font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 2px;
   border: 1px solid;
 }
 
@@ -779,6 +876,10 @@
 
 .settings_page_open_user_map .map_styles label .map_style_preview[data-style="OpenStreetMap.Mapnik"] {
   background-image: url("images/map_style_OpenStreetMap.Mapnik.png");
+}
+
+.settings_page_open_user_map .map_styles label .map_style_preview[data-style="OpenStreetMap.DE"] {
+  background-image: url("images/map_style_OpenStreetMap.DE.png");
 }
 
 .settings_page_open_user_map .map_styles label .map_style_preview[data-style="CartoDB.Positron"] {
@@ -837,9 +938,7 @@
   top: 0;
   font-size: 11px;
   text-align: center;
-  padding: 1px 5px;
-  font-weight: bold;
-  letter-spacing: 2px;
+  padding: 0px 4px;
 }
 
 .settings_page_open_user_map .marker_icons label.pro-only .oum-gopro-text {
@@ -859,9 +958,7 @@
   top: 0;
   font-size: 11px;
   text-align: center;
-  padding: 1px 5px;
-  font-weight: bold;
-  letter-spacing: 2px;
+  padding: 0px 4px;
 }
 
 .settings_page_open_user_map .marker_icons label.checked, .settings_page_open_user_map .marker_icons label:not(.pro-only):hover {
@@ -935,8 +1032,11 @@
 
 .settings_page_open_user_map .geo-coordinates-wrap .map-wrap {
   position: relative;
-  width: 50%;
-  padding-top: 32.5%;
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 570px;
+          flex: 0 0 570px;
+  aspect-ratio: 1.53;
+  margin-bottom: auto;
 }
 
 .settings_page_open_user_map .geo-coordinates-wrap .map-wrap #mapGetInitial {
@@ -1022,6 +1122,10 @@
   width: 100%;
 }
 
+.settings_page_open_user_map .geo-coordinates-wrap .input-wrap .latlng-wrap > div.zoom-wrap {
+  width: 100px;
+}
+
 .settings_page_open_user_map .geo-coordinates-wrap .input-wrap .geo-coordinates-hint {
   -webkit-box-sizing: border-box;
           box-sizing: border-box;
@@ -1030,6 +1134,10 @@
   margin-top: 30px;
   margin-bottom: 30px;
   background-color: floralwhite;
+}
+
+.settings_page_open_user_map .geo-coordinates-wrap .input-wrap .additional-map-settings input[type=number] {
+  max-width: 70px;
 }
 
 @media (max-width: 768px) {
@@ -1153,9 +1261,7 @@
   color: white;
   font-size: 11px;
   text-align: center;
-  padding: 1px 5px;
-  font-weight: bold;
-  letter-spacing: 2px;
+  padding: 0px 4px;
 }
 
 .settings_page_open_user_map .oum-gopro-tr td {

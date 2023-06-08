@@ -1,10 +1,10 @@
 === Open User Map | Everybody can add locations ===
 Contributors: 100plugins, freemius
-Tags: map, interactive map, leaflet map, leaflet
+Tags: map, interactive map, leaflet map, leaflet, regions
 Requires at least: 4.6
 Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 1.3.9
+Stable tag: 1.3.12
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -28,13 +28,22 @@ Just by clicking a "+"-Button a form will popup to let the visitor enter locatio
 
 https://www.youtube.com/watch?v=kvIBY48yNgA
 
+= 🆕 Regions =
+
+Add regional navigation tabs and let your visitors 'fly' back and forth between locations that are far apart from each other. See the [Demo Map](https://www.open-user-map.com/demo/?target=_blank).
+
+https://www.youtube.com/watch?v=GQsBmCvSXmU
+
+
 = Free Features: =
 - frontend adding (can be disabled)
 - admin approval for pending locations
 - based on Leaflet
 - no API Keys
 - multiple map styles
+- GDPR ready map tiles (Server in Germany)
 - multiple marker styles
+- Regions as tabs 🆕
 - full width map size
 - keep map focus in fixed position (stay in an area)
 - scroll wheel zoom (optional) 🆕
@@ -233,23 +242,27 @@ Yes, you could use the Advanced Custom Fields plugin to extend the WordPress use
 Please do so! You can use the support forum to let us know about your ideas helping to make this plugin better. 
 
 == Screenshots ==
-1. Your map in the frontend
-2. Show detail information on every location
-3. Maybe try a different map style
-4. ...or another one
-5. Let your visitors add locations
-6. The frontend popup form
-7. The users Locations will be pending and wait for your approval
-8. Use Marker clustering for locations that are close to each other
-9. Edit Screen for Locations
-10. Settings Screen
-11. Settings Screen
-12. Settings Screen
-13. Integrate the map with Gutenberg Block Editor
-14. X-mas Feature: visitors can upload audio files
-15. Add Custom fields instead of "address" and "description"
+1. Website visitors can add locations
+2. Customizable location details
+3. Beautiful Map & Marker styles
+4. Approval & Notifications
+5. Regions
+6. Gutenberg Block, Elementor Widget & Shortcodes
+7. More than 60 Settings to customize
 
 == Changelog ==
+
+= 1.3.12 =
+* Feature Request: Regions and Pre-selected regions
+* Feature Request: GDPR ready map style (server in Germany)
+* Feature Request: Map inside the form should have the same view as the current main map
+* Feature Request: Label next to Image/Audio upload buttons
+* Feature Request: direct link to location backend in admin notification
+* Feature Request: adjustable zoom level for marker search
+* Bugfix: Map is incomplete inside Gutenberg Accordion
+* Bugfix: Title max length not working
+* Freemius SDK Update (2.5.8)
+* UI optimizations
 
 = 1.3.9 =
 * Feature Request: allow Featured Image for single location page

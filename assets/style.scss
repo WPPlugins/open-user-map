@@ -318,6 +318,7 @@
   }
 }
 
+// Taxonomy Pages: Types
 .taxonomy-oum-type {
   .marker_icons {
     display: flex;
@@ -349,9 +350,7 @@
           top: 0;
           font-size: 11px;
           text-align: center;
-          padding: 1px 5px;
-          font-weight: bold;
-          letter-spacing: 2px;
+          padding: 0px 4px;
         }
 
         .oum-gopro-text {
@@ -372,9 +371,7 @@
         top: 0;
         font-size: 11px;
         text-align: center;
-        padding: 1px 5px;
-        font-weight: bold;
-        letter-spacing: 2px;
+        padding: 0px 4px;
       }
 
       &.checked,
@@ -438,6 +435,112 @@
             opacity: 0.8;
           }
         }
+      }
+    }
+  }
+}
+
+// Taxonomy Pages: Regions
+.taxonomy-oum-region {
+
+  .term-description-wrap,
+  .term-slug-wrap {
+    display: none;
+  }
+
+  .geo-coordinates-wrap {
+    .map-wrap {
+      position: relative;
+      aspect-ratio: 1.53;
+
+      #mapGetRegion {
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+
+        input.glass {
+          box-shadow: none !important;
+          border: none !important;
+        }
+
+        &.map-style_Custom1 {
+
+          // map tiles
+          .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
+            filter: saturate(3);
+          }
+
+          // label tiles
+        }
+
+        &.map-style_Custom2 {
+
+          // map tiles
+          .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
+            filter: sepia(1) invert(0) saturate(28) hue-rotate(-53deg);
+          }
+
+          // label tiles
+          .leaflet-tile-pane .leaflet-layer:nth-child(2) .leaflet-tile {
+            filter: sepia(0) contrast(1) invert(1) brightness(2);
+          }
+        }
+
+        &.map-style_Custom3 {
+
+          // map tiles
+          .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
+            filter: sepia(1) invert(1) saturate(100) brightness(1) hue-rotate(-300deg);
+          }
+
+          // label tiles
+          .leaflet-tile-pane .leaflet-layer:nth-child(2) .leaflet-tile {
+            filter: sepia(0) contrast(1) invert(1) brightness(2);
+          }
+        }
+      }
+    }
+
+    .input-wrap {
+      .latlng-wrap {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 1rem;
+
+        >div {
+          input {
+            width: 100%;
+          }
+
+          &.zoom-wrap {
+            width: 100px;
+          }
+        }
+      }
+
+      .geo-coordinates-hint {
+        box-sizing: border-box;
+        padding: 15px;
+        border: 1px solid lightgrey;
+        margin-top: 30px;
+        margin-bottom: 30px;
+        background-color: floralwhite;
+      }
+    }
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+
+      .map-wrap,
+      .input-wrap {
+        width: 100%;
+      }
+
+      .input-wrap {
+        padding: 0;
       }
     }
   }
@@ -610,6 +713,14 @@
     .nav-tab {
       outline: none;
       box-shadow: none;
+      
+      .new-feature {
+        display: inline-block;
+        background: #50aa96;
+        color: white;
+        padding: 0px 4px;
+        font-size: 11px;
+      }
     }
   }
 
@@ -659,6 +770,7 @@
 
   .description {
     font-style: italic;
+    font-weight: normal;
 
     ul {
       list-style: disc;
@@ -694,10 +806,8 @@
         color: white;
         right: 5px;
         bottom: 5px;
-        padding: 1px 5px;
+        padding: 0px 4px;
         font-size: 11px;
-        font-weight: bold;
-        letter-spacing: 2px;
         border: 1px solid;
       }
 
@@ -723,6 +833,10 @@
     
         &[data-style="OpenStreetMap.Mapnik"] {
           background-image: url('images/map_style_OpenStreetMap.Mapnik.png');
+        }
+
+        &[data-style="OpenStreetMap.DE"] {
+          background-image: url('images/map_style_OpenStreetMap.DE.png');
         }
     
         &[data-style="CartoDB.Positron"] {
@@ -778,9 +892,7 @@
           top: 0;
           font-size: 11px;
           text-align: center;
-          padding: 1px 5px;
-          font-weight: bold;
-          letter-spacing: 2px;
+          padding: 0px 4px;
         }
 
         .oum-gopro-text {
@@ -801,9 +913,7 @@
         top: 0;
         font-size: 11px;
         text-align: center;
-        padding: 1px 5px;
-        font-weight: bold;
-        letter-spacing: 2px;
+        padding: 0px 4px;
       }
 
       &.checked,
@@ -876,8 +986,9 @@
 
     .map-wrap {
       position: relative;
-      width: 50%;
-      padding-top: 32.5%;
+      flex: 0 0 570px;
+      aspect-ratio: 1.53;
+      margin-bottom: auto;
 
       #mapGetInitial {
         position: absolute;
@@ -965,6 +1076,10 @@
           input {
             width: 100%;
           }
+
+          &.zoom-wrap {
+            width: 100px;
+          }
         }
       }
 
@@ -975,6 +1090,12 @@
         margin-top: 30px;
         margin-bottom: 30px;
         background-color: floralwhite;
+      }
+
+      .additional-map-settings {
+        input[type=number] {
+          max-width: 70px;
+        }
       }
     }
 
@@ -1107,9 +1228,7 @@
     color: white;
     font-size: 11px;
     text-align: center;
-    padding: 1px 5px;
-    font-weight: bold;
-    letter-spacing: 2px;
+    padding: 0px 4px;
   }
 
   .oum-gopro-tr td {

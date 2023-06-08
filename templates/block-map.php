@@ -15,6 +15,7 @@
     $oum_title_label, 
     $oum_address_label,
     $oum_description_label, 
+    $oum_upload_media_label,
     $oum_searchaddress_label, 
     $oum_ui_color, 
     $oum_enable_user_notification, 
