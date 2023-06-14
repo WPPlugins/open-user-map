@@ -31,4 +31,4 @@
 
   <?php endforeach; ?>
 </div>
-<div class="description"><?php echo __('You can manage types <a href="edit-tags.php?taxonomy=oum-type&post_type=oum-location">here</a>', 'open-user-map'); ?></div>
+<div class="description"><?php echo __('You can manage marker categories <a href="edit-tags.php?taxonomy=oum-type&post_type=oum-location">here</a>', 'open-user-map'); ?></div>

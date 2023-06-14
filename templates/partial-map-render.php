@@ -1,3 +1,141 @@
+<?php
+
+$oum_all_locations = [];
+foreach ( $locations_list as $location ) {
+    
+    if ( get_option( 'oum_enable_location_date' ) === 'on' ) {
+        $date_tag = '<div class="oum_location_date">' . wp_kses_post( $location['date'] ) . '</div>';
+    } else {
+        $date_tag = '';
+    }
+    
+    $name_tag = ( get_option( 'oum_enable_title', 'on' ) == 'on' ? '<h3 class="oum_location_name">' . esc_attr( $location['name'] ) . '</h3>' : '' );
+    
+    if ( $location['image'] ) {
+        //try to get image height to preset height of image container (depends on SSL)
+        $img_size = @getimagesize( $location['image'] );
+        
+        if ( $img_size ) {
+            $img_height = $img_size[1] / $img_size[0] * 250;
+            $height = 'style="min-height: ' . $img_height . 'px;"';
+        } else {
+            $height = '';
+        }
+        
+        $img_tag = '<div class="oum_location_image" ' . $height . '><img class="skip-lazy" src="' . esc_url_raw( $location['image'] ) . '"></div>';
+    } else {
+        $img_tag = '';
+    }
+    
+    $audio_tag = ( $location['audio'] ? '<audio controls="controls" style="width:100%"><source type="audio/mp4" src="' . $location['audio'] . '"><source type="audio/mpeg" src="' . $location['audio'] . '"><source type="audio/wav" src="' . $location['audio'] . '"></audio>' : '' );
+    $address_tag = '';
+    
+    if ( get_option( 'oum_enable_address', 'on' ) === 'on' ) {
+        $address_tag = ( $location['address'] && !get_option( 'oum_hide_address' ) ? esc_attr( $location['address'] ) : '' );
+        if ( $oum_enable_gmaps_link === 'on' && $address_tag ) {
+            $address_tag = '<a title="' . __( 'go to Google Maps', 'open-user-map' ) . '" href="https://www.google.com/maps/search/?api=1&amp;query=' . esc_attr( $location['lat'] ) . '%2C' . esc_attr( $location['lng'] ) . '" target="_blank">' . $address_tag . '</a>';
+        }
+    }
+    
+    $address_tag = ( $address_tag != '' ? '<div class="oum_location_address">' . $address_tag . '</div>' : '' );
+    
+    if ( get_option( 'oum_enable_description', 'on' ) === 'on' ) {
+        $description_tag = '<div class="oum_location_description">' . wp_kses_post( $location['text'] ) . '</div>';
+    } else {
+        $description_tag = '';
+    }
+    
+    $custom_fields = '';
+    
+    if ( isset( $location['custom_fields'] ) && is_array( $location['custom_fields'] ) ) {
+        $custom_fields .= '<div class="oum_location_custom_fields">';
+        foreach ( $location['custom_fields'] as $custom_field ) {
+            if ( !$custom_field['val'] || $custom_field['val'] == '' ) {
+                continue;
+            }
+            
+            if ( is_array( $custom_field['val'] ) ) {
+                array_walk( $custom_field['val'], function ( &$x ) {
+                    $x = '<span>' . $x . '</span>';
+                } );
+                $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> ' . implode( '', $custom_field['val'] ) . '</div>';
+            } else {
+                
+                if ( stristr( $custom_field['val'], '|' ) ) {
+                    //multiple entries separated with | symbol
+                    $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> ';
+                    foreach ( explode( '|', $custom_field['val'] ) as $entry ) {
+                        $entry = trim( $entry );
+                        
+                        if ( wp_http_validate_url( $entry ) ) {
+                            //URL
+                            $custom_fields .= '<a href="' . $entry . '">' . $entry . '</a> ';
+                        } else {
+                            //Text
+                            $custom_fields .= '<span>' . $entry . '</span>';
+                        }
+                    
+                    }
+                    $custom_fields .= '</div>';
+                } else {
+                    //single entry
+                    
+                    if ( wp_http_validate_url( $custom_field['val'] ) ) {
+                        //URL
+                        $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> <a href="' . $custom_field['val'] . '">' . $custom_field['val'] . '</a></div>';
+                    } else {
+                        //Text
+                        $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> ' . $custom_field['val'] . '</div>';
+                    }
+                
+                }
+            
+            }
+        
+        }
+        $custom_fields .= '</div>';
+    }
+    
+    
+    if ( get_option( 'oum_enable_single_page' ) ) {
+        $link_tag = '<div class="oum_read_more"><a href="' . get_the_permalink( $location['post_id'] ) . '">' . __( 'Read more', 'open-user-map' ) . '</a></div>';
+    } else {
+        $link_tag = '';
+    }
+    
+    // building bubble block content
+    $content = $img_tag;
+    $content .= '<div class="oum_location_text">';
+    $content .= $date_tag;
+    $content .= $address_tag;
+    $content .= $name_tag;
+    $content .= $custom_fields;
+    $content .= $description_tag;
+    $content .= $audio_tag;
+    $content .= $link_tag;
+    $content .= '</div>';
+    // removing backslash escape
+    $content = str_replace( "\\", "", $content );
+    //HOOK: modify location bubble content
+    $content = apply_filters( 'oum_location_bubble_content', $content, $location );
+    // set location
+    $oum_location = [
+        'title'     => esc_attr( $location['name'] ),
+        'lat'       => esc_attr( $location["lat"] ),
+        'lng'       => esc_attr( $location["lng"] ),
+        'content'   => $content,
+        'icon'      => esc_attr( $location["icon"] ),
+        'type'      => ( isset( $location["type_term_id"] ) ? esc_attr( $location["type_term_id"] ) : '' ),
+        'type_name' => ( isset( $location["type_term_id"] ) ? esc_attr( $location["type_name"] ) : '' ),
+        'post_id'   => esc_attr( $location["post_id"] ),
+    ];
+    $oum_all_locations[] = $oum_location;
+}
+// Fixing height without unit
+$oum_map_height = ( is_numeric( $oum_map_height ) ? $oum_map_height . 'px' : $oum_map_height );
+$oum_map_height_mobile = ( is_numeric( $oum_map_height_mobile ) ? $oum_map_height_mobile . 'px' : $oum_map_height_mobile );
+?>
+
 <div class="box-wrap map-size-<?php 
 echo  esc_attr( $map_size ) ;
 ?> map-size-mobile-<?php 
@@ -100,9 +238,10 @@ if ( $oum_enable_add_location === 'on' ) {
 
 ?>
 
+    
     <script>
       
-      var map_el = `map-<?php 
+      const map_el = `map-<?php 
 echo  $unique_id ;
 ?>`;
 
@@ -188,16 +327,32 @@ echo  ( $oum_enable_regions == 'on' && $regions && count( $regions ) > 0 ? 'true
         var oum_location = {};
         var locations_without_type = [];
         var locations_by_type = [];
-        var custom_css = '';
+        var oum_custom_css = '';
         var oumMap;
 
-        /**
-         * Experimental: Conditional Fields
-         * 
-         * Show or Hide a Custom Field based on the selected value of a field
-         * 
-         * Example: oumConditionalField('[name="oum_marker_icon"]', '[name="oum_location_custom_fields[1645650268221]"]', ['30', '31'], ['']);
-         **/
+        var oumPrepareLocations = (location) => {
+          //console.log(location, 'location');
+          if(location.type) {
+            // add new marker category to array if not exists
+            if(!locations_by_type.find(markercategory => markercategory.id === location.type)) {
+              let newmarkercategory = {
+                id: location.type,
+                name: location.type_name,
+                icon: location.icon,
+                locations : []
+              }
+              locations_by_type.push(newmarkercategory);
+            }
+
+            // add location to marker category
+            let markercategory = locations_by_type.find(markercategory => markercategory.id === location.type);
+            markercategory.locations.push(location);
+
+          }else{
+            locations_without_type.push(location);
+          }
+        };
+
         var oumConditionalField = (sourceField, targetField, condShow, condHide) => {
           const sourceElement = document.querySelector(sourceField);
           const targetElement = document.querySelector(targetField).parentElement; /* works with custom fields only */
@@ -219,7 +374,19 @@ echo  ( $oum_enable_regions == 'on' && $regions && count( $regions ) > 0 ? 'true
           let changeEvent = new Event('change');
           sourceElement.dispatchEvent(changeEvent);
         };
-        
+
+        /* Transfer PHP array to JS array */
+        var oum_all_locations = <?php 
+echo  json_encode( $oum_all_locations ) ;
+?>;
+
+        /* Group Locations by marker categories (if exist) for further processing */
+        oum_all_locations.forEach(oumPrepareLocations);
+
+
+        /**
+         * Add Custom Styles
+         */
         
         <?php 
 
@@ -227,7 +394,7 @@ if ( $oum_ui_color ) {
     ?>
 
           /* custom color */
-          custom_css += `
+          oum_custom_css += `
             .open-user-map .add-location #close-add-location-overlay:hover {color: <?php 
     echo  $oum_ui_color ;
     ?> !important}
@@ -265,7 +432,7 @@ if ( $oum_map_height ) {
     ?>
 
           /* custom map height */
-          custom_css += `
+          oum_custom_css += `
             .open-user-map .box-wrap .map-wrap {padding: 0 !important; height: <?php 
     echo  esc_attr( $oum_map_height ) ;
     ?> !important; aspect-ratio: unset !important;}`;
@@ -281,7 +448,7 @@ if ( $oum_map_height_mobile ) {
     ?>
 
           /* custom map height */
-          custom_css += `
+          oum_custom_css += `
             @media screen and (max-width: 768px) {.open-user-map .box-wrap .map-wrap {padding: 0 !important; height: <?php 
     echo  esc_attr( $oum_map_height_mobile ) ;
     ?> !important; aspect-ratio: unset !important;}}`;
@@ -294,206 +461,17 @@ if ( $oum_map_height_mobile ) {
         var custom_style = document.createElement('style');
 
         if (custom_style.styleSheet) {
-          custom_style.styleSheet.cssText = custom_css;
+          custom_style.styleSheet.cssText = oum_custom_css;
         } else {
-          custom_style.appendChild(document.createTextNode(custom_css));
+          custom_style.appendChild(document.createTextNode(oum_custom_css));
         }
 
         document.getElementsByTagName('head')[0].appendChild(custom_style);
 
-
-        <?php 
-foreach ( $locations_list as $location ) {
-    ?>
-          <?php 
-    
-    if ( get_option( 'oum_enable_location_date' ) === 'on' ) {
-        $date_tag = '<div class="oum_location_date">' . wp_kses_post( $location['date'] ) . '</div>';
-    } else {
-        $date_tag = '';
-    }
-    
-    $name_tag = ( get_option( 'oum_enable_title', 'on' ) == 'on' ? '<h3 class="oum_location_name">' . esc_attr( $location['name'] ) . '</h3>' : '' );
-    
-    if ( $location['image'] ) {
-        //try to get image height to preset height of image container (depends on SSL)
-        $img_size = @getimagesize( $location['image'] );
-        
-        if ( $img_size ) {
-            $img_height = $img_size[1] / $img_size[0] * 250;
-            $height = 'style="min-height: ' . $img_height . 'px;"';
-        } else {
-            $height = '';
-        }
-        
-        $img_tag = '<div class="oum_location_image" ' . $height . '><img class="skip-lazy" src="' . esc_url_raw( $location['image'] ) . '"></div>';
-    } else {
-        $img_tag = '';
-    }
-    
-    $audio_tag = ( $location['audio'] ? '<audio controls="controls" style="width:100%"><source type="audio/mp4" src="' . $location['audio'] . '"><source type="audio/mpeg" src="' . $location['audio'] . '"><source type="audio/wav" src="' . $location['audio'] . '"></audio>' : '' );
-    $address_tag = '';
-    
-    if ( get_option( 'oum_enable_address', 'on' ) === 'on' ) {
-        $address_tag = ( $location['address'] && !get_option( 'oum_hide_address' ) ? esc_attr( $location['address'] ) : '' );
-        if ( $oum_enable_gmaps_link === 'on' && $address_tag ) {
-            $address_tag = '<a title="' . __( 'go to Google Maps', 'open-user-map' ) . '" href="https://www.google.com/maps/search/?api=1&amp;query=' . esc_attr( $location['lat'] ) . '%2C' . esc_attr( $location['lng'] ) . '" target="_blank">' . $address_tag . '</a>';
-        }
-    }
-    
-    $address_tag = ( $address_tag != '' ? '<div class="oum_location_address">' . $address_tag . '</div>' : '' );
-    
-    if ( get_option( 'oum_enable_description', 'on' ) === 'on' ) {
-        $description_tag = '<div class="oum_location_description">' . wp_kses_post( $location['text'] ) . '</div>';
-    } else {
-        $description_tag = '';
-    }
-    
-    $custom_fields = '';
-    
-    if ( isset( $location['custom_fields'] ) && is_array( $location['custom_fields'] ) ) {
-        $custom_fields .= '<div class="oum_location_custom_fields">';
-        foreach ( $location['custom_fields'] as $custom_field ) {
-            if ( !$custom_field['val'] || $custom_field['val'] == '' ) {
-                continue;
-            }
-            
-            if ( is_array( $custom_field['val'] ) ) {
-                array_walk( $custom_field['val'], function ( &$x ) {
-                    $x = '<span>' . $x . '</span>';
-                } );
-                $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> ' . implode( '', $custom_field['val'] ) . '</div>';
-            } else {
-                
-                if ( stristr( $custom_field['val'], '|' ) ) {
-                    //multiple entries separated with | symbol
-                    $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> ';
-                    foreach ( explode( '|', $custom_field['val'] ) as $entry ) {
-                        $entry = trim( $entry );
-                        
-                        if ( wp_http_validate_url( $entry ) ) {
-                            //URL
-                            $custom_fields .= '<a href="' . $entry . '">' . $entry . '</a> ';
-                        } else {
-                            //Text
-                            $custom_fields .= '<span>' . $entry . '</span>';
-                        }
-                    
-                    }
-                    $custom_fields .= '</div>';
-                } else {
-                    //single entry
-                    
-                    if ( wp_http_validate_url( $custom_field['val'] ) ) {
-                        //URL
-                        $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> <a href="' . $custom_field['val'] . '">' . $custom_field['val'] . '</a></div>';
-                    } else {
-                        //Text
-                        $custom_fields .= '<div class="oum_custom_field"><strong>' . $custom_field['label'] . ':</strong> ' . $custom_field['val'] . '</div>';
-                    }
-                
-                }
-            
-            }
-        
-        }
-        $custom_fields .= '</div>';
-    }
-    
-    
-    if ( get_option( 'oum_enable_single_page' ) ) {
-        $link_tag = '<div class="oum_read_more"><a href="' . get_the_permalink( $location['post_id'] ) . '">' . __( 'Read more', 'open-user-map' ) . '</a></div>';
-    } else {
-        $link_tag = '';
-    }
-    
-    // building bubble block
-    $content = $img_tag;
-    $content .= '<div class="oum_location_text">';
-    $content .= $date_tag;
-    $content .= $address_tag;
-    $content .= $name_tag;
-    $content .= $custom_fields;
-    $content .= $description_tag;
-    $content .= $audio_tag;
-    $content .= $link_tag;
-    $content .= '</div>';
-    //escape ` symbol
-    $content = str_replace( '`', '\\`', $content );
-    //HOOK: modify location bubble content
-    $content = apply_filters( 'oum_location_bubble_content', $content, $location );
-    ?>
-
-          oum_location = {
-            title: `<?php 
-    echo  esc_attr( $location['name'] ) ;
-    ?>`,
-            lat: `<?php 
-    echo  esc_attr( $location["lat"] ) ;
-    ?>`,
-            lng: `<?php 
-    echo  esc_attr( $location["lng"] ) ;
-    ?>`,
-            content: `<?php 
-    echo  $content ;
-    ?>`,
-            icon: `<?php 
-    echo  esc_attr( $location["icon"] ) ;
-    ?>`,
-            type: `<?php 
-    echo  ( isset( $location["type_term_id"] ) ? esc_attr( $location["type_term_id"] ) : '' ) ;
-    ?>`,
-            post_id: `<?php 
-    echo  esc_attr( $location["post_id"] ) ;
-    ?>`,
-          };
-
-          <?php 
-    
-    if ( isset( $location["type_term_id"] ) ) {
-        ?>
-
-            if(oum_location.type) {
-
-              // add new marker category to array if not exists
-              if(!locations_by_type.find(markercategory => markercategory.id === oum_location.type)) {
-                let newmarkercategory = {
-                  id: oum_location.type,
-                  name: `<?php 
-        echo  esc_attr( $location["type_name"] ) ;
-        ?>`,
-                  icon: `<?php 
-        echo  esc_attr( $location["icon"] ) ;
-        ?>`,
-                  locations : []
-                }
-                locations_by_type.push(newmarkercategory);
-              }
-
-              // add location to marker category
-              let markercategory = locations_by_type.find(markercategory => markercategory.id === oum_location.type);
-              markercategory.locations.push(oum_location);
-
-            }
-
-          <?php 
-    } else {
-        ?>
-
-            locations_without_type.push(oum_location);
-
-          <?php 
-    }
-    
-    ?>
-
-        <?php 
-}
-?>
-
       }
 
     </script>
+
   </div>
 
   </div>

@@ -1,20 +1,33 @@
-(function(){
+window.addEventListener('load', function(e) {
 
+  // FUNCTIONS
+
+  //set lat & lng input fields
+  function setLocationLatLng(markerLatLng) {
+    jQuery('#oum_location_lat').val(markerLatLng.lat);
+    jQuery('#oum_location_lng').val(markerLatLng.lng);
+  }
+
+  //set address field
+  function setAddress(label) {
+    jQuery('#oum_location_address').val(label);
+  }
+
+
+  // VARIABLES
+
+  const latLngInputs = jQuery('#latLngInputs');
+  const showLatLngInputs = jQuery('#showLatLngInputs');
   let markerIsVisible = false;
+
+
+  // SETUP MAP
 
   const map = L.map('mapGetLocation', {
       scrollWheelZoom: false,
       zoomSnap: 0,
       zoomDelta: 0.5,
   });
-
-  // reload map after Gutenberg Editor (Accordion) is ready
-  window.onload = function() {
-    map.invalidateSize();
-  }
-
-  const latLngInputs = jQuery('#latLngInputs');
-  const showLatLngInputs = jQuery('#showLatLngInputs');
 
   // Set map style
   if(mapStyle == 'Custom1') {
@@ -40,15 +53,6 @@
     L.tileLayer.provider(mapStyle).addTo(map);
   }
 
-  const search = new GeoSearch.GeoSearchControl({
-      style: 'bar',
-      showMarker: false,
-      provider: new GeoSearch.OpenStreetMapProvider(),
-  });
-  map.addControl(search);
-
-  //define marker
-
   // Marker Icon
   let markerIcon = L.icon({
     iconUrl: marker_icon_url,
@@ -64,6 +68,7 @@
       'draggable': true
   });
   
+  // render map
   if(lat && lng) {
       //location has coordinates
       map.setView([lat, lng], zoom);
@@ -74,7 +79,15 @@
       map.setView([0, 0], 1);
   }
 
-  // Add control: get current location
+  // Control: search address
+  const search = new GeoSearch.GeoSearchControl({
+    style: 'bar',
+    showMarker: false,
+    provider: new GeoSearch.OpenStreetMapProvider(),
+  });
+  map.addControl(search);
+
+  // Control: get current location
   if(enableCurrentLocation) {
     L.control.locate({
       flyTo: true,
@@ -83,6 +96,15 @@
       drawMarker: false
     }).addTo(map);
   }
+
+
+  // Trigger resize (sometimes necessary to render the map properly)
+  setInterval(function () {
+    map.invalidateSize();
+  }, 1000)
+
+
+  // EVENTS
 
   //Event: click on map to set marker
   map.on('click locationfound', function(e) {
@@ -119,26 +141,11 @@
       setLocationLatLng(e.target.getLatLng());
   });
 
+  //Event: click on "edit coordinates manually"
   showLatLngInputs.on('click', function(e) {
       e.preventDefault();
       jQuery(this).parent('.hint').hide();
       latLngInputs.fadeIn();
-  })
+  });
 
-  
-  //set lat & lng input fields
-  function setLocationLatLng(markerLatLng) {
-      console.log(markerLatLng);
-
-      jQuery('#oum_location_lat').val(markerLatLng.lat);
-      jQuery('#oum_location_lng').val(markerLatLng.lng);
-  }
-
-  //set address field
-  function setAddress(label) {
-    console.log(label);
-
-    jQuery('#oum_location_address').val(label);
-  }
-
-})();
+}, false);

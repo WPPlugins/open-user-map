@@ -73,6 +73,7 @@ class BaseController
         "layout-1" => "Top",
         "layout-2" => "Sidebar",
     ) ;
+    public  $oum_incompatible_3rd_party_scripts = array( "gsap" ) ;
     public function __construct()
     {
         $this->plugin_path = plugin_dir_path( dirname( dirname( __FILE__ ) ) );
@@ -101,6 +102,7 @@ class BaseController
         $this->post_status = 'pending';
         
         if ( !oum_fs()->can_use_premium_code() ) {
+            // Default: Allow Frontend Adding for everyone
             add_action( 'wp_ajax_nopriv_oum_add_location_from_frontend', array( $this, 'ajax_add_location_from_frontend' ) );
             add_action( 'wp_ajax_oum_add_location_from_frontend', array( $this, 'ajax_add_location_from_frontend' ) );
         }

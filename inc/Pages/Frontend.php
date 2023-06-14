@@ -31,6 +31,18 @@ class Frontend extends BaseController
         }
         // Render Map
         add_shortcode( 'open-user-map', array( $this, 'render_block_map' ) );
+        // Unregister incompatible 3rd party scripts
+        add_action( 'wp_footer', array( $this, 'remove_incompatible_3rd_party_scripts' ) );
+    }
+    
+    /**
+     * Unregister incompatible 3rd party scripts
+     */
+    public function remove_incompatible_3rd_party_scripts()
+    {
+        foreach ( $this->oum_incompatible_3rd_party_scripts as $item ) {
+            wp_deregister_script( $item );
+        }
     }
 
 }

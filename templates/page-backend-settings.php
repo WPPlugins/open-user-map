@@ -1462,7 +1462,7 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
               <tr valign="top" class="oum-gopro-tr">
                 <th scope="row">
                   <?php 
-        echo  __( 'Restrict „Add location“ to registered users only', 'open-user-map' ) ;
+        echo  __( 'Restrict „Add location“ to logged in users only', 'open-user-map' ) ;
         ?>
                   <br><span class="oum-pro">PRO</span><br>
                   <a class="oum-gopro-text" href="<?php 

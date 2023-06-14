@@ -28,7 +28,7 @@ class Settings extends BaseController
 
     public function add_plugin_settings()
     {
-        register_setting('open-user-map-settings-group', 'oum_getting_started_notice_dismissed');
+        register_setting('open-user-map-settings-getting-started-notice', 'oum_getting_started_notice_dismissed');
         register_setting('open-user-map-settings-group', 'oum_map_style');
         register_setting('open-user-map-settings-group', 'oum_marker_icon');
         register_setting('open-user-map-settings-group', 'oum_marker_user_icon');
@@ -215,8 +215,6 @@ class Settings extends BaseController
 
     public static function validate_size($input) 
     {
-        error_log(print_r($input, true));
-        
         // Add px if it's missing
         $size_validated = (is_numeric($input)) ? $input . 'px' : sanitize_text_field($input);
 

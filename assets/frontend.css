@@ -1,4 +1,6 @@
 .open-user-map {
+  position: relative;
+  z-index: 1;
   /* resets */
   /* end resets */
 }
@@ -752,472 +754,6 @@
   }
 }
 
-.open-user-map .add-location {
-  display: none;
-  position: fixed;
-  z-index: 9999999;
-  background: radial-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9));
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-  -webkit-box-align: start;
-      -ms-flex-align: start;
-          align-items: flex-start;
-  padding-top: 50px;
-  overflow: auto;
-}
-
-.open-user-map .add-location * {
-  -webkit-box-sizing: border-box;
-          box-sizing: border-box;
-}
-
-@media screen and (max-width: 768px) {
-  .open-user-map .add-location {
-    padding-top: 0;
-  }
-}
-
-.open-user-map .add-location .location-overlay-content {
-  position: relative;
-  width: 768px;
-  max-width: 80%;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-      -ms-flex-direction: column;
-          flex-direction: column;
-  background: #fff;
-  color: #333;
-  padding: 33px 43px;
-  border-radius: 5px;
-}
-
-@media screen and (max-width: 768px) {
-  .open-user-map .add-location .location-overlay-content {
-    max-width: 100%;
-    padding: 15px;
-  }
-}
-
-.open-user-map .add-location .location-overlay-content #close-add-location-overlay {
-  position: absolute;
-  top: 23px;
-  right: 30px;
-  font-size: 30px;
-  line-height: 1;
-  display: inline-block;
-  color: #333;
-  cursor: pointer;
-}
-
-.open-user-map .add-location .location-overlay-content #close-add-location-overlay:hover {
-  color: #2271b1;
-}
-
-@media screen and (max-width: 768px) {
-  .open-user-map .add-location .location-overlay-content #close-add-location-overlay {
-    top: 16px;
-    right: 16px;
-  }
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location h2 {
-  text-align: center;
-  font-size: 26px;
-  margin-bottom: 16px;
-  color: #333;
-}
-
-@media screen and (max-width: 768px) {
-  .open-user-map .add-location .location-overlay-content #oum_add_location h2 {
-    text-align: left;
-  }
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location label {
-  color: #333;
-  margin-left: 0;
-  margin-right: 0;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location label.oum-label {
-  display: block;
-  font-weight: bold;
-  margin: 0 0 10px 0;
-  font-size: 16px;
-  line-height: 1.5;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location input[type=text],
-.open-user-map .add-location .location-overlay-content #oum_add_location input[type=email],
-.open-user-map .add-location .location-overlay-content #oum_add_location input[type=url],
-.open-user-map .add-location .location-overlay-content #oum_add_location textarea,
-.open-user-map .add-location .location-overlay-content #oum_add_location select {
-  margin: 0 0 15px;
-  font-size: 16px;
-  border: 1px solid #888;
-  border-radius: 2px;
-  color: #333;
-  background-color: #fff;
-  outline: none;
-  line-height: 1;
-  padding: 9px 13px;
-  width: 100%;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location fieldset {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -ms-flex-wrap: wrap;
-      flex-wrap: wrap;
-  border: none;
-  padding: 0;
-  margin: 0 0 15px;
-  font-size: 16px;
-  color: #333;
-  width: 100%;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location fieldset legend {
-  padding: 0;
-  margin: 0 0 10px 0;
-  font-weight: bold;
-  font-size: 16px;
-  line-height: 1.5;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location fieldset > div {
-  margin: 0 10px 10px 0;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location fieldset input[type=checkbox] {
-  position: relative;
-  top: 4px;
-  width: 20px;
-  height: 20px;
-  margin-right: 6px;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location fieldset input[type=radio] {
-  position: relative;
-  top: 4px;
-  width: 20px;
-  height: 20px;
-  margin-right: 6px;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location #oum_location_title {
-  width: 100%;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap {
-  position: relative;
-  aspect-ratio: 1.53;
-  margin: 0 2px 15px;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-}
-
-@media screen and (max-width: 768px) {
-  .open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation .leaflet-geosearch-bar {
-    max-width: calc(100% - 67px);
-    margin: 10px 10px 0 auto;
-  }
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation a {
-  text-decoration: none !important;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation .leaflet-control-geosearch.leaflet-geosearch-bar form {
-  background-image: url(images/ico_search_address_2.png);
-  background-position: right 1px;
-  background-repeat: no-repeat;
-  background-size: 30px;
-  background-color: #fff;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation .leaflet-control-geosearch.leaflet-geosearch-bar form input[type=text] {
-  width: calc(100% - 35px);
-  padding: 9px 13px 9px 0;
-  min-width: unset;
-  min-height: unset;
-  border: none !important;
-  -webkit-box-shadow: none !important;
-          box-shadow: none !important;
-  margin: 0 !important;
-  outline: none !important;
-  font-size: 14px;
-}
-
-@media screen and (max-width: 768px) {
-  .open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation .leaflet-control-geosearch.leaflet-geosearch-bar form input[type=text] {
-    font-size: 16px;
-  }
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation .leaflet-control-geosearch.leaflet-geosearch-bar form button.reset {
-  right: 25px;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation.map-style_Custom1 .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
-  -webkit-filter: saturate(3);
-          filter: saturate(3);
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation.map-style_Custom2 .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
-  -webkit-filter: sepia(1) invert(0) saturate(28) hue-rotate(-53deg);
-          filter: sepia(1) invert(0) saturate(28) hue-rotate(-53deg);
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation.map-style_Custom2 .leaflet-tile-pane .leaflet-layer:nth-child(2) .leaflet-tile {
-  -webkit-filter: sepia(0) contrast(1) invert(1) brightness(2);
-          filter: sepia(0) contrast(1) invert(1) brightness(2);
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation.map-style_Custom3 .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
-  -webkit-filter: sepia(1) invert(1) saturate(100) brightness(1) hue-rotate(-300deg);
-          filter: sepia(1) invert(1) saturate(100) brightness(1) hue-rotate(-300deg);
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation.map-style_Custom3 .leaflet-tile-pane .leaflet-layer:nth-child(2) .leaflet-tile {
-  -webkit-filter: sepia(0) contrast(1) invert(1) brightness(2);
-          filter: sepia(0) contrast(1) invert(1) brightness(2);
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation .leaflet-control-locate-location-arrow {
-  -webkit-mask-image: none;
-          mask-image: none;
-  background-image: url(images/ico_mylocation.svg);
-  background-color: transparent;
-  background-size: contain;
-  background-position: center center;
-  background-repeat: no-repeat;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location #oum_location_address {
-  width: 100%;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location #oum_location_text {
-  width: 100%;
-  height: 100px;
-  resize: none;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .oum_custom_field_description {
-  font-size: 14px;
-  font-style: italic;
-  opacity: 0.8;
-  margin-top: -9px;
-  padding: 0 9px 20px;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location label {
-  font-size: 16px;
-  margin-left: 10px;
-  margin-right: 10px;
-}
-
-@media screen and (max-width: 768px) {
-  .open-user-map .add-location .location-overlay-content #oum_add_location label {
-    display: block;
-    margin-left: 0;
-  }
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location #oum_location_image {
-  color: #2271b1;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .oum_media {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  margin-bottom: 15px;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload {
-  position: relative;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload label {
-  display: inline-block;
-  font-size: 20px;
-  padding: 5px;
-  margin: 0;
-  line-height: 1;
-  color: #2271b1;
-  cursor: pointer;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload label:hover {
-  color: #1a5686;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload label .dashicons {
-  width: 25px;
-  height: 25px;
-  font-size: 25px;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload input[type=file] {
-  position: absolute;
-  z-index: -1;
-  bottom: 0;
-  left: 0;
-  opacity: 0;
-  height: 100%;
-  width: 100%;
-  overflow: hidden;
-  overflow: hidden;
-  padding: 0;
-  margin: 0;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload .preview {
-  display: inline-block;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload .preview span {
-  color: #2271b1;
-  font-size: 14px;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload .preview .remove-upload {
-  display: none;
-  opacity: 0.8;
-  width: 20px;
-  height: 20px;
-  border-radius: 100px;
-  cursor: pointer;
-  line-height: 18px;
-  text-align: center;
-  background: indianred;
-  color: #fff;
-  font-family: sans-serif;
-  font-size: 17px;
-  margin-left: 4px;
-  margin-right: 16px;
-  position: relative;
-  top: 1px;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload .preview .remove-upload:hover {
-  opacity: 1;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location .oum_media .media-upload .preview.active .remove-upload {
-  display: inline-block;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location #oum_author {
-  display: none;
-  -webkit-box-pack: justify;
-      -ms-flex-pack: justify;
-          justify-content: space-between;
-  padding-top: 15px;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location #oum_author.active {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location #oum_author input {
-  width: 49%;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location input[type=submit] {
-  cursor: pointer;
-  font-size: 19px;
-  margin: 40px 0 10px;
-  background: #2271b1;
-  padding: 15px 30px;
-  line-height: 1;
-  border: none;
-  color: white;
-  position: relative;
-  left: 50%;
-  -webkit-transform: translateX(-50%);
-          transform: translateX(-50%);
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location input[type=submit].oum-loading {
-  text-indent: -9999px;
-  background-image: url(images/loading.gif);
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: 30px;
-  background-size: 40px;
-  width: 100px;
-  opacity: 0.6;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location input[type=submit]:hover, .open-user-map .add-location .location-overlay-content #oum_add_location input[type=submit]:active {
-  color: white;
-  background: #1a5686;
-}
-
-@media screen and (max-width: 768px) {
-  .open-user-map .add-location .location-overlay-content #oum_add_location input[type=submit] {
-    width: 100%;
-  }
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location_error {
-  color: red;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location_thankyou {
-  text-align: center;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location_thankyou h3 {
-  color: #2271b1;
-  margin-bottom: 20px;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location_thankyou button {
-  margin: 30px 0 0;
-  cursor: pointer;
-  font-size: 19px;
-  margin: 40px 0 10px;
-  background: #2271b1;
-  padding: 15px 30px;
-  line-height: 1;
-  border: none;
-  color: white;
-  position: relative;
-}
-
-.open-user-map .add-location .location-overlay-content #oum_add_location_thankyou button:hover, .open-user-map .add-location .location-overlay-content #oum_add_location_thankyou button:active {
-  color: white;
-  background: #1a5686;
-}
-
-.open-user-map .add-location.active {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-}
-
 .open-user-map .add-user-location .map-wrap {
   position: relative;
   padding-top: 100%;
@@ -1317,10 +853,478 @@
           filter: sepia(0) contrast(1) invert(1) brightness(2);
 }
 
-.open-user-map #location-fullscreen-container {
+.open-user-map.oum-container-for-fullscreen {
+  z-index: 99999999;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location {
   display: none;
   position: fixed;
-  z-index: 99999999;
+  background: radial-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9));
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  padding-top: 50px;
+  overflow: auto;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location * {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+@media screen and (max-width: 768px) {
+  .open-user-map.oum-container-for-fullscreen .add-location {
+    padding-top: 0;
+  }
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content {
+  position: relative;
+  width: 768px;
+  max-width: 80%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  background: #fff;
+  color: #333;
+  padding: 33px 43px;
+  border-radius: 5px;
+}
+
+@media screen and (max-width: 768px) {
+  .open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content {
+    max-width: 100%;
+    padding: 15px;
+  }
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #close-add-location-overlay {
+  position: absolute;
+  top: 23px;
+  right: 30px;
+  font-size: 30px;
+  line-height: 1;
+  display: inline-block;
+  color: #333;
+  cursor: pointer;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #close-add-location-overlay:hover {
+  color: #2271b1;
+}
+
+@media screen and (max-width: 768px) {
+  .open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #close-add-location-overlay {
+    top: 16px;
+    right: 16px;
+  }
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location h2 {
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+@media screen and (max-width: 768px) {
+  .open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location h2 {
+    text-align: left;
+  }
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location label {
+  color: #333;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location label.oum-label {
+  display: block;
+  font-weight: bold;
+  margin: 0 0 10px 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location input[type=text],
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location input[type=email],
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location input[type=url],
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location textarea,
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location select {
+  margin: 0 0 15px;
+  font-size: 16px;
+  border: 1px solid #888;
+  border-radius: 2px;
+  color: #333;
+  background-color: #fff;
+  outline: none;
+  line-height: 1;
+  padding: 9px 13px;
+  width: 100%;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location fieldset {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  border: none;
+  padding: 0;
+  margin: 0 0 15px;
+  font-size: 16px;
+  color: #333;
+  width: 100%;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location fieldset legend {
+  padding: 0;
+  margin: 0 0 10px 0;
+  font-weight: bold;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location fieldset > div {
+  margin: 0 10px 10px 0;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location fieldset input[type=checkbox] {
+  position: relative;
+  top: 4px;
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location fieldset input[type=radio] {
+  position: relative;
+  top: 4px;
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location #oum_location_title {
+  width: 100%;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .map-wrap {
+  position: relative;
+  aspect-ratio: 1.53;
+  margin: 0 2px 15px;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+@media screen and (max-width: 768px) {
+  .open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation .leaflet-geosearch-bar {
+    max-width: calc(100% - 67px);
+    margin: 10px 10px 0 auto;
+  }
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation a {
+  text-decoration: none !important;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation .leaflet-control-geosearch.leaflet-geosearch-bar form {
+  background-image: url(images/ico_search_address_2.png);
+  background-position: right 1px;
+  background-repeat: no-repeat;
+  background-size: 30px;
+  background-color: #fff;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation .leaflet-control-geosearch.leaflet-geosearch-bar form input[type=text] {
+  width: calc(100% - 35px);
+  padding: 9px 13px 9px 0;
+  min-width: unset;
+  min-height: unset;
+  border: none !important;
+  -webkit-box-shadow: none !important;
+          box-shadow: none !important;
+  margin: 0 !important;
+  outline: none !important;
+  font-size: 14px;
+}
+
+@media screen and (max-width: 768px) {
+  .open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation .leaflet-control-geosearch.leaflet-geosearch-bar form input[type=text] {
+    font-size: 16px;
+  }
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation .leaflet-control-geosearch.leaflet-geosearch-bar form button.reset {
+  right: 25px;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation.map-style_Custom1 .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
+  -webkit-filter: saturate(3);
+          filter: saturate(3);
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation.map-style_Custom2 .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
+  -webkit-filter: sepia(1) invert(0) saturate(28) hue-rotate(-53deg);
+          filter: sepia(1) invert(0) saturate(28) hue-rotate(-53deg);
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation.map-style_Custom2 .leaflet-tile-pane .leaflet-layer:nth-child(2) .leaflet-tile {
+  -webkit-filter: sepia(0) contrast(1) invert(1) brightness(2);
+          filter: sepia(0) contrast(1) invert(1) brightness(2);
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation.map-style_Custom3 .leaflet-tile-pane .leaflet-layer:first-of-type .leaflet-tile {
+  -webkit-filter: sepia(1) invert(1) saturate(100) brightness(1) hue-rotate(-300deg);
+          filter: sepia(1) invert(1) saturate(100) brightness(1) hue-rotate(-300deg);
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation.map-style_Custom3 .leaflet-tile-pane .leaflet-layer:nth-child(2) .leaflet-tile {
+  -webkit-filter: sepia(0) contrast(1) invert(1) brightness(2);
+          filter: sepia(0) contrast(1) invert(1) brightness(2);
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .map-wrap #mapGetLocation .leaflet-control-locate-location-arrow {
+  -webkit-mask-image: none;
+          mask-image: none;
+  background-image: url(images/ico_mylocation.svg);
+  background-color: transparent;
+  background-size: contain;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location #oum_location_address {
+  width: 100%;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location #oum_location_text {
+  width: 100%;
+  height: 100px;
+  resize: none;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .oum_custom_field_description {
+  font-size: 14px;
+  font-style: italic;
+  opacity: 0.8;
+  margin-top: -9px;
+  padding: 0 9px 20px;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location label {
+  font-size: 16px;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+@media screen and (max-width: 768px) {
+  .open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location label {
+    display: block;
+    margin-left: 0;
+  }
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location #oum_location_image {
+  color: #2271b1;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .oum_media {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  margin-bottom: 15px;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .oum_media .media-upload {
+  position: relative;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .oum_media .media-upload label {
+  display: inline-block;
+  font-size: 20px;
+  padding: 5px;
+  margin: 0;
+  line-height: 1;
+  color: #2271b1;
+  cursor: pointer;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .oum_media .media-upload label:hover {
+  color: #1a5686;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .oum_media .media-upload label .dashicons {
+  width: 25px;
+  height: 25px;
+  font-size: 25px;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .oum_media .media-upload input[type=file] {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .oum_media .media-upload .preview {
+  display: inline-block;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .oum_media .media-upload .preview span {
+  color: #2271b1;
+  font-size: 14px;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .oum_media .media-upload .preview .remove-upload {
+  display: none;
+  opacity: 0.8;
+  width: 20px;
+  height: 20px;
+  border-radius: 100px;
+  cursor: pointer;
+  line-height: 18px;
+  text-align: center;
+  background: indianred;
+  color: #fff;
+  font-family: sans-serif;
+  font-size: 17px;
+  margin-left: 4px;
+  margin-right: 16px;
+  position: relative;
+  top: 1px;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .oum_media .media-upload .preview .remove-upload:hover {
+  opacity: 1;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location .oum_media .media-upload .preview.active .remove-upload {
+  display: inline-block;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location #oum_author {
+  display: none;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  padding-top: 15px;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location #oum_author.active {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location #oum_author input {
+  width: 49%;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location input[type=submit] {
+  cursor: pointer;
+  font-size: 19px;
+  margin: 40px 0 10px;
+  background: #2271b1;
+  padding: 15px 30px;
+  line-height: 1;
+  border: none;
+  color: white;
+  position: relative;
+  left: 50%;
+  -webkit-transform: translateX(-50%);
+          transform: translateX(-50%);
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location input[type=submit].oum-loading {
+  text-indent: -9999px;
+  background-image: url(images/loading.gif);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 30px;
+  background-size: 40px;
+  width: 100px;
+  opacity: 0.6;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location input[type=submit]:hover, .open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location input[type=submit]:active {
+  color: white;
+  background: #1a5686;
+}
+
+@media screen and (max-width: 768px) {
+  .open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location input[type=submit] {
+    width: 100%;
+  }
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location_error {
+  color: red;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location_thankyou {
+  text-align: center;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location_thankyou h3 {
+  color: #2271b1;
+  margin-bottom: 20px;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location_thankyou button {
+  margin: 30px 0 0;
+  cursor: pointer;
+  font-size: 19px;
+  margin: 40px 0 10px;
+  background: #2271b1;
+  padding: 15px 30px;
+  line-height: 1;
+  border: none;
+  color: white;
+  position: relative;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location_thankyou button:hover, .open-user-map.oum-container-for-fullscreen .add-location .location-overlay-content #oum_add_location_thankyou button:active {
+  color: white;
+  background: #1a5686;
+}
+
+.open-user-map.oum-container-for-fullscreen .add-location.active {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container {
+  display: none;
+  position: fixed;
   left: 0;
   right: 0;
   top: 0;
@@ -1328,34 +1332,35 @@
   overflow: hidden;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap {
   background-color: #fff;
   height: 100%;
   overflow: auto;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_image {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_image {
   background-color: #eee;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_image img {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_image img {
   max-height: 70vw;
   margin: 0 auto;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_text {
   padding: 35px 20px;
+  line-height: 1.5;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text * {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_text * {
   color: #000;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text a {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_text a {
   color: #2271b1;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_date {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_date {
   opacity: 0.8;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -1363,7 +1368,7 @@
   margin-bottom: 5px;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_address {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_address {
   opacity: 0.8;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -1371,24 +1376,24 @@
   margin-bottom: 10px;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_name {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_name {
   font-size: 20px;
   font-weight: bold;
   margin-top: 0;
   margin-bottom: 10px;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_custom_fields {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_custom_fields {
   margin-bottom: 10px;
   font-size: 14px;
   opacity: 0.8;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_custom_fields a {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_custom_fields a {
   display: block;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_custom_fields a[href*=facebook] {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_custom_fields a[href*=facebook] {
   display: inline-block;
   margin: 6px 1px;
   top: -2px;
@@ -1401,7 +1406,7 @@
   margin: 6px 0;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_custom_fields a[href*=instagram] {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_custom_fields a[href*=instagram] {
   display: inline-block;
   margin: 6px 1px;
   top: -2px;
@@ -1414,7 +1419,7 @@
   margin: 6px 0;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_custom_fields a[href*=linkedin] {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_custom_fields a[href*=linkedin] {
   display: inline-block;
   margin: 6px 1px;
   top: -2px;
@@ -1427,7 +1432,7 @@
   margin: 6px 0;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_custom_fields a[href*=twitter] {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_custom_fields a[href*=twitter] {
   display: inline-block;
   margin: 6px 1px;
   top: -2px;
@@ -1440,7 +1445,7 @@
   margin: 6px 0;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_custom_fields a[href*=youtube] {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_custom_fields a[href*=youtube] {
   display: inline-block;
   margin: 6px 1px;
   top: -2px;
@@ -1453,7 +1458,7 @@
   margin: 6px 0;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_custom_fields a[href*=soundcloud] {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_custom_fields a[href*=soundcloud] {
   display: inline-block;
   margin: 6px 1px;
   top: -2px;
@@ -1466,7 +1471,7 @@
   margin: 6px 0;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_custom_fields .oum_custom_field span {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_custom_fields .oum_custom_field span {
   background: rgba(0, 0, 0, 0.1);
   display: inline-block;
   padding: 3px 5px;
@@ -1475,20 +1480,20 @@
   font-size: 13px;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_description {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_text .oum_location_description {
   font-size: 14px;
   opacity: 0.8;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text audio {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_text audio {
   margin-top: 15px;
 }
 
-.open-user-map #location-fullscreen-container .location-content-wrap .oum_location_text .oum_read_more {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container .location-content-wrap .oum_location_text .oum_read_more {
   margin-top: 10px;
 }
 
-.open-user-map #location-fullscreen-container #close-location-fullscreen {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container #close-location-fullscreen {
   position: absolute;
   z-index: 1;
   top: 16px;
@@ -1505,12 +1510,12 @@
   cursor: pointer;
 }
 
-.open-user-map #location-fullscreen-container #close-location-fullscreen:hover {
+.open-user-map.oum-container-for-fullscreen #location-fullscreen-container #close-location-fullscreen:hover {
   color: #2271b1;
 }
 
 @media (max-width: 768px) {
-  .open-user-map #location-fullscreen-container.visible {
+  .open-user-map.oum-container-for-fullscreen #location-fullscreen-container.visible {
     display: block;
   }
 }

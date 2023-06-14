@@ -27,7 +27,7 @@
     $thankyou_headline, 
     $oum_addanother_label) { 
 
-    echo '<div class="open-user-map">';
+    echo '<div class="open-user-map oum-container-for-fullscreen">';
       require_once "$plugin_path/templates/partial-map-add-location.php";
       echo '<div id="location-fullscreen-container"><div class="location-content-wrap"></div><div id="close-location-fullscreen" onClick="oumMap.closePopup()">✕</div></div>';
     echo '</div>';

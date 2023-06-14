@@ -47,7 +47,9 @@ echo  esc_attr( $lat ) ;
     const lng = '<?php 
 echo  esc_attr( $lng ) ;
 ?>';
-    const zoom = '13';
+    const zoom = '<?php 
+echo  ( get_option( 'oum_searchmarkers_zoom' ) ? get_option( 'oum_searchmarkers_zoom' ) : $this->oum_searchmarkers_zoom_default ) ;
+?>';
     const mapStyle = '<?php 
 echo  esc_attr( $map_style ) ;
 ?>';

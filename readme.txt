@@ -1,10 +1,10 @@
 === Open User Map | Everybody can add locations ===
-Contributors: 100plugins, freemius
+Contributors: 100plugins
 Tags: map, interactive map, leaflet map, leaflet, regions
 Requires at least: 4.6
 Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 1.3.12
+Stable tag: 1.3.13
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -251,6 +251,18 @@ Please do so! You can use the support forum to let us know about your ideas help
 7. More than 60 Settings to customize
 
 == Changelog ==
+= 1.3.13 =
+* Wording (Renaming "Type" to "Marker Category")
+* Allow Subscribers for "Restrict Frontend Adding to logged in users only"
+* Better location zoom in Edit view
+* Bugfix: Map is incomplete inside Gutenberg Accordion 
+* Bugfix: Map doesn't respect fixed header
+* Bugfix: Avada Motion Effects incompatibity
+* Bugfix: Marker Category Filter does not work correct on single locations per category
+* Bugfix: "Getting started" notice always shows up
+* Fixing height without unit
+* Fixing line height in location fullscreen container
+
 
 = 1.3.12 =
 * Feature Request: Regions and Pre-selected regions
