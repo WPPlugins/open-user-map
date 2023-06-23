@@ -43,6 +43,7 @@ $oum_searchmarkers_label = ( get_option( 'oum_searchmarkers_label' ) ? get_optio
 $oum_searchmarkers_zoom = ( get_option( 'oum_searchmarkers_zoom' ) ? get_option( 'oum_searchmarkers_zoom' ) : $this->oum_searchmarkers_zoom_default );
 $oum_enable_searchaddress_button = ( get_option( 'oum_enable_searchaddress_button', 'on' ) === 'on' ? 'true' : 'false' );
 $oum_searchaddress_label = ( get_option( 'oum_searchaddress_label' ) ? get_option( 'oum_searchaddress_label' ) : $this->oum_searchaddress_label_default );
+$oum_custom_js = get_option( 'oum_custom_js' );
 // Custom Attribute: Map Size
 if ( isset( $block_attributes['size'] ) && $block_attributes['size'] != '' ) {
     $map_size = $block_attributes['size'];
@@ -148,7 +149,7 @@ foreach ( $locations as $post_id ) {
         }
     }
     
-    if ( isset( $image_thumb ) ) {
+    if ( isset( $image_thumb ) && $image_thumb != '' ) {
         //use thumbnail if available
         $image = $image_thumb;
     }
@@ -188,7 +189,7 @@ foreach ( $locations as $post_id ) {
     
     if ( isset( $type ) && $type ) {
         //get icon from oum-type taxonomy
-        $marker_icon = get_term_meta( $type->term_id, 'oum_marker_icon', true );
+        $marker_icon = ( get_term_meta( $type->term_id, 'oum_marker_icon', true ) ? get_term_meta( $type->term_id, 'oum_marker_icon', true ) : 'default' );
         $marker_user_icon = get_term_meta( $type->term_id, 'oum_marker_user_icon', true );
     } else {
         //get icon from settings

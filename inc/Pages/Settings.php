@@ -103,6 +103,7 @@ class Settings extends BaseController
         register_setting('open-user-map-settings-group', 'oum_enable_location_date');
         register_setting('open-user-map-settings-group', 'oum_enable_regions');
         register_setting('open-user-map-settings-group', 'oum_regions_layout_style');
+        register_setting('open-user-map-settings-group', 'oum_custom_js');
         register_setting('open-user-map-settings-group-wizard-1', 'oum_wizard_usecase', array('sanitize_callback' => array($this, 'process_wizard_usecase')));
         register_setting('open-user-map-settings-group-wizard-1', 'oum_wizard_usecase_done');
         register_setting('open-user-map-settings-group-wizard-2', 'oum_wizard_finish_done');

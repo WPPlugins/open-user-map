@@ -4,7 +4,7 @@ Tags: map, interactive map, leaflet map, leaflet, regions
 Requires at least: 4.6
 Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 1.3.13
+Stable tag: 1.3.14
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -251,6 +251,17 @@ Please do so! You can use the support forum to let us know about your ideas help
 7. More than 60 Settings to customize
 
 == Changelog ==
+= 1.3.14 =
+* Whitelisting inline JS for Complianz plugin
+* Custom JS field in the Advanced Settings
+* Zoom on markerid equals zoom level on marker search setting
+* Alphabetic order of legend
+* Bugfix: loading times due to external images
+* Bugfix: bubble content positioning on click
+* Bugfix: no default icon for imported marker categories
+* Bugfix: fullscreen display issue
+* Bugfix: missing image thumb on external images
+
 = 1.3.13 =
 * Wording (Renaming "Type" to "Marker Category")
 * Allow Subscribers for "Restrict Frontend Adding to logged in users only"

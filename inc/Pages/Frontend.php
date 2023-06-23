@@ -33,6 +33,21 @@ class Frontend extends BaseController
         add_shortcode( 'open-user-map', array( $this, 'render_block_map' ) );
         // Unregister incompatible 3rd party scripts
         add_action( 'wp_footer', array( $this, 'remove_incompatible_3rd_party_scripts' ) );
+        // Whitelisting inline script for Complianz
+        add_filter(
+            'cmplz_script_service',
+            function ( $class, $total_match, $found ) {
+            
+            if ( $found && false !== strpos( $total_match, 'oum-inline-js' ) ) {
+                $class = 'cmplz-native';
+                // add cmplz-script for Marketing and cmplz-stats for Statistics
+            }
+            
+            return $class;
+        },
+            10,
+            3
+        );
     }
     
     /**

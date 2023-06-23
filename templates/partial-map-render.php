@@ -10,19 +10,10 @@ foreach ( $locations_list as $location ) {
     }
     
     $name_tag = ( get_option( 'oum_enable_title', 'on' ) == 'on' ? '<h3 class="oum_location_name">' . esc_attr( $location['name'] ) . '</h3>' : '' );
+    error_log( print_r( $location, true ) );
     
     if ( $location['image'] ) {
-        //try to get image height to preset height of image container (depends on SSL)
-        $img_size = @getimagesize( $location['image'] );
-        
-        if ( $img_size ) {
-            $img_height = $img_size[1] / $img_size[0] * 250;
-            $height = 'style="min-height: ' . $img_height . 'px;"';
-        } else {
-            $height = '';
-        }
-        
-        $img_tag = '<div class="oum_location_image" ' . $height . '><img class="skip-lazy" src="' . esc_url_raw( $location['image'] ) . '"></div>';
+        $img_tag = '<div class="oum_location_image"><img class="skip-lazy" src="' . esc_url_raw( $location['image'] ) . '"></div>';
     } else {
         $img_tag = '';
     }
@@ -239,9 +230,8 @@ if ( $oum_enable_add_location === 'on' ) {
 ?>
 
     
-    <script>
-      
-      const map_el = `map-<?php 
+    <script type="text/javascript" data-category="functional" id="oum-inline-js">
+      var map_el = `map-<?php 
 echo  $unique_id ;
 ?>`;
 
@@ -328,6 +318,7 @@ echo  ( $oum_enable_regions == 'on' && $regions && count( $regions ) > 0 ? 'true
         var locations_without_type = [];
         var locations_by_type = [];
         var oum_custom_css = '';
+        var oum_custom_script = '';
         var oumMap;
 
         var oumPrepareLocations = (location) => {
@@ -433,7 +424,7 @@ if ( $oum_map_height ) {
 
           /* custom map height */
           oum_custom_css += `
-            .open-user-map .box-wrap .map-wrap {padding: 0 !important; height: <?php 
+            .open-user-map .box-wrap > .map-wrap {padding: 0 !important; height: <?php 
     echo  esc_attr( $oum_map_height ) ;
     ?> !important; aspect-ratio: unset !important;}`;
 
@@ -449,7 +440,7 @@ if ( $oum_map_height_mobile ) {
 
           /* custom map height */
           oum_custom_css += `
-            @media screen and (max-width: 768px) {.open-user-map .box-wrap .map-wrap {padding: 0 !important; height: <?php 
+            @media screen and (max-width: 768px) {.open-user-map .box-wrap > .map-wrap {padding: 0 !important; height: <?php 
     echo  esc_attr( $oum_map_height_mobile ) ;
     ?> !important; aspect-ratio: unset !important;}}`;
 
@@ -468,8 +459,33 @@ if ( $oum_map_height_mobile ) {
 
         document.getElementsByTagName('head')[0].appendChild(custom_style);
 
-      }
 
+        /**
+         * Add Custom JS
+         */
+
+        <?php 
+
+if ( $oum_custom_js ) {
+    ?>
+
+          <?php 
+    $oum_custom_script_text = "window.addEventListener('load', () => {\n        \n            " . $oum_custom_js . "\n        \n          })";
+    ?>
+
+          custom_oum_script = document.createElement('script');
+          custom_oum_script.text = `<?php 
+    echo  $oum_custom_script_text ;
+    ?>`;
+
+          document.body.appendChild(custom_oum_script);
+
+        <?php 
+}
+
+?>
+
+      }
     </script>
 
   </div>

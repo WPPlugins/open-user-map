@@ -178,7 +178,8 @@ window.addEventListener('load', function(e) {
     // Control: Legend (toggle marker subgroups)
     const legendControl = L.control.layers(null, null, {
       collapsed: oum_collapse_filter,
-      position: 'bottomright'
+      position: 'bottomright',
+      sortLayers: true,
     });
 
     locations_by_type.forEach(function(typeGroup) {
@@ -217,7 +218,7 @@ window.addEventListener('load', function(e) {
       subgroup.addTo(map);
 
       // add subgroup to legend
-      legendControl.addOverlay(subgroup, `<img src="${typeGroup.icon}">${typeGroup.name}`);
+      legendControl.addOverlay(subgroup, `<span style="display: none">${typeGroup.name}</span><img src="${typeGroup.icon}">${typeGroup.name}`);
       
     });
 
@@ -393,12 +394,12 @@ window.addEventListener('load', function(e) {
       if(oum_enable_cluster) {
         //marker clustering enabled
         markers.zoomToShowLayer(layer, function() {
-          map.setView(layer.getLatLng(), 9);
+          map.setView(layer.getLatLng(), oum_searchmarkers_zoom);
           layer.openPopup();
         });
       }else{
         //marker clustering is not enabled
-        map.setView(layer.getLatLng(), 9);
+        map.setView(layer.getLatLng(), oum_searchmarkers_zoom);
         layer.openPopup();
       }
 

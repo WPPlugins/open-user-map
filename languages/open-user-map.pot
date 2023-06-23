@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-06-14T15:33:28+00:00\n"
+"POT-Creation-Date: 2023-06-23T11:11:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.5.0\n"
 "X-Domain: open-user-map\n"
@@ -414,7 +414,7 @@ msgstr ""
 msgid "Back to Regions"
 msgstr ""
 
-#: inc/Pages/Settings.php:240
+#: inc/Pages/Settings.php:241
 msgid "<h3>Getting started with Open User Map</h3><ol><li>Use Gutenberg or Elementor to insert the Block/Widget <b>Open User Map</b> into a page. A shortcode <code>[open-user-map]</code> is also available.</li><li>You can <a href=\"%s\">manage locations</a> in the “OUM Locations” menu.</li><li>Configure styles and features in <a href=\"%s\">Settings > Open User Map</a></li></ol>"
 msgstr ""
 
@@ -991,169 +991,177 @@ msgstr ""
 msgid "A new location with the title \"%title%\" on %website_url% has been added! Please verify and publish or use the \"auto-publish\" feature. \\n\\n %edit_location_url%"
 msgstr ""
 
-#: templates/page-backend-settings.php:1342
-#: templates/page-backend-settings.php:1365
+#: templates/page-backend-settings.php:1334
+msgid "Custom JS"
+msgstr ""
+
+#: templates/page-backend-settings.php:1338
+msgid "e.g. console.log('The map is ready')"
+msgstr ""
+
+#: templates/page-backend-settings.php:1357
+#: templates/page-backend-settings.php:1380
 msgid "Export all Locations"
 msgstr ""
 
-#: templates/page-backend-settings.php:1346
-#: templates/page-backend-settings.php:1370
+#: templates/page-backend-settings.php:1361
+#: templates/page-backend-settings.php:1385
 msgid "Export to CSV"
 msgstr ""
 
-#: templates/page-backend-settings.php:1367
+#: templates/page-backend-settings.php:1382
 msgid "Upgrade to PRO to export your locations."
 msgstr ""
 
-#: templates/page-backend-settings.php:1390
-#: templates/page-backend-settings.php:1420
+#: templates/page-backend-settings.php:1405
+#: templates/page-backend-settings.php:1435
 msgid "Import all Locations"
 msgstr ""
 
-#: templates/page-backend-settings.php:1395
-#: templates/page-backend-settings.php:1426
+#: templates/page-backend-settings.php:1410
+#: templates/page-backend-settings.php:1441
 msgid "Upload CSV & Import"
 msgstr ""
 
-#: templates/page-backend-settings.php:1422
+#: templates/page-backend-settings.php:1437
 msgid "Upgrade to PRO to import your locations."
 msgstr ""
 
-#: templates/page-backend-settings.php:1456
+#: templates/page-backend-settings.php:1471
 msgid "Getting started"
 msgstr ""
 
-#: templates/page-backend-settings.php:1459
+#: templates/page-backend-settings.php:1474
 msgid "<ol><li>Use Gutenberg or Elementor to insert the Block/Widget <b>Open User Map</b> into a page. A shortcode <code>[open-user-map]</code> is also available.</li><li>You can <a href=\"%s\">manage locations</a> in the “OUM Locations” menu.</li><li>Configure styles and features in <a href=\"%s\">Settings > Open User Map</a></li></ol>"
 msgstr ""
 
-#: templates/page-backend-settings.php:1465
+#: templates/page-backend-settings.php:1480
 msgid "Gutenberg Block"
 msgstr ""
 
-#: templates/page-backend-settings.php:1468
+#: templates/page-backend-settings.php:1483
 msgid "Use the Gutenberg Block “Open User Map” to integrate the map inside your page. <br>You can set custom map position and filter for categories and locations inside the block settings."
 msgstr ""
 
-#: templates/page-backend-settings.php:1474
+#: templates/page-backend-settings.php:1489
 msgid "Elementor Widget"
 msgstr ""
 
-#: templates/page-backend-settings.php:1477
+#: templates/page-backend-settings.php:1492
 msgid "Use the Elementor Widget “Open User Map” to integrate the map inside your page. <br>You can set custom map position and filter for categories and locations inside the widget settings."
 msgstr ""
 
-#: templates/page-backend-settings.php:1482
+#: templates/page-backend-settings.php:1497
 msgid "Place the shortcode anywhere in your content or integrate it within your theme template with PHP"
 msgstr ""
 
-#: templates/page-backend-settings.php:1486
+#: templates/page-backend-settings.php:1501
 msgid "Displays the Map with all locations."
 msgstr ""
 
-#: templates/page-backend-settings.php:1493
+#: templates/page-backend-settings.php:1508
 msgid "Shortcode attributes:"
 msgstr ""
 
-#: templates/page-backend-settings.php:1496
+#: templates/page-backend-settings.php:1511
 msgid "Set an individual map position with lat, long and zoom."
 msgstr ""
 
-#: templates/page-backend-settings.php:1499
+#: templates/page-backend-settings.php:1514
 msgid "Filter locations by types (Marker Categories) or <a href=\"https://gigapress.net/how-to-find-a-page-id-or-post-id-in-wordpress/\" target=\"_blank\">Post ID</a>. Separate multiple Types or Post IDs with a | symbol."
 msgstr ""
 
-#: templates/page-backend-settings.php:1502
+#: templates/page-backend-settings.php:1517
 msgid "Set a custom size."
 msgstr ""
 
-#: templates/page-backend-settings.php:1505
+#: templates/page-backend-settings.php:1520
 msgid "Set a custom height. Don't forget to add a unit like <b>px</b>."
 msgstr ""
 
-#: templates/page-backend-settings.php:1508
-#: templates/page-backend-settings.php:1549
+#: templates/page-backend-settings.php:1523
+#: templates/page-backend-settings.php:1564
 msgid "Pre-select a region."
 msgstr ""
 
-#: templates/page-backend-settings.php:1508
-#: templates/page-backend-settings.php:1549
+#: templates/page-backend-settings.php:1523
+#: templates/page-backend-settings.php:1564
 msgid "This works only if you enabled the regions feature in the settings."
 msgstr ""
 
-#: templates/page-backend-settings.php:1514
+#: templates/page-backend-settings.php:1529
 msgid "Additional Shortcodes"
 msgstr ""
 
-#: templates/page-backend-settings.php:1518
+#: templates/page-backend-settings.php:1533
 msgid "Display specific values from a location. The POST_ID attribute is optional. Alternatively use the PHP function <code>oum_get_location_value( $value, $post_id )</code> in case you just want to return the value."
 msgstr ""
 
-#: templates/page-backend-settings.php:1520
+#: templates/page-backend-settings.php:1535
 msgid "These values are available:"
 msgstr ""
 
-#: templates/page-backend-settings.php:1540
+#: templates/page-backend-settings.php:1555
 msgid "Get a nice gallery view of all the location images. Each image is linked to the location marker on the map. Use the URL attribute to link the images to another page. Use the NUMBER attribute to limit the number of images. Both attributes are optional."
 msgstr ""
 
-#: templates/page-backend-settings.php:1546
+#: templates/page-backend-settings.php:1561
 msgid "URL parameters"
 msgstr ""
 
-#: templates/page-backend-settings.php:1548
+#: templates/page-backend-settings.php:1563
 msgid "123 can be the post_id of any public location. Add the parameter to the URL to auto-open a specific location."
 msgstr ""
 
-#: templates/page-backend-settings.php:1554
+#: templates/page-backend-settings.php:1569
 msgid "Conditional Fields (experimental)"
 msgstr ""
 
-#: templates/page-backend-settings.php:1556
+#: templates/page-backend-settings.php:1571
 msgid "Show or Hide a Custom Field based on the selected value of a field."
 msgstr ""
 
-#: templates/page-backend-settings.php:1557
+#: templates/page-backend-settings.php:1572
 msgid "Use this Javascript function in your template:"
 msgstr ""
 
-#: templates/page-backend-settings.php:1568
+#: templates/page-backend-settings.php:1583
 msgid "Example:"
 msgstr ""
 
-#: templates/page-backend-settings.php:1577
+#: templates/page-backend-settings.php:1592
 msgid "Hooks"
 msgstr ""
 
-#: templates/page-backend-settings.php:1580
+#: templates/page-backend-settings.php:1595
 msgid "Make use of filter hooks to extend the functionality of the Open User Map plugin."
 msgstr ""
 
-#: templates/page-backend-settings.php:1581
+#: templates/page-backend-settings.php:1596
 msgid "Customize location bubble content:"
 msgstr ""
 
-#: templates/page-backend-settings.php:1595
+#: templates/page-backend-settings.php:1610
 msgid "Troubleshooting"
 msgstr ""
 
-#: templates/page-backend-settings.php:1598
+#: templates/page-backend-settings.php:1613
 msgid "Please have a look at the <a href=\"https://wordpress.org/plugins/open-user-map/#faq\" target=\"_blank\">FAQ</a>. We keep it up to date."
 msgstr ""
 
-#: templates/page-backend-settings.php:1604
+#: templates/page-backend-settings.php:1619
 msgid "Debug Info"
 msgstr ""
 
-#: templates/page-backend-settings.php:1607
+#: templates/page-backend-settings.php:1622
 msgid "You can copy & paste this info and send it as email to our support in case we need to debug something:"
 msgstr ""
 
-#: templates/partial-map-render.php:38
+#: templates/partial-map-render.php:30
 msgid "go to Google Maps"
 msgstr ""
 
-#: templates/partial-map-render.php:99
+#: templates/partial-map-render.php:91
 msgid "Read more"
 msgstr ""
 

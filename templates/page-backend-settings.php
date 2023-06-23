@@ -1643,6 +1643,29 @@ if ( !get_option( 'oum_wizard_usecase_done' ) && !get_option( 'oum_enable_add_lo
     
     ?>
 
+            <tr valign="top" >
+                <?php 
+    $oum_custom_js = get_option( 'oum_custom_js' );
+    ?>
+                <th scope="row">
+                  <?php 
+    echo  __( 'Custom JS', 'open-user-map' ) ;
+    ?>
+                </th>
+                <td>
+                  <strong><?php 
+    echo  __( 'This JS code will be executed after the map has been loaded:' ) ;
+    ?></strong><br>
+                  <textarea class="regular-text" name="oum_custom_js" id="oum_custom_js" rows="8" cols="50" placeholder="<?php 
+    echo  __( "e.g. console.log('The map is ready')", "open-user-map" ) ;
+    ?>"><?php 
+    echo  $oum_custom_js ;
+    ?></textarea><br><br>
+                  <span class="description"></span>
+                  <br><br>
+                </td>
+              </tr>
+
           </table>
 
         </div>
