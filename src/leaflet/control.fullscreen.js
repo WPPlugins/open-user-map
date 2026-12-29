@@ -1,29 +1,33 @@
-/*!
-* Based on package 'screenfull'
-* v5.1.0 - 2020-12-24
-* (c) Sindre Sorhus; MIT License
-* Added definition for using screenfull as an amd module
-* Must be placed before the definition of leaflet.fullscreen
-* as it is required by that
-*/
-(function (root, factory) {
+/*
+ * leaflet.fullscreen
+ * (c) Bruno B.; MIT License
+ * Uses fragments from the package 'screenfull'
+ */
+(function(root, factory) {
 	if (typeof define === 'function' && define.amd) {
-		define('screenfull', factory);
-  } else if (typeof module === 'object' && module.exports) {
-		module.exports.screenfull = factory();
-  } else {
-		// Save 'screenfull' into global window variable
-		root.screenfull = factory();
+		// define an AMD module that requires 'leaflet'
+		// and resolve to an object containing leaflet
+		define('leafletFullScreen', ['leaflet'], factory);
+	} else if (typeof module === 'object' && module.exports) {
+		// define a CommonJS module that requires 'leaflet'
+		module.exports = factory(require('leaflet'));
+	} else {
+		// Assume 'leaflet' are loaded into global variable already
+		factory(root.L);
 	}
-}(this, function () {
+}(typeof self !== 'undefined'
+	? self
+	: this, (leaflet) => {
 	'use strict';
 
-	var document = typeof window !== 'undefined' && typeof window.document !== 'undefined' ? window.document : {};
+	if (typeof document === 'undefined') {
+		console.warn('"window.document" is undefined; leaflet.fullscreen requires this object to access the DOM');
+		return false;
+	}
 
-	var fn = (function () {
-		var val;
-
-		var fnMap = [
+	const nativeAPI = (() => {
+		const methodMap = [
+			// Standard
 			[
 				'requestFullscreen',
 				'exitFullscreen',
@@ -40,45 +44,16 @@
 				'webkitFullscreenEnabled',
 				'webkitfullscreenchange',
 				'webkitfullscreenerror'
-
-			],
-			// Old WebKit
-			[
-				'webkitRequestFullScreen',
-				'webkitCancelFullScreen',
-				'webkitCurrentFullScreenElement',
-				'webkitCancelFullScreen',
-				'webkitfullscreenchange',
-				'webkitfullscreenerror'
-
-			],
-			[
-				'mozRequestFullScreen',
-				'mozCancelFullScreen',
-				'mozFullScreenElement',
-				'mozFullScreenEnabled',
-				'mozfullscreenchange',
-				'mozfullscreenerror'
-			],
-			[
-				'msRequestFullscreen',
-				'msExitFullscreen',
-				'msFullscreenElement',
-				'msFullscreenEnabled',
-				'MSFullscreenChange',
-				'MSFullscreenError'
 			]
 		];
 
-		var i = 0;
-		var l = fnMap.length;
-		var ret = {};
+		const baseList = methodMap[0];
+		const ret = {};
 
-		for (; i < l; i++) {
-			val = fnMap[i];
-			if (val && val[1] in document) {
-				for (i = 0; i < val.length; i++) {
-					ret[fnMap[0][i]] = val[i];
+		for (const methodList of methodMap) {
+			if (methodList[1] in document) {
+				for (let i = 0; i < methodList.length; i++) {
+					ret[baseList[i]] = methodList[i];
 				}
 				return ret;
 			}
@@ -87,119 +62,75 @@
 		return false;
 	})();
 
-	var eventNameMap = {
-		change: fn.fullscreenchange,
-		error: fn.fullscreenerror
+	const eventNameMap = {
+		change: nativeAPI.fullscreenchange,
+		error: nativeAPI.fullscreenerror,
 	};
 
-	var screenfull = {
-		request: function (element, options) {
-			return new Promise(function (resolve, reject) {
-				var onFullScreenEntered = function () {
+	const fullscreenAPI = {
+		request(element, options) {
+			return new Promise((resolve, reject) => {
+				const onFullScreenEntered = function() {
 					this.off('change', onFullScreenEntered);
 					resolve();
 				}.bind(this);
 
 				this.on('change', onFullScreenEntered);
-
 				element = element || document.documentElement;
-
-				var returnPromise = element[fn.requestFullscreen](options);
-
+				const returnPromise = element[nativeAPI.requestFullscreen](options);
 				if (returnPromise instanceof Promise) {
 					returnPromise.then(onFullScreenEntered).catch(reject);
 				}
-			}.bind(this));
+			});
 		},
-		exit: function () {
-			return new Promise(function (resolve, reject) {
+		exit() {
+			return new Promise((resolve, reject) => {
 				if (!this.isFullscreen) {
 					resolve();
 					return;
 				}
 
-				var onFullScreenExit = function () {
+				const onFullScreenExit = function() {
 					this.off('change', onFullScreenExit);
 					resolve();
 				}.bind(this);
 
 				this.on('change', onFullScreenExit);
-
-				var returnPromise = document[fn.exitFullscreen]();
-
+				const returnPromise = document[nativeAPI.exitFullscreen]();
 				if (returnPromise instanceof Promise) {
 					returnPromise.then(onFullScreenExit).catch(reject);
 				}
-			}.bind(this));
+			});
 		},
-		toggle: function (element, options) {
-			return this.isFullscreen ? this.exit() : this.request(element, options);
-		},
-		onchange: function (callback) {
-			this.on('change', callback);
-		},
-		onerror: function (callback) {
-			this.on('error', callback);
-		},
-		on: function (event, callback) {
-			var eventName = eventNameMap[event];
+		on(event, callback) {
+			const eventName = eventNameMap[event];
 			if (eventName) {
 				document.addEventListener(eventName, callback, false);
 			}
 		},
-		off: function (event, callback) {
-			var eventName = eventNameMap[event];
+		off(event, callback) {
+			const eventName = eventNameMap[event];
 			if (eventName) {
 				document.removeEventListener(eventName, callback, false);
 			}
 		},
-		raw: fn
+		nativeAPI: nativeAPI
 	};
 
-	if (!fn) {
-		return {isEnabled: false};
-	} else {
-		Object.defineProperties(screenfull, {
-			isFullscreen: {
-				get: function () {
-					return Boolean(document[fn.fullscreenElement]);
-				}
-			},
-			element: {
-				enumerable: true,
-				get: function () {
-					return document[fn.fullscreenElement];
-				}
-			},
-			isEnabled: {
-				enumerable: true,
-				get: function () {
-					// Coerce to boolean in case of old WebKit
-					return Boolean(document[fn.fullscreenEnabled]);
-				}
+	Object.defineProperties(fullscreenAPI, {
+		isFullscreen: {
+			get() {
+				return Boolean(document[nativeAPI.fullscreenElement]);
 			}
-		});
-		return screenfull;
-	}
-}));
-
-/*!
-* leaflet.fullscreen
-*/
-(function (root, factory) {
-  if (typeof define === 'function' && define.amd) {
-		// define an AMD module that requires 'leaflet' and 'screenfull'
-		// and resolve to an object containing leaflet and screenfull
-		define('leafletFullScreen', ['leaflet', 'screenfull'], factory);
-  } else if (typeof module === 'object' && module.exports) {
-		// define a CommonJS module that requires 'leaflet' and 'screenfull'
-		module.exports = factory(require('leaflet'), require('screenfull'));
-  } else {
-		// Assume 'leaflet' and 'screenfull' are loaded into global variable already
-		factory(root.L, root.screenfull);
-	}
-}(this, function (leaflet, screenfull) {
-	'use strict';
+		},
+		isEnabled: {
+			enumerable: true,
+			get() {
+				// Coerce to boolean in case of old WebKit
+				return Boolean(document[nativeAPI.fullscreenEnabled]);
+			}
+		}
+	});
 
 	leaflet.Control.FullScreen = leaflet.Control.extend({
 		options: {
@@ -211,10 +142,12 @@
 			fullscreenElement: false
 		},
 
-		_screenfull: screenfull,
+		_screenfull: fullscreenAPI,
 
-		onAdd: function (map) {
-			var className = 'leaflet-control-zoom-fullscreen', container, content = '';
+		onAdd(map) {
+			let className = 'leaflet-control-zoom-fullscreen';
+			let container;
+			let content = '';
 
 			if (map.zoomControl && !this.options.forceSeparateButton) {
 				container = map.zoomControl._container;
@@ -231,29 +164,28 @@
 			this._createButton(this.options.title, className, content, container, this.toggleFullScreen, this);
 			this._map.fullscreenControl = this;
 
-			this._map.on('enterFullscreen exitFullscreen', this._toggleTitle, this);
+			this._map.on('enterFullscreen exitFullscreen', this._toggleState, this);
 
 			return container;
 		},
 
-		onRemove: function () {
+		onRemove() {
 			leaflet.DomEvent
-				.off(this.link, 'click', leaflet.DomEvent.stopPropagation)
-				.off(this.link, 'click', leaflet.DomEvent.preventDefault)
+				.off(this.link, 'click', leaflet.DomEvent.stop)
 				.off(this.link, 'click', this.toggleFullScreen, this);
 
-			leaflet.DomEvent
-				.off(this._container, this._screenfull.raw.fullscreenchange, leaflet.DomEvent.stopPropagation)
-				.off(this._container, this._screenfull.raw.fullscreenchange, leaflet.DomEvent.preventDefault)
-				.off(this._container, this._screenfull.raw.fullscreenchange, this._handleFullscreenChange, this);
+			if (this._screenfull.isEnabled) {
+				leaflet.DomEvent
+					.off(this._container, this._screenfull.nativeAPI.fullscreenchange, leaflet.DomEvent.stop)
+					.off(this._container, this._screenfull.nativeAPI.fullscreenchange, this._handleFullscreenChange, this);
 
-			leaflet.DomEvent
-				.off(document, this._screenfull.raw.fullscreenchange, leaflet.DomEvent.stopPropagation)
-				.off(document, this._screenfull.raw.fullscreenchange, leaflet.DomEvent.preventDefault)
-				.off(document, this._screenfull.raw.fullscreenchange, this._handleFullscreenChange, this);
+				leaflet.DomEvent
+					.off(document, this._screenfull.nativeAPI.fullscreenchange, leaflet.DomEvent.stop)
+					.off(document, this._screenfull.nativeAPI.fullscreenchange, this._handleFullscreenChange, this);
+			}
 		},
 
-		_createButton: function (title, className, content, container, fn, context) {
+		_createButton(title, className, content, container, fn, context) {
 			this.link = leaflet.DomUtil.create('a', className, container);
 			this.link.href = '#';
 			this.link.title = title;
@@ -262,43 +194,49 @@
 			this.link.setAttribute('role', 'button');
 			this.link.setAttribute('aria-label', title);
 
+			L.DomEvent.disableClickPropagation(container);
+
 			leaflet.DomEvent
-				.on(this.link, 'click', leaflet.DomEvent.stopPropagation)
-				.on(this.link, 'click', leaflet.DomEvent.preventDefault)
+				.on(this.link, 'click', leaflet.DomEvent.stop)
 				.on(this.link, 'click', fn, context);
 
-			leaflet.DomEvent
-				.on(container, this._screenfull.raw.fullscreenchange, leaflet.DomEvent.stopPropagation)
-				.on(container, this._screenfull.raw.fullscreenchange, leaflet.DomEvent.preventDefault)
-				.on(container, this._screenfull.raw.fullscreenchange, this._handleFullscreenChange, context);
+			if (this._screenfull.isEnabled) {
+				leaflet.DomEvent
+					.on(container, this._screenfull.nativeAPI.fullscreenchange, leaflet.DomEvent.stop)
+					.on(container, this._screenfull.nativeAPI.fullscreenchange, this._handleFullscreenChange, context);
 
-			leaflet.DomEvent
-				.on(document, this._screenfull.raw.fullscreenchange, leaflet.DomEvent.stopPropagation)
-				.on(document, this._screenfull.raw.fullscreenchange, leaflet.DomEvent.preventDefault)
-				.on(document, this._screenfull.raw.fullscreenchange, this._handleFullscreenChange, context);
+				leaflet.DomEvent
+					.on(document, this._screenfull.nativeAPI.fullscreenchange, leaflet.DomEvent.stop)
+					.on(document, this._screenfull.nativeAPI.fullscreenchange, this._handleFullscreenChange, context);
+			}
 
 			return this.link;
 		},
 
-		toggleFullScreen: function () {
-			var map = this._map;
+		toggleFullScreen() {
+			const map = this._map;
 			map._exitFired = false;
 			if (map._isFullscreen) {
 				if (this._screenfull.isEnabled && !this.options.forcePseudoFullscreen) {
-					this._screenfull.exit();
+					this._screenfull.exit().then(() => map.invalidateSize());
 				} else {
-					leaflet.DomUtil.removeClass(this.options.fullscreenElement ? this.options.fullscreenElement : map._container, 'leaflet-pseudo-fullscreen');
+					leaflet.DomUtil.removeClass(this.options.fullscreenElement
+						? this.options.fullscreenElement
+						: map._container, 'leaflet-pseudo-fullscreen');
 					map.invalidateSize();
 				}
 				map.fire('exitFullscreen');
 				map._exitFired = true;
 				map._isFullscreen = false;
-			}
-			else {
+			} else {
 				if (this._screenfull.isEnabled && !this.options.forcePseudoFullscreen) {
-					this._screenfull.request(this.options.fullscreenElement ? this.options.fullscreenElement : map._container);
+					this._screenfull.request(this.options.fullscreenElement
+						? this.options.fullscreenElement
+						: map._container).then(() => map.invalidateSize());
 				} else {
-					leaflet.DomUtil.addClass(this.options.fullscreenElement ? this.options.fullscreenElement : map._container, 'leaflet-pseudo-fullscreen');
+					leaflet.DomUtil.addClass(this.options.fullscreenElement
+						? this.options.fullscreenElement
+						: map._container, 'leaflet-pseudo-fullscreen');
 					map.invalidateSize();
 				}
 				map.fire('enterFullscreen');
@@ -306,14 +244,19 @@
 			}
 		},
 
-		_toggleTitle: function () {
-			this.link.title = this._map._isFullscreen ? this.options.title : this.options.titleCancel;
+		_toggleState() {
+			this.link.title = this._map._isFullscreen
+				? this.options.title
+				: this.options.titleCancel;
+			this._map._isFullscreen
+				? L.DomUtil.removeClass(this.link, 'leaflet-fullscreen-on')
+				: L.DomUtil.addClass(this.link, 'leaflet-fullscreen-on');
 		},
 
-		_handleFullscreenChange: function () {
-			var map = this._map;
-			map.invalidateSize();
-			if (!this._screenfull.isFullscreen && !map._exitFired) {
+		_handleFullscreenChange(ev) {
+			const map = this._map;
+			if (ev.target === map.getContainer() && !this._screenfull.isFullscreen && !map._exitFired) {
+				this._screenfull.exit().then(() => map.invalidateSize());
 				map.fire('exitFullscreen');
 				map._exitFired = true;
 				map._isFullscreen = false;
@@ -322,23 +265,20 @@
 	});
 
 	leaflet.Map.include({
-		toggleFullscreen: function () {
+		toggleFullscreen() {
 			this.fullscreenControl.toggleFullScreen();
 		}
 	});
 
-	leaflet.Map.addInitHook(function () {
+	leaflet.Map.addInitHook(function() {
 		if (this.options.fullscreenControl) {
 			this.addControl(leaflet.control.fullscreen(this.options.fullscreenControlOptions));
 		}
 	});
 
-	leaflet.control.fullscreen = function (options) {
+	leaflet.control.fullscreen = function(options) {
 		return new leaflet.Control.FullScreen(options);
 	};
 
-	// must return an object containing also screenfull to make screenfull
-	// available outside of this package, if used as an amd module,
-	// as webpack cannot handle amd define with moduleid
-	return {leaflet: leaflet, screenfull: screenfull};
+	return { leaflet };
 }));

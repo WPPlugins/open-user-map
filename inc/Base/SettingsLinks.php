@@ -5,7 +5,7 @@
 
 namespace OpenUserMapPlugin\Base;
 
-use \OpenUserMapPlugin\Base\BaseController;
+use OpenUserMapPlugin\Base\BaseController;
 
 class SettingsLinks extends BaseController
 {
@@ -17,7 +17,7 @@ class SettingsLinks extends BaseController
 
     public function settings_link($links)
     {
-        $settings_link = '<a href="options-general.php?page=open_user_map">Settings</a>';
+        $settings_link = '<a href="edit.php?post_type=oum-location&page=open-user-map-settings">Settings</a>';
         array_push($links, $settings_link);
 
         return $links;

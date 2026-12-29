@@ -1,4 +1,22 @@
-//Dismiss
+// Persist the campaign dismissal without reloading unsaved settings.
+jQuery(document).on('click', '#oum-black-friday-2026 .notice-dismiss', function() {
+    var button = jQuery(this);
+    var notice = button.closest('#oum-black-friday-2026');
+    button.prop('disabled', true);
+
+    jQuery.post(ajaxurl, {
+        action: 'oum_dismiss_black_friday_2026',
+        _ajax_nonce: notice.attr('data-nonce')
+    }).done(function(response) {
+        if (response && response.success) {
+            notice.remove();
+        }
+    }).always(function() {
+        button.prop('disabled', false);
+    });
+});
+
+//Dismiss Getting Started Notice
 jQuery(document).on('click', '.oum-getting-started-notice .notice-dismiss', function() {
     jQuery.ajax({
         url: ajaxurl,
@@ -8,41 +26,60 @@ jQuery(document).on('click', '.oum-getting-started-notice .notice-dismiss', func
     });
 });
 
-//Map Style Preview
-jQuery(document).on('change', '#oum_map_style', function() {
-  jQuery('#oum_map_style_preview').attr('data-style', this.value);
+//Dismiss Update Notice
+jQuery(document).on('click', '.oum-update-notice .notice-dismiss', function(e) {
+    // Prevent WordPress default dismiss handler from interfering
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    
+    var $notice = jQuery(this).closest('.oum-update-notice');
+    var version = $notice.attr('data-version') || $notice.data('version') || '';
+    
+    if (!version) {
+        console.error('Update notice: Version data missing');
+        // Still allow WordPress to dismiss the notice visually
+        return;
+    }
+    
+    // Make AJAX call to save dismissed version
+    jQuery.ajax({
+        url: ajaxurl,
+        type: 'POST',
+        data: {
+            action: 'oum_dismiss_update_notice',
+            version: version
+        },
+        success: function(response) {
+            if (response && response.success) {
+                // Option saved successfully
+                // WordPress will handle hiding the notice via CSS
+            } else {
+                console.error('Failed to dismiss update notice:', response ? response.data : 'Unknown error');
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error('AJAX error dismissing update notice:', error);
+        }
+    });
+    
+    // Manually hide the notice since we prevented default
+    $notice.fadeOut(100, function() {
+        jQuery(this).remove();
+    });
 });
 
-//Media Uploader
+
 jQuery(function($){
-  $('body').on('click', '.oum_upload_image_button', function(e){
-      e.preventDefault();
+  // Color Picker
+  if ( $.isFunction( $.fn.wpColorPicker ) ) {
+    $( 'input.oum_colorpicker' ).wpColorPicker();
+  }
 
-      var button = $(this),
-      image_uploader = wp.media({
-          title: 'Custom image',
-          library : {
-              type : 'image'
-          },
-          button: {
-              text: 'Use this image'
-          },
-          multiple: false
-      }).on('select', function() {
-          var attachment = image_uploader.state().get('selection').first().toJSON();
-          var url = attachment.sizes.large ? attachment.sizes.large.url : attachment.sizes.full.url;
-          $('#oum_location_image').val(url);
-          $('#oum_location_image_preview').addClass('has-image');
-          $('#oum_location_image_preview').html('<img src="' +  url + '"><div onclick="oumRemoveImageUpload()" class="remove-upload">&times;</div>');
-      })
-      .open();
-  });
-
+  // Audio Uploader
   $('body').on('click', '.oum_upload_audio_button', function(e){
     e.preventDefault();
 
-    var button = $(this),
-    audio_uploader = wp.media({
+    const audio_uploader = wp.media({
         title: 'Custom audio',
         library : {
             type : 'audio'
@@ -52,20 +89,21 @@ jQuery(function($){
         },
         multiple: false
     }).on('select', function() {
-        var attachment = audio_uploader.state().get('selection').first().toJSON();
-        var url = attachment.url;
+        const attachment = audio_uploader.state().get('selection').first().toJSON();
+        const url = attachment.url;
         $('#oum_location_audio').val(url);
         $('#oum_location_audio_preview').addClass('has-audio');
         $('#oum_location_audio_preview').html(url + '<div onclick="oumRemoveAudioUpload()" class="remove-upload">&times;</div>');
-    })
-    .open();
+    });
+
+    audio_uploader.open();
   });
 
+  // Icon Uploader
   $('body').on('click', '.oum_upload_icon_button', function(e){
     e.preventDefault();
 
-    var button = $(this),
-    icon_uploader = wp.media({
+    const icon_uploader = wp.media({
         title: 'Custom icon',
         library : {
             type : 'image'
@@ -75,117 +113,228 @@ jQuery(function($){
         },
         multiple: false
     }).on('select', function() {
-        var attachment = icon_uploader.state().get('selection').first().toJSON();
-        var url = attachment.url;
+        const attachment = icon_uploader.state().get('selection').first().toJSON();
+        const url = attachment.url;
         $('#oum_marker_user_icon').val(url);
         $('#oum_marker_user_icon_preview').addClass('has-icon');
         $('#oum_marker_user_icon_preview').css("background-image", "url(" + url + ")");
         $('#oum_marker_user_icon_preview').next('input[type=radio]').prop('checked', true);
         $('#oum_marker_user_icon_preview').next('input[type=radio]').trigger('change');
-    })
-    .open();
+    });
+    
+    icon_uploader.open();
+  });
+
+  // Multi-Categories Icon Uploader
+  $('body').on('click', '.oum_upload_multicategories_icon_button', function(e){
+    e.preventDefault();
+
+    // Get the default icon URL from the preview's data-default attribute
+    const $preview = $('#oum_marker_multicategories_icon_preview');
+    const defaultIcon = $preview.data('default');
+
+    const multicat_icon_uploader = wp.media({
+        title: 'Multi-Categories Icon',
+        library : {
+            type : 'image'
+        },
+        button: {
+            text: 'Use this image'
+        },
+        multiple: false
+    }).on('select', function() {
+        const attachment = multicat_icon_uploader.state().get('selection').first().toJSON();
+        const url = attachment.url;
+        $('#oum_marker_multicategories_icon').val(url);
+        $preview.addClass('has-icon');
+        $preview.css('background-image', 'url(' + url + ')');
+        // Show remove button
+        $('.oum_remove_multicategories_icon_button').show();
+    });
+    multicat_icon_uploader.open();
+  });
+
+  // Multi-Categories Icon Remove Button
+  $('body').on('click', '.oum_remove_multicategories_icon_button', function(e){
+    e.preventDefault();
+    const $preview = $('#oum_marker_multicategories_icon_preview');
+    const defaultIcon = $preview.data('default');
+    // Clear the input
+    $('#oum_marker_multicategories_icon').val('');
+    // Reset the preview to default
+    $preview.removeClass('has-icon');
+    $preview.css('background-image', 'url(' + defaultIcon + ')');
+    // Hide remove button
+    $(this).hide();
   });
 
   // Export CSV
   $('body').on('click', '.oum_export_csv_button', function(e){
     e.preventDefault();
 
-    jQuery.ajax({
+    var $button = $(this);
+    var page = 1;
+    var perPage = 200;
+    var allRows = [];
+    var csvHeader = null;
+    var datetime = null;
+
+    // Create simple export progress UI once.
+    var $progressWrap = $('.oum-export-progress-wrap');
+    if (!$progressWrap.length) {
+      $progressWrap = $(
+        '<div class="oum-export-progress-wrap" style="display:none; margin-top:10px;">' +
+          '<progress class="oum-export-progress" value="0" max="100" style="width:320px;"></progress>' +
+          '<div class="oum-export-progress-text" style="margin-top:6px;">Preparing export...</div>' +
+        '</div>'
+      );
+      $button.after($progressWrap);
+    }
+
+    var $progressBar = $progressWrap.find('.oum-export-progress');
+    var $progressText = $progressWrap.find('.oum-export-progress-text');
+
+    $button.prop('disabled', true);
+    $progressWrap.show();
+    $progressText.text('Preparing export...');
+    $progressBar.attr('value', 0).attr('max', 100);
+
+    const download = function (data) {
+      const blob = new Blob([data], { type: 'text/csv' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.setAttribute('href', url);
+      a.setAttribute('download', 'oum-locations_' + datetime + '.csv');
+      a.click();
+      window.URL.revokeObjectURL(url);
+    };
+
+    const escapeCsv = function (value) {
+      // Keep CSV valid even with commas, quotes or line breaks.
+      var stringValue = (value === null || typeof value === 'undefined') ? '' : String(value);
+      return '"' + stringValue.replace(/"/g, '""') + '"';
+    };
+
+    const csvmaker = function (header, rows) {
+      var csvRows = [];
+      csvRows.push(header.map(escapeCsv).join(','));
+      rows.forEach(function(row) {
+        csvRows.push(row.map(escapeCsv).join(','));
+      });
+      return csvRows.join('\r\n');
+    };
+
+    const finalizeExport = function () {
+      if (!csvHeader || allRows.length === 0) {
+        alert('Something went wrong. Please see errors in console.');
+        console.error('OUM: No public locations available to export.');
+        $button.prop('disabled', false);
+        $progressWrap.hide();
+        return;
+      }
+
+      var csvdata = csvmaker(csvHeader, allRows);
+      download(csvdata);
+
+      $progressText.text('Export complete.');
+      $button.prop('disabled', false);
+
+      // Keep "complete" visible shortly for better UX, then hide.
+      setTimeout(function() {
+        $progressWrap.hide();
+        $progressBar.attr('value', 0).attr('max', 100);
+      }, 1200);
+    };
+
+    const fetchChunk = function () {
+      jQuery.ajax({
         url: ajaxurl,
         type: 'POST',
         dataType: 'json',
         data: {
-            'action': 'oum_csv_export',
+          action: 'oum_csv_export',
+          oum_location_nonce: oum_ajax.oum_location_nonce,
+          page: page,
+          per_page: perPage
         },
-        success: function (response, textStatus, XMLHttpRequest) {
-            console.log(response);
-            console.log(textStatus);
+        success: function(response) {
+          if (!response || !response.success || !response.data) {
+            alert('Something went wrong. Please see errors in console.');
+            console.error('OUM: Export response invalid.', response);
+            $button.prop('disabled', false);
+            $progressWrap.hide();
+            return;
+          }
 
-            // locations from PHP
-            var $locations_list = response;
+          var locations = response.data.locations || [];
+          var total = parseInt(response.data.total || 0, 10);
+          var exported = parseInt(response.data.exported || 0, 10);
+          var hasMore = !!response.data.has_more;
 
-            // EXIT, if no locations
-            if($locations_list.length === 0) {
-                alert('Something went wrong. Please see errors in console.');
-                console.error('OUM: No public locations available to export.');
-                return;
-            } 
+          if (!datetime) {
+            datetime = response.data.datetime;
+          }
 
-            const download = function (data) {
+          if (!csvHeader && locations.length > 0) {
+            csvHeader = Object.keys(locations[0]);
+          }
 
-              // Creating a Blob for having a csv file format
-              // and passing the data with type
-              const blob = new Blob([data], { type: 'text/csv' });
+          locations.forEach(function(locationRow) {
+            allRows.push(Object.values(locationRow));
+          });
 
-              // Creating an object for downloading url
-              const url = window.URL.createObjectURL(blob)
+          if (total > 0) {
+            $progressBar.attr('max', total);
+            $progressBar.attr('value', Math.min(exported, total));
+            $progressText.text('Exporting ' + Math.min(exported, total) + ' of ' + total + ' locations...');
+          } else {
+            $progressBar.attr('max', 100);
+            $progressBar.attr('value', 0);
+            $progressText.text('No published locations found.');
+          }
 
-              // Creating an anchor(a) tag of HTML
-              const a = document.createElement('a')
-
-              // Passing the blob downloading url
-              a.setAttribute('href', url)
-
-              // Setting the anchor tag attribute for downloading
-              // and passing the download file name
-              a.setAttribute('download', 'download.csv');
-
-              // Performing a download with click
-              a.click()
-
-            }
-
-            const csvmaker = function (data) {
-
-              csvRows = [];
-
-              // Header row
-              let headerValues = '';
-              for (let col of data.header) { headerValues += '"' + col + '"' + ','; }
-              csvRows.push(headerValues.slice(0, -1)); //remove last comma
-
-              // Data rows
-              data.rows.forEach(row => {
-                let locationValues = '';
-                for (let col of row) { locationValues += '"' + col + '"' + ','; }
-                csvRows.push(locationValues.slice(0, -1)); //remove last comma
-              });
-
-              return csvRows.join('\r\n')
-            }
-
-            const get = function () {
-
-              const data = {};
-
-              data.header = Object.keys($locations_list[0]);
-
-              data.rows = [];
-
-              $locations_list.forEach(location_row => {
-                data.rows.push(Object.values(location_row))
-              });
-
-              console.log(data);
-
-              const csvdata = csvmaker(data);
-
-              download(csvdata);
-
-            }
-            
-            get();
+          if (hasMore) {
+            page++;
+            fetchChunk();
+          } else {
+            finalizeExport();
+          }
+        },
+        error: function(xhr, status, error) {
+          alert('Something went wrong. Please try again.');
+          console.error('OUM: AJAX export error:', status, error);
+          $button.prop('disabled', false);
+          $progressWrap.hide();
         }
-    });
+      });
+    };
 
+    fetchChunk();
   });
 
-  // Import CSV
+  // Import CSV in chunks (same pattern as CSV export)
   $('body').on('click', '.oum_upload_csv_button', function(e){
     e.preventDefault();
 
     var button = $(this),
-    csv_uploader = wp.media({
+        $csvUpload = button.closest('.csv_upload'),
+        $loading = $csvUpload.find('.oum-import-loading'),
+        $progress = $loading.find('.oum-import-loading-progress');
+
+    // Fallback if the loading markup is missing from the template.
+    if (!$loading.length) {
+      button.after(
+        '<div class="oum-import-loading" aria-live="polite">' +
+          '<span class="oum-spinner" aria-hidden="true"></span>' +
+          '<span class="oum-import-loading-text">Be patient. This can take several minutes.</span>' +
+          '<span class="oum-import-loading-progress"></span>' +
+        '</div>'
+      );
+      $loading = button.next('.oum-import-loading');
+      $progress = $loading.find('.oum-import-loading-progress');
+    }
+
+    var csv_uploader = wp.media({
         title: 'Upload CSV file',
         library : {
             type : 'file'
@@ -196,38 +345,101 @@ jQuery(function($){
         multiple: false
     }).on('select', function() {
         var attachment = csv_uploader.state().get('selection').first().toJSON();
+        var publish_immediately = $('#oum_csv_import_publish_immediately').is(':checked') ? 'on' : '';
+        var page = 1;
+        var perPage = 25;
+        var importedTotal = 0;
 
-        // Import CSV with PHP
-        jQuery.ajax({
+        $loading.addClass('is-visible');
+        $progress.text('');
+        button.prop('disabled', true);
+
+        var finishImport = function (successMessage) {
+          $loading.removeClass('is-visible');
+          button.prop('disabled', false);
+          if (successMessage) {
+            alert(successMessage);
+          }
+        };
+
+        var showImportError = function (response) {
+          finishImport();
+          alert('Something went wrong. Please see errors in console.');
+          if (response && response.data && Array.isArray(response.data)) {
+            response.data.forEach(function(error) {
+              console.error(error.code + ': ' + error.message);
+            });
+          }
+        };
+
+        var importChunk = function () {
+          jQuery.ajax({
             url: ajaxurl,
             type: 'POST',
             dataType: 'json',
             data: {
-                'action': 'oum_csv_import',
-                'oum_location_nonce': oum_ajax.oum_location_nonce,
-                'url': attachment.url,
+              action: 'oum_csv_import',
+              oum_location_nonce: oum_ajax.oum_location_nonce,
+              url: attachment.url,
+              oum_csv_import_publish_immediately: publish_immediately,
+              page: page,
+              per_page: perPage
             },
-            success: function (response, textStatus, XMLHttpRequest) {
-                if(response.success) {
-                    alert(response.data);
-                }else{
-                    alert('Something went wrong. Please see errors in console.');
-                    response.data.forEach((error) => {
-                        console.error(error.code + ': ' + error.message);
-                    });
-                }
-            }
-        });
+            success: function (response) {
+              if (!response || !response.success) {
+                showImportError(response);
+                return;
+              }
 
+              var data = response.data || {};
+              importedTotal += parseInt(data.imported || 0, 10);
+              var processed = parseInt(data.processed || 0, 10);
+              var total = parseInt(data.total || 0, 10);
+
+              if (total > 0) {
+                $progress.text(processed + ' / ' + total);
+              }
+
+              if (data.has_more) {
+                page++;
+                importChunk();
+              } else {
+                finishImport(importedTotal + ' Locations have been imported successfully.');
+              }
+            },
+            error: function() {
+              finishImport();
+              alert('Something went wrong. Please try again.');
+            }
+          });
+        };
+
+        importChunk();
     })
     .open();
   });
+
+  // Shortcode Display Auto Width
+  jQuery(document).ready(function ($) {
+    $('.shortcode-display').each(function() {
+      var input = this;
+      var span = document.createElement('span');
+      span.style.visibility = 'hidden';
+      span.style.whiteSpace = 'pre';
+      span.style.font = getComputedStyle(input).font;
+      document.body.appendChild(span);
+      span.textContent = input.value;
+      input.style.width = (span.offsetWidth + 16) + 'px'; // padding allowance
+      span.remove();
+    });
+  });
+
 });
 
-function oumRemoveImageUpload() {
-    document.getElementById('oum_location_image').value = '';
-    document.getElementById('oum_location_image_preview').classList.remove('has-image');
-    document.getElementById('oum_location_image_preview').textContent = '';
+function oumRemoveVideoUpload() {
+    document.getElementById('oum_location_video').value = '';
+    document.getElementById('oum_location_video_preview').classList.remove('has-video');
+    document.getElementById('oum_location_video_preview').textContent = '';
 }
 
 function oumRemoveAudioUpload() {

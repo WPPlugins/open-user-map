@@ -1,139 +1,355 @@
-=== Open User Map | Everybody can add locations ===
+=== Open User Map – Interactive Leaflet Maps ===
 Contributors: 100plugins
-Tags: map, interactive map, leaflet map, leaflet, regions
-Requires at least: 4.6
-Tested up to: 6.2
-Requires PHP: 5.6
-Stable tag: 1.3.14
+Tags: map, interactive map, leaflet, maps, openstreetmap
+Requires at least: 5.5
+Tested up to: 7.2
+Requires PHP: 7.0
+Stable tag: 1.4.61
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Let your visitors add markers to an interactive map (without registration). New locations will wait for your approval before getting published. The map is based on Leaflet.js (no API keys - it's free!).
+Create custom interactive maps with free Leaflet-based styles, no Google Maps API key, frontend marker submissions, search and filters.
 
 == Description ==
 
-Let your visitors add markers to an interactive map (without registration). New locations will wait for your approval before getting published. The map is based on [Leaflet Map JS](https://leafletjs.com/?target=_blank) and offers you many free map and marker styles. You do not need an API Key, Access Token or any other external registration (like Google). There are no API request limits. 
+Open User Map is a flexible map plugin for creating custom maps, community maps, directories, store locators and location-based projects.
 
-[Demo Map](https://www.open-user-map.com/demo/?target=_blank) | [Start 7-day PRO trial (no credit card required)](https://checkout.freemius.com/mode/dialog/plugin/9083/plan/16065/?trial=free&target=_blank) | [More Info](https://www.open-user-map.com/?target=_blank)
+You can add your own markers — or let website visitors submit new markers directly from the frontend. New submissions can wait for your approval before they appear on the map, so you stay in full control.
 
-= 👩🏾‍🚀🤵👩🏻‍🎤👩🏽‍🌾👩🏿‍💻 Grow your community! =
+No Google Maps API key is required. Open User Map is based on [Leaflet Map JS](https://leafletjs.com/) and includes free OpenStreetMap and MapBox based map styles, marker styles, address search and flexible embed options for Gutenberg, Elementor and shortcodes.
 
-Adding locations is as simple as dropping a marker on a map. Your visitors can **search for addresses or markers** worldwide to quickly find the right spots. You can add **custom fields** and descriptions to the form to collect the data you need. Image and audio uploads are possible and much more. Let your users collaborate!
+Want to test all premium features? Start the **7-day Open User Map PRO Trial** — no credit card required.
 
-= More than 60 options to customize =
-Use the **Gutenberg Block** or **Elementor Widget** to integrate your map or place the shortcode anywhere on your site. Close by locations will group together in clusters. Make use of Custom Fields to create the form accoding to your needs.
+🚀 [Start 7-day PRO Trial (No Credit Card)](https://www.open-user-map.com/?start_trial=1) | 🔥 [See Live Demos](https://www.open-user-map.com/demo/) | 📖 [More Info](https://www.open-user-map.com/) | ❓ [Help](https://www.open-user-map.com/support/knowledge-base/)
 
-= How to add a new marker: =
-Just by clicking a "+"-Button a form will popup to let the visitor enter location details the same comfortable way you can do it in the backend. After submit the location proposal will be "pending" and wait for your review approval to get published.
 
-https://www.youtube.com/watch?v=kvIBY48yNgA
+= What can you build with Open User Map? =
+
+📍 **A simple custom map** – Show your own markers on a beautiful interactive map.
+👥 **A community map** – Let visitors add new markers directly from the frontend.
+✅ **A moderated map** – Review and approve new marker submissions before publishing.
+📡 **A store locator** – Showcase business locations and help visitors find nearby places.
+🔎 **A filterable directory map** – Organize markers with categories, search and custom fields.
+😎 **Personalized user maps** – Show individual maps for signed-in users.
+
+
+= Why Choose Open User Map? =
+
+✅ **Beautiful interactive maps** – Create modern maps that do not feel like boring default map embeds.
+✅ **Made for WordPress** – Embed maps with Gutenberg blocks, Elementor widgets or shortcodes.
+✅ **Frontend marker submissions** – Visitors can add pins without backend access.
+✅ **Approval workflow included** – Keep control over what gets published.
+✅ **No Google Maps API key required** – Avoid API setup, access tokens and Google Maps restrictions.
+✅ **Multiple map styles** – Use OpenStreetMap, OpenFreeMap vector, MapBox and other flexible map styles.
+✅ **Powerful search options** – Marker search, address search and category filtering.
+✅ **Customizable forms & fields** – Collect the exact location data you need.
+✅ **Media-rich markers** – Add descriptions, images, audio, videos and more.
+✅ **Perfect for directories, community maps, travel blogs, events, local guides and business locations.**
+
+
+= Get a Map in 1 Minute =
+
+https://www.youtube.com/watch?v=jcRkPlwdXO4&ab_channel=100plugins
+
+🍿 Watch Video on YouTube: [Getting Started with Open User Map](https://www.youtube.com/watch?v=jcRkPlwdXO4&ab_channel=100plugins)
+
+
+= 🌏 How to create a Simple Map =
+
+Create a clean, customized map that shows only your own markers. This is perfect for business locations, travel spots, event places, real estate listings or any other collection of places you want to display on your website.
+
+You can disable visitor submissions and use Open User Map as a simple custom map plugin for WordPress.
+
+https://www.youtube.com/watch?v=7nPKNg7f0Qs&ab_channel=100plugins
+
+🍿 Watch Video on YouTube: [How to create a Simple Map](https://www.youtube.com/watch?v=7nPKNg7f0Qs&ab_channel=100plugins)
+
+
+= 👩🏾‍🚀🤵👩🏻‍🎤👩🏽‍🌾👩🏿‍💻 How to create an Interactive Map =
+
+Create a community map where visitors can add new markers directly from the frontend. You can receive a notification for new submissions and approve each location before it is published.
+
+Your visitors can search for addresses or existing markers worldwide to quickly find the right spot. You can add custom fields and descriptions to the submission form to collect the data you need. Image, video and audio uploads are possible as well.
+
+Let your users collaborate and watch your map grow.
+
+= How your website visitors add new markers to your map: =
+
+Visitors simply click the "+" button on the map. A form opens where they can enter the location details in a comfortable frontend interface. After submitting, the new marker can be saved as "pending" and wait for your review before it gets published.
+
+https://www.youtube.com/watch?v=7v605z1FT2c&ab_channel=100plugins
+
+🍿 Watch Video on YouTube: [Add a new Location](https://www.youtube.com/watch?v=7v605z1FT2c&ab_channel=100plugins)
+
 
 = 🆕 Regions =
 
-Add regional navigation tabs and let your visitors 'fly' back and forth between locations that are far apart from each other. See the [Demo Map](https://www.open-user-map.com/demo/?target=_blank).
+Add regional navigation tabs and let your visitors fly back and forth between locations that are far apart from each other. This is useful for maps covering multiple cities, countries, regions or large areas.
 
-https://www.youtube.com/watch?v=GQsBmCvSXmU
+See the [Demo Map](https://www.open-user-map.com/demo/).
+
+https://www.youtube.com/watch?v=Y_Fp_FeoBw0&ab_channel=100plugins
+
+🍿 Watch Video on YouTube: [Regions](https://www.youtube.com/watch?v=Y_Fp_FeoBw0&ab_channel=100plugins)
+
+
+= More than 60 options to customize =
+
+Use the **Gutenberg Block**, **Elementor Widget** or shortcode to add your map anywhere on your WordPress site.
+
+Nearby markers can be grouped together with marker clustering. You can customize the map size, marker styles, map focus, search options, frontend form fields, text labels, redirects, thank-you messages and much more.
+
+Custom fields allow you to adapt the marker submission form to your exact use case.
 
 
 = Free Features: =
-- frontend adding (can be disabled)
+
+- frontend adding of markers (can be disabled)
+- frontend editing of locations for registered users
 - admin approval for pending locations
 - based on Leaflet
-- no API Keys
-- multiple map styles
-- GDPR ready map tiles (Server in Germany)
+- no API keys required
+- multiple map styles including MapBox
+- GDPR-ready map tiles with servers in Germany
 - multiple marker styles
 - Regions as tabs 🆕
-- full width map size
+- full-width map size
 - keep map focus in fixed position (stay in an area)
-- scroll wheel zoom (optional) 🆕
-- Search for Markers 🆕
-- Search for Address (OSM geosearch)
-- locations with custom fields! 🥳
+- optional scroll wheel zoom 🆕
+- search for markers 🆕
+- address search with OSM geosearch
+- auto-generate address from marker location with reverse geocoding 🆕
+- locations with custom fields 🥳
 - private custom fields
+- pre-filter locations by custom fields
+- pre-filter locations by date or date range
 - conditional fields (🪄 experimental, please see Help section)
-- "address", "description", "image", "audio" and even "title" fields can be disabled
-- "address"-field links to google route
+- "subtitle", "description", "image", "audio" and even "title" fields can be disabled
+- "subtitle" field links to Google route
 - every text bit can be customized
-- locations with images & audio
-- Shortcode with with custom settings
+- locations with images and audio
+- multiple images as slider per location 🆕
+- shortcode with custom settings
 - Gutenberg Block with custom settings
 - Elementor Widget with custom settings
 - marker clustering
 - fullscreen option
-- refresh, redirection or thank you message after submit
-- use URL-Parameter &markerid=123 to highlight a specific marker on the map
+- refresh, redirect or thank-you message after submit
+- use URL parameter &markerid=123 to highlight a specific marker on the map
 - get a specific value from a location by using the PHP function oum_get_location_value( 'YOUR VALUE', $post_id )
-- use WordPress Hooks to extend the plugin functionality with your own code
+- use WordPress hooks to extend the plugin functionality with your own code, including a hook to modify location data before rendering 🆕
+- use shortcode [open-user-map-form] to display the "Add Location" form stand-alone, independently of the map's Add Location button
+- custom JS inputs
+- custom CSS inputs
+
 
 === 🚀 PRO ===
-The Open User Map plugin is also available in a professional version which includes more styles, more funtionality and more flexibility!
 
-- **More custom field types**
-Add custom fields like links, radio buttons, checkboxes, dropdowns and even HTML. Social media links will automatically be rendered as icons.
+Open User Map PRO gives you more control, more automation and more flexibility for advanced community maps, directories and professional map projects.
 
-- **Export & Import locations**
-Maybe you already have a list of places you need to show on the map. No problem - just make use of the CSV Export & Import feature. This also comes in handy for bulk editing a lot of locations.
+You can try all PRO features for 7 days — no credit card required.
 
-- **Email user notification**
-Users get notified by email after their location has been approved.
+🔥 [Start 7-day PRO Trial (No Credit Card)](https://www.open-user-map.com/?start_trial=1)
 
-- **Email Admin notification**
-Send notifications to an Admin email account on incoming location proposals.
 
-- **User restriction**
-Restrict "Add location" feature to registered users only. Redirect your visitors to the registration form.
+= ⭐️ Filterable Marker Categories =
 
-- **Auto-publish**
-When activated registered users will publish directly without admin approval. This can also be enabled for unregistered users.
+Organize locations in multiple filterable marker groups. Each group category can have an individual marker icon and will be accessible to visitors.
 
-- **Extend user registration**
-Integrate the "Add location" feature to the WordPress user registration form.
 
-- **Custom filesizes**
-Customize max. filesize for image/audio uploads (default: 10MB).
+= ⭐️ Lines & Areas =
 
-- **Custom marker icons**
-Use your own custom marker icon.
+Add Lines and Areas as additional location types. Visitors can draw routes, paths, zones or boundaries directly on the map.
 
-- **Custom UI Elements color**
-Pick a color for buttons and icons that fits your theme.
 
-- **Current location**
-Add a button that relocates the map to the users current location.
+= ⭐️ Live Marker Filter =
 
-- **Filterable Marker Categories**
-Organize locations in multiple filterable marker groups. Each group (category) can have an individual marker icon and will be accessible to visitors.
+Use the search bar to filter markers as you type. Instantly see relevant locations on the map.
 
-- **Limit visible locations**
-You can limit the locations to be shown by marker categories and by post ids. So it is possible to show only locations of a specific type or to render only one single location. This can be done in the block settings or with shortcode attributes.
 
-- **Single pages for locations**
-Per default locations will not have a single page. This should ensure that all the locations wont negatively affect your SEO. But if you'd like to add more content to locations you can easily enable it in the PRO version.
+= ⭐️ Advanced Filter Interface =
 
-- **Shortcodes for single location values**
-Use the shortcode [open-user-map-location value="YOUR VALUE" post_id="POST ID (optional)"] to easily display a value from a location. You will need this when creating single pages for locations. See all the available values in the Help section of the plugin settings (Settings > Open User Map > Help).
+Create a filter sidebar next to your map and let visitors filter locations by any custom field you have configured. You can also add custom HTML content sections to display additional information or branding.
 
-- **Show all location images as gallery**
-Use the shortcode [open-user-map-gallery] to get a nice gallery view of all the location images. Each image is linked to the location marker on the map.
+[Video](https://www.youtube.com/watch?v=0aiLxhs5zls)
 
-- **Allow registered users to edit their locations**
-Open User Map PRO extends WordPress capabilities to allow backend access. If assigned to the user role registered users get access to read, edit and delete their locations from within the backend.
 
-[Get a 7-day PRO trial (no credit card)](https://checkout.freemius.com/mode/dialog/plugin/9083/plan/16065/?trial=free&target=_blank)
+= ⭐️ Custom Image Map Style =
+
+Add a custom image layer to your map or replace the map entirely with a custom image, such as a floor plan, event map, seating plan or fantasy map, while keeping interactions, clustering and popups.
+
+
+= ⭐️ Pre-filter locations by user or role =
+
+Use shortcode attributes to filter locations by current user, user ID or role. This works for maps, lists and galleries.
+
+
+= ⭐️ Vote button for locations =
+
+Add a customizable button for likes, upvotes or flagging, with flexible privacy controls.
+
+
+= ⭐️ Star Rating =
+
+Let visitors rate locations with a customizable star rating system.
+
+
+= ⭐️ More custom field types =
+
+Add custom fields such as links, radio buttons, checkboxes, dropdowns, opening hours and HTML. Social media links can automatically be rendered as icons.
+
+
+= ⭐️ Additional geosearch providers =
+
+Use additional geosearch providers including Geoapify, HERE and MapBox.
+
+
+= ⭐️ Videos from YouTube & Vimeo =
+
+Use videos instead of images to highlight each location.
+
+
+= ⭐️ Export & Import locations =
+
+Already have a list of places you want to show on the map? Use CSV export and import to add, move or bulk edit locations more easily.
+
+
+= ⭐️ Email user notification =
+
+Notify users by email after their location has been approved.
+
+
+= ⭐️ Email admin notification =
+
+Send notifications to an admin email address when new location proposals are submitted.
+
+
+= ⭐️ Zapier/Webhook Integration =
+
+Trigger an external webhook when locations are created or updated.
+
+
+= ⭐️ User restriction =
+
+Restrict the "Add location" feature to registered users only and redirect visitors to your registration form.
+
+
+= ⭐️ Auto-publish =
+
+Let registered users publish directly without admin approval. This can also be enabled for unregistered users.
+
+
+= ⭐️ Extend user registration =
+
+Add the "Add location" feature to the WordPress user registration form.
+
+
+= ⭐️ Custom filesizes =
+
+Customize the maximum filesize for image and audio uploads. The default is 10 MB.
+
+
+= ⭐️ Custom marker icons =
+
+Use your own custom marker icons.
+
+
+= ⭐️ Current location =
+
+Add a button that moves the map to the visitor's current location.
+
+
+= ⭐️ Limit visible locations =
+
+Limit the locations shown on a map by marker categories or post IDs. This makes it possible to show only locations of a specific type or render a single location. This can be done in the block settings or with shortcode attributes.
+
+
+= ⭐️ Single pages for locations =
+
+By default, locations do not have single pages. This helps prevent large numbers of location posts from negatively affecting your SEO. If you want to add more content to locations, you can enable single pages in Open User Map PRO.
+
+
+= ⭐️ Default template for single pages =
+
+When single pages are enabled, locations automatically get a post thumbnail, an excerpt and a default content template. You can also show locations within query loop blocks to create your own list or grid view.
+
+
+= ⭐️ Shortcodes for single location values =
+
+Use the shortcode [open-user-map-location value="YOUR VALUE" post_id="POST ID (optional)"] to display a value from a location. This is useful when creating single pages for locations. You can find all available values in the Help section of the plugin settings under Open User Map > Settings > Help.
+
+
+= ⭐️ Show all location images as gallery =
+
+Use the shortcode [open-user-map-gallery] to display a gallery view of all location images. Each image links to the corresponding location marker on the map.
+
+
+= ⭐️ Show all locations as list or grid =
+
+Use the shortcode [open-user-map-list] to display all locations as a list. Alternatively, you can use native query loop blocks to build a custom list or grid.
+
+
+= ⭐️ Allow registered users to edit their locations =
+
+Open User Map PRO extends WordPress capabilities to allow backend access. If assigned to the user role, registered users can read, edit and delete their own locations from within the map.
+
+
+🔥 [Start 7-day PRO Trial (No Credit Card)](https://www.open-user-map.com/?start_trial=1)
+
 
 === Use Cases ===
 
-= 🍕 Bar and restaurant guide =
-You want to build a collaborative map service where your visitors can add locations on their own. This could be a travel blog or a something like a bar and restaurtant guide. Where are the top locations for food and drinks in your city? Ask your audience for their recommendations! Prepare some categories like food, drinks, music etc. and let them drop the markers right in the frontend. Watch your map grow fast!
+= 🍕 Restaurant & Food Guides =
 
-= 👭👬 Community building =
-Extend the WordPress user registration form with an "Add location" input. Your new users can drop a marker on the map to share their location. Use it to build an awesome user map and help your audience connecting.
+Build a collaborative map where visitors can add locations on their own. This is great for travel blogs, city guides, bar maps, restaurant guides or local recommendation platforms.
 
-= 🎤🎸 Sound map =
-Get your audience a soundmap. Your visitors can not only upload text and images to their locations but audio as well! This way e.g urban (or remote) areas can be discovered by its specific soundscape.
+Ask your audience for their favorite food and drink spots. Prepare categories such as food, drinks, music or nightlife and let visitors drop markers directly from the frontend. Watch your map grow fast.
 
-**The possibilities are endless. We are very curious about what you are building with the help of our plugin. Please don't hesitate to let us know or ask for feature requests in the support forum. As this plugin is under constant development we are keen to know what are the features that you need? Contact us!**
+
+= 👭👬 Community Building =
+
+Extend the WordPress user registration form with an "Add location" input. New users can drop a marker on the map to share their location.
+
+Use it to build a user map and help your audience connect with each other.
+
+
+= 📺 Video Tour Map =
+
+Bring locations to life with video. Let visitors enhance markers by embedding YouTube or Vimeo videos directly on the map.
+
+This could be a video tour of a neighborhood, a restaurant walkthrough, a city guide or a cultural event highlight. Perfect for travel bloggers, city guides and virtual tours.
+
+
+= 🎤🎸 Sound Map =
+
+Create a sound map and let your audience upload audio files to locations.
+
+This is useful for documenting soundscapes in urban or remote areas, collecting field recordings, building audio tours or creating creative map-based projects.
+
+
+= 🎯 Business Directory =
+
+List businesses on a map with categories, filters, search and custom fields.
+
+
+= 🗺️ Event or Travel Maps =
+
+Show tour locations, landmarks, event places, routes or recommended spots.
+
+
+= 🏠 Real Estate Listings =
+
+Display properties with images, videos, descriptions and custom details.
+
+
+= 📍 Store Locator =
+
+Make it easy for customers to find physical store locations.
+
+
+📖 [View More Examples & Live Demos](https://www.open-user-map.com/)
+
+**The possibilities are endless. We are very curious about what you are building with the help of Open User Map. Please do not hesitate to contact us, share your project or ask for feature requests. This plugin is under constant development and your feedback helps us improve it.**
 
 == Installation ==
 From your WordPress dashboard
@@ -141,105 +357,81 @@ From your WordPress dashboard
 1. Visit Plugins > Add New
 2. Search for “Open User Map”
 3. Install and activate Open User Map from your Plugins page
-4. Use the Gutenberg Block or Elementor Widget "Open User Map" or just use the shortcode `[open-user-map]` to show the map on your site.
-5. You can manage locations in the “OUM Locations” menu.
-6. You can manage styles and features under "Settings > Open User Map".
+4. Use the default WordPress editor or Elementor to insert the "Open User Map" block onto a page. Alternatively, you can use the shortcode `[open-user-map]`.
+5. You can manage locations in the “Open User Map” menu.
+6. You can manage styles and features under "Open User Map > Settings".
 
 == Frequently Asked Questions ==
-= Do I need an API Key or some external registration? =
-No, the plugin is based on Leaflet.js and offers you free map styles that don’t need any kind of registration.
 
-= How to integrate the map? =
-Use the Gutenberg Block or Elementor Widget "Open User Map" or just place the shortcode `[open-user-map]` anywhere in your content or integrate it within your theme template with PHP:
+= Do I need Google Maps or a Google Maps API key? =
+
+No. Open User Map is a WordPress map plugin based on Leaflet, OpenStreetMap, OpenFreeMap vector and MapBox based map styles. You can create custom interactive maps without setting up a Google Maps API key.
+
+= Can I create a custom map with Leaflet, OpenStreetMap, OpenFreeMap or MapBox styles? =
+
+Yes. Open User Map includes free Leaflet-based map styles and supports OpenStreetMap, OpenFreeMap vector and MapBox based styles. You can use it as a simple custom map plugin or as an interactive community map. The available shortcode style keys are managed from the plugin's central map style registry; OpenFreeMap vector keys include `OpenFreeMap.liberty`, `OpenFreeMap.bright`, `OpenFreeMap.positron`, `OpenFreeMap.dark` and `OpenFreeMap.fiord`.
+
+= Can visitors submit markers from the frontend? =
+
+Yes. Website visitors can add new markers or location submissions directly from the frontend. You can enable or disable frontend marker submissions in the settings.
+
+= Can I approve marker submissions before they appear on the map? =
+
+Yes. New frontend location submissions can wait for your approval before they are published. This makes Open User Map useful for moderated community maps, directories and collaborative projects.
+
+= Can I create a simple custom map without visitor submissions? =
+
+Yes. You can disable frontend submissions and use Open User Map as a simple custom map to show your own markers, business locations, travel spots, event places or other locations.
+
+= Can I add marker search, address search and filters to my map? =
+
+Yes. Open User Map supports marker search, address search and filter options. You can help visitors find locations on the map and organize markers with categories and custom fields.
+
+= Can I use marker categories or filter markers by category? =
+
+Yes. Marker categories can be used to group, style and filter locations. In Open User Map PRO, marker categories can also have custom icons and advanced filtering options.
+
+= Can I embed the map with Gutenberg, Elementor or a shortcode? =
+
+Yes. Use the WordPress Block Editor, Elementor Widget or the shortcode `[open-user-map]` to embed your map. You can also use the shortcode in a theme template with PHP:
 
 `echo do_shortcode("[open-user-map]")`
 
-you can also override the initial map focus with shortcode attributes:
+= Can I create a store locator, business directory or community map? =
 
-`[open-user-map lat="51.50665732176545" long="-0.12752251529432854" zoom="13"]`
+Yes. Open User Map can be used for store locators, business directories, community maps, travel maps, event maps, real estate maps and other location-based projects.
 
-= Can I set the initial map position individualy? =
-If you want to override the initial map focus (settings) just use the shortcode with attributes:
+= Can I import or export map locations? =
 
-`[open-user-map lat="51.50665732176545" long="-0.12752251529432854" zoom="13"]`
+Yes. Open User Map PRO includes CSV import and export for locations. This is useful if you already have a list of places, want to bulk edit markers or need to migrate location data.
 
-= Can I limit locations to a specific Marker Category only? =
-Yes, just add the "types" attribute to the shortcode:
+= Can I show only specific markers, categories or locations? =
 
-`[open-user-map lat="51.50665732176545" long="-0.12752251529432854" zoom="13" types="food|drinks"]`
+Yes. You can limit visible locations by marker categories, post IDs and shortcode attributes. This is useful for showing different maps, directory sections or location groups on different pages.
 
-= Can I show only specific locations? =
-Yes, just add the "ids" attribute to the shortcode:
+= Can users upload images, audio or videos to markers? =
 
-`[open-user-map lat="51.50665732176545" long="-0.12752251529432854" zoom="13" ids="123"]`
+Yes. Locations can include descriptions, images and audio. Open User Map PRO also supports videos from YouTube and Vimeo, plus additional media and field options.
 
-= Do I need GPS coordinates? =
-No. Add a new location simply by droping a marker on the map. You can search for addresses as well. If you want to use GPS coordinates though, there is an option for that.
+= Can registered users edit or delete their own locations? =
 
-= I want my own fields. Is this possible? =
-Yes. You can add custom fields in the settings and use them instead of "address" and "description".
+Yes. Open User Map supports frontend editing for registered users. Depending on your settings and capabilities, users can edit or delete their own submitted locations.
 
-= Can I use Gutenberg? =
-Yes! You will find the "Open User Map"-Block under widgets.
+= Can I show the visitor's current location on the map? =
 
-= Can I use Elementor? =
-Yes! You will find the "Open User Map"-Widget. The minimum required Elementor version is 3.7.0. PHP needs to be at least version 7.3.
+Yes. You can enable a current location button so visitors can move the map to their own position. This is useful for local maps, nearby places, directories and store locator use cases.
 
-= Can I use marker clustering? =
-Yes! This is enabled by default. You can disable it in the settings.
+= Can I customize marker icons, colors and map styles? =
 
-= Can I search for Markers? =
-Yes, you can. Just enable the "Search for Markers" feature which will render a button or full searchbar on the map. It is a fulltext search.
+Yes. Open User Map includes multiple marker styles, map styles and UI color options. Open User Map PRO adds custom marker icons and additional styling options.
 
-= Can I go fullscreen? =
-Yes! There is a fullscreen control button on the top left of the map. You can disable it in the settings.
+= Can I use custom fields and developer hooks? =
 
-= Can I use custom styles? =
-Yes, we encourage you to do so. This plugin is supposed to be developer friendly. Feel free to override the .open-user-map class in css to create your own awesome design.
+Yes. You can add custom fields to collect the exact location data you need. Developers can also use WordPress hooks, custom CSS and custom JavaScript to adapt the map output.
 
-= Can my users upload audio files? =
-Yes! This is a new fun feature. Your visitors can upload mp3, wav, mp4 and m4a files and after your approval little audio players will be attached to the locations. The world needs soundmaps!
+= Where do I find help or report security bugs? =
 
-= Is there a max. filesize for image/audio uploads? =
-Yes, per default it is 10MB. You customize that with the PRO version. Be aware that that you may need to increase **upload_max_filesize** and **post_max_size** on your server accordingly as they set the general limit for uploading files.
-
-= Can I disable specific form fields? =
-Yes, all default form fields can be disabled. You can use custom fields.
-
-= Can the "link" field handle multiple URLs? =
-Yes. They need to be separated with the | symbol.
-
-= How can I access field values of a location? =
-Use this shortcode (PRO)
-
-`[open-user-map-location value="YOUR VALUE" post_id="POST ID (optional)"]` 
-
-to display a value from a location. You will need this when creating single pages for locations. See all the available values in the Help section of the plugin settings (Settings > Open User Map > Help).
-
-= How to allow registered users to manage their locations? =
-Make use of these capabilities: 'edit_oum-locations', 'edit_published_oum-locations' and 'delete_oum-locations'. Additionally you need to ensure the user has 'upload_files' capability if you want them to edit/upload images in the backend.
-You can assign them to any user role with plugins like e.g. User Role Manager.
-
-= Can I automatically open a location (eg. for sharing)? =
-Add ?markerid=123 to the URL to auto-open a specific location. 123 can be the post_id of any public location.
-
-= The map doesn't show up with content preloading. =
-Some themes/plugins make use of content preloading. This can break the loading of the OUM map. In this rare case please disable preloading for the map section. Alternatively you could manually trigger the oumMap.invalidateSize() method after the content has been loaded. This reinits the OUM map.
-
-= How can I import/export locations to CSV? =
-There is a Import & Export feature available in the PRO version. 
-
-= Can I use condtionial fields? =
-Yes, there is an (experimental) feature available. It can be done with a Javascript function. Find more details in the Help section (Settings > Open User Map > Help & Getting Started).
-
-= How do I use WordPress Hooks? =
-Open User Map includes Hooks to let you customize the code. Please see details and examples in the Help section (Settings > Open User Map > Help & Getting Started).
-
-= Can I use ACF fields? =
-Yes, you could use the Advanced Custom Fields plugin to extend the WordPress user registration form with your own fields. Please see Settings > Open User Map > Help & Getting Started > Hooks to learn how to show these field values inside the location bubble.
-
-= I want to submit a feature request. =
-Please do so! You can use the support forum to let us know about your ideas helping to make this plugin better. 
+Please check our [Knowledge Base](https://www.open-user-map.com/support/knowledge-base/) and search the [Support Forum](https://wordpress.org/support/plugin/open-user-map/). Security bugs can be reported through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/f3028dd8-ee74-4254-999d-bb1b553ab477).
 
 == Screenshots ==
 1. Website visitors can add locations
@@ -251,6 +443,613 @@ Please do so! You can use the support forum to let us know about your ideas help
 7. More than 60 Settings to customize
 
 == Changelog ==
+= 1.4.61 =
+* Security fix.
+* Fixed: HTML links and attributes in location descriptions could break when saving or editing. Existing affected link and image attributes are repaired when displayed and on the next save, where their original values can be recovered.
+* For standalone submission forms, clear page caches after updating or changing the form page. Set the cache lifetime below seven days.
+
+= 1.4.60 =
+* Security fix.
+* Added: GIF support for location images.
+* Fixed: Region coordinates with latitude or longitude 0 are saved correctly.
+
+= 1.4.59 =
+* Fixed: Keep minimum zoom limits integer while preserving fractional map views, including clustered maps; remove the camera-zoom rounding workaround and retain precise settings previews
+* Security: Keep stored location shortcodes literal in inline map JSON, popups, location lists and single-location output without changing saved data; preserve explicit shortcode rendering in custom popup/list filters.
+* Fixed: Declare the jQuery dependency for location image carousels.
+* Compatibility: Tested with WordPress 7.2 Release Candidate 5.
+
+= 1.4.58 =
+* Added a dismissible Black Friday notice on Open User Map admin screens for Free users and PRO subscribers after setup. The notice expires automatically.
+
+= 1.4.57 =
+* New (PRO): Visitors can report a location from its map popup with a reason. Admins can customize the button label, require login, receive email notifications, and review saved reports in WordPress.
+* Improved: The Locations list gives titles more room and keeps ID, Votes, and Reports compact. Coordinates are visible by default, and Text and Subtitle are available in Screen Options.
+
+= 1.4.56 =
+* Fixed: Inline submission forms respect login restrictions and recover from failed submissions with a visible error.
+* Fixed: Opening or resizing the settings map no longer reports unsaved changes on fresh installations.
+* Improved: Purchase and trial hints are limited to fully PRO settings; premium suboptions use compact PRO badges.
+* Improved: Settings use consistent sections, quick links, and clearer category-type and search controls.
+* Improved: The Save Changes button stays visible and indicates unsaved changes.
+* Improved: Location Settings starts with the submission form settings.
+* Improved: PRO settings show native WordPress purchase buttons, trial links, and license status guidance.
+* Improved: Feature help popups support keyboard navigation and stay within the visible screen area.
+* Improved: Keyboard access and scrolling for wide custom-field tables.
+* Updated: German and Spanish translations; added French translations for the new settings and related interface texts.
+
+= 1.4.55 =
+* Bugfix: Map didn't not show up with [open-user-map-form] shortcode
+
+= 1.4.54 =
+* Improved responsive width, height and aspect ratio controls in Gutenberg and Elementor
+* Improved editor labels, device indicators and translations
+* Bugfix: Prevent OpenFreeMap console warnings without changing map appearance
+
+= 1.4.53 =
+* Bugfix: Edit Location link in admin notifaction was empty
+* Bugfix: Compatibility with Footnotes Made Easy
+* NEW: Visual map editing and improved compatibility in Elementor and Gutenberg
+* Improved wording for admins publishing new markers
+* Freemius SDK Upgrade
+* Language updates
+
+= 1.4.52 =
+* Bugfix: Popup Scrolling on mobile
+* "Opening Hours" are now multilingual
+* Improving Image Slider on mobile
+
+= 1.4.51 =
+* Improving CSV Import (much faster and reliable)
+* NEW: Marker Categories for the Advanced Filter Interface
+* NEW: Searchbar for the Advanced Filter Interface
+* Security improvements
+
+= 1.4.50 =
+* New: Beautiful new OFM vector map styles
+* Automatic switch from CARTO and MapBox styles without API key to matching free map styles
+
+= 1.4.49 =
+* HOTFIX: CARTO Basemaps API Keys (free) are now required for CARTO map styles. Automatic fallback to free ESRI map style if no key is available.
+* Bugfix: wrong opening_hours format in CSV export/import
+
+= 1.4.48 =
+* Fixed inline JavaScript string output so empty map settings render as valid JS strings instead of HTML-escaped quotes that can break map initialization.
+* Ensure WP 7.1 compatibility
+
+= 1.4.47 =
+* Security improvements
+* Freemius SDK upgrade
+
+= 1.4.46 =
+* Security improvements
+
+= 1.4.45 =
+* Freemius SDK upgrade
+
+= 1.4.44 =
+* NEW: Allow redirect to Login page before adding locations
+* Bugfix: incompatibility with click-through when Lines/Areas and Custom Image is active
+* Freemius SDK upgrade
+
+= 1.4.43 =
+* Added FR and ES translations
+
+= 1.4.42 =
+* NEW: Lines & Areas as additional location types
+* Improved: Shortcode attribute for list pagination
+* Improved: Load dashicons.css when needed only
+* Improved: RTL support
+* Bugfix: Image Upload fails if filesize is too big
+* Bugfix: Inactive "Add Location" form
+
+= 1.4.41 =
+* Bugfix: Caching issues with loading location data
+
+= 1.4.40 =
+* Bugfix: Votes/Rating got reset when updating location in the backend
+* Bugfix: Image Slider in Location popup was missing
+
+= 1.4.39 =
+* Bugfix: Missing markers when Marker Clustering was enabled
+* Bugfix: Private custom fields appear empty on Edit
+* Improved: Location Submissions Settings
+
+= 1.4.38 =
+* Improved: Better performance through lazy loading for location popups
+
+= 1.4.37 =
+* Improved: Font size in geosearch results
+* Improved: Better performance through lazy loading for location popups
+* Freemius SDK update
+
+= 1.4.36 =
+* Bugfix: Faster Batch Loading failed for single markers
+
+= 1.4.35 =
+* Improved: Increased Cluster Radius
+* Improved: Coordinates Sanitization (Import)
+* Improved: Faster Batch Loading for Markers
+
+= 1.4.34 =
+* NEW: Setting to disable marker popups
+* Improved: Compatibility with lazyloads
+
+= 1.4.33 =
+* Improved: Compatibility with lazyloads
+
+= 1.4.32 =
+* Bugfix: Allow Location post type to be accessible to Elementor
+* Improved: Security
+
+= 1.4.31 =
+* Improved: Auto-publish workflow is now consistent - admins always auto-publish, other roles depend on "Registered users can add locations without approval" (default: off)
+* Improved: Flush rewrite rules when toggling single-page mode so location permalinks update immediately
+* Improved: Store individual zoom levels with locations
+* Improved: Fast zoom for maps in settings
+* Improved: Wizard & Settings UI
+
+= 1.4.30 =
+* NEW: Sort lists by title, date or custom fields (shortcode attribute)
+* Improved: Handling of output buffer enhancements (automatic opt out for OUM outputs)
+* Improved: CSV exports in chunks now allows very large datasets to be processed
+* Improved: Compatibility with Complianz plugin
+* Improved: Location search in the dashboard
+* Bugfix: Prevent JS crash when fullscreen popup container is missing
+* Bugfix: Prevent JS crash when map element is missing during loader initialization
+* Bugfix: Prevent fatal error when mbstring extension is unavailable
+* Bugfix: Prevent vote AJAX warnings on malformed requests
+* Bugfix: Prevent opening-hours parser crash on unexpected field names
+* Bugfix: Handle unavailable WordPress upload directories in upload flows
+* Bugfix: Add defensive DOM guards for frontend form and backend settings interactions
+* Bugfix: Prevent CSV import crashes when file handles cannot be opened
+* Bugfix: Harden CSV import against malformed and empty rows
+
+= 1.4.29 =
+* Temporary Fix: Manual opt in for handling output buffering layers
+
+= 1.4.28 =
+* Revert changes related to handling output buffering layers (1.4.25 and 1.4.26)
+
+= 1.4.27 =
+* Bugfix: Site layout crashed after updating to version 1.4.26
+
+= 1.4.26 =
+* Bugfix: Site crash on plugin activation when Freemius initialization fails (e.g., expired licenses, recovery mode)
+* Improved: Compatibility with themes that add output buffering layers
+
+= 1.4.25 =
+* Improved: Allow rewrite slug to be customized (buggy in 1.4.24)
+
+= 1.4.24 =
+* Bugfix: Plugin crashes on activation (in rare circumstances)
+* Improved: Debug Info (Settings > Help & Getting Started > Debug Info)
+
+= 1.4.23 =
+* NEW: Custom Field Type "Opening Hours"
+* NEW: Star Rating
+* NEW: Auto-generate address from marker location (Reverse Geocoding)
+* NEW: Hook to modify location data before rendering
+* Bugfix: Admin notification on new location proposals
+* Bugfix: Elementor breaks video player
+* Bugfix: Breaking issues with Elementor's Element Cache
+* Improved: Post Type Location is now available to Elementor by default
+* Improved: Elementor editor block style
+* Improved: "Edit" button is now cache independent
+
+= 1.4.22 =
+* NEW: Visual Editor to position custom overlay image on the map
+* Improved: Keep map focus in fixed position
+* Bugfix: Ensure Custom JS is loaded in all environments
+
+= 1.4.21 =
+* Improved: Location popup style
+* Improved: Aspect ratio of form map
+* Bugfix: Admin notifcation on auto draft
+* Bugfix: Placeholder for query filters in Bricks Builder
+
+= 1.4.20 =
+* Improved: New CSV import setting: Publish imported locations immediately
+* Improved: Stay on the active settings tab when saving
+* Improved: Update notice
+* Improved: Display current version in the settings
+* Improved: Getting Started notice
+* Bugfix: Mark custom field label as "required"
+
+= 1.4.19 =
+* Improved: Form styles
+* Improved: Replaced composer auto-load with custom solution
+* Improved: Allowing to set AND/OR relation for checkbox filter (Advanced Filter Interface)
+* Bugfix: Custom CSS did not load
+
+= 1.4.18 =
+* Bugfix: CSS did not load in rare cases
+
+= 1.4.17 =
+* Improved: Webhook Data
+* Improved: Initial Map Position
+* Improved: Font styles
+* Security Fix
+
+= 1.4.16 =
+* NEW: New map style: Custom Image [PRO]
+* NEW: Advanced Filter Interface [PRO]
+* NEW: New shortcode attribute to filter by Custom Fields
+* NEW: New shortcode attribute to filter by date
+* NEW: Advanced Settings > Custom CSS field
+* Improved: Adding data-custom-field-label to custom field wrapper for better css customization
+* Improved: Auto-publish for registered users by default
+* Improved: Allow multiple selections in custom field of type "select"
+* Improved: oumConditionalField() function
+* Improved: Add visible labels to all form fields
+* Improved: Map Settings: smaller zoom steps
+* Improved: Allow JSON return for [open-user-map-location] shortcode
+* Improved: Better UX for code snippets (Help Section)
+* Improved: Added JS API Documentation to Help & Getting Started
+* Improved: Freemius SDK update
+* Bugfix: Compatibility with Borlabs Cookie Content Blocker
+* Bugfix: Renaming "address" field to "subtitle" (CSV & Docs)
+* Bugfix: Custom map style on location map value
+* Bugfix: Sanitization on link fields
+* Bugfix: Incorrect Nonce
+* Bugfix: Elementor Widget Flexbox issue (no width set by default)
+* WordPress 6.9 compatibility
+
+= 1.4.15 =
+* Security Fix
+
+= 1.4.14 =
+* style improvments
+
+= 1.4.13 =
+* New: Use Shortcode [open-user-map-form] to display the “Add Location” form stand-alone without showing the map
+* New: Showing category icons in the form
+* New: Showing category icons next to location title (optional)
+* New: Customize the "Close and refresh map" button text
+* Fix: PHP Notice
+* Freemius SDK update
+
+= 1.4.12 =
+* New: "Select all" toggle for categories
+* Fix: Required option for custom field type Select is broken
+* Fix: Required image upload field is invalid on Edit although image already exists
+* Fix: < Symbol gets removed from the custom text field
+* Fix: oum_get_vote_count (admin_ajax) takes too much loading time (list view)
+* Fix: YouTube URLs are missing in the CSV export
+* Fix: Carousel navigation areas
+* Fix: server error when error_log function has been disabled
+* Fix: vote count resets on edit
+* New: Hook to customize the default single location content template
+* Security improvements
+
+= 1.4.11 =
+* Bugfix: Default Marker Icon setting was ignored
+* New PRO Feature: Vote Button (Like, Upvote, Flag, ...) for Locations
+
+= 1.4.10 =
+* New: Shortcode option types-relation="AND" to show only locations that match all selected categories
+* New: Special icon for locations with multiple categories (can be customized)
+* Fix: Featured images were duplicated instead of reused when selecting an existing image
+
+= 1.4.9 =
+* Clean UTF-8 encoding for location data (Repairs data if needed)
+* Update Help Section: Use oum_get_location_value('images') instead of oum_get_location_value('image')
+* Advertise Trial in the Settings (New Tab "Start Free Trial")
+* Load Textdomain earlier (init with Prio 1)
+* Freemius SDK update
+
+= 1.4.8 =
+* 🚀 Performance Boost: Preload media library attachment IDs
+
+= 1.4.7 =
+* Attaching German translations to the PRO version
+* Bugfix: Prevent JS error on failed map initialization
+* Bugfix: CSV import for multisite setups
+* Backend style fixes
+* Freemius SDK update
+
+= 1.4.6 =
+* New Setting: Number of possible image uploads (1-5)
+* Assign the current user to locations that are not assigned already (on approval)
+* Style Fix: Read More
+* Bugfix: PHP Notice (_load_textdomain_just_in_time)
+* Bugfix: PHP Warning on empty locations array
+
+= 1.4.5 =
+* WordPress 6.8 compatibility
+* Set Individual Map Zoom for each Location
+* UI Elements color setting is now available in free version
+* Add "post_id" to webhook payload
+* New option: Image Size in Popup (Original or Cover with Aspect Ratio)
+* Bugfix: Marker Search auto suggest
+* Bugfix: Use assigned Marker Category Icon for [open-user-map-location value="map"]
+* Bugfix: Current Location
+
+= 1.4.4 =
+* Restrict "Delete Location" button by "delete_oum-locations" capability
+* Bugfix: Doubled site path in image urls (only on Multisite with folder)
+* Bugfix: Youtube Video continues playing after closing the location (on mobile)
+* Bugfix: Edit icon not clickable on iPhone
+
+= 1.4.3 =
+* Bugfix: Automatic creation of featured image and excerpt
+* Remove _blank target from custom field link
+* Storing images always as relative paths
+* Make sure site_urls with folder do work with relative images
+* PRO: Shortcode Attribute to filter locations by current user, user_id or a role
+
+= 1.4.2 =
+* Bugfix: "Add Location" without image upload field failed
+* Bugfix: "Upload Media" label was missing
+* Bugfix: "use label as link text" did not work in list view
+* Prevent inline JS from being processed by Caching and Pagespeed plugins
+
+= 1.4.1 =
+* Bugfix: Filter by Post IDs
+* Bugfix: Custom Field order not correct (Frontend)
+* Bugfix: No error message when adding images that are too large
+* Feature Request: %user_email% and %user_name% in admin notification email
+* Freemius SDK update
+
+= 1.4.0 =
+* Feature Request: Multiple images (carousel) per location 🥳🥳🥳
+* Complete JS restructure for better performance and scalability
+* Performance Boost: Reduce number of db queries by 80%
+* Performance Boost: Better handling large number of custom fields
+* New Image Gallery Style
+* Optimized Settings UI
+* Optimized Single Location Template
+* Added ID column to OUM Locations table
+* ARIA-labels optimization
+* Freemius SDK update
+
+= 1.3.54 =
+* Add "Edit Location" capability for "subscriber" role
+* Bugfix: Compatibility issues when using shortcode with some page builders
+* Feature Request: New Date Settings to show last modified date OR published date
+
+= 1.3.53 =
+* Bugfix: Gutenberg Block Buttons
+* Bugfix: Removing "Mobile Map Ratio" due to incompatibility with Elementors new "container" element
+
+= 1.3.52 =
+* Preserving the global Leaflet instance to prevent conflicts with other plugins
+
+= 1.3.51 =
+* Bugfix: List View style
+* Bugfix: Marker Search input style
+* Bugfix: Video style
+* Feature Request: Trigger Webhook on new or updated Locations
+
+= 1.3.50 =
+* This release prioritzes feature requests regarding the flood disaster in Spain
+* 🎉 Feature Request: Searchbar to Live Filter Markers (PRO)
+* Feature Request: Allow template overrides
+* Bugfix: Editing a location loses the image/audio
+* Bugfix: Edit location button conditions
+* Improving oumConditionalField feature to accept multiple event listeners
+
+= 1.3.49 =
+* This release prioritzes feature requests regarding the flood disaster in Spain
+* Feature Request: Users can delete their own locations
+* Feature Request: Backend search for locations now searches all fields
+* Feature Request: show modified date instead of creation date
+* Edit Form: "Add a new location" --> "Edit Location"
+
+= 1.3.48 =
+* This release prioritzes feature requests regarding the flood disaster in Spain
+* Feature Request: New Icons (Attention, In Progress, Done, House, Person)
+* Feature Request: Add YouTube & Vimeo videos to a location (PRO Feature)
+* Close-Button for Filterbox
+* Better responsive styles for Filterbox
+* Ensure WordPress 6.7 compatibility
+
+= 1.3.47 =
+* Freemius SDK update
+
+= 1.3.46 =
+* Bugfix: Multilingual locations are not filtered by language
+* Bugfix: Frontend adding
+* Style optimizations
+* Add location slug to searchable content (solves oe / ö search requests)
+* Freemius SDK update
+
+= 1.3.45 =
+* Bugfix: "Locate" button failed
+* Bugfix: Form Map position is initialy slightly off
+* Bugfix: Mapbox address search failed sometimes
+* Bugfix: Custom JS not loaded on Simple Map
+* Bugfix: Using Mapbox/Here in registration form
+* Bugfix: Mandatory image field in Frontend Editing
+* Bugfix: Edit icon not clickable on iPhone
+* 🎉 Feature Request: Registration: Set post author in favor of "User ID" field (now removed)
+* Feature Request: wp_author_id field in export/import 
+
+= 1.3.44 =
+* 🎉 Feature Request: Frontend Editing! Logged in users can now edit their locations directly within the map.
+* Better Full Screen option (now available also on iOS)
+* Data attributes to custom fields (list view)
+* Use label instead of value for custom field "Link" (optional)
+* Bugfix: Initial minimum zoom
+* Freemius SDK Update
+
+= 1.3.43 =
+* Bugfix: Import breaks on empty line
+* Bugfix: font colors on dark theme
+* Add data attributes to custom fields
+* Freemius SDK Update
+* Ensure WordPress 6.6 compatibility
+* Make locations translatable
+
+= 1.3.42 =
+* Bugfix: Filterbox not visible
+
+= 1.3.41 =
+* Bugfix: Collapsed filterbox on mobile
+* Bugfix: Linebreaks in list view
+* Bugfix: Marker Categories dropdown doesn't show up
+* Optimizing Settings page
+
+= 1.3.40 =
+* Bugfix: Marker Category Icons
+* Improve Marker Category Box styling
+
+= 1.3.39 =
+* 🎉 Feature Request: Marker Categories can now be multi-select (adjust in the settings)
+* Dynamic Marker Icon size
+* Marker Icon mouseover animation
+* Adding map tile provider attribution
+* Freemius SDK update
+
+= 1.3.38 =
+* Bugfix: much better json encodes (should prevent code breaks)
+* Bugfix: Prevent failing shortcode/block rendering by Slim SEO plugin
+* Style fixes
+* plugin version fix
+
+= 1.3.36 =
+* Bugfix: List View: Allow more than two locations
+* Bugfix: jQuery error on single location pages
+* 🎉 Default Single Location Template if no content or custom template is set
+* 🎉 Better popup placement
+* Set location image as featured image initially (on admin approval)
+* Set location description as excerpt initially (on admin approval)
+
+= 1.3.35 =
+* Remove "made with OUM" notion
+* Fixing incompatibility (image upload) with "Featured Image from URL (FIFU)" plugin
+* UI Improvements
+
+= 1.3.34 =
+* Bugfix: Single map missing API key when using Mapbox
+* Feature Request: Get Google route link with shortcode [open-user-map-location value="route" post_id="12345"]
+* Feature Request: Shortcode to get all locations as list view
+* Feature Request: Hook to customize output of the locations list item
+* Reduced images file sizes (-75%)
+* Freemius SDK Update
+
+= 1.3.33 =
+* Bugfix: CSV import validation
+* Freemius SDK Update
+
+= 1.3.32 =
+* Bugfix: white text on white background
+* ensure MapBox API key input
+* Gutenberg Block: better UI
+* temporary disable Freemius Garbage Collector [Beta]
+
+= 1.3.31 =
+* Freemius SDK update (incl. Garbage Collector [Beta])
+* Block: move custom settings to Settings sidebar
+* re-enable OUM attribution
+* set WordPress downward compatibility to 5.5
+
+= 1.3.30 =
+* Bugfix: Trial workflow
+* disable OUM attribution
+* ensure WordPress 6.4 compatibility
+
+= 1.3.29 =
+* Ensure backend block styles are always correct
+* Bugfix: Trial workflow
+
+= 1.3.28 =
+* Bugfix: php warnings
+* Bugfix: oumMap and oumMap2 not available inside additional JS
+
+= 1.3.27 =
+* Make the map in the form accessable to JS customizations (oumMap2)
+* Security improvement
+
+= 1.3.26 =
+* Bugfix: Trial workflow
+* Removing Stadia Map Style (automatic switch to CartoDB Positron)
+* New commercial map styles (MapBox)
+* "MapBox" as geosearch provider option
+* Fixing style issues
+
+= 1.3.25 =
+* Feature Request: extending the max world bounds a little bit (cheers to NZ!)
+* Feature Request: New Map Style: Satellite
+* Bugfix: compatibility issue with MapPress's leaflet library
+* Bugfix: compatibility issue with Complianz plugin
+* Bugfix: compatibility issue with All In One SEO "Run Shortcodes" feature
+* Bugfix: start longitute 0
+* textarea font reset
+* renaming "address" field to "Subtitle"
+* renaming "notify on publish" to "Notify me when it is published"
+* renaming "Enter address" to "Search for address"
+* wording & language updates
+
+= 1.3.24 =
+* Major Bugfix: wrong JS dependency management
+* leaflet providers library update
+* updating map style (Stamen > Stadia)
+* new custom field type "email"
+* custom fields: open links in new tab
+* better checkbox & radio button styles
+* translations .pot file update
+* Freemius SDK update
+
+= 1.3.23 =
+* Bugfix: wizard style
+
+= 1.3.22 =
+* rename "OUM Locations" menu item to "Open User Map"
+* move "Settings" to "Open User Map > Settings"
+* Wording
+* prevent moving/zoom outside main world bounds
+* Bugfix: Bubble images don’t cover (grey borders)
+* Bugfix: Touchpad zoom too slow
+
+= 1.3.21 =
+* Bugfix: Map inside form uses custom icon
+* Geoapify & Here as geosearch provider
+* New shortcode attribute: map_type
+* New shortcode attribute: enable_cluster
+* New shortcode attribute: enable_fullscreen
+* New shortcode attribute: enable_searchbar
+* New shortcode attribute: enable_searchaddress_button
+* New shortcode attribute: enable_searchmarkers_button
+* New shortcode attribute: enable_currentlocation
+* New shortcode attribute: disable_regions
+* hide "made with OUM" notion (PRO)
+
+= 1.3.20 =
+* Remove attribution by default
+* Wizard > Simple Map: disable extra features (searchbar, searchbuttons, fullscreen, current position, date) by default
+
+= 1.3.19 =
+* Feature Request: New hook to customize image output
+* Bugfix: direct links to markers
+* new base color
+* style optimizations
+* video tip
+
+= 1.3.18 =
+* Bugfix: long CSV files failed on import
+* Bugfix: Wizard misses Step 3/3
+* Bugfix: missing markers when using cluster (conflicts with min zoom)
+* Bugfix: remove/ignore whitespaces around custom field options
+* Bugfix: Prevent html in title field (breaks JS)
+* Ensure WordPress 6.3 compatibility
+
+= 1.3.17 =
+* Bugfix: Apostrophe in location name
+* New "How To" videos
+
+= 1.3.16 =
+* Better "Map Type" settings
+* Bugfix: Link to "Manage you locations here"
+
+= 1.3.15 =
+* Bugfix: JS error on location detail rendering other than map
+* Bugfix: on smallscreen the marker has moved out of sight when the popup gets closed
+* Bugfix: Zoom Level setting was limited to max 15
+* Gutenberg Block: Custom settings to be less distracting
+* Freemius SDK update to 2.5.10
+* Update translations
+
 = 1.3.14 =
 * Whitelisting inline JS for Complianz plugin
 * Custom JS field in the Advanced Settings

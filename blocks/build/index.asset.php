@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('wp-block-editor', 'wp-blocks', 'wp-components', 'wp-element', 'wp-i18n', 'wp-polyfill'), 'version' => 'e488789e1e002b483dcfd687140e5161');
+<?php return array('dependencies'=>array('wp-block-editor','wp-blocks','wp-components','wp-data','wp-element','wp-i18n','oum_editor_map','oum_editor_filters'),'version'=>'75af966903c6f8c589d2');

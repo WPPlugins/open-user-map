@@ -1,0 +1,108 @@
+{
+  "translation-revision-date": "2026-11-12 09:59+0000",
+  "generator": "Open User Map PO to JSON",
+  "domain": "messages",
+  "source": "blocks/build/index.js",
+  "locale_data": {
+    "messages": {
+      "": {
+        "domain": "open-user-map",
+        "lang": "de_DE",
+        "plural-forms": "nplurals=2; plural=n != 1;"
+      },
+      "No region": [
+        "Keine Region"
+      ],
+      "Map view": [
+        "Kartenausschnitt"
+      ],
+      "Choose \"Edit view\" on the map and then move and zoom the map": [
+        "Klicke auf „Ansicht bearbeiten“. Verschiebe und zoome die Karte."
+      ],
+      "Add markers in \"Manage Locations\" or directly on the map in the front end.": [
+        "Füge Marker unter „Marker verwalten“ oder auf der Karte deiner Website hinzu."
+      ],
+      "Global settings": [
+        "Globale Einstellungen"
+      ],
+      "Manage locations": [
+        "Marker verwalten"
+      ],
+      "Region": [
+        "Region"
+      ],
+      "Categories": [
+        "Kategorien"
+      ],
+      "Locations": [
+        "Marker"
+      ],
+      "Leave empty to show all.": [
+        "Leer lassen, um alle anzuzeigen."
+      ],
+      "Popups": [
+        "Popups"
+      ],
+      "Hidden": [
+        "Ausgeblendet"
+      ],
+      "Visible": [
+        "Sichtbar"
+      ],
+      "Global setting": [
+        "Globale Einstellung"
+      ],
+      "Width": [
+        "Breite"
+      ],
+      "Automatic": [
+        "Automatisch"
+      ],
+      "Column width": [
+        "Spaltenbreite"
+      ],
+      "Screen width": [
+        "Bildschirmbreite"
+      ],
+      "Height": [
+        "Höhe"
+      ],
+      "Aspect ratio": [
+        "Seitenverhältnis"
+      ],
+      "Fixed height": [
+        "Feste Höhe"
+      ],
+      "Custom": [
+        "Individuell"
+      ],
+      "Reset": [
+        "Zurücksetzen"
+      ],
+      "Reset height": [
+        "Höhe zurücksetzen"
+      ],
+      "Use 16/9.": [
+        "Verwende 16/9."
+      ],
+      "Desktop": [
+        "Desktop"
+      ],
+      "Tablet": [
+        "Tablet"
+      ],
+      "Mobile": [
+        "Mobil"
+      ],
+      "All devices (base)": [
+        "Alle Geräte (Basis)"
+      ],
+      "Desktop (base)": [
+        "Desktop (Basis)"
+      ],
+      "Example map with locations and popup": [
+        "Beispielkarte mit Markern und Popup"
+      ]
+    }
+  }
+}

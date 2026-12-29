@@ -1,1213 +1,3721 @@
-# Copyright (C) 2023 100plugins
+# Copyright (C) 2026 100plugins
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Open User Map | Everybody can add locations 1.3.13\n"
+"Project-Id-Version: Open User Map – Interactive Leaflet Maps 1.4.57\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/open-user-map\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-06-23T11:11:11+00:00\n"
+"POT-Creation-Date: 2026-11-12T09:58:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.5.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: open-user-map\n"
 
 #. Plugin Name of the plugin
-msgid "Open User Map | Everybody can add locations"
+#: open-user-map.php
+msgid "Open User Map – Interactive Leaflet Maps"
 msgstr ""
 
 #. Plugin URI of the plugin
-msgid "https://wordpress.org/plugins/open-user-map/"
-msgstr ""
-
-#. Description of the plugin
-msgid "Let your visitors add new markers to a map (without registration). New locations will wait for your approval before getting published. The map is based on Leaflet JS and offers you many free map and marker styles. So you do not need an API Key, Access Token or any other external registration. There are no API request limits."
-msgstr ""
-
-#. Author of the plugin
-msgid "100plugins"
-msgstr ""
-
 #. Author URI of the plugin
+#: open-user-map.php
 msgid "https://www.open-user-map.com/"
 msgstr ""
 
+#. Description of the plugin
+#: open-user-map.php
+msgid "Create custom interactive maps with free Leaflet-based styles, no Google Maps API key, frontend marker submissions, search and filters."
+msgstr ""
+
+#. Author of the plugin
+#: open-user-map.php
+msgid "100plugins"
+msgstr ""
+
+#: elementor/includes/locations-control.php:32
+msgid "No region"
+msgstr ""
+
 #: elementor/includes/widgets/open-user-map-widget.php:10
-#: elementor/includes/widgets/open-user-map-widget.php:241
-#: blocks/src/index.js:12
-#: blocks/src/index.js:56
+#: inc/Base/LocationController.php:54
 msgid "Open User Map"
 msgstr ""
 
+#: elementor/includes/widgets/open-user-map-widget.php:41
+msgid "Map view"
+msgstr ""
+
 #: elementor/includes/widgets/open-user-map-widget.php:42
-msgid "How to use"
+msgid "Choose \"Edit view\" on the map and then move and zoom the map"
 msgstr ""
 
-#: elementor/includes/widgets/open-user-map-widget.php:52
-msgid "This block will show all <a href=\"edit.php?post_type=oum-location\">Locations</a> on a map. By default users will be able to propose new locations by clicking a + Button on the map."
+#: elementor/includes/widgets/open-user-map-widget.php:42
+msgid "Add markers in \"Manage Locations\" or directly on the map in the front end."
 msgstr ""
 
-#: elementor/includes/widgets/open-user-map-widget.php:52
-msgid "Please configure the map styles and features in <a class=\"link-oum-settings\" href=\"options-general.php?page=open_user_map\">Settings > Open User Map</a>."
+#: elementor/includes/widgets/open-user-map-widget.php:43
+#: inc/Base/EditorController.php:66
+msgid "Global settings"
 msgstr ""
 
-#: elementor/includes/widgets/open-user-map-widget.php:62
-msgid "Custom Map Position"
+#: elementor/includes/widgets/open-user-map-widget.php:43
+msgid "Manage locations"
 msgstr ""
 
-#: elementor/includes/widgets/open-user-map-widget.php:72
-msgid "Feel free to customize initial map position (Latitude, Longitude, Zoom OR Region).<br><br>This will override the general configuration from the <a href=\"options-general.php?page=open_user_map\">settings</a>."
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:80
-#: elementor/includes/widgets/open-user-map-widget.php:256
-#: templates/block-add-user-location.php:9
-#: templates/partial-map-add-location.php:19
-msgid "Latitude"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:89
-#: elementor/includes/widgets/open-user-map-widget.php:262
-#: templates/block-add-user-location.php:10
-#: templates/partial-map-add-location.php:20
-msgid "Longitude"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:98
-msgid "Zoom (3 - 15)"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:111
-msgid "<b>OR</b>"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:119
-#: elementor/includes/widgets/open-user-map-widget.php:279
-msgid "Pre-select Region"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:130
-msgid "Filter Locations"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:140
-#: blocks/src/index.js:142
-msgid "Show only specific markers by filtering for categories or Post IDs. You can separate multiple Categories or IDs with a | symbol."
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:148
-msgid "Marker categories [PRO]"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:150
-msgid "food|drinks"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:157
-msgid "Post IDs"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:159
-msgid "1|2|3"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:173
-msgid "Custom Size"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:181
-msgid "Map Size"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:185
-msgid "Content width"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:186
-msgid "Full width"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:194
-msgid "Map Size (Mobile)"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:198
-msgid "Square"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:199
-msgid "Landscape"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:200
-msgid "Portrait"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:208
-msgid "Height"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:217
-msgid "Height (Mobile)"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:243
-msgid "This block will show your Locations on a map in the front end."
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:249
-msgid "Custom Map Position (optional):"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:268
-#: inc/Base/TaxController.php:317
-#: templates/page-backend-add-region.php:29
-#: templates/page-backend-edit-region.php:34
-#: templates/page-backend-settings.php:359
-msgid "Zoom"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:288
-msgid "Filter Locations (optional):"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:293
-msgid "Filter by Marker Categories [PRO]"
-msgstr ""
-
-#: elementor/includes/widgets/open-user-map-widget.php:299
-msgid "Filter by POST IDs"
-msgstr ""
-
-#: inc/Base/BaseController.php:99
-msgid "Title"
-msgstr ""
-
-#: inc/Base/BaseController.php:100
-msgid "Click on the map to set a marker"
-msgstr ""
-
-#: inc/Base/BaseController.php:101
-#: templates/page-backend-settings.php:683
-msgid "Description"
-msgstr ""
-
-#: inc/Base/BaseController.php:102
-msgid "Upload media"
-msgstr ""
-
-#: inc/Base/BaseController.php:103
-#: inc/Base/LocationController.php:270
-#: templates/page-backend-location.php:52
-msgid "Address"
-msgstr ""
-
-#: inc/Base/BaseController.php:104
-msgid "Type"
-msgstr ""
-
-#: inc/Base/BaseController.php:105
-msgid "Enter address"
-msgstr ""
-
-#: inc/Base/BaseController.php:106
-msgid "Find marker"
-msgstr ""
-
-#: inc/Base/BaseController.php:108
-msgid "Add another location"
-msgstr ""
-
-#: inc/Base/BaseController.php:109
-msgid "notify me on publish"
-msgstr ""
-
-#: inc/Base/LocationController.php:33
-#: blocks/src/index.js:58
-msgid "Locations"
-msgstr ""
-
-#: inc/Base/LocationController.php:34
-#: inc/Base/LocationController.php:51
-#: inc/Base/LocationController.php:130
-msgid "Location"
-msgstr ""
-
-#: inc/Base/LocationController.php:35
-#: templates/page-backend-settings.php:128
-#: templates/partial-map-init.php:29
-msgid "Add location"
-msgstr ""
-
-#: inc/Base/LocationController.php:36
-msgid "Add new location"
-msgstr ""
-
-#: inc/Base/LocationController.php:37
-msgid "Edit location"
-msgstr ""
-
-#: inc/Base/LocationController.php:38
-msgid "New location"
-msgstr ""
-
-#: inc/Base/LocationController.php:39
-msgid "All locations"
-msgstr ""
-
-#: inc/Base/LocationController.php:40
-msgid "View location"
-msgstr ""
-
-#: inc/Base/LocationController.php:41
-msgid "Search locations"
-msgstr ""
-
-#: inc/Base/LocationController.php:42
-msgid "No locations found"
-msgstr ""
-
-#: inc/Base/LocationController.php:43
-msgid "No location in trash"
-msgstr ""
-
-#: inc/Base/LocationController.php:45
-msgid "OUM Locations"
-msgstr ""
-
-#: inc/Base/LocationController.php:161
-#: templates/partial-map-init.php:24
-msgid "Your name"
-msgstr ""
-
-#: inc/Base/LocationController.php:162
-#: templates/partial-map-init.php:25
-msgid "Your email"
-msgstr ""
-
-#: inc/Base/LocationController.php:269
-#: templates/page-backend-location.php:84
-msgid "Text"
-msgstr ""
-
-#: inc/Base/LocationController.php:271
-#: inc/Base/TaxController.php:316
-msgid "Coordinates"
-msgstr ""
-
-#: inc/Base/LocationController.php:276
-msgid "Notification"
-msgstr ""
-
-#: inc/Base/TaxController.php:58
-#: inc/Base/TaxController.php:60
-msgid "Marker Categories"
-msgstr ""
-
-#: inc/Base/TaxController.php:59
-#: inc/Base/TaxController.php:159
-msgid "Marker Category"
-msgstr ""
-
-#: inc/Base/TaxController.php:61
-msgid "All Marker Categories"
-msgstr ""
-
-#: inc/Base/TaxController.php:62
-msgid "Edit Marker Category"
-msgstr ""
-
-#: inc/Base/TaxController.php:63
-msgid "Show Marker Category"
-msgstr ""
-
-#: inc/Base/TaxController.php:64
-msgid "Update Marker Category"
-msgstr ""
-
-#: inc/Base/TaxController.php:65
-msgid "Add new Marker Category"
-msgstr ""
-
-#: inc/Base/TaxController.php:66
-#: inc/Base/TaxController.php:208
-msgid "New Type name"
-msgstr ""
-
-#: inc/Base/TaxController.php:67
-msgid "Search Marker Categories"
-msgstr ""
-
-#: inc/Base/TaxController.php:68
-msgid "Choose from the most used Marker Categories"
-msgstr ""
-
-#: inc/Base/TaxController.php:69
-msgid "Popular Marker Categories"
-msgstr ""
-
-#: inc/Base/TaxController.php:70
-msgid "Add or remove Marker Categories"
-msgstr ""
-
-#: inc/Base/TaxController.php:71
-msgid "Separate Marker Categories with commas"
-msgstr ""
-
-#: inc/Base/TaxController.php:72
-msgid "Back to Marker Categories"
-msgstr ""
-
-#: inc/Base/TaxController.php:200
-#: inc/Base/TaxController.php:202
-#: templates/page-backend-settings.php:99
-msgid "Regions"
-msgstr ""
-
-#: inc/Base/TaxController.php:201
+#: elementor/includes/widgets/open-user-map-widget.php:44
+#: inc/Base/TaxController.php:276
 msgid "Region"
 msgstr ""
 
-#: inc/Base/TaxController.php:203
+#: elementor/includes/widgets/open-user-map-widget.php:48
+msgid "Filter"
+msgstr ""
+
+#: elementor/includes/widgets/open-user-map-widget.php:50
+msgid "Categories"
+msgstr ""
+
+#: elementor/includes/widgets/open-user-map-widget.php:50
+#: inc/Base/LocationController.php:42
+msgid "Locations"
+msgstr ""
+
+#: elementor/includes/widgets/open-user-map-widget.php:51
+msgid "Leave empty to show all."
+msgstr ""
+
+#: elementor/includes/widgets/open-user-map-widget.php:55
+#: elementor/includes/widgets/open-user-map-widget.php:57
+msgid "Popups"
+msgstr ""
+
+#: elementor/includes/widgets/open-user-map-widget.php:56
+#: elementor/includes/widgets/open-user-map-widget.php:57
+msgid "Hidden"
+msgstr ""
+
+#: elementor/includes/widgets/open-user-map-widget.php:56
+#: elementor/includes/widgets/open-user-map-widget.php:57
+msgid "Visible"
+msgstr ""
+
+#: elementor/includes/widgets/open-user-map-widget.php:57
+msgid "Global setting"
+msgstr ""
+
+#: elementor/includes/widgets/open-user-map-widget.php:61
+msgid "Dimensions"
+msgstr ""
+
+#: elementor/includes/widgets/open-user-map-widget.php:62
+msgid "Width"
+msgstr ""
+
+#: elementor/includes/widgets/open-user-map-widget.php:62
+#: elementor/includes/widgets/open-user-map-widget.php:65
+msgid "Automatic"
+msgstr ""
+
+#: elementor/includes/widgets/open-user-map-widget.php:62
+msgid "Column width"
+msgstr ""
+
+#: elementor/includes/widgets/open-user-map-widget.php:62
+msgid "Screen width"
+msgstr ""
+
+#: elementor/includes/widgets/open-user-map-widget.php:65
+#: inc/Base/EditorController.php:69
+msgid "Height"
+msgstr ""
+
+#: elementor/includes/widgets/open-user-map-widget.php:65
+#: elementor/includes/widgets/open-user-map-widget.php:78
+#: elementor/includes/widgets/open-user-map-widget.php:79
+msgid "Aspect ratio"
+msgstr ""
+
+#: elementor/includes/widgets/open-user-map-widget.php:65
+#: elementor/includes/widgets/open-user-map-widget.php:77
+msgid "Fixed height"
+msgstr ""
+
+#: elementor/includes/widgets/open-user-map-widget.php:78
+msgid "Custom"
+msgstr ""
+
+#: elementor/includes/widgets/open-user-map-widget.php:80
+#: inc/Base/EditorController.php:69
+msgid "Reset"
+msgstr ""
+
+#: inc/Base/BaseController.php:53
+#, php-format
+msgid "The server rejected image \"%s\" because it exceeds the server upload limit. Please reduce the file size or increase the server upload limit."
+msgstr ""
+
+#: inc/Base/BaseController.php:55
+#, php-format
+msgid "Image \"%s\" was only partially uploaded. Please try again."
+msgstr ""
+
+#: inc/Base/BaseController.php:57
+#, php-format
+msgid "Image \"%s\" could not be uploaded because the server is missing a temporary upload folder."
+msgstr ""
+
+#: inc/Base/BaseController.php:59
+#, php-format
+msgid "Image \"%s\" could not be written to disk. Please check the server upload permissions."
+msgstr ""
+
+#: inc/Base/BaseController.php:61
+#, php-format
+msgid "Image \"%s\" was blocked by a server extension during upload."
+msgstr ""
+
+#: inc/Base/BaseController.php:63
+#, php-format
+msgid "Image \"%s\" could not be uploaded. Please try again with a smaller image."
+msgstr ""
+
+#: inc/Base/BaseController.php:517
+msgid "This shortcode will render in the frontend only."
+msgstr ""
+
+#: inc/Base/BaseController.php:1010
+msgid "Delete this location?"
+msgstr ""
+
+#: inc/Base/BaseController.php:1011
+msgid "This action cannot be undone. The location will be permanently removed from the map."
+msgstr ""
+
+#: inc/Base/BaseController.php:1012
+msgid "Yes, delete location"
+msgstr ""
+
+#: inc/Base/BaseController.php:1013
+msgid "Location deleted"
+msgstr ""
+
+#: inc/Base/BaseController.php:1014
+msgid "The location has been successfully removed from the map."
+msgstr ""
+
+#: inc/Base/BaseController.php:1015
+msgid "An error occurred while deleting the location. Please try again."
+msgstr ""
+
+#: inc/Base/BaseController.php:1016
+msgid "Your location could not be submitted. Please reload the page and try again."
+msgstr ""
+
+#: inc/Base/BaseController.php:1017 templates/page-backend-settings.php:1596
+msgid "Close and refresh map"
+msgstr ""
+
+#: inc/Base/BaseController.php:1018
+msgid "Changes saved"
+msgstr ""
+
+#: inc/Base/BaseController.php:1019
+msgid "Your changes have been saved and will be visible after we reviewed them."
+msgstr ""
+
+#: inc/Base/BaseController.php:1020
+msgid "Your changes have been saved."
+msgstr ""
+
+#: inc/Base/BaseController.php:1021 templates/page-backend-settings.php:1594
+#: templates/partial-map-add-location.php:482
+msgid "Thank you!"
+msgstr ""
+
+#: inc/Base/BaseController.php:1022 inc/Base/BaseController.php:2200
+#: templates/page-backend-settings.php:1595
+#: templates/partial-map-add-location.php:483
+msgid "We will check your location suggestion and release it as soon as possible."
+msgstr ""
+
+#: inc/Base/BaseController.php:1023
+#, php-format
+msgid "Maximum %1$d images allowed. Only the first %2$d new images will be used."
+msgstr ""
+
+#: inc/Base/BaseController.php:1024
+#, php-format
+msgid "The following images exceed the maximum file size of %1$dMB:\\n%2$s"
+msgstr ""
+
+#: inc/Base/BaseController.php:1025
+msgid "Edit location"
+msgstr ""
+
+#: inc/Base/BaseController.php:1026
+msgid "Unable to load location details."
+msgstr ""
+
+#: inc/Base/BaseController.php:1027
+msgid "Loading location"
+msgstr ""
+
+#: inc/Base/BaseController.php:1033
+msgid "Title"
+msgstr ""
+
+#: inc/Base/BaseController.php:1034
+msgid "Click on the map to set a marker"
+msgstr ""
+
+#: inc/Base/BaseController.php:1035 templates/page-backend-location.php:217
+#: templates/page-backend-settings.php:1158
+#: templates/page-backend-settings.php:2977
+#: templates/page-backend-settings.php:3001
+#: templates/page-backend-settings.php:3073
+#: templates/page-backend-settings.php:3131
+msgid "Description"
+msgstr ""
+
+#: inc/Base/BaseController.php:1036
+msgid "Upload media"
+msgstr ""
+
+#: inc/Base/BaseController.php:1037 inc/Base/LocationController.php:974
+#: templates/page-backend-location.php:160
+msgid "Subtitle"
+msgstr ""
+
+#: inc/Base/BaseController.php:1038 templates/page-backend-settings.php:1911
+msgid "Type"
+msgstr ""
+
+#: inc/Base/BaseController.php:1039
+msgid "Search for address"
+msgstr ""
+
+#: inc/Base/BaseController.php:1040
+msgid "Find marker"
+msgstr ""
+
+#: inc/Base/BaseController.php:1041
+msgid "Notify me when it is published"
+msgstr ""
+
+#: inc/Base/BaseController.php:1820
+#, php-format
+msgid "Image \"%s\" has an invalid file extension. Please use .jpg, .jpeg, .png, .webp or .gif."
+msgstr ""
+
+#: inc/Base/BaseController.php:1826 inc/Base/BaseController.php:1953
+#, php-format
+msgid "Image \"%s\" is too large. Maximum file size is %d MB."
+msgstr ""
+
+#: inc/Base/BaseController.php:1923 inc/Base/BaseController.php:2126
+msgid "Upload directory is not available. Please check your WordPress uploads configuration."
+msgstr ""
+
+#: inc/Base/BaseController.php:2199
+msgid "Your location has been published."
+msgstr ""
+
+#: inc/Base/BaseController.php:2221 inc/Base/BaseController.php:2397
+msgid "Vote feature is disabled."
+msgstr ""
+
+#: inc/Base/BaseController.php:2227 inc/Base/BaseController.php:2403
+msgid "Missing required parameters."
+msgstr ""
+
+#: inc/Base/BaseController.php:2233 inc/Base/BaseController.php:2409
+msgid "Security check failed."
+msgstr ""
+
+#: inc/Base/BaseController.php:2240 inc/Base/BaseController.php:2416
+#: inc/Base/BaseController.php:2558
+msgid "Invalid location."
+msgstr ""
+
+#: inc/Base/BaseController.php:2262
+msgid "Invalid rating. Please select 1-5 stars."
+msgstr ""
+
+#: inc/Base/BaseController.php:2327
+msgid "Rating saved!"
+msgstr ""
+
+#: inc/Base/BaseController.php:2353
+msgid "Location unvoted."
+msgstr ""
+
+#: inc/Base/BaseController.php:2362
+msgid "Location voted!"
+msgstr ""
+
+#: inc/Base/BaseController.php:2569
+msgid "Location not found."
+msgstr ""
+
+#: inc/Base/BaseController.php:2986
+msgid "Please log in to add a location."
+msgstr ""
+
+#: inc/Base/EditorController.php:41
+msgid "Search…"
+msgstr ""
+
+#: inc/Base/EditorController.php:62
+msgid "Manage Locations"
+msgstr ""
+
+#: inc/Base/EditorController.php:62
+msgid "Settings"
+msgstr ""
+
+#: inc/Base/EditorController.php:62
+msgid "Add and edit markers"
+msgstr ""
+
+#: inc/Base/EditorController.php:62
+msgid "Move and zoom."
+msgstr ""
+
+#: inc/Base/EditorController.php:63
+msgid "Reset map view"
+msgstr ""
+
+#: inc/Base/EditorController.php:64
+msgid "No locations yet."
+msgstr ""
+
+#: inc/Base/EditorController.php:65
+msgid "No visible locations."
+msgstr ""
+
+#: inc/Base/EditorController.php:65 templates/partial-map-add-location.php:36
+#: templates/partial-map-init.php:63
+msgid "Add location"
+msgstr ""
+
+#: inc/Base/EditorController.php:66
+msgid "Add a map key."
+msgstr ""
+
+#: inc/Base/EditorController.php:67
+msgid "Check map style."
+msgstr ""
+
+#: inc/Base/EditorController.php:67
+msgid "Map tiles could not load."
+msgstr ""
+
+#: inc/Base/EditorController.php:67
+msgid "Session expired."
+msgstr ""
+
+#: inc/Base/EditorController.php:68
+msgid "Reload editor"
+msgstr ""
+
+#: inc/Base/EditorController.php:68
+msgid "Connection lost."
+msgstr ""
+
+#: inc/Base/EditorController.php:69
+msgid "Previous image"
+msgstr ""
+
+#: inc/Base/EditorController.php:69
+msgid "Next image"
+msgstr ""
+
+#: inc/Base/EditorController.php:69
+msgid "Edit view"
+msgstr ""
+
+#: inc/Base/EditorController.php:69
+msgid "Done"
+msgstr ""
+
+#: inc/Base/EditorController.php:69
+msgid "Loading map…"
+msgstr ""
+
+#: inc/Base/EditorController.php:69
+msgid "Map could not be loaded."
+msgstr ""
+
+#: inc/Base/EditorController.php:69
+msgid "Retry"
+msgstr ""
+
+#: inc/Base/EditorController.php:69
+msgid "Zoom in"
+msgstr ""
+
+#: inc/Base/EditorController.php:69
+msgid "Zoom out"
+msgstr ""
+
+#: inc/Base/EditorController.php:69
+msgid "Check map view."
+msgstr ""
+
+#: inc/Base/EditorController.php:69
+msgid "No locations found."
+msgstr ""
+
+#: inc/Base/LocationController.php:43 inc/Base/LocationController.php:60
+msgid "Location"
+msgstr ""
+
+#: inc/Base/LocationController.php:44 inc/Base/LocationController.php:45
+msgid "Add new Location"
+msgstr ""
+
+#: inc/Base/LocationController.php:46 templates/partial-map-add-location.php:75
+msgid "Edit Location"
+msgstr ""
+
+#: inc/Base/LocationController.php:47
+msgid "New Location"
+msgstr ""
+
+#: inc/Base/LocationController.php:48
+msgid "All Locations"
+msgstr ""
+
+#: inc/Base/LocationController.php:49
+msgid "View Location"
+msgstr ""
+
+#: inc/Base/LocationController.php:50
+msgid "Search Locations"
+msgstr ""
+
+#: inc/Base/LocationController.php:51
+msgid "No Locations found"
+msgstr ""
+
+#: inc/Base/LocationController.php:52
+msgid "No Location in trash"
+msgstr ""
+
+#: inc/Base/LocationController.php:147
+msgid "Open User Map Location Settings"
+msgstr ""
+
+#: inc/Base/LocationController.php:230
+#: templates/partial-map-add-location.php:31 templates/partial-map-init.php:56
+msgid "Your name"
+msgstr ""
+
+#: inc/Base/LocationController.php:231
+#: templates/partial-map-add-location.php:32 templates/partial-map-init.php:57
+msgid "Your email"
+msgstr ""
+
+#: inc/Base/LocationController.php:976
+msgid "Text"
+msgstr ""
+
+#: inc/Base/LocationController.php:977 inc/Base/TaxController.php:391
+msgid "Coordinates"
+msgstr ""
+
+#: inc/Base/LocationController.php:984
+msgid "Star Rating"
+msgstr ""
+
+#: inc/Base/LocationController.php:986 templates/page-backend-location.php:239
+msgid "Votes"
+msgstr ""
+
+#: inc/Base/LocationController.php:1321
+#: inc/Base/LocationMapBubbleBuilder.php:291
+#: templates/block-locations-list.php:901
+#, php-format
+msgid "Rate %d stars"
+msgstr ""
+
+#: inc/Base/LocationController.php:1499
+msgid "Route on Google Maps"
+msgstr ""
+
+#: inc/Base/LocationController.php:1500
+#: inc/Base/LocationMapBubbleBuilder.php:166
+#: templates/block-locations-list.php:786
+msgid "go to Google Maps"
+msgstr ""
+
+#. translators: %s is the weekday abbreviation range, e.g. Mo–Su or Mo–So
+#: inc/Base/LocationController.php:1941
+#, php-format
+msgid "Enter the day (%s) and opening hours in 12-hour format with AM/PM (e.g. 9:00 AM–5:00 PM). Use | to separate multiple time blocks."
+msgstr ""
+
+#. translators: %s is the weekday abbreviation range, e.g. Mo–Su or Mo–So
+#: inc/Base/LocationController.php:1948
+#, php-format
+msgid "Enter the day (%s) and opening hours in 24-hour format (e.g. 09:00–18:00). Use | to separate multiple time blocks."
+msgstr ""
+
+#. translators: 1: example in 24-hour format, 2: example in 12-hour format
+#: inc/Base/LocationController.php:1968
+#, php-format
+msgid "Invalid opening hours format. Expected format: %1$s or %2$s"
+msgstr ""
+
+#: inc/Base/LocationController.php:2013
+msgid "closed"
+msgstr ""
+
+#: inc/Base/LocationController.php:2043
+#: templates/partial-map-advanced-filter.php:185
+msgid "Open now"
+msgstr ""
+
+#: inc/Base/LocationController.php:2043
+msgid "Closed now"
+msgstr ""
+
+#: inc/Base/LocationController.php:2245
+msgid "Invalid location ID"
+msgstr ""
+
+#: inc/Base/LocationController.php:2251
+msgid "Location not found"
+msgstr ""
+
+#: inc/Base/LocationMapBubbleBuilder.php:273
+#: templates/block-locations-list.php:880
+msgid "Read more"
+msgstr ""
+
+#: inc/Base/LocationMapBubbleBuilder.php:302
+#: inc/Base/LocationMapBubbleBuilder.php:303
+#: templates/block-locations-list.php:914
+#: templates/block-locations-list.php:917
+#: templates/page-backend-settings.php:2576
+#: templates/page-backend-settings.php:2597
+msgid "👍"
+msgstr ""
+
+#: inc/Base/TaxController.php:57 inc/Base/TaxController.php:59
+#: templates/page-backend-settings.php:1917
+msgid "Marker Categories"
+msgstr ""
+
+#: inc/Base/TaxController.php:58
+msgid "Marker Category"
+msgstr ""
+
+#: inc/Base/TaxController.php:60
+msgid "All Marker Categories"
+msgstr ""
+
+#: inc/Base/TaxController.php:61
+msgid "Edit Marker Category"
+msgstr ""
+
+#: inc/Base/TaxController.php:62
+msgid "Show Marker Category"
+msgstr ""
+
+#: inc/Base/TaxController.php:63
+msgid "Update Marker Category"
+msgstr ""
+
+#: inc/Base/TaxController.php:64
+msgid "Add new Marker Category"
+msgstr ""
+
+#: inc/Base/TaxController.php:65 inc/Base/TaxController.php:283
+msgid "New Type name"
+msgstr ""
+
+#: inc/Base/TaxController.php:66
+msgid "Search Marker Categories"
+msgstr ""
+
+#: inc/Base/TaxController.php:67
+msgid "Choose from the most used Marker Categories"
+msgstr ""
+
+#: inc/Base/TaxController.php:68
+msgid "Popular Marker Categories"
+msgstr ""
+
+#: inc/Base/TaxController.php:69
+msgid "Add or remove Marker Categories"
+msgstr ""
+
+#: inc/Base/TaxController.php:70
+msgid "Separate Marker Categories with commas"
+msgstr ""
+
+#: inc/Base/TaxController.php:71
+msgid "Back to Marker Categories"
+msgstr ""
+
+#: inc/Base/TaxController.php:199
+msgid "Icon / Type"
+msgstr ""
+
+#: inc/Base/TaxController.php:219 templates/page-backend-add-type.php:6
+#: templates/page-backend-add-type.php:15
+#: templates/page-backend-edit-type.php:10
+#: templates/page-backend-edit-type.php:19
+#: templates/page-backend-location.php:22
+#: templates/page-backend-location.php:70
+#: templates/partial-map-add-location.php:93
+msgid "Marker"
+msgstr ""
+
+#: inc/Base/TaxController.php:223 templates/page-backend-add-type.php:7
+#: templates/page-backend-add-type.php:16
+#: templates/page-backend-edit-type.php:11
+#: templates/page-backend-edit-type.php:20
+#: templates/page-backend-location.php:78
+#: templates/partial-map-add-location.php:101
+msgid "Line"
+msgstr ""
+
+#: inc/Base/TaxController.php:229 templates/page-backend-add-type.php:8
+#: templates/page-backend-add-type.php:17
+#: templates/page-backend-edit-type.php:12
+#: templates/page-backend-edit-type.php:21
+#: templates/page-backend-location.php:86
+#: templates/partial-map-add-location.php:109
+msgid "Area"
+msgstr ""
+
+#: inc/Base/TaxController.php:275 inc/Base/TaxController.php:277
+#: templates/page-backend-settings.php:119
+msgid "Regions"
+msgstr ""
+
+#: inc/Base/TaxController.php:278
 msgid "All Regions"
 msgstr ""
 
-#: inc/Base/TaxController.php:204
+#: inc/Base/TaxController.php:279
 msgid "Edit Region"
 msgstr ""
 
-#: inc/Base/TaxController.php:205
+#: inc/Base/TaxController.php:280
 msgid "Show Region"
 msgstr ""
 
-#: inc/Base/TaxController.php:206
+#: inc/Base/TaxController.php:281
 msgid "Update Region"
 msgstr ""
 
-#: inc/Base/TaxController.php:207
+#: inc/Base/TaxController.php:282
 msgid "Add new Region"
 msgstr ""
 
-#: inc/Base/TaxController.php:209
+#: inc/Base/TaxController.php:284
 msgid "Search Regions"
 msgstr ""
 
-#: inc/Base/TaxController.php:210
+#: inc/Base/TaxController.php:285
 msgid "Choose from the most used Regions"
 msgstr ""
 
-#: inc/Base/TaxController.php:211
+#: inc/Base/TaxController.php:286
 msgid "Popular Regions"
 msgstr ""
 
-#: inc/Base/TaxController.php:212
+#: inc/Base/TaxController.php:287
 msgid "Add or remove Regions"
 msgstr ""
 
-#: inc/Base/TaxController.php:213
+#: inc/Base/TaxController.php:288
 msgid "Separate Regions with commas"
 msgstr ""
 
-#: inc/Base/TaxController.php:214
+#: inc/Base/TaxController.php:289
 msgid "Back to Regions"
 msgstr ""
 
-#: inc/Pages/Settings.php:241
-msgid "<h3>Getting started with Open User Map</h3><ol><li>Use Gutenberg or Elementor to insert the Block/Widget <b>Open User Map</b> into a page. A shortcode <code>[open-user-map]</code> is also available.</li><li>You can <a href=\"%s\">manage locations</a> in the “OUM Locations” menu.</li><li>Configure styles and features in <a href=\"%s\">Settings > Open User Map</a></li></ol>"
+#: inc/Base/TaxController.php:392 templates/page-backend-add-region.php:31
+#: templates/page-backend-edit-region.php:36
+#: templates/page-backend-settings.php:756
+msgid "Zoom"
 msgstr ""
 
-#: templates/page-backend-add-region.php:17
-#: templates/page-backend-edit-region.php:22
-#: templates/page-backend-location.php:14
-#: templates/page-backend-settings.php:347
+#: inc/Pages/Settings.php:346
+msgid "Settings sections"
+msgstr ""
+
+#: inc/Pages/Settings.php:347
+msgid "Quick links"
+msgstr ""
+
+#. translators: %s: feature name.
+#: inc/Pages/Settings.php:376
+#, php-format
+msgid "About %s"
+msgstr ""
+
+#: inc/Pages/Settings.php:409
+msgid "Trial active"
+msgstr ""
+
+#: inc/Pages/Settings.php:412
+msgid "Install or activate PRO"
+msgstr ""
+
+#: inc/Pages/Settings.php:415
+msgid "Buy PRO"
+msgstr ""
+
+#: inc/Pages/Settings.php:418 templates/page-backend-settings.php:3744
+msgid "or"
+msgstr ""
+
+#: inc/Pages/Settings.php:418
+msgid "try free for 7 days"
+msgstr ""
+
+#: inc/Pages/Settings.php:510
+msgid "Invalid bounds format. Please use the form fields to set bounds."
+msgstr ""
+
+#: inc/Pages/Settings.php:522
+msgid "All bounds fields (North, South, East, West) are required and must be numeric."
+msgstr ""
+
+#: inc/Pages/Settings.php:533
+msgid "North latitude must be greater than South latitude."
+msgstr ""
+
+#: inc/Pages/Settings.php:542
+msgid "East longitude must be greater than West longitude."
+msgstr ""
+
+#: inc/Pages/Settings.php:552
+msgid "Latitude values must be between -90 and 90 degrees."
+msgstr ""
+
+#: inc/Pages/Settings.php:561
+msgid "Longitude values must be between -180 and 180 degrees."
+msgstr ""
+
+#: inc/Pages/Settings.php:596
+#, php-format
+msgid "<h3>🚀 Get started with Open User Map</h3><ol><li>Use the WordPress block editor (or Elementor) to insert the <b>Open User Map</b> block onto a page. Alternatively, you can use the shortcode <input class=\"shortcode-display\" type=\"text\" readonly value='[open-user-map]' />.</li><li>You can <a href=\"%s\">Manage Markers</a> under <i>Open User Map > All Locations</i></li><li><a href=\"%s\">Customize</a> map styles, enable features, or get help via <i>Open User Map > Settings</i></li></ol>"
+msgstr ""
+
+#: inc/Pages/Settings.php:661
+msgid "A new version of Open User Map is available!"
+msgstr ""
+
+#: inc/Pages/Settings.php:664
+#, php-format
+msgid "You have version %1$s installed. Update to version %2$s."
+msgstr ""
+
+#: inc/Pages/Settings.php:670
+msgid "Update Now"
+msgstr ""
+
+#: inc/Pages/Settings.php:671
+msgid "View All Updates"
+msgstr ""
+
+#: inc/Pages/Settings.php:685
+msgid "Insufficient permissions."
+msgstr ""
+
+#: inc/Pages/Settings.php:693
+msgid "Version parameter missing."
+msgstr ""
+
+#: inc/Pages/Settings.php:703
+msgid "Update notice dismissed."
+msgstr ""
+
+#: inc/Pages/Settings.php:728
+msgid "required"
+msgstr ""
+
+#: inc/Pages/Settings.php:731
+msgid "Open User Map: Map style switched automatically"
+msgstr ""
+
+#: inc/Pages/Settings.php:733
+#, php-format
+msgid "Open User Map switched your map style from %1$s to %2$s because no %3$s API Key is configured. Enter the missing API Key and select the original provider style again, or keep the new map style."
+msgstr ""
+
+#: inc/Pages/Settings.php:738
+msgid "Open settings"
+msgstr ""
+
+#: inc/Pages/Settings.php:1478
+msgid "Settings Saved"
+msgstr ""
+
+#: open-user-map.php:111
+msgid "Quick Setup (1/3)"
+msgstr ""
+
+#: open-user-map.php:112
+msgid "Hi! Thanks for using Open User Map"
+msgstr ""
+
+#: templates/block-add-user-location.php:9
+#: templates/page-backend-settings.php:421
+#: templates/page-backend-settings.php:433
+#: templates/partial-map-add-location.php:120
+msgid "Latitude"
+msgstr ""
+
+#: templates/block-add-user-location.php:10
+#: templates/page-backend-settings.php:426
+#: templates/page-backend-settings.php:438
+#: templates/partial-map-add-location.php:121
+msgid "Longitude"
+msgstr ""
+
+#: templates/block-image-gallery.php:104
+msgid "&laquo; Prev"
+msgstr ""
+
+#: templates/block-image-gallery.php:105
+msgid "Next &raquo;"
+msgstr ""
+
+#: templates/page-backend-add-region.php:19
+#: templates/page-backend-edit-region.php:24
+#: templates/page-backend-location.php:38
+#: templates/page-backend-settings.php:744
 msgid "Lat"
 msgstr ""
 
-#: templates/page-backend-add-region.php:23
-#: templates/page-backend-edit-region.php:28
-#: templates/page-backend-location.php:20
-#: templates/page-backend-settings.php:353
+#: templates/page-backend-add-region.php:25
+#: templates/page-backend-edit-region.php:30
+#: templates/page-backend-location.php:44
+#: templates/page-backend-settings.php:750
 msgid "Lng"
-msgstr ""
-
-#: templates/page-backend-add-region.php:36
-#: templates/page-backend-edit-region.php:41
-msgid "How to adjust the Region view:"
 msgstr ""
 
 #: templates/page-backend-add-region.php:38
 #: templates/page-backend-edit-region.php:43
-msgid "Use the map to find your region"
+msgid "How to adjust the Region view:"
 msgstr ""
 
-#: templates/page-backend-add-region.php:39
-#: templates/page-backend-edit-region.php:44
-msgid "Zoom and move the map to set the perfect view"
+#: templates/page-backend-add-region.php:40
+#: templates/page-backend-edit-region.php:45
+msgid "Use the map to find your area of interest"
 msgstr ""
 
-#: templates/page-backend-add-type.php:28
+#: templates/page-backend-add-region.php:41
+#: templates/page-backend-edit-region.php:46
+#: templates/page-backend-settings.php:766
+msgid "Zoom and pan the map to set the perfect initial view"
+msgstr ""
+
+#: templates/page-backend-add-region.php:41
+#: templates/page-backend-edit-region.php:46
+#: templates/page-backend-settings.php:766
+msgid "Tip:"
+msgstr ""
+
+#: templates/page-backend-add-region.php:41
+#: templates/page-backend-edit-region.php:46
+#: templates/page-backend-settings.php:766
+msgid "Hold down the Shift key + mouse to zoom in on an area."
+msgstr ""
+
+#: templates/page-backend-add-type.php:2 templates/page-backend-edit-type.php:3
+msgid "Category Type"
+msgstr ""
+
+#: templates/page-backend-add-type.php:21
+#: templates/page-backend-edit-type.php:25
+msgid "Choose whether this category is used for markers, lines, or areas."
+msgstr ""
+
 #: templates/page-backend-add-type.php:52
-#: templates/page-backend-edit-type.php:34
-#: templates/page-backend-edit-type.php:58
-#: templates/page-backend-settings.php:196
-#: templates/page-backend-settings.php:220
+#: templates/page-backend-add-type.php:76
+#: templates/page-backend-edit-type.php:62
+#: templates/page-backend-edit-type.php:86
+#: templates/page-backend-settings.php:528
+#: templates/page-backend-settings.php:555
+#: templates/page-backend-settings.php:590
+#: templates/page-backend-settings.php:619
 msgid "Upload Icon"
 msgstr ""
 
-#: templates/page-backend-add-type.php:57
-#: templates/page-backend-edit-type.php:63
-#: templates/page-backend-settings.php:225
+#: templates/page-backend-add-type.php:81
+#: templates/page-backend-edit-type.php:91
 msgid "Upgrade to PRO to use custom icons."
 msgstr ""
 
-#: templates/page-backend-edit-region.php:11
+#: templates/page-backend-add-type.php:96
+#: templates/page-backend-add-type.php:105
+#: templates/page-backend-edit-type.php:107
+#: templates/page-backend-edit-type.php:121
+msgid "Line / Area color"
+msgstr ""
+
+#: templates/page-backend-add-type.php:98
+#: templates/page-backend-add-type.php:107
+#: templates/page-backend-edit-type.php:112
+#: templates/page-backend-edit-type.php:126
+msgid "Used as the stroke and fill color for lines and areas in this Marker Category."
+msgstr ""
+
+#: templates/page-backend-add-type.php:108
+#: templates/page-backend-edit-type.php:127
+msgid "Upgrade to PRO to customize colors for lines and areas."
+msgstr ""
+
+#: templates/page-backend-edit-region.php:13
 msgid "Adjust Region view"
 msgstr ""
 
-#: templates/page-backend-edit-type.php:3
+#: templates/page-backend-edit-type.php:31
 msgid "Select marker icon"
 msgstr ""
 
-#: templates/page-backend-location.php:7
-msgid "Click on the map to set a location marker or <a href=\"#\" id=\"showLatLngInputs\">edit GPS coordinates manually</a>."
+#: templates/page-backend-location.php:31
+msgid "Use the map to edit this location or <a href=\"#\" id=\"showLatLngInputs\">edit location data manually</a>."
 msgstr ""
 
-#: templates/page-backend-location.php:10
-msgid "Edit GPS coordinates manually:"
+#: templates/page-backend-location.php:34
+msgid "Edit location data manually:"
 msgstr ""
 
-#: templates/page-backend-location.php:58
-#: templates/page-backend-settings.php:819
+#: templates/page-backend-location.php:50
+msgid "Zoom Level"
+msgstr ""
+
+#: templates/page-backend-location.php:56
+msgid "Geometry data (advanced)"
+msgstr ""
+
+#: templates/page-backend-location.php:64
+msgid "Location Shape"
+msgstr ""
+
+#: templates/page-backend-location.php:71
+#: templates/partial-map-add-location.php:94
+msgid "Single point"
+msgstr ""
+
+#: templates/page-backend-location.php:79
+#: templates/partial-map-add-location.php:102
+msgid "Connected path made from multiple points"
+msgstr ""
+
+#: templates/page-backend-location.php:87
+#: templates/partial-map-add-location.php:110
+msgid "Closed boundary with transparent fill"
+msgstr ""
+
+#: templates/page-backend-location.php:96
+msgid "Click on the map to set a single marker."
+msgstr ""
+
+#: templates/page-backend-location.php:97
+msgid "Use the map controls to draw or edit this location geometry."
+msgstr ""
+
+#: templates/page-backend-location.php:169
+#: templates/page-backend-settings.php:316
+#: templates/page-backend-settings.php:326
+#: templates/page-backend-settings.php:1304
 msgid "Image"
 msgstr ""
 
-#: templates/page-backend-location.php:61
-#: templates/partial-map-add-location.php:161
+#: templates/page-backend-location.php:172
 msgid "Upload Image"
 msgstr ""
 
-#: templates/page-backend-location.php:69
-#: templates/page-backend-settings.php:831
+#: templates/page-backend-location.php:176
+msgid "Maximum 5 images. Images will be shown in a gallery."
+msgstr ""
+
+#: templates/page-backend-location.php:185
+msgid "Video"
+msgstr ""
+
+#: templates/page-backend-location.php:202
+#: templates/page-backend-settings.php:1362
 msgid "Audio"
 msgstr ""
 
-#: templates/page-backend-location.php:72
-#: templates/partial-map-add-location.php:171
+#: templates/page-backend-location.php:205
+#: templates/partial-map-add-location.php:435
 msgid "Upload Audio"
 msgstr ""
 
-#: templates/page-backend-location.php:118
-msgid "User ID"
+#: templates/page-backend-location.php:235
+msgid "Votes / Rating"
 msgstr ""
 
-#: templates/page-backend-select-type.php:5
-msgid "Default"
+#: templates/page-backend-location.php:245
+msgid "Star rating average"
 msgstr ""
 
-#: templates/page-backend-select-type.php:34
-msgid "You can manage marker categories <a href=\"edit-tags.php?taxonomy=oum-type&post_type=oum-location\">here</a>"
+#: templates/page-backend-location.php:248
+msgid "Value must be between 0 and 5."
 msgstr ""
 
-#: templates/page-backend-settings.php:97
-msgid "Map Settings"
+#: templates/page-backend-location.php:252
+msgid "Star rating count"
 msgstr ""
 
-#: templates/page-backend-settings.php:98
-msgid "Form Settings"
-msgstr ""
-
-#: templates/page-backend-settings.php:100
-msgid "Advanced"
-msgstr ""
-
-#: templates/page-backend-settings.php:101
-msgid "Import & Export"
-msgstr ""
-
-#: templates/page-backend-settings.php:102
-msgid "Help & Getting Started"
-msgstr ""
-
-#: templates/page-backend-settings.php:118
-msgid "Interactive Map"
-msgstr ""
-
-#: templates/page-backend-settings.php:122
-msgid "Show „Add location“ Button"
-msgstr ""
-
-#: templates/page-backend-settings.php:123
-msgid "This is the main feature of Open User Map. It enables your visitors to add new locations to your map."
-msgstr ""
-
-#: templates/page-backend-settings.php:124
-msgid "However, you can always disable it and add locations just by yourself."
-msgstr ""
-
-#: templates/page-backend-settings.php:125
-msgid "All Locations can be managed <a href=\"edit-tags.php?taxonomy=oum-type&post_type=oum-location\">here</a>."
-msgstr ""
-
-#: templates/page-backend-settings.php:127
-#: templates/page-backend-settings.php:460
-#: templates/page-backend-settings.php:477
-#: templates/page-backend-settings.php:573
-#: templates/page-backend-settings.php:585
-#: templates/page-backend-settings.php:620
-#: templates/page-backend-settings.php:651
-#: templates/page-backend-settings.php:774
-#: templates/page-backend-settings.php:799
-#: templates/page-backend-settings.php:839
-#: templates/page-backend-settings.php:918
-msgid "Custom Label:"
-msgstr ""
-
-#: templates/page-backend-settings.php:135
-msgid "Map Style"
-msgstr ""
-
-#: templates/page-backend-settings.php:166
-msgid "Marker Icon"
-msgstr ""
-
-#: templates/page-backend-settings.php:245
-#: templates/page-backend-settings.php:265
-msgid "UI Elements color"
-msgstr ""
-
-#: templates/page-backend-settings.php:267
-msgid "Upgrade to PRO to set a custom color for buttons and icons."
-msgstr ""
-
-#: templates/page-backend-settings.php:280
-msgid "Map size"
-msgstr ""
-
-#: templates/page-backend-settings.php:296
-#: templates/page-backend-settings.php:320
-msgid "Custom Height:"
-msgstr ""
-
-#: templates/page-backend-settings.php:298
-#: templates/page-backend-settings.php:322
-msgid "Don't forget to add a unit like <b>px</b>."
-msgstr ""
-
-#: templates/page-backend-settings.php:304
-msgid "Map size (mobile)"
-msgstr ""
-
-#: templates/page-backend-settings.php:328
-msgid "Initial map view"
-msgstr ""
-
-#: templates/page-backend-settings.php:329
-msgid "This can be customized in the Block / Shortcode settings."
-msgstr ""
-
-#: templates/page-backend-settings.php:366
-msgid "How to adjust the initial view:"
-msgstr ""
-
-#: templates/page-backend-settings.php:368
-msgid "Use the map on the left to find your spot"
-msgstr ""
-
-#: templates/page-backend-settings.php:369
-msgid "Zoom and move the map to find the perfect view"
-msgstr ""
-
-#: templates/page-backend-settings.php:376
-msgid "Keep map focus in fixed position"
-msgstr ""
-
-#: templates/page-backend-settings.php:377
-msgid "If enabled, the visible map will try to stay in the boundaries. (Initial Map View)."
-msgstr ""
-
-#: templates/page-backend-settings.php:377
-#: templates/page-backend-settings.php:383
-msgid "This does not work when using Custom Map Positions (e.g. Regions)."
-msgstr ""
-
-#: templates/page-backend-settings.php:381
-msgid "Minimum zoom level"
-msgstr ""
-
-#: templates/page-backend-settings.php:383
-#: templates/page-backend-settings.php:481
-msgid "Set a value between 1 (far away) and 15 (very close)."
-msgstr ""
-
-#: templates/page-backend-settings.php:405
-msgid "Pins Clustering (group nearby markers)"
-msgstr ""
-
-#: templates/page-backend-settings.php:416
-msgid "Scroll Wheel Zoom"
-msgstr ""
-
-#: templates/page-backend-settings.php:424
-msgid "Searchbar"
-msgstr ""
-
-#: templates/page-backend-settings.php:432
-msgid "Type of search:"
-msgstr ""
-
-#: templates/page-backend-settings.php:444
-msgid "If enabled this will automatically hide the button of the selected type and show a searchbar instead."
-msgstr ""
-
-#: templates/page-backend-settings.php:451
-msgid "Search for Address (OSM geosearch)"
-msgstr ""
-
-#: templates/page-backend-settings.php:459
-#: templates/page-backend-settings.php:476
-msgid "Button"
-msgstr ""
-
-#: templates/page-backend-settings.php:467
-msgid "Search for Markers (OUM Locations)"
-msgstr ""
-
-#: templates/page-backend-settings.php:479
-msgid "Zoom level:"
-msgstr ""
-
-#: templates/page-backend-settings.php:489
-msgid "Full Screen Button"
-msgstr ""
-
-#: templates/page-backend-settings.php:504
-msgid "„Show me where I am“ Button"
-msgstr ""
-
-#: templates/page-backend-settings.php:520
-msgid "\"Show me where I am\" Button"
-msgstr ""
-
-#: templates/page-backend-settings.php:522
-msgid "Upgrade to PRO and display a button to get the users current location."
-msgstr ""
-
-#: templates/page-backend-settings.php:543
-msgid "Headline"
-msgstr ""
-
-#: templates/page-backend-settings.php:545
-#: templates/partial-map-add-location.php:5
-msgid "Add a new location"
-msgstr ""
-
-#: templates/page-backend-settings.php:556
-msgid "„Title“ field"
-msgstr ""
-
-#: templates/page-backend-settings.php:561
-#: templates/page-backend-settings.php:606
-#: templates/page-backend-settings.php:640
-#: templates/page-backend-settings.php:766
-#: templates/page-backend-settings.php:791
-#: templates/page-backend-settings.php:1019
-msgid "Enable"
-msgstr ""
-
-#: templates/page-backend-settings.php:565
-#: templates/page-backend-settings.php:678
-#: templates/page-backend-settings.php:795
-#: templates/page-backend-settings.php:823
-#: templates/page-backend-settings.php:835
-msgid "Required"
-msgstr ""
-
-#: templates/page-backend-settings.php:569
-#: templates/page-backend-settings.php:680
-msgid "Max. length"
-msgstr ""
-
-#: templates/page-backend-settings.php:583
-msgid "„Map“ field"
-msgstr ""
-
-#: templates/page-backend-settings.php:601
-#: templates/page-backend-settings.php:634
-msgid "Filterable Marker Categories"
-msgstr ""
-
-#: templates/page-backend-settings.php:610
-#: templates/page-backend-settings.php:644
-msgid "Allow empty selection"
-msgstr ""
-
-#: templates/page-backend-settings.php:613
-#: templates/page-backend-settings.php:648
-msgid "Collapsed filterbox design (on map)"
-msgstr ""
-
-#: templates/page-backend-settings.php:616
-msgid "You can manage Marker Categories <a href=\"edit-tags.php?taxonomy=oum-type&post_type=oum-location\">here</a>"
-msgstr ""
-
-#: templates/page-backend-settings.php:636
-msgid "Upgrade to PRO and use marker categories. Each category can have a custom marker icon."
-msgstr ""
-
-#: templates/page-backend-settings.php:661
-msgid "Custom fields"
-msgstr ""
-
-#: templates/page-backend-settings.php:665
-msgid "Upgrade to PRO to use various field types like links, checkboxes, radio buttons and dropdowns"
-msgstr ""
-
-#: templates/page-backend-settings.php:677
-msgid "Label"
-msgstr ""
-
-#: templates/page-backend-settings.php:679
-msgid "Private"
-msgstr ""
-
-#: templates/page-backend-settings.php:681
-msgid "Field type"
-msgstr ""
-
-#: templates/page-backend-settings.php:682
-msgid "Options"
-msgstr ""
-
-#: templates/page-backend-settings.php:693
-msgid "Enter label"
-msgstr ""
-
-#: templates/page-backend-settings.php:730
-msgid "add empty option"
-msgstr ""
-
-#: templates/page-backend-settings.php:734
-msgid "Enter description (optional)"
-msgstr ""
-
-#: templates/page-backend-settings.php:763
-msgid "„Address“ field"
-msgstr ""
-
-#: templates/page-backend-settings.php:769
-msgid "Don't show address inside location info"
-msgstr ""
-
-#: templates/page-backend-settings.php:772
-msgid "Link address to Google Maps"
-msgstr ""
-
-#: templates/page-backend-settings.php:786
-msgid "„Description“ field"
-msgstr ""
-
-#: templates/page-backend-settings.php:813
-msgid "„Media upload“ fields"
-msgstr ""
-
-#: templates/page-backend-settings.php:854
-#: templates/page-backend-settings.php:879
-msgid "Max upload size"
-msgstr ""
-
-#: templates/page-backend-settings.php:881
-msgid "Upgrade to PRO to set the maximum file size for image and audio uploads."
-msgstr ""
-
-#: templates/page-backend-settings.php:907
-#: templates/page-backend-settings.php:948
-msgid "Your location has been approved"
-msgstr ""
-
-#: templates/page-backend-settings.php:908
-#: templates/page-backend-settings.php:951
-msgid "Hey %name%! Your location proposal on %website_url% has been published!"
-msgstr ""
-
-#: templates/page-backend-settings.php:911
-#: templates/page-backend-settings.php:939
+#: templates/page-backend-location.php:437
 msgid "User email notification"
 msgstr ""
 
-#: templates/page-backend-settings.php:941
-msgid "Upgrade to PRO to notify your users after their location proposal has been approved!"
+#: templates/page-backend-settings.php:23
+msgid "Quick Setup (2/3)"
 msgstr ""
 
-#: templates/page-backend-settings.php:963
-msgid "„Submit“-Button text"
+#: templates/page-backend-settings.php:24
+msgid "Let Visitors Add Locations to Your Map?"
 msgstr ""
 
-#: templates/page-backend-settings.php:965
-#: templates/partial-map-add-location.php:199
-msgid "Submit location for review"
+#: templates/page-backend-settings.php:33
+msgid "You can change this anytime later in the settings."
 msgstr ""
 
-#: templates/page-backend-settings.php:970
-msgid "Action after submit"
+#: templates/page-backend-settings.php:41
+msgid "Yes — Enable Location Submissions"
 msgstr ""
 
-#: templates/page-backend-settings.php:976
-msgid "Display message"
+#: templates/page-backend-settings.php:42
+msgid "Visitors can submit new locations using the “+ Add Location” button."
 msgstr ""
 
-#: templates/page-backend-settings.php:977
-msgid "Refresh"
+#: templates/page-backend-settings.php:51
+msgid "No — Only I Add Locations"
 msgstr ""
 
-#: templates/page-backend-settings.php:978
-msgid "Redirect"
+#: templates/page-backend-settings.php:52
+msgid "Create a clean, controlled map without visitor submissions."
+msgstr ""
+
+#: templates/page-backend-settings.php:60
+msgid "Next"
+msgstr ""
+
+#: templates/page-backend-settings.php:72
+msgid "Quick Setup (3/3)"
+msgstr ""
+
+#: templates/page-backend-settings.php:73
+msgid "Yeah, complete!"
+msgstr ""
+
+#: templates/page-backend-settings.php:82
+msgid "Your next steps:"
+msgstr ""
+
+#: templates/page-backend-settings.php:87
+#: templates/page-backend-settings.php:96
+msgid "Use the WordPress block editor (or Elementor) to insert the <b>Open User Map</b> block onto a page.<br>Alternatively, you can use the shortcode <input class=\"shortcode-display\" type=\"text\" readonly value='[open-user-map]' />."
+msgstr ""
+
+#: templates/page-backend-settings.php:88
+msgid "Your website visitors will see a <div class=\"oum-inline-plus\">+</div> button in the upper right corner of the map, which they can use to propose their own location markers. New location proposals will appear with the status <b>Pending</b> until you review and approve them in the <i>Open User Map > All Locations</i> menu."
+msgstr ""
+
+#: templates/page-backend-settings.php:89
+#: templates/page-backend-settings.php:97
+msgid "To customize styles, enable features, or get help, go to <i>Open User Map > Settings</i>"
+msgstr ""
+
+#: templates/page-backend-settings.php:95
+#, php-format
+msgid "Add your first Location under <a href=\"%s\">Open User Map > Add Location</a>"
+msgstr ""
+
+#: templates/page-backend-settings.php:115
+msgid "General"
+msgstr ""
+
+#: templates/page-backend-settings.php:116
+msgid "Location Settings"
+msgstr ""
+
+#: templates/page-backend-settings.php:117
+msgid "Search & Filter"
+msgstr ""
+
+#: templates/page-backend-settings.php:118
+msgid "Categories & Types"
+msgstr ""
+
+#: templates/page-backend-settings.php:120
+msgid "Advanced"
+msgstr ""
+
+#: templates/page-backend-settings.php:121
+msgid "Import & Export"
+msgstr ""
+
+#: templates/page-backend-settings.php:122
+msgid "Help & Getting Started"
+msgstr ""
+
+#: templates/page-backend-settings.php:126
+msgid "Try PRO 7 Days Free!"
+msgstr ""
+
+#: templates/page-backend-settings.php:155
+#: templates/page-backend-settings.php:162
+msgid "Location submissions"
+msgstr ""
+
+#: templates/page-backend-settings.php:156
+#: templates/page-backend-settings.php:206
+msgid "Map style"
+msgstr ""
+
+#: templates/page-backend-settings.php:157
+#: templates/page-backend-settings.php:479
+msgid "Markers & appearance"
+msgstr ""
+
+#: templates/page-backend-settings.php:158
+#: templates/page-backend-settings.php:683
+msgid "Map size & initial view"
+msgstr ""
+
+#: templates/page-backend-settings.php:159
+#: templates/page-backend-settings.php:825
+msgid "Map controls"
+msgstr ""
+
+#: templates/page-backend-settings.php:162
+msgid "Choose whether visitors can contribute to your map."
+msgstr ""
+
+#: templates/page-backend-settings.php:166
+msgid "Location Submissions"
+msgstr ""
+
+#: templates/page-backend-settings.php:168
+msgid "Allow visitors to submit new locations to your map. Admins always see the \"+ Add Location\" button on the map, even when this option is off."
+msgstr ""
+
+#: templates/page-backend-settings.php:178
+msgid "Let Visitors Add Locations"
+msgstr ""
+
+#: templates/page-backend-settings.php:179
+msgid "Turn your map into a collaborative community map where visitors can add new locations using the \"+ Add Location\" button in the top-right corner of the map."
+msgstr ""
+
+#: templates/page-backend-settings.php:183
+msgid "Allow visitors to add locations"
+msgstr ""
+
+#: templates/page-backend-settings.php:187
+msgid "Tip: Disable this if you want to manage all locations yourself."
+msgstr ""
+
+#: templates/page-backend-settings.php:190
+msgid "Tip: Keep this disabled if you are the only one adding locations to the map."
+msgstr ""
+
+#: templates/page-backend-settings.php:193
+msgid "Configure moderation, form fields, and notifications in the <strong>Location Settings</strong> tab."
+msgstr ""
+
+#: templates/page-backend-settings.php:206
+msgid "Choose a map provider, style, or custom image."
+msgstr ""
+
+#: templates/page-backend-settings.php:210
+msgid "Map Style"
+msgstr ""
+
+#: templates/page-backend-settings.php:239
+#: templates/page-backend-settings.php:247
+msgid "API Key:"
+msgstr ""
+
+#: templates/page-backend-settings.php:241
+#: templates/page-backend-settings.php:249
+msgid "Get it here"
+msgstr ""
+
+#: templates/page-backend-settings.php:267
+msgid "This provider style requires an API Key."
+msgstr ""
+
+#: templates/page-backend-settings.php:306
+#: templates/page-backend-settings.php:317
+#: templates/page-backend-settings.php:327
+msgid "Custom Image"
+msgstr ""
+
+#: templates/page-backend-settings.php:317
+#: templates/page-backend-settings.php:327
+msgid "Use a custom image or SVG as your map overlay, for example a floor plan, historical map, or event map. Keep map interactions while displaying your own image."
+msgstr ""
+
+#: templates/page-backend-settings.php:341
+msgid "Custom Image Overlay"
+msgstr ""
+
+#: templates/page-backend-settings.php:364
+msgid "1. Upload Your Image"
+msgstr ""
+
+#: templates/page-backend-settings.php:370
+msgid "Supports JPG, PNG, WebP, and SVG files. The custom image overlay can be clickable when enabled in the display options below."
+msgstr ""
+
+#: templates/page-backend-settings.php:374
+msgid "Choose Image"
+msgstr ""
+
+#: templates/page-backend-settings.php:376
+#: templates/page-backend-settings.php:591
+msgid "Remove"
+msgstr ""
+
+#: templates/page-backend-settings.php:390
+msgid "2. Position Image on Map"
+msgstr ""
+
+#: templates/page-backend-settings.php:391
+msgid "Use the visual editor below to position and scale your image overlay. Drag the image to move it, and drag the corner handles to resize it. Hold Shift while resizing to maintain the image's aspect ratio."
+msgstr ""
+
+#: templates/page-backend-settings.php:405
+msgid "Choose Custom Map Image"
+msgstr ""
+
+#: templates/page-backend-settings.php:406
+msgid "Use this image"
+msgstr ""
+
+#: templates/page-backend-settings.php:414
+msgid "Position coordinates (updated automatically when using the visual editor above, or edit manually):"
+msgstr ""
+
+#: templates/page-backend-settings.php:419
+msgid "North:"
+msgstr ""
+
+#: templates/page-backend-settings.php:424
+msgid "West:"
+msgstr ""
+
+#: templates/page-backend-settings.php:431
+msgid "South:"
+msgstr ""
+
+#: templates/page-backend-settings.php:436
+msgid "East:"
+msgstr ""
+
+#: templates/page-backend-settings.php:450
+msgid "3. Display Options"
+msgstr ""
+
+#: templates/page-backend-settings.php:454
+msgid "Hide default map tiles"
+msgstr ""
+
+#: templates/page-backend-settings.php:455
+msgid "Show only your custom image without any background map tiles."
+msgstr ""
+
+#: templates/page-backend-settings.php:460
+msgid "Allow clicks on custom image overlay"
+msgstr ""
+
+#: templates/page-backend-settings.php:461
+msgid "Enable this only when the custom image overlay itself needs to be clickable. When disabled, clicks pass through to lines and areas on the map."
+msgstr ""
+
+#: templates/page-backend-settings.php:465
+msgid "Background Color:"
+msgstr ""
+
+#: templates/page-backend-settings.php:469
+msgid "Background color when map tiles are hidden."
+msgstr ""
+
+#: templates/page-backend-settings.php:479
+msgid "Customize marker icons, interface colors, and location popups."
+msgstr ""
+
+#: templates/page-backend-settings.php:483
+msgid "Default Marker Icon"
+msgstr ""
+
+#: templates/page-backend-settings.php:491
+msgid "Red marker"
+msgstr ""
+
+#: templates/page-backend-settings.php:492
+msgid "Blue marker"
+msgstr ""
+
+#: templates/page-backend-settings.php:493
+msgid "Green marker"
+msgstr ""
+
+#: templates/page-backend-settings.php:494
+msgid "Yellow marker"
+msgstr ""
+
+#: templates/page-backend-settings.php:495
+msgid "Black marker"
+msgstr ""
+
+#: templates/page-backend-settings.php:496
+msgid "Gray marker"
+msgstr ""
+
+#: templates/page-backend-settings.php:497
+msgid "Alert marker"
+msgstr ""
+
+#: templates/page-backend-settings.php:498
+msgid "Speech marker"
+msgstr ""
+
+#: templates/page-backend-settings.php:499
+msgid "Check marker"
+msgstr ""
+
+#: templates/page-backend-settings.php:500
+msgid "Home marker"
+msgstr ""
+
+#: templates/page-backend-settings.php:501
+msgid "Person marker"
+msgstr ""
+
+#: templates/page-backend-settings.php:524
+msgid "Custom marker icon"
+msgstr ""
+
+#: templates/page-backend-settings.php:535
+#: templates/page-backend-settings.php:561
+#: templates/page-backend-settings.php:3766
+msgid "Custom marker icons"
+msgstr ""
+
+#: templates/page-backend-settings.php:535
+#: templates/page-backend-settings.php:561
+msgid "Use your own PNG marker icon. Built-in marker icons remain available in the Free version."
+msgstr ""
+
+#: templates/page-backend-settings.php:577
+#: templates/page-backend-settings.php:578
+#: templates/page-backend-settings.php:606
+#: templates/page-backend-settings.php:607
+msgid "Multi-Categories Icon"
+msgstr ""
+
+#: templates/page-backend-settings.php:578
+#: templates/page-backend-settings.php:607
+msgid "This icon is used for locations with more than one marker category."
+msgstr ""
+
+#: templates/page-backend-settings.php:634
+msgid "UI Elements color"
+msgstr ""
+
+#: templates/page-backend-settings.php:647
+msgid "Hide Marker Popups"
+msgstr ""
+
+#: templates/page-backend-settings.php:651
+msgid "If enabled, clicking a marker does not open a popup."
+msgstr ""
+
+#: templates/page-backend-settings.php:657
+msgid "Image Size in Popup"
+msgstr ""
+
+#: templates/page-backend-settings.php:664
+msgid "Original Size (default)"
+msgstr ""
+
+#: templates/page-backend-settings.php:665
+msgid "Cover 4:3"
+msgstr ""
+
+#: templates/page-backend-settings.php:666
+msgid "Cover 16:9"
+msgstr ""
+
+#: templates/page-backend-settings.php:667
+msgid "Cover 1:1"
+msgstr ""
+
+#: templates/page-backend-settings.php:677
+msgid "Choose how images are displayed in the location popup."
+msgstr ""
+
+#: templates/page-backend-settings.php:683
+msgid "Set the map dimensions and the view visitors see first."
+msgstr ""
+
+#: templates/page-backend-settings.php:687
+msgid "Map size"
+msgstr ""
+
+#: templates/page-backend-settings.php:703
+#: templates/page-backend-settings.php:717
+msgid "Custom Height:"
+msgstr ""
+
+#: templates/page-backend-settings.php:705
+#: templates/page-backend-settings.php:719
+msgid "Don't forget to add a unit like <b>px</b>."
+msgstr ""
+
+#: templates/page-backend-settings.php:711
+msgid "Map size (mobile)"
+msgstr ""
+
+#: templates/page-backend-settings.php:725
+msgid "Initial map view"
+msgstr ""
+
+#: templates/page-backend-settings.php:726
+msgid "This can be customized in the Block / Shortcode settings."
+msgstr ""
+
+#: templates/page-backend-settings.php:763
+msgid "How to adjust the initial view:"
+msgstr ""
+
+#: templates/page-backend-settings.php:765
+msgid "Use the map to the left to find your area of interest"
+msgstr ""
+
+#: templates/page-backend-settings.php:773
+msgid "Keep map focus in fixed position"
+msgstr ""
+
+#: templates/page-backend-settings.php:774
+msgid "If enabled, the visible map will try to stay in the boundaries. (Initial Map View)."
+msgstr ""
+
+#: templates/page-backend-settings.php:774
+msgid "This does not work when using Custom Map Positions (e.g. Regions)."
+msgstr ""
+
+#: templates/page-backend-settings.php:825
+msgid "Configure navigation, clustering, and address search."
+msgstr ""
+
+#: templates/page-backend-settings.php:831
+msgid "Pins Clustering (group nearby markers)"
+msgstr ""
+
+#: templates/page-backend-settings.php:842
+msgid "Scroll Wheel Zoom"
+msgstr ""
+
+#: templates/page-backend-settings.php:847
+msgid "<strong>Tip:</strong> Not recommended for full-width maps, as scrolling the page may cause the map to zoom unintentionally."
+msgstr ""
+
+#: templates/page-backend-settings.php:855
+msgid "Full Screen Button"
+msgstr ""
+
+#: templates/page-backend-settings.php:867
+#: templates/page-backend-settings.php:868
+#: templates/page-backend-settings.php:921
+#: templates/page-backend-settings.php:922
+msgid "Geosearch Provider"
+msgstr ""
+
+#: templates/page-backend-settings.php:868
+#: templates/page-backend-settings.php:922
+msgid "Use additional address search providers such as Geoapify, Here Maps, or MapBox. These providers require their own API key. OpenStreetMap remains available in the Free version."
+msgstr ""
+
+#: templates/page-backend-settings.php:893
+msgid "Geoapify API Key:"
+msgstr ""
+
+#: templates/page-backend-settings.php:896
+#, php-format
+msgid "You can get a Geoapify API key <a href=\"%s\">here</a>. It is free to use with up to 3000 requests per day. Please attribute Geoapify service if you use their free plan."
+msgstr ""
+
+#: templates/page-backend-settings.php:899
+msgid "Here API Key:"
+msgstr ""
+
+#: templates/page-backend-settings.php:902
+#, php-format
+msgid "You can get a Here API key <a href=\"%s\">here</a>. It is free to use with up to 30,000 requests per month. Please attribute Here service if you use their free plan."
+msgstr ""
+
+#: templates/page-backend-settings.php:905
+msgid "MapBox API Key:"
+msgstr ""
+
+#: templates/page-backend-settings.php:908
+#, php-format
+msgid "You can get a MapBox API key <a href=\"%s\">here</a>. It is free to use with up to 100,000 geocoding requests per month. Please attribute MapBox service if you use their free plan."
+msgstr ""
+
+#: templates/page-backend-settings.php:954
+#: templates/page-backend-settings.php:955
+#: templates/page-backend-settings.php:972
+#: templates/page-backend-settings.php:973
+msgid "\"Show me where I am\" Button"
+msgstr ""
+
+#: templates/page-backend-settings.php:955
+#: templates/page-backend-settings.php:973
+msgid "Display a button that moves the map to the visitor's current location."
+msgstr ""
+
+#: templates/page-backend-settings.php:993
+#: templates/page-backend-settings.php:994
+msgid "Hide \"made with OUM PRO\" notion"
 msgstr ""
 
 #: templates/page-backend-settings.php:994
-#: templates/partial-map-add-location.php:205
-msgid "Thank you!"
+msgid "Hide the Open User Map attribution below the map."
 msgstr ""
 
-#: templates/page-backend-settings.php:995
-#: templates/partial-map-add-location.php:206
-msgid "We will check your location suggestion and release it as soon as possible."
+#: templates/page-backend-settings.php:1013
+msgid "For WooCommerce Stores"
 msgstr ""
 
-#: templates/page-backend-settings.php:1026
-msgid "You can manage Regions <a href=\"edit-tags.php?taxonomy=oum-region&post_type=oum-location\">here</a>"
+#: templates/page-backend-settings.php:1018
+msgid "Customer Reach Map"
 msgstr ""
 
-#: templates/page-backend-settings.php:1037
-msgid "Layout"
+#: templates/page-backend-settings.php:1020
+msgid "A separate WooCommerce plugin from the creator of Open User Map. Turn your existing WooCommerce orders into an interactive heatmap and instantly see where your customers are located."
 msgstr ""
 
-#: templates/page-backend-settings.php:1063
-msgid "Show location date"
+#: templates/page-backend-settings.php:1023
+msgid "Learn more ↗"
 msgstr ""
 
-#: templates/page-backend-settings.php:1068
-msgid "Displays the date when the location was published inside the location bubble."
+#: templates/page-backend-settings.php:1040
+msgid "Visitor submissions are currently disabled. The Submission Form section below still applies when administrators add locations. Enable \"Allow visitors to add locations\" in the General tab to configure access, moderation, after-submission behavior, and notifications."
 msgstr ""
 
-#: templates/page-backend-settings.php:1080
-#: templates/page-backend-settings.php:1098
-msgid "Public pages for locations (Single pages)"
+#: templates/page-backend-settings.php:1048
+#: templates/page-backend-settings.php:1064
+msgid "Submission Form"
 msgstr ""
 
-#: templates/page-backend-settings.php:1086
-#: templates/page-backend-settings.php:1105
-msgid "This will add a \"Read more\"-Button to the location bubble. It will link to the location's single page."
+#: templates/page-backend-settings.php:1049
+#: templates/page-backend-settings.php:1445
+msgid "Access & Permissions"
+msgstr ""
+
+#: templates/page-backend-settings.php:1050
+#: templates/page-backend-settings.php:1506
+msgid "Submission & Moderation"
+msgstr ""
+
+#: templates/page-backend-settings.php:1051
+#: templates/page-backend-settings.php:1553
+msgid "After Submission"
+msgstr ""
+
+#: templates/page-backend-settings.php:1052
+#: templates/page-backend-settings.php:1613
+msgid "Notifications"
+msgstr ""
+
+#: templates/page-backend-settings.php:1065
+msgid "Control which fields contributors see and what information is required."
+msgstr ""
+
+#: templates/page-backend-settings.php:1073
+msgid "\"Add Location\" Button Label"
+msgstr ""
+
+#: templates/page-backend-settings.php:1076
+msgid "Add Location"
+msgstr ""
+
+#: templates/page-backend-settings.php:1077
+msgid "Customize the text shown on the frontend submission button."
+msgstr ""
+
+#: templates/page-backend-settings.php:1085
+msgid "Submission Form Headline"
 msgstr ""
 
 #: templates/page-backend-settings.php:1087
-#: templates/page-backend-settings.php:1106
-msgid "In the backend on the \"Edit location\" page an additional content editor will become available. You can use shortcodes to display individual values of a location. <strong>See the Help section for details.</strong>"
+#: templates/partial-map-add-location.php:74
+msgid "Add a new location"
 msgstr ""
 
-#: templates/page-backend-settings.php:1100
-msgid "Upgrade to PRO to enable single pages."
+#: templates/page-backend-settings.php:1098
+msgid "Title Field"
 msgstr ""
 
-#: templates/page-backend-settings.php:1121
-#: templates/page-backend-settings.php:1142
-msgid "Restrict „Add location“ to logged in users only"
+#: templates/page-backend-settings.php:1103
+#: templates/page-backend-settings.php:1245
+#: templates/page-backend-settings.php:1273
+#: templates/page-backend-settings.php:1830
+#: templates/page-backend-settings.php:2003
+#: templates/page-backend-settings.php:2448
+#: templates/page-backend-settings.php:2588
+msgid "Enable"
 msgstr ""
 
+#: templates/page-backend-settings.php:1107
+#: templates/page-backend-settings.php:1153
+#: templates/page-backend-settings.php:1277
+#: templates/page-backend-settings.php:1308
+#: templates/page-backend-settings.php:1329
+#: templates/page-backend-settings.php:1349
+#: templates/page-backend-settings.php:1366
+msgid "Required"
+msgstr ""
+
+#: templates/page-backend-settings.php:1111
+#: templates/page-backend-settings.php:1155
+msgid "Maximum length"
+msgstr ""
+
+#: templates/page-backend-settings.php:1115
 #: templates/page-backend-settings.php:1127
-msgid "If enabled, only signed up users are allowed to add new loactions."
+#: templates/page-backend-settings.php:1256
+#: templates/page-backend-settings.php:1281
+#: templates/page-backend-settings.php:1371
+#: templates/page-backend-settings.php:1639
+#: templates/page-backend-settings.php:1669
+msgid "Field Label:"
+msgstr ""
+
+#: templates/page-backend-settings.php:1125
+msgid "Map Field"
+msgstr ""
+
+#: templates/page-backend-settings.php:1134
+#: templates/page-backend-settings.php:1135
+#: templates/page-backend-settings.php:1142
+msgid "Custom fields"
+msgstr ""
+
+#: templates/page-backend-settings.php:1135
+msgid "PRO adds field types such as links, checkboxes, radio buttons, dropdowns, and Opening Hours. Basic custom fields remain available in the Free version."
+msgstr ""
+
+#: templates/page-backend-settings.php:1143
+msgid "Move field up"
 msgstr ""
 
 #: templates/page-backend-settings.php:1144
-msgid "Upgrade to PRO to enable the „Add location“ feature only to logged in users!"
+msgid "Move field down"
 msgstr ""
 
-#: templates/page-backend-settings.php:1164
-#: templates/page-backend-settings.php:1181
-msgid "Auto-Publish for registered users"
+#: templates/page-backend-settings.php:1145
+msgid "Remove field"
 msgstr ""
 
-#: templates/page-backend-settings.php:1170
-#: templates/page-backend-settings.php:1188
-msgid "This works only for users with \"edit posts\" capabilities."
+#: templates/page-backend-settings.php:1152
+msgid "Field Label"
 msgstr ""
 
-#: templates/page-backend-settings.php:1183
-msgid "Upgrade to PRO to auto-publish location proposals from registered users without your approval!"
+#: templates/page-backend-settings.php:1154
+msgid "Private"
 msgstr ""
 
-#: templates/page-backend-settings.php:1202
-#: templates/page-backend-settings.php:1219
-msgid "Auto-Publish for unregistered users"
+#: templates/page-backend-settings.php:1156
+msgid "Field type"
+msgstr ""
+
+#: templates/page-backend-settings.php:1157
+msgid "Options"
+msgstr ""
+
+#: templates/page-backend-settings.php:1168
+msgid "Enter label"
+msgstr ""
+
+#: templates/page-backend-settings.php:1205
+msgid "add empty option"
+msgstr ""
+
+#: templates/page-backend-settings.php:1206
+msgid "allow multiple"
+msgstr ""
+
+#: templates/page-backend-settings.php:1207
+msgid "use label as text"
 msgstr ""
 
 #: templates/page-backend-settings.php:1208
-#: templates/page-backend-settings.php:1226
-msgid "USE WITH CAUTION!"
+msgid "use 12-hour format"
 msgstr ""
 
-#: templates/page-backend-settings.php:1208
-#: templates/page-backend-settings.php:1226
-msgid "Every location proposal will be published directly without your verification. No user registration is necessary."
+#: templates/page-backend-settings.php:1212
+msgid "Enter description (optional)"
 msgstr ""
 
-#: templates/page-backend-settings.php:1221
-msgid "Upgrade to PRO to auto-publish location proposals from unregistered users without your approval!"
+#: templates/page-backend-settings.php:1242
+msgid "Subtitle Field"
 msgstr ""
 
-#: templates/page-backend-settings.php:1240
-#: templates/page-backend-settings.php:1256
-msgid "Extend WordPress user registration form with „Add location“ map"
+#: templates/page-backend-settings.php:1248
+msgid "Auto-fill address from marker location (Reverse Geocoding)"
 msgstr ""
 
-#: templates/page-backend-settings.php:1258
-msgid "Upgrade to PRO to allow users to add their location within registration. Create a map of your registered users!"
+#: templates/page-backend-settings.php:1251
+msgid "Don't show inside Location Pop-Up"
 msgstr ""
 
-#: templates/page-backend-settings.php:1275
-#: templates/page-backend-settings.php:1318
-msgid "New Open User Map location"
+#: templates/page-backend-settings.php:1254
+msgid "Link to Google Maps"
 msgstr ""
 
-#: templates/page-backend-settings.php:1276
-msgid "A new location with the title \"%title%\" on %website_url% has been added! Please verify and publish or use the \"auto-publish\" feature."
+#: templates/page-backend-settings.php:1268
+msgid "Description Field"
 msgstr ""
 
-#: templates/page-backend-settings.php:1279
-#: templates/page-backend-settings.php:1306
-msgid "Admin email notification on new location proposals"
+#: templates/page-backend-settings.php:1298
+msgid "Media upload fields"
 msgstr ""
 
-#: templates/page-backend-settings.php:1308
-msgid "Upgrade to PRO to get notified instantly when a new location proposal has been added!"
+#: templates/page-backend-settings.php:1313
+msgid "Max number of images:"
 msgstr ""
 
 #: templates/page-backend-settings.php:1315
-msgid "john@doe.com"
+msgid "Set the maximum number of images users can upload per location (1-5). Default: 5"
 msgstr ""
 
-#: templates/page-backend-settings.php:1321
-msgid "A new location with the title \"%title%\" on %website_url% has been added! Please verify and publish or use the \"auto-publish\" feature. \\n\\n %edit_location_url%"
+#: templates/page-backend-settings.php:1325
+#: templates/page-backend-settings.php:1345
+msgid "Video (YouTube, Vimeo)"
 msgstr ""
 
-#: templates/page-backend-settings.php:1334
-msgid "Custom JS"
+#: templates/page-backend-settings.php:1325
+#: templates/page-backend-settings.php:1345
+msgid "Use a YouTube or Vimeo video to highlight a location."
 msgstr ""
 
-#: templates/page-backend-settings.php:1338
-msgid "e.g. console.log('The map is ready')"
+#: templates/page-backend-settings.php:1386
+#: templates/page-backend-settings.php:1387
+#: templates/page-backend-settings.php:1413
+#: templates/page-backend-settings.php:1414
+msgid "Max upload size"
 msgstr ""
 
-#: templates/page-backend-settings.php:1357
-#: templates/page-backend-settings.php:1380
-msgid "Export all Locations"
+#: templates/page-backend-settings.php:1387
+#: templates/page-backend-settings.php:1414
+msgid "Set the maximum file size for image and audio uploads."
 msgstr ""
 
-#: templates/page-backend-settings.php:1361
-#: templates/page-backend-settings.php:1385
-msgid "Export to CSV"
+#: templates/page-backend-settings.php:1446
+msgid "Control who is allowed to submit locations to your map."
 msgstr ""
 
-#: templates/page-backend-settings.php:1382
-msgid "Upgrade to PRO to export your locations."
+#: templates/page-backend-settings.php:1461
+#: templates/page-backend-settings.php:1462
+#: templates/page-backend-settings.php:1486
+#: templates/page-backend-settings.php:1487
+msgid "Require users to be logged in to submit locations"
 msgstr ""
 
-#: templates/page-backend-settings.php:1405
-#: templates/page-backend-settings.php:1435
-msgid "Import all Locations"
-msgstr ""
-
-#: templates/page-backend-settings.php:1410
-#: templates/page-backend-settings.php:1441
-msgid "Upload CSV & Import"
-msgstr ""
-
-#: templates/page-backend-settings.php:1437
-msgid "Upgrade to PRO to import your locations."
+#: templates/page-backend-settings.php:1462
+#: templates/page-backend-settings.php:1487
+msgid "If enabled, only registered users can add new locations. The minimum required role is \"Subscriber\". <a href=\"https://www.open-user-map.com/knowledge-base/redirect-users-to-the-map-after-login/?ref=settings\">Here</a> is an article on how to redirect users to the map page after login."
 msgstr ""
 
 #: templates/page-backend-settings.php:1471
-msgid "Getting started"
+#: templates/page-backend-settings.php:1495
+msgid "Redirect \"Add location\"-Button for logged-out users"
+msgstr ""
+
+#: templates/page-backend-settings.php:1473
+msgid "Do not redirect"
 msgstr ""
 
 #: templates/page-backend-settings.php:1474
-msgid "<ol><li>Use Gutenberg or Elementor to insert the Block/Widget <b>Open User Map</b> into a page. A shortcode <code>[open-user-map]</code> is also available.</li><li>You can <a href=\"%s\">manage locations</a> in the “OUM Locations” menu.</li><li>Configure styles and features in <a href=\"%s\">Settings > Open User Map</a></li></ol>"
+msgid "Registration page"
 msgstr ""
 
-#: templates/page-backend-settings.php:1480
-msgid "Gutenberg Block"
+#: templates/page-backend-settings.php:1475
+msgid "Login page"
 msgstr ""
 
-#: templates/page-backend-settings.php:1483
-msgid "Use the Gutenberg Block “Open User Map” to integrate the map inside your page. <br>You can set custom map position and filter for categories and locations inside the block settings."
+#: templates/page-backend-settings.php:1507
+msgid "Control how submissions are handled and whether they require approval."
 msgstr ""
 
-#: templates/page-backend-settings.php:1489
-msgid "Elementor Widget"
+#: templates/page-backend-settings.php:1518
+msgid "Approval"
 msgstr ""
 
-#: templates/page-backend-settings.php:1492
-msgid "Use the Elementor Widget “Open User Map” to integrate the map inside your page. <br>You can set custom map position and filter for categories and locations inside the widget settings."
-msgstr ""
-
-#: templates/page-backend-settings.php:1497
-msgid "Place the shortcode anywhere in your content or integrate it within your theme template with PHP"
-msgstr ""
-
-#: templates/page-backend-settings.php:1501
-msgid "Displays the Map with all locations."
-msgstr ""
-
-#: templates/page-backend-settings.php:1508
-msgid "Shortcode attributes:"
-msgstr ""
-
-#: templates/page-backend-settings.php:1511
-msgid "Set an individual map position with lat, long and zoom."
-msgstr ""
-
-#: templates/page-backend-settings.php:1514
-msgid "Filter locations by types (Marker Categories) or <a href=\"https://gigapress.net/how-to-find-a-page-id-or-post-id-in-wordpress/\" target=\"_blank\">Post ID</a>. Separate multiple Types or Post IDs with a | symbol."
-msgstr ""
-
-#: templates/page-backend-settings.php:1517
-msgid "Set a custom size."
+#: templates/page-backend-settings.php:1519
+msgid "By default, every new submission needs your approval before it is published. But you can allow registered users or guests to publish without approval."
 msgstr ""
 
 #: templates/page-backend-settings.php:1520
-msgid "Set a custom height. Don't forget to add a unit like <b>px</b>."
+msgid "Hint: Submissions from Administrators are published immediately."
 msgstr ""
 
-#: templates/page-backend-settings.php:1523
-#: templates/page-backend-settings.php:1564
-msgid "Pre-select a region."
+#: templates/page-backend-settings.php:1524
+msgid "Allow <strong>registered users</strong> to publish without approval"
 msgstr ""
 
-#: templates/page-backend-settings.php:1523
-#: templates/page-backend-settings.php:1564
-msgid "This works only if you enabled the regions feature in the settings."
+#: templates/page-backend-settings.php:1525
+msgid "Skip moderation for logged-in users."
 msgstr ""
 
-#: templates/page-backend-settings.php:1529
-msgid "Additional Shortcodes"
+#: templates/page-backend-settings.php:1530
+msgid "Allow <strong>guests</strong> to publish without approval"
 msgstr ""
 
-#: templates/page-backend-settings.php:1533
-msgid "Display specific values from a location. The POST_ID attribute is optional. Alternatively use the PHP function <code>oum_get_location_value( $value, $post_id )</code> in case you just want to return the value."
+#: templates/page-backend-settings.php:1530
+#: templates/page-backend-settings.php:1537
+msgid "Publish guest submissions without approval"
 msgstr ""
 
-#: templates/page-backend-settings.php:1535
-msgid "These values are available:"
+#: templates/page-backend-settings.php:1530
+#: templates/page-backend-settings.php:1537
+msgid "Allow unregistered visitors to publish locations immediately, without admin approval."
 msgstr ""
 
-#: templates/page-backend-settings.php:1555
-msgid "Get a nice gallery view of all the location images. Each image is linked to the location marker on the map. Use the URL attribute to link the images to another page. Use the NUMBER attribute to limit the number of images. Both attributes are optional."
+#: templates/page-backend-settings.php:1531
+#: templates/page-backend-settings.php:1538
+msgid "Use with caution."
 msgstr ""
 
-#: templates/page-backend-settings.php:1561
-msgid "URL parameters"
+#: templates/page-backend-settings.php:1531
+#: templates/page-backend-settings.php:1538
+msgid "Anyone can publish without moderation."
+msgstr ""
+
+#: templates/page-backend-settings.php:1537
+msgid "Allow guests to publish without approval"
+msgstr ""
+
+#: templates/page-backend-settings.php:1554
+msgid "Choose what happens after a visitor submits a location."
 msgstr ""
 
 #: templates/page-backend-settings.php:1563
-msgid "123 can be the post_id of any public location. Add the parameter to the URL to auto-open a specific location."
+msgid "Submit button text"
 msgstr ""
 
-#: templates/page-backend-settings.php:1569
-msgid "Conditional Fields (experimental)"
+#: templates/page-backend-settings.php:1565
+#: templates/partial-map-add-location.php:37
+msgid "Submit location for review"
 msgstr ""
 
-#: templates/page-backend-settings.php:1571
-msgid "Show or Hide a Custom Field based on the selected value of a field."
+#: templates/page-backend-settings.php:1570
+msgid "What happens after submission?"
 msgstr ""
 
-#: templates/page-backend-settings.php:1572
-msgid "Use this Javascript function in your template:"
+#: templates/page-backend-settings.php:1576
+msgid "Show confirmation message"
 msgstr ""
 
-#: templates/page-backend-settings.php:1583
-msgid "Example:"
+#: templates/page-backend-settings.php:1577
+msgid "Refresh"
 msgstr ""
 
-#: templates/page-backend-settings.php:1592
-msgid "Hooks"
+#: templates/page-backend-settings.php:1578
+msgid "Redirect"
 msgstr ""
 
-#: templates/page-backend-settings.php:1595
-msgid "Make use of filter hooks to extend the functionality of the Open User Map plugin."
+#: templates/page-backend-settings.php:1597
+msgid "Text shown to the user after submission."
 msgstr ""
 
-#: templates/page-backend-settings.php:1596
-msgid "Customize location bubble content:"
+#: templates/page-backend-settings.php:1614
+msgid "Send email notifications when submissions are created or approved."
 msgstr ""
 
-#: templates/page-backend-settings.php:1610
-msgid "Troubleshooting"
+#: templates/page-backend-settings.php:1626
+#: templates/page-backend-settings.php:1674
+msgid "Your location has been approved"
 msgstr ""
 
-#: templates/page-backend-settings.php:1613
-msgid "Please have a look at the <a href=\"https://wordpress.org/plugins/open-user-map/#faq\" target=\"_blank\">FAQ</a>. We keep it up to date."
+#: templates/page-backend-settings.php:1627
+#: templates/page-backend-settings.php:1677
+msgid "Hey %name%! Your submission on %website_url% has been published!"
 msgstr ""
 
-#: templates/page-backend-settings.php:1619
-msgid "Debug Info"
+#: templates/page-backend-settings.php:1630
+#: templates/page-backend-settings.php:1631
+#: templates/page-backend-settings.php:1660
+#: templates/page-backend-settings.php:1661
+msgid "Notify contributor by email"
 msgstr ""
 
-#: templates/page-backend-settings.php:1622
-msgid "You can copy & paste this info and send it as email to our support in case we need to debug something:"
+#: templates/page-backend-settings.php:1631
+#: templates/page-backend-settings.php:1661
+msgid "Notify contributors by email when their location submission has been approved."
 msgstr ""
 
-#: templates/partial-map-render.php:30
-msgid "go to Google Maps"
+#: templates/page-backend-settings.php:1692
+#: templates/page-backend-settings.php:1738
+msgid "New Open User Map location"
 msgstr ""
 
-#: templates/partial-map-render.php:91
-msgid "Read more"
+#: templates/page-backend-settings.php:1693
+msgid "A new submission with the title \"%title%\" on %website_url% has been added! Please verify and publish."
 msgstr ""
 
-#: blocks/src/index.js:13
-msgid "Let your visitors add locations directly from within the map."
+#: templates/page-backend-settings.php:1696
+#: templates/page-backend-settings.php:1697
+#: templates/page-backend-settings.php:1725
+#: templates/page-backend-settings.php:1726
+msgid "Notify admin about new submissions"
 msgstr ""
 
-#: blocks/src/index.js:58
-msgid "This block will show your"
+#: templates/page-backend-settings.php:1697
+#: templates/page-backend-settings.php:1726
+msgid "Send an email to the configured admin address when a new location submission has been added."
 msgstr ""
 
-#: blocks/src/index.js:58
-msgid "on a map in the front end."
+#: templates/page-backend-settings.php:1735
+msgid "john@doe.com"
 msgstr ""
 
-#: blocks/src/index.js:58
-msgid "Settings"
+#: templates/page-backend-settings.php:1741
+#, php-format
+msgid "A new submission with the title \"%title%\" on %website_url% has been added! Please verify and publish.\\n\\n%edit_location_url%"
 msgstr ""
 
-#: blocks/src/index.js:62
-msgid "Custom Map Position:"
+#: templates/page-backend-settings.php:1758
+#: templates/page-backend-settings.php:1759
+#: templates/page-backend-settings.php:1780
+#: templates/page-backend-settings.php:1781
+msgid "Trigger Webhook on new or updated Locations"
 msgstr ""
 
-#: blocks/src/index.js:63
-#: blocks/src/index.js:99
-msgid "This will override the general configuration from the"
+#: templates/page-backend-settings.php:1759
+#: templates/page-backend-settings.php:1781
+msgid "Trigger an external web service, such as Zapier, when a location is added or updated."
 msgstr ""
 
-#: blocks/src/index.js:63
-#: blocks/src/index.js:99
-msgid "settings"
+#: templates/page-backend-settings.php:1804
+#: templates/page-backend-settings.php:1809
+msgid "Advanced filter"
 msgstr ""
 
-#: blocks/src/index.js:86
+#: templates/page-backend-settings.php:1805
+#: templates/page-backend-settings.php:1920
+#: templates/page-backend-settings.php:2012
+#: templates/page-backend-settings.php:2019
+#: templates/page-backend-settings.php:2020
+#: templates/page-backend-settings.php:2065
+#: templates/page-backend-settings.php:2066
+msgid "Searchbar"
+msgstr ""
+
+#: templates/page-backend-settings.php:1806
+#: templates/page-backend-settings.php:2109
+msgid "Search labels & map buttons"
+msgstr ""
+
+#: templates/page-backend-settings.php:1809
+msgid "Build a sidebar with search and filter sections."
+msgstr ""
+
+#: templates/page-backend-settings.php:1823
+#: templates/page-backend-settings.php:1824
+#: templates/page-backend-settings.php:1996
+#: templates/page-backend-settings.php:1997
+#: templates/page-backend-settings.php:3786
+msgid "Advanced Filter Interface"
+msgstr ""
+
+#: templates/page-backend-settings.php:1824
+#: templates/page-backend-settings.php:1997
+msgid "Create a search and filter sidebar next to your map. Add sections for Searchbar, Marker Categories, any custom field, or custom HTML. <a href=\"https://www.open-user-map.com/knowledge-base/advanced-filter-interface/?ref=pluginsettings\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about the Advanced Filter Interface →</a>"
+msgstr ""
+
+#: templates/page-backend-settings.php:1836
+msgid "Layout:"
+msgstr ""
+
+#: templates/page-backend-settings.php:1841
+msgid "Left Sidebar"
+msgstr ""
+
+#: templates/page-backend-settings.php:1842
+msgid "Right Sidebar"
+msgstr ""
+
+#: templates/page-backend-settings.php:1843
+msgid "Button"
+msgstr ""
+
+#: templates/page-backend-settings.php:1844
+msgid "Panel"
+msgstr ""
+
+#: templates/page-backend-settings.php:1849
+msgid "Label:"
+msgstr ""
+
+#: templates/page-backend-settings.php:1857
+msgid "Reset Button Text:"
+msgstr ""
+
+#: templates/page-backend-settings.php:1867
+msgid "Filter Sections"
+msgstr ""
+
+#: templates/page-backend-settings.php:1868
+msgid "Add and configure filter sections that will appear in the sidebar. Each section can filter by a custom field, Marker Categories, Searchbar, or display custom HTML content."
+msgstr ""
+
+#: templates/page-backend-settings.php:1901
+msgid "Section"
+msgstr ""
+
+#: templates/page-backend-settings.php:1903
+msgid "Move Up"
+msgstr ""
+
+#: templates/page-backend-settings.php:1904
+msgid "Move Down"
+msgstr ""
+
+#: templates/page-backend-settings.php:1905
+msgid "Remove Section"
+msgstr ""
+
+#: templates/page-backend-settings.php:1914
+#: templates/page-backend-settings.php:1928
+msgid "Custom Field"
+msgstr ""
+
+#: templates/page-backend-settings.php:1915
+msgid "HTML"
+msgstr ""
+
+#: templates/page-backend-settings.php:1917
+msgid "Marker Categories (enable first)"
+msgstr ""
+
+#: templates/page-backend-settings.php:1920
+msgid "Searchbar (enable first)"
+msgstr ""
+
+#: templates/page-backend-settings.php:1923
+msgid "Choose whether this section filters by a Custom Field, Marker Categories, Searchbar or displays custom HTML."
+msgstr ""
+
+#: templates/page-backend-settings.php:1933
+msgid "No custom fields available. Create custom fields first in the <strong>Location Settings</strong> tab."
+msgstr ""
+
+#: templates/page-backend-settings.php:1936
+msgid "Select Custom Field"
+msgstr ""
+
+#: templates/page-backend-settings.php:1956
+msgid "Checkbox Relation"
+msgstr ""
+
+#: templates/page-backend-settings.php:1959
 msgid "OR"
 msgstr ""
 
-#: blocks/src/index.js:98
-msgid "Custom style:"
+#: templates/page-backend-settings.php:1960
+msgid "AND"
 msgstr ""
 
-#: blocks/src/index.js:130
-#: blocks/src/index.js:137
-msgid "Don't forget to add a unit like px."
+#: templates/page-backend-settings.php:1962
+msgid "Choose how multiple checkbox selections are combined. OR shows locations matching <strong>any</strong> selected value, AND shows locations matching <strong>all</strong> selected values."
 msgstr ""
 
-#: blocks/src/index.js:141
-msgid "Filter Locations:"
+#: templates/page-backend-settings.php:1967
+msgid "HTML Content"
+msgstr ""
+
+#: templates/page-backend-settings.php:1969
+msgid "Enter HTML content here..."
+msgstr ""
+
+#: templates/page-backend-settings.php:1970
+msgid "Enter HTML content that will be rendered in the filter sidebar."
+msgstr ""
+
+#: templates/page-backend-settings.php:1981
+msgid "Add Section"
+msgstr ""
+
+#: templates/page-backend-settings.php:2012
+msgid "Choose the search types available in the searchbar."
+msgstr ""
+
+#: templates/page-backend-settings.php:2020
+#: templates/page-backend-settings.php:2066
+msgid "PRO adds the Live Filter search type: filter markers live as you type to instantly refine the map view. Address and marker search remain available in the Free version."
+msgstr ""
+
+#: templates/page-backend-settings.php:2047
+#: templates/page-backend-settings.php:2090
+msgid "Find a specific address – type to see matching suggestions below and locate them on the map."
+msgstr ""
+
+#: templates/page-backend-settings.php:2049
+#: templates/page-backend-settings.php:2092
+msgid "Search for specific markers and see suggestions below as you type."
+msgstr ""
+
+#: templates/page-backend-settings.php:2098
+msgid "Live Filter Markers"
+msgstr ""
+
+#: templates/page-backend-settings.php:2109
+msgid "Labels and marker search zoom apply to both the searchbar and the separate map buttons. The switches below only control the separate buttons."
+msgstr ""
+
+#: templates/page-backend-settings.php:2113
+msgid "Address search"
+msgstr ""
+
+#: templates/page-backend-settings.php:2121
+#: templates/page-backend-settings.php:2138
+msgid "Show separate map button"
+msgstr ""
+
+#: templates/page-backend-settings.php:2122
+#: templates/page-backend-settings.php:2139
+#: templates/page-backend-settings.php:2256
+#: templates/page-backend-settings.php:2381
+msgid "Custom Label:"
+msgstr ""
+
+#: templates/page-backend-settings.php:2129
+msgid "Marker search"
+msgstr ""
+
+#: templates/page-backend-settings.php:2141
+msgid "Zoom level:"
+msgstr ""
+
+#: templates/page-backend-settings.php:2143
+msgid "Set a value between 1 (far away) and 19 (very close)."
+msgstr ""
+
+#: templates/page-backend-settings.php:2186
+#: templates/page-backend-settings.php:2193
+#: templates/page-backend-settings.php:2319
+#: templates/page-backend-settings.php:2326
+msgid "Marker categories"
+msgstr ""
+
+#: templates/page-backend-settings.php:2187
+#: templates/page-backend-settings.php:2215
+#: templates/page-backend-settings.php:2320
+#: templates/page-backend-settings.php:2344
+msgid "Category Types"
+msgstr ""
+
+#: templates/page-backend-settings.php:2188
+#: templates/page-backend-settings.php:2254
+#: templates/page-backend-settings.php:2321
+#: templates/page-backend-settings.php:2379
+msgid "Category Selection"
+msgstr ""
+
+#: templates/page-backend-settings.php:2189
+#: templates/page-backend-settings.php:2277
+#: templates/page-backend-settings.php:2322
+#: templates/page-backend-settings.php:2402
+msgid "Filter & Popup Display"
+msgstr ""
+
+#: templates/page-backend-settings.php:2193
+#: templates/page-backend-settings.php:2326
+msgid "Enable categories and manage the categories used by your map."
+msgstr ""
+
+#: templates/page-backend-settings.php:2196
+#: templates/page-backend-settings.php:2197
+#: templates/page-backend-settings.php:2329
+#: templates/page-backend-settings.php:2330
+msgid "Marker Categories & Types"
+msgstr ""
+
+#: templates/page-backend-settings.php:2197
+#: templates/page-backend-settings.php:2330
+msgid "Organize locations in filterable categories with individual icons. Enable Markers, Lines, and Areas as category types."
+msgstr ""
+
+#: templates/page-backend-settings.php:2203
+#: templates/page-backend-settings.php:2336
+msgid "Enable Marker Categories"
+msgstr ""
+
+#: templates/page-backend-settings.php:2205
+msgid "You can manage Marker Categories <a href=\"edit-tags.php?taxonomy=oum-type&post_type=oum-location\">here</a>."
+msgstr ""
+
+#: templates/page-backend-settings.php:2207
+msgid "To show this filter in the Advanced Filter sidebar, add a Marker Categories section under Search & Filter."
+msgstr ""
+
+#: templates/page-backend-settings.php:2215
+#: templates/page-backend-settings.php:2344
+msgid "Choose which types are available when adding or editing locations. Icons and colors are set per Marker Category."
+msgstr ""
+
+#: templates/page-backend-settings.php:2217
+#: templates/page-backend-settings.php:2346
+msgid "Markers"
+msgstr ""
+
+#: templates/page-backend-settings.php:2221
+#: templates/page-backend-settings.php:2350
+msgid "Enable markers"
+msgstr ""
+
+#: templates/page-backend-settings.php:2222
+#: templates/page-backend-settings.php:2351
+msgid "Single points with marker icons."
+msgstr ""
+
+#: templates/page-backend-settings.php:2226
+#: templates/page-backend-settings.php:2355
+msgid "Lines"
+msgstr ""
+
+#: templates/page-backend-settings.php:2230
+#: templates/page-backend-settings.php:2358
+msgid "Enable lines"
+msgstr ""
+
+#: templates/page-backend-settings.php:2231
+#: templates/page-backend-settings.php:2359
+msgid "Connected paths made from multiple points."
+msgstr ""
+
+#: templates/page-backend-settings.php:2235
+#: templates/page-backend-settings.php:2362
+msgid "Show line distance in popup"
+msgstr ""
+
+#: templates/page-backend-settings.php:2240
+#: templates/page-backend-settings.php:2367
+msgid "Areas"
+msgstr ""
+
+#: templates/page-backend-settings.php:2244
+#: templates/page-backend-settings.php:2370
+msgid "Enable areas"
+msgstr ""
+
+#: templates/page-backend-settings.php:2245
+#: templates/page-backend-settings.php:2371
+msgid "Closed boundaries with a transparent fill."
+msgstr ""
+
+#: templates/page-backend-settings.php:2249
+#: templates/page-backend-settings.php:2374
+msgid "Show calculated area size in popup"
+msgstr ""
+
+#: templates/page-backend-settings.php:2254
+#: templates/page-backend-settings.php:2379
+msgid "Configure how contributors select categories for a location."
+msgstr ""
+
+#: templates/page-backend-settings.php:2262
+#: templates/page-backend-settings.php:2265
+#: templates/page-backend-settings.php:2387
+#: templates/page-backend-settings.php:2390
+msgid "Allow multiple selections"
+msgstr ""
+
+#: templates/page-backend-settings.php:2266
+msgid "<strong>Important:</strong> If enabled, locations with multiple categories will display the <a href=\"edit.php?post_type=oum-location&page=open-user-map-settings\">Multi-Categories Icon</a>."
+msgstr ""
+
+#: templates/page-backend-settings.php:2270
+#: templates/page-backend-settings.php:2273
+#: templates/page-backend-settings.php:2395
+#: templates/page-backend-settings.php:2398
+msgid "Allow empty selection"
+msgstr ""
+
+#: templates/page-backend-settings.php:2277
+#: templates/page-backend-settings.php:2402
+msgid "Choose how category filters and icons appear on the map."
+msgstr ""
+
+#: templates/page-backend-settings.php:2279
+#: templates/page-backend-settings.php:2282
+#: templates/page-backend-settings.php:2404
+#: templates/page-backend-settings.php:2407
+msgid "Show \"Select all\" checkbox"
+msgstr ""
+
+#: templates/page-backend-settings.php:2283
+#: templates/page-backend-settings.php:2408
+msgid "If enabled, a \"Select all\" checkbox will be shown at the top of the marker categories filter."
+msgstr ""
+
+#: templates/page-backend-settings.php:2287
+#: templates/page-backend-settings.php:2290
+#: templates/page-backend-settings.php:2412
+#: templates/page-backend-settings.php:2415
+msgid "Collapsed Filterbox"
+msgstr ""
+
+#: templates/page-backend-settings.php:2291
+#: templates/page-backend-settings.php:2416
+msgid "If enabled the filterbox will take less space and just open on mouseover."
+msgstr ""
+
+#: templates/page-backend-settings.php:2295
+#: templates/page-backend-settings.php:2298
+#: templates/page-backend-settings.php:2420
+#: templates/page-backend-settings.php:2423
+msgid "Show category icons next to location name"
+msgstr ""
+
+#: templates/page-backend-settings.php:2299
+#: templates/page-backend-settings.php:2424
+msgid "If enabled, category icons will be displayed inline with the location title in popups and location lists."
+msgstr ""
+
+#: templates/page-backend-settings.php:2391
+msgid "<strong>Important:</strong> If enabled all locations will fallback to the <a href=\"edit.php?post_type=oum-location&page=open-user-map-settings\">Default Marker Icon</a> instead of a specific category icon."
+msgstr ""
+
+#: templates/page-backend-settings.php:2441
+msgid "Region navigation"
+msgstr ""
+
+#: templates/page-backend-settings.php:2441
+msgid "Let visitors switch between predefined map regions."
+msgstr ""
+
+#: templates/page-backend-settings.php:2452
+msgid "Enable regions"
+msgstr ""
+
+#: templates/page-backend-settings.php:2455
+msgid "You can manage Regions <a href=\"edit-tags.php?taxonomy=oum-region&post_type=oum-location\">here</a>"
+msgstr ""
+
+#: templates/page-backend-settings.php:2466
+msgid "Layout"
+msgstr ""
+
+#: templates/page-backend-settings.php:2487
+#: templates/page-backend-settings.php:2493
+msgid "Location display"
+msgstr ""
+
+#: templates/page-backend-settings.php:2488
+#: templates/page-backend-settings.php:2568
+msgid "Votes & ratings"
+msgstr ""
+
+#: templates/page-backend-settings.php:2489
+#: templates/page-backend-settings.php:2672
+msgid "User registration"
+msgstr ""
+
+#: templates/page-backend-settings.php:2490
+#: templates/page-backend-settings.php:2717
+msgid "Custom code"
+msgstr ""
+
+#: templates/page-backend-settings.php:2493
+msgid "Configure dates and individual location pages."
+msgstr ""
+
+#: templates/page-backend-settings.php:2500
+msgid "Show location date"
+msgstr ""
+
+#: templates/page-backend-settings.php:2505
+msgid "Displays the date when the location was modified or published inside the location bubble."
+msgstr ""
+
+#: templates/page-backend-settings.php:2510
+msgid "Date of Last Modification"
+msgstr ""
+
+#: templates/page-backend-settings.php:2511
+msgid "Publishing Date"
+msgstr ""
+
+#: templates/page-backend-settings.php:2531
+#: templates/page-backend-settings.php:2532
+#: templates/page-backend-settings.php:2551
+#: templates/page-backend-settings.php:2552
+msgid "Public pages for locations (Single pages)"
+msgstr ""
+
+#: templates/page-backend-settings.php:2532
+#: templates/page-backend-settings.php:2552
+msgid "This will add a \"Read more\"-Button to the location bubble. It will link to the location's single page. In the backend on the \"Edit location\" page an additional content editor will become available. You can use shortcodes to display individual values of a location. <strong>See the Help section for details.</strong>"
+msgstr ""
+
+#: templates/page-backend-settings.php:2568
+msgid "Let visitors give feedback on locations."
+msgstr ""
+
+#: templates/page-backend-settings.php:2581
+#: templates/page-backend-settings.php:2582
+#: templates/page-backend-settings.php:2628
+#: templates/page-backend-settings.php:2629
+msgid "Upvotes & Star Rating"
+msgstr ""
+
+#: templates/page-backend-settings.php:2582
+#: templates/page-backend-settings.php:2629
+msgid "Adds a customizable feedback button to each location popup. You can use it for likes, upvotes, flagging, or star rating (1-5 stars). The counter is hidden when there are no votes."
+msgstr ""
+
+#: templates/page-backend-settings.php:2590
+#: templates/page-backend-settings.php:2637
+msgid "Vote Type:"
+msgstr ""
+
+#: templates/page-backend-settings.php:2592
+#: templates/page-backend-settings.php:2639
+msgid "Upvote"
+msgstr ""
+
+#: templates/page-backend-settings.php:2593
+#: templates/page-backend-settings.php:2640
+msgid "Star Rating (1-5 stars)"
+msgstr ""
+
+#: templates/page-backend-settings.php:2596
+#: templates/page-backend-settings.php:2643
+msgid "Upvote Button Label:"
+msgstr ""
+
+#: templates/page-backend-settings.php:2598
+#: templates/page-backend-settings.php:2645
+msgid "(Only used for Upvote type)"
+msgstr ""
+
+#: templates/page-backend-settings.php:2600
+#: templates/page-backend-settings.php:2647
+msgid "Prevent Multiple Votes:"
+msgstr ""
+
+#: templates/page-backend-settings.php:2602
+#: templates/page-backend-settings.php:2649
+msgid "Persistent Cookie (Lasts 1 year)"
+msgstr ""
+
+#: templates/page-backend-settings.php:2603
+#: templates/page-backend-settings.php:2650
+msgid "Session Cookie (Privacy-friendly, expires when browser closes)"
+msgstr ""
+
+#: templates/page-backend-settings.php:2604
+#: templates/page-backend-settings.php:2651
+msgid "No Prevention (Users can vote multiple times)"
+msgstr ""
+
+#: templates/page-backend-settings.php:2608
+#: templates/page-backend-settings.php:2655
+msgid "Choose how to prevent multiple votes:"
+msgstr ""
+
+#: templates/page-backend-settings.php:2610
+#: templates/page-backend-settings.php:2657
+msgid "Persistent Cookie:"
+msgstr ""
+
+#: templates/page-backend-settings.php:2610
+#: templates/page-backend-settings.php:2657
+msgid "Users can vote once per location. Vote state lasts 1 year."
+msgstr ""
+
+#: templates/page-backend-settings.php:2612
+#: templates/page-backend-settings.php:2659
+msgid "Session Cookie:"
+msgstr ""
+
+#: templates/page-backend-settings.php:2612
+#: templates/page-backend-settings.php:2659
+msgid "Users can vote once per location. Vote state expires when browser closes (privacy-friendly for German DSGVO compliance)."
+msgstr ""
+
+#: templates/page-backend-settings.php:2614
+#: templates/page-backend-settings.php:2661
+msgid "No Prevention:"
+msgstr ""
+
+#: templates/page-backend-settings.php:2614
+#: templates/page-backend-settings.php:2661
+msgid "Users can vote multiple times. Vote states are cleared on page refresh. No data is stored on user devices (maximum privacy)."
+msgstr ""
+
+#: templates/page-backend-settings.php:2616
+#: templates/page-backend-settings.php:2663
+msgid "Find ready-made text modules for your Privacy Declaration →"
+msgstr ""
+
+#: templates/page-backend-settings.php:2672
+msgid "Connect location submissions with WordPress registration."
+msgstr ""
+
+#: templates/page-backend-settings.php:2682
+#: templates/page-backend-settings.php:2683
+#: templates/page-backend-settings.php:2701
+#: templates/page-backend-settings.php:2702
+msgid "Extend WordPress user registration form with \"Add location\" map"
+msgstr ""
+
+#: templates/page-backend-settings.php:2683
+#: templates/page-backend-settings.php:2702
+msgid "Adds the location map input to the WordPress registration flow."
+msgstr ""
+
+#: templates/page-backend-settings.php:2717
+msgid "Customize the map with your own JavaScript and CSS."
+msgstr ""
+
+#: templates/page-backend-settings.php:2724
+msgid "Custom JS"
+msgstr ""
+
+#: templates/page-backend-settings.php:2728
+msgid "e.g. console.log('The map is ready')"
+msgstr ""
+
+#: templates/page-backend-settings.php:2739
+msgid "Custom CSS"
+msgstr ""
+
+#: templates/page-backend-settings.php:2743
+msgid "e.g. .open-user-map { border: 10px solid red; }"
+msgstr ""
+
+#: templates/page-backend-settings.php:2757
+#: templates/page-backend-settings.php:2761
+msgid "Export"
+msgstr ""
+
+#: templates/page-backend-settings.php:2758
+#: templates/page-backend-settings.php:2816
+msgid "Import"
+msgstr ""
+
+#: templates/page-backend-settings.php:2761
+msgid "Download your published locations as a CSV file."
+msgstr ""
+
+#: templates/page-backend-settings.php:2768
+#: templates/page-backend-settings.php:2769
+#: templates/page-backend-settings.php:2793
+#: templates/page-backend-settings.php:2794
+msgid "Export all Locations"
+msgstr ""
+
+#: templates/page-backend-settings.php:2769
+#: templates/page-backend-settings.php:2794
+msgid "Export published locations to a CSV file for backup or bulk editing."
+msgstr ""
+
+#: templates/page-backend-settings.php:2774
+#: templates/page-backend-settings.php:2799
+msgid "Export to CSV"
+msgstr ""
+
+#: templates/page-backend-settings.php:2816
+msgid "Add or update locations from a CSV file."
+msgstr ""
+
+#: templates/page-backend-settings.php:2823
+#: templates/page-backend-settings.php:2824
+#: templates/page-backend-settings.php:2873
+#: templates/page-backend-settings.php:2874
+msgid "Import all Locations"
+msgstr ""
+
+#: templates/page-backend-settings.php:2824
+#: templates/page-backend-settings.php:2874
+msgid "Import locations from a CSV file or update existing locations by their POST ID. Review the import instructions and backup warning before importing."
+msgstr ""
+
+#: templates/page-backend-settings.php:2831
+#: templates/page-backend-settings.php:2880
+msgid "Upload CSV & Import"
+msgstr ""
+
+#: templates/page-backend-settings.php:2834
+msgid "Be patient. This can take several minutes."
+msgstr ""
+
+#: templates/page-backend-settings.php:2844
+#: templates/page-backend-settings.php:2884
+msgid "Publish imported locations immediately"
+msgstr ""
+
+#: templates/page-backend-settings.php:2845
+#: templates/page-backend-settings.php:2885
+msgid "If enabled, imported locations will be published immediately. If disabled, they will be saved as drafts for review."
+msgstr ""
+
+#: templates/page-backend-settings.php:2916
+#: templates/page-backend-settings.php:2922
+msgid "Getting started"
+msgstr ""
+
+#: templates/page-backend-settings.php:2917
+#: templates/page-backend-settings.php:2953
+msgid "Shortcodes"
+msgstr ""
+
+#: templates/page-backend-settings.php:2918
+#: templates/page-backend-settings.php:3349
+msgid "API & hooks"
+msgstr ""
+
+#: templates/page-backend-settings.php:2919
+#: templates/page-backend-settings.php:3509
+msgid "Support & diagnostics"
+msgstr ""
+
+#: templates/page-backend-settings.php:2922
+msgid "Add your first map using the block editor or Elementor."
+msgstr ""
+
+#: templates/page-backend-settings.php:2926
+msgid "🚀 Get started with Open User Map"
+msgstr ""
+
+#: templates/page-backend-settings.php:2929
+#, php-format
+msgid "<ol><li>Use the WordPress block editor (or Elementor) to insert the <b>Open User Map</b> block onto a page. Alternatively, you can use the shortcode <input class=\"shortcode-display\" type=\"text\" readonly value='[open-user-map]' />.</li><li>You can <a href=\"%s\">Manage Markers</a> under <i>Open User Map > All Locations</i></li><li><a href=\"%s\">Customize</a> map styles, enable features, or get help via <i>Open User Map > Settings</i></li></ol>"
+msgstr ""
+
+#: templates/page-backend-settings.php:2935
+msgid "Gutenberg Block"
+msgstr ""
+
+#: templates/page-backend-settings.php:2938
+msgid "Use the \"Open User Map\" block to integrate the map inside your page. <br>You can set custom map position and filter for categories and locations inside the block settings."
+msgstr ""
+
+#: templates/page-backend-settings.php:2944
+msgid "Elementor Widget"
+msgstr ""
+
+#: templates/page-backend-settings.php:2947
+msgid "Use the Elementor Widget \"Open User Map\" to integrate the map inside your page. <br>You can set custom map position and filter for categories and locations inside the widget settings."
+msgstr ""
+
+#: templates/page-backend-settings.php:2953
+msgid "Embed maps and customize each map with shortcode attributes."
+msgstr ""
+
+#: templates/page-backend-settings.php:2956
+msgid "Place the shortcode anywhere in your content or integrate it within your theme template with PHP"
+msgstr ""
+
+#: templates/page-backend-settings.php:2960
+msgid "Displays the Map with all locations."
+msgstr ""
+
+#: templates/page-backend-settings.php:2965
+msgid "Shortcode attributes"
+msgstr ""
+
+#: templates/page-backend-settings.php:2967
+msgid "You can use shortcode attributes to override the <a href=\"edit.php?post_type=oum-location&page=open-user-map-settings\">global settings</a>. This allows for custom individual maps."
+msgstr ""
+
+#: templates/page-backend-settings.php:2971
+msgid "Map Position & View"
+msgstr ""
+
+#: templates/page-backend-settings.php:2975
+#: templates/page-backend-settings.php:2999
+#: templates/page-backend-settings.php:3071
+#: templates/page-backend-settings.php:3129
+msgid "Attribute"
+msgstr ""
+
+#: templates/page-backend-settings.php:2976
+#: templates/page-backend-settings.php:3000
+#: templates/page-backend-settings.php:3072
+#: templates/page-backend-settings.php:3130
+msgid "Values/Example"
+msgstr ""
+
+#: templates/page-backend-settings.php:2984
+msgid "Set an individual map position with latitude, longitude and zoom level."
+msgstr ""
+
+#: templates/page-backend-settings.php:2989
+#: templates/page-backend-settings.php:3355
+msgid "Pre-select a region."
+msgstr ""
+
+#: templates/page-backend-settings.php:2989
+#: templates/page-backend-settings.php:3355
+msgid "This works only if you enabled the regions feature in the settings."
+msgstr ""
+
+#: templates/page-backend-settings.php:2995
+msgid "Content Filtering"
+msgstr ""
+
+#: templates/page-backend-settings.php:3011
+msgid "Filter locations by types (Marker Categories). Separate multiple types with a | symbol."
+msgstr ""
+
+#: templates/page-backend-settings.php:3018
+msgid "All types must match (AND). By default any type can match (OR)."
+msgstr ""
+
+#: templates/page-backend-settings.php:3026
+msgid "Filter locations by Post ID. Separate multiple IDs with a | symbol."
+msgstr ""
+
+#: templates/page-backend-settings.php:3036
+msgid "Filter by date using keywords. Use after:YYYY-MM-DD for newer than, before:YYYY-MM-DD for older than, a bare YYYY-MM-DD for an exact day, or combine with semicolons for a range. Uses modified or created date based on your settings."
+msgstr ""
+
+#: templates/page-backend-settings.php:3045
+msgid "Filter locations by user. Use \"current\" to show only locations from the currently logged-in user, a specific user ID, or \"role:rolename\" to show locations from users with a specific role."
+msgstr ""
+
+#: templates/page-backend-settings.php:3053
+msgid "Filter locations by custom field values. Format: LABEL:VALUE1|VALUE2:RELATION. Multiple filters separated by semicolon. RELATION defaults to OR. To include a colon in a value (e.g., URLs), escape it with a backslash, e.g. <code>https\\://example.com</code>."
+msgstr ""
+
+#: templates/page-backend-settings.php:3061
+msgid "Relation between multiple custom field filter groups. Default is AND (all groups must match). Set to OR if any group may match."
+msgstr ""
+
+#: templates/page-backend-settings.php:3067
+msgid "Display & Appearance"
+msgstr ""
+
+#: templates/page-backend-settings.php:3083
+msgid "Set a custom size for desktop view."
+msgstr ""
+
+#: templates/page-backend-settings.php:3092
+msgid "Set a custom size for mobile view."
+msgstr ""
+
+#: templates/page-backend-settings.php:3097
+msgid "Set a custom height for desktop view. Don't forget to add a unit like <b>px</b>."
+msgstr ""
+
+#: templates/page-backend-settings.php:3102
+msgid "Set a custom height for mobile view. Don't forget to add a unit like <b>px</b>."
+msgstr ""
+
+#: templates/page-backend-settings.php:3110
+msgid "Enable or disable the \"Add location\" button."
+msgstr ""
+
+#: templates/page-backend-settings.php:3119
+#, php-format
+msgid "Override the map style. Available style keys: %s"
+msgstr ""
+
+#: templates/page-backend-settings.php:3125
+msgid "Features & Controls"
+msgstr ""
+
+#: templates/page-backend-settings.php:3141
+msgid "Enable or disable Regions."
+msgstr ""
+
+#: templates/page-backend-settings.php:3149
+msgid "Enable or disable Marker Clustering."
+msgstr ""
+
+#: templates/page-backend-settings.php:3157
+msgid "Enable or disable the searchbar."
+msgstr ""
+
+#: templates/page-backend-settings.php:3165
+msgid "Enable or disable the \"Search for Address (Geosearch)\" button."
+msgstr ""
+
+#: templates/page-backend-settings.php:3173
+msgid "Enable or disable the \"Search for Markers\" button."
+msgstr ""
+
+#: templates/page-backend-settings.php:3181
+msgid "Hide the Marker Categories filterbox."
+msgstr ""
+
+#: templates/page-backend-settings.php:3189
+msgid "Override whether Marker categories and Marker locations are available on this map."
+msgstr ""
+
+#: templates/page-backend-settings.php:3197
+msgid "Override whether Line categories and Line locations are available on this map."
+msgstr ""
+
+#: templates/page-backend-settings.php:3205
+msgid "Override whether Area categories and Area locations are available on this map."
+msgstr ""
+
+#: templates/page-backend-settings.php:3213
+msgid "Override the Advanced Filter Interface toggle for this shortcode, regardless of the global setting."
+msgstr ""
+
+#: templates/page-backend-settings.php:3223
+msgid "Force a specific Advanced Filter layout (sidebar, button, or panel) just for this shortcode."
+msgstr ""
+
+#: templates/page-backend-settings.php:3231
+msgid "Enable or disable the \"Show me where I am\" button."
+msgstr ""
+
+#: templates/page-backend-settings.php:3239
+msgid "Enable or disable the fullscreen button."
+msgstr ""
+
+#: templates/page-backend-settings.php:3247
+msgid "If \"true\", clicking a marker does not open a popup. Useful for simple maps (e.g. next to a contact form) where you only want to show marker positions."
+msgstr ""
+
+#: templates/page-backend-settings.php:3253
+msgid "Complete Examples"
+msgstr ""
+
+#: templates/page-backend-settings.php:3255
+msgid "Example 1: Map of London with food locations only"
+msgstr ""
+
+#: templates/page-backend-settings.php:3258
+msgid "Example 2: Map with markers only (no popup on click)"
+msgstr ""
+
+#: templates/page-backend-settings.php:3261
+msgid "Example 3: Simple map showing only locations from the current user"
+msgstr ""
+
+#: templates/page-backend-settings.php:3264
+msgid "Example 4: Interactive map for a specific region with custom appearance"
+msgstr ""
+
+#: templates/page-backend-settings.php:3272
+msgid "Additional Shortcodes"
+msgstr ""
+
+#: templates/page-backend-settings.php:3276
+msgid "Display the \"Add Location\" form inline instead of within a popup. The form will be displayed directly on the page without the map."
+msgstr ""
+
+#: templates/page-backend-settings.php:3282
+msgid "Display specific values from a location. The POST_ID attribute is optional. Alternatively use the PHP function <input class=\"shortcode-display\" type=\"text\" readonly value=\"oum_get_location_value( $value, $post_id )\" /> in case you just want to return the value."
+msgstr ""
+
+#: templates/page-backend-settings.php:3284
+msgid "Available shortcodeattributes:"
+msgstr ""
+
+#: templates/page-backend-settings.php:3286
+msgid "Returns JSON data without wrapper div. Perfect for embedding in HTML attributes or custom JavaScript. If \"value\" attribute is provided, returns that single value as an object. If no \"value\" attribute is provided, returns all location data as an object."
+msgstr ""
+
+#: templates/page-backend-settings.php:3287
+msgid "The post ID of the location. If omitted, uses the current post ID."
+msgstr ""
+
+#: templates/page-backend-settings.php:3288
+msgid "The specific value to display. See list below for available values."
+msgstr ""
+
+#: templates/page-backend-settings.php:3291
+msgid "These values are available:"
+msgstr ""
+
+#: templates/page-backend-settings.php:3317
+msgid "Get a nice gallery view of all the location images. Each image is linked to the location marker on the map."
+msgstr ""
+
+#: templates/page-backend-settings.php:3319
+#: templates/page-backend-settings.php:3331
+msgid "Available attributes:"
+msgstr ""
+
+#: templates/page-backend-settings.php:3321
+msgid "Link the images to another page."
+msgstr ""
+
+#: templates/page-backend-settings.php:3322
+msgid "Limit the number of images displayed."
+msgstr ""
+
+#: templates/page-backend-settings.php:3323
+msgid "Filter images by user. Accepts \"current\", a user ID, or \"role:rolename\"."
+msgstr ""
+
+#: templates/page-backend-settings.php:3329
+msgid "Get a list view of all the locations. The list view is paginated. This number of items per page can be adjusted under <i>Settings > Reading</i> or overridden with the posts_per_page attribute."
+msgstr ""
+
+#: templates/page-backend-settings.php:3333
+msgid "Override the WordPress posts per page setting. Use -1 to show all matching locations without pagination."
+msgstr ""
+
+#: templates/page-backend-settings.php:3334
+msgid "Filter locations by user. Accepts \"current\", a user ID, or \"role:rolename\"."
+msgstr ""
+
+#: templates/page-backend-settings.php:3335
+msgid "Filter by marker categories. Separate multiple types with a | symbol."
+msgstr ""
+
+#: templates/page-backend-settings.php:3336
+msgid "All types must match (AND). By default or any type can match (OR)."
+msgstr ""
+
+#: templates/page-backend-settings.php:3337
+msgid "Filter by location IDs. Separate multiple IDs with a | symbol."
+msgstr ""
+
+#: templates/page-backend-settings.php:3338
+msgid "Filter by date using keywords. Use after:YYYY-MM-DD for newer than, before:YYYY-MM-DD for older than, a bare YYYY-MM-DD for an exact day, or combine with \";\" for ranges. Uses modified or created date based on settings."
+msgstr ""
+
+#: templates/page-backend-settings.php:3339
+msgid "Filter by custom field values. Format: LABEL:VALUE1|VALUE2:RELATION. Multiple filters separated by semicolon. RELATION defaults to OR. To include a colon in a value (e.g., URLs), escape it with a backslash: <code>Website:https\\://example.com</code>"
+msgstr ""
+
+#: templates/page-backend-settings.php:3340
+msgid "Relation between multiple custom field filters. Default is AND. Set to OR if any filter group should match."
+msgstr ""
+
+#: templates/page-backend-settings.php:3341
+msgid "Sort list view by title, date, or custom field label. Format: FIELD:ORDER (ASC or DESC), e.g. <code>sort=\"Date:ASC\"</code> or <code>sort=\"Custom Field Label:DESC\"</code>."
+msgstr ""
+
+#: templates/page-backend-settings.php:3349
+msgid "Control maps with URL parameters, JavaScript, and WordPress hooks."
+msgstr ""
+
+#: templates/page-backend-settings.php:3352
+msgid "URL parameters"
+msgstr ""
+
+#: templates/page-backend-settings.php:3354
+msgid "123 can be the post_id of any public location. Add the parameter to the URL to auto-open a specific location."
+msgstr ""
+
+#: templates/page-backend-settings.php:3360
+msgid "JavaScript API"
+msgstr ""
+
+#: templates/page-backend-settings.php:3362
+msgid "Extend the map on the frontend with custom JavaScript. These helpers are available after the map finished loading."
+msgstr ""
+
+#: templates/page-backend-settings.php:3364
+msgid "Marker & filter helpers:"
+msgstr ""
+
+#: templates/page-backend-settings.php:3380
+msgid "Conditional Fields"
+msgstr ""
+
+#: templates/page-backend-settings.php:3381
+msgid "Show or hide a custom form field based on the selected value of another field."
+msgstr ""
+
+#: templates/page-backend-settings.php:3398
+msgid "Examples:"
+msgstr ""
+
+#: templates/page-backend-settings.php:3422
+msgid "Hooks"
+msgstr ""
+
+#: templates/page-backend-settings.php:3425
+msgid "Make use of filter hooks to extend the functionality of the Open User Map plugin."
+msgstr ""
+
+#: templates/page-backend-settings.php:3425
+msgid "Find more info on how to use hooks <a href=\"https://www.open-user-map.com/knowledge-base/change-or-extend-content-of-each-location-bubble/?ref=pluginsettings\">here</a>."
+msgstr ""
+
+#: templates/page-backend-settings.php:3426
+msgid "Customize location bubble content:"
+msgstr ""
+
+#: templates/page-backend-settings.php:3440
+msgid "Customize the template for single location pages:"
+msgstr ""
+
+#: templates/page-backend-settings.php:3454
+msgid "Customize location list item content:"
+msgstr ""
+
+#: templates/page-backend-settings.php:3468
+msgid "Customize location bubble image (eg. to add a lightbox):"
+msgstr ""
+
+#: templates/page-backend-settings.php:3482
+msgid "Modify location data before rendering (map & list view, eg. customize marker icon):"
+msgstr ""
+
+#: templates/page-backend-settings.php:3509
+msgid "Find support and information for troubleshooting."
+msgstr ""
+
+#: templates/page-backend-settings.php:3513
+msgid "Support"
+msgstr ""
+
+#: templates/page-backend-settings.php:3516
+msgid "Please have a look at our <a href=\"https://www.open-user-map.com/support/knowledge-base/\" target=\"_blank\">Knowledge Base</a> and the <a href=\"https://wordpress.org/plugins/open-user-map/#faq\" target=\"_blank\">FAQ</a>. We keep it up to date."
+msgstr ""
+
+#: templates/page-backend-settings.php:3522
+msgid "Debug Info"
+msgstr ""
+
+#: templates/page-backend-settings.php:3525
+msgid "You can copy & paste or screenshot this info and send it as email to our support in case we need to debug something:"
+msgstr ""
+
+#: templates/page-backend-settings.php:3740
+msgid "Try PRO Free for 7 Days"
+msgstr ""
+
+#: templates/page-backend-settings.php:3741
+msgid "Unlock advanced features like custom markers, CSV import/export, and live filters. Enjoy full access, no credit card needed."
+msgstr ""
+
+#: templates/page-backend-settings.php:3744
+msgid "Start Free Trial"
+msgstr ""
+
+#: templates/page-backend-settings.php:3744
+msgid "Learn More"
+msgstr ""
+
+#: templates/page-backend-settings.php:3751
+msgid "Filterable Marker Categories"
+msgstr ""
+
+#: templates/page-backend-settings.php:3752
+msgid "Organize locations in multiple filterable marker groups. Each group (category) can have an individual marker icon and will be accessible to visitors."
+msgstr ""
+
+#: templates/page-backend-settings.php:3756
+msgid "Export &amp; Import locations"
+msgstr ""
+
+#: templates/page-backend-settings.php:3757
+msgid "Maybe you already have a list of places you need to show on the map. No problem – just make use of the CSV Export &amp; Import feature. This also comes in handy for bulk editing a lot of locations."
+msgstr ""
+
+#: templates/page-backend-settings.php:3761
+msgid "Allow registered users to edit their locations"
+msgstr ""
+
+#: templates/page-backend-settings.php:3762
+msgid "The editing capability allows users to update their existing locations, ensuring the map always reflects the most current information."
+msgstr ""
+
+#: templates/page-backend-settings.php:3767
+msgid "Use your own custom marker icon."
+msgstr ""
+
+#: templates/page-backend-settings.php:3771
+msgid "Live Marker Filter"
+msgstr ""
+
+#: templates/page-backend-settings.php:3772
+msgid "Use the search bar to filter markers as you type. Instantly see relevant locations on the map."
+msgstr ""
+
+#: templates/page-backend-settings.php:3776
+msgid "Pre-Filter locations by user or role"
+msgstr ""
+
+#: templates/page-backend-settings.php:3777
+msgid "Shortcode Attribute to filter locations by current user, user_id or a role. Works for map, list and gallery."
+msgstr ""
+
+#: templates/page-backend-settings.php:3781
+msgid "Upvote & Star Rating"
+msgstr ""
+
+#: templates/page-backend-settings.php:3782
+msgid "Add a customizable feedback button for likes, upvotes, flagging, or star rating (1-5 stars). Let visitors interact with locations and provide valuable feedback."
+msgstr ""
+
+#: templates/page-backend-settings.php:3787
+msgid "Create a filter sidebar next to your map so visitors can filter locations by any custom field. Add custom HTML sections for branding or extra information."
+msgstr ""
+
+#: templates/page-backend-settings.php:3791
+msgid "Custom Image as Map"
+msgstr ""
+
+#: templates/page-backend-settings.php:3792
+msgid "Use a custom image as your map layer (e.g. floor plans or event maps). Keep all interactions, clustering and popups while displaying your own image."
+msgstr ""
+
+#: templates/page-backend-settings.php:3796
+msgid "Opening Hours"
+msgstr ""
+
+#: templates/page-backend-settings.php:3797
+msgid "Add an Opening Hours custom field type. Visitors see structured opening times; you can manage weekly schedules and special days in the location form."
+msgstr ""
+
+#: templates/page-backend-settings.php:3803
+msgid "More custom field types"
+msgstr ""
+
+#: templates/page-backend-settings.php:3804
+msgid "Add custom fields like links, radio buttons, checkboxes, dropdowns, Opening Hours, and even HTML. Social media links will automatically be rendered as icons."
+msgstr ""
+
+#: templates/page-backend-settings.php:3808
+msgid "Additional geosearch providers (Geoapify, Here, MapBox)"
+msgstr ""
+
+#: templates/page-backend-settings.php:3812
+msgid "Videos from YouTube &amp; Vimeo"
+msgstr ""
+
+#: templates/page-backend-settings.php:3813
+msgid "Use videos instead of images to highlight each location."
+msgstr ""
+
+#: templates/page-backend-settings.php:3817
+msgid "Email user notification"
+msgstr ""
+
+#: templates/page-backend-settings.php:3818
+msgid "Users get notified by email after their location has been approved."
+msgstr ""
+
+#: templates/page-backend-settings.php:3822
+msgid "Email Admin notification"
+msgstr ""
+
+#: templates/page-backend-settings.php:3823
+msgid "Send notifications to an Admin email account on incoming location proposals."
+msgstr ""
+
+#: templates/page-backend-settings.php:3827
+msgid "Zapier/Webhook Integration"
+msgstr ""
+
+#: templates/page-backend-settings.php:3828
+msgid "Trigger an external webhook on new or updated locations."
+msgstr ""
+
+#: templates/page-backend-settings.php:3832
+msgid "User restriction"
+msgstr ""
+
+#: templates/page-backend-settings.php:3833
+msgid "Restrict “Add location” feature to registered users only. Redirect your visitors to the registration form."
+msgstr ""
+
+#: templates/page-backend-settings.php:3837
+msgid "Auto-publish"
+msgstr ""
+
+#: templates/page-backend-settings.php:3838
+msgid "When activated registered users will publish directly without admin approval. This can also be enabled for unregistered users."
+msgstr ""
+
+#: templates/page-backend-settings.php:3842
+msgid "Extend user registration"
+msgstr ""
+
+#: templates/page-backend-settings.php:3843
+msgid "Integrate the “Add location” feature to the WordPress user registration form."
+msgstr ""
+
+#: templates/page-backend-settings.php:3847
+msgid "Custom filesizes"
+msgstr ""
+
+#: templates/page-backend-settings.php:3848
+msgid "Customize max. filesize for image/audio uploads (default: 10MB)."
+msgstr ""
+
+#: templates/page-backend-settings.php:3852
+msgid "Custom UI Elements color"
+msgstr ""
+
+#: templates/page-backend-settings.php:3853
+msgid "Pick a color for buttons and icons that fits your theme."
+msgstr ""
+
+#: templates/page-backend-settings.php:3857
+msgid "Current location"
+msgstr ""
+
+#: templates/page-backend-settings.php:3858
+msgid "Add a button that relocates the map to the users current location."
+msgstr ""
+
+#: templates/page-backend-settings.php:3862
+msgid "Limit visible locations"
+msgstr ""
+
+#: templates/page-backend-settings.php:3863
+msgid "You can limit the locations to be shown by marker categories and by post ids. So it is possible to show only locations of a specific type or to render only one single location. This can be done in the block settings or with shortcode attributes."
+msgstr ""
+
+#: templates/page-backend-settings.php:3867
+msgid "Single pages for locations"
+msgstr ""
+
+#: templates/page-backend-settings.php:3868
+msgid "Per default locations will not have a single page. This should ensure that all the locations wont negatively affect your SEO. But if you’d like to add more content to locations you can easily enable it in the PRO version."
+msgstr ""
+
+#: templates/page-backend-settings.php:3872
+msgid "Default template for Single pages"
+msgstr ""
+
+#: templates/page-backend-settings.php:3873
+msgid "If Single pages are enabled locations will automatically have a post thumbnail, an excerpt as well as a default content template. And you can show locations within query loop blocks to setup your own list or grid view."
+msgstr ""
+
+#: templates/page-backend-settings.php:3877
+msgid "Shortcodes for single location values"
+msgstr ""
+
+#: templates/page-backend-settings.php:3878
+msgid "Use the shortcode [open-user-map-location value=”YOUR VALUE” post_id=”POST ID (optional)”] to easily display a value from a location. You will need this when creating single pages for locations. See all the available values in the Help section of the plugin settings (Open User Map > Settings > Help)."
+msgstr ""
+
+#: templates/page-backend-settings.php:3882
+msgid "Show all location images as gallery"
+msgstr ""
+
+#: templates/page-backend-settings.php:3883
+msgid "Use the shortcode [open-user-map-gallery] to get a nice gallery view of all the location images. Each image is linked to the location marker on the map."
+msgstr ""
+
+#: templates/page-backend-settings.php:3887
+msgid "Show all locations as list or grid"
+msgstr ""
+
+#: templates/page-backend-settings.php:3888
+msgid "Use the shortcode [open-user-map-list] to get a list view of all the locations. Alternatively you can use the native query loops block to build a custom list or grid."
+msgstr ""
+
+#: templates/page-backend-settings.php:3894
+msgid "↓ Show all PRO features"
+msgstr ""
+
+#: templates/page-backend-settings.php:3907
+msgid "Unsaved changes"
+msgstr ""
+
+#: templates/partial-map-add-location.php:87
+msgid "What do you want to add?"
+msgstr ""
+
+#: templates/partial-map-add-location.php:144
+#: templates/partial-map-add-location.php:194
+msgid "Line Category"
+msgstr ""
+
+#: templates/partial-map-add-location.php:145
+#: templates/partial-map-add-location.php:195
+msgid "Area Category"
+msgstr ""
+
+#: templates/partial-map-add-location.php:393
+msgid "Upload Images"
+msgstr ""
+
+#: templates/partial-map-add-location.php:403
+#, php-format
+msgid "Add up to %d images to create a gallery for this location."
+msgstr ""
+
+#: templates/partial-map-add-location.php:424
+msgid "YouTube or Vimeo Video"
+msgstr ""
+
+#: templates/partial-map-add-location.php:427
+msgid "YouTube or Vimeo URL"
+msgstr ""
+
+#: templates/partial-map-add-location.php:474
+msgid "Delete this location"
+msgstr ""
+
+#: templates/partial-map-advanced-filter.php:25
+msgid "Filter Options"
+msgstr ""
+
+#: templates/partial-map-advanced-filter.php:168
+msgid "All"
+msgstr ""
+
+#: templates/partial-map-marker-categories-filter.php:39
+msgid "Select all"
+msgstr ""
+
+#: blocks/block.json
+msgctxt "block title"
+msgid "Open User Map"
+msgstr ""
+
+#: blocks/block.json
+msgctxt "block description"
+msgid "Insert a custom map featuring your own locations or an interactive map where anyone can add location pins without registering."
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: blocks/src/editor.js
+msgid "Reset height"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: blocks/src/editor.js
+msgid "Use 16/9."
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: blocks/src/editor.js
+msgid "Desktop"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: blocks/src/editor.js
+msgid "Tablet"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: blocks/src/editor.js
+msgid "Mobile"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: blocks/src/editor.js
+msgid "All devices (base)"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: blocks/src/editor.js
+msgid "Desktop (base)"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: blocks/src/editor.js
+msgid "Example map with locations and popup"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Match categories"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Any"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Created date"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Updated date"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Any date"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "On"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "After"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Before"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Period"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Date"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Saved filter"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Choose an end date after the start date."
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Saved filter is kept until you replace it."
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "These filters require PRO. Saved values are kept."
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Added by"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "All users"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Current user"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "User"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Role"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Preview shows your locations."
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Match conditions"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Choose field"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Field"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Values"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Match values"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Add condition"
+msgstr ""
+
+#. Editor label passed through the shared translation helper.
+#: src/js/editor-filters.js
+msgid "Reset filters"
+msgstr ""
+
+#: inc/Base/LocationReport.php:37
+#: templates/page-backend-settings.php:2633
+msgid "Report a problem"
+msgstr ""
+
+#: templates/page-backend-settings.php:2615
+#: templates/page-backend-settings.php:3836
+msgid "Location reporting"
+msgstr ""
+
+#: templates/page-backend-settings.php:2622
+msgid "Enable location reporting"
+msgstr ""
+
+#: templates/page-backend-settings.php:2627
+msgid "Require login to report a location"
+msgstr ""
+
+#: templates/page-backend-settings.php:2630
+msgid "Report button label"
+msgstr ""
+
+#: inc/Base/BaseController.php:2565
+#: inc/Base/LocationReport.php:48
+msgid "Please log in to report this location."
+msgstr ""
+
+#: inc/Base/LocationReport.php:49
+msgid "Log in"
+msgstr ""
+
+#: inc/Base/LocationReport.php:58
+#, php-format
+msgid "Reason (maximum %d characters)"
+msgstr ""
+
+#: inc/Base/BaseController.php:2586
+#: inc/Base/LocationReport.php:52
+#, php-format
+msgid "Enter a reason of 1 to %d characters."
+msgstr ""
+
+#: inc/Base/LocationReport.php:61
+msgid "Send report"
+msgstr ""
+
+#: inc/Base/LocationReport.php:65
+msgid "Close"
+msgstr ""
+
+#: inc/Base/BaseController.php:2562
+msgid "Location reporting is unavailable."
+msgstr ""
+
+#: inc/Base/BaseController.php:2575
+msgid "The report form has expired. Reload the page and try again."
+msgstr ""
+
+#: inc/Base/BaseController.php:2593
+msgid "A report for this location was already submitted recently. Please try again later."
+msgstr ""
+
+#: inc/Base/BaseController.php:2596
+#: inc/Base/LocationReport.php:53
+msgid "The report could not be sent. Please try again."
+msgstr ""
+
+#: inc/Base/BaseController.php:2598
+msgid "Thank you. Your report was sent."
+msgstr ""
+
+#: inc/Base/LocationReport.php:145
+msgid "Location report"
+msgstr ""
+
+#. translators: 1: location title, 2: report reason, 3: admin edit link.
+#: inc/Base/LocationReport.php:148
+#, php-format
+msgid ""
+"Location: %1$s\n"
+"\n"
+"Reason:\n"
+"%2$s\n"
+"\n"
+"Edit location: %3$s"
+msgstr ""
+
+#: inc/Base/BaseController.php:2596
+msgid "Your report was saved, but the email could not be sent. Please try again."
+msgstr ""
+
+#: inc/Base/LocationReport.php:44 templates/page-backend-location-reports.php:4
+msgid "Location reports"
+msgstr ""
+
+#: inc/Base/LocationReport.php:45
+msgid "Reports"
+msgstr ""
+
+#: inc/Base/LocationReport.php:68
+msgid "Pending"
+msgstr ""
+
+#: inc/Base/LocationReport.php:69
+msgid "Sent"
+msgstr ""
+
+#: inc/Base/LocationReport.php:70
+msgid "Failed"
+msgstr ""
+
+#: templates/page-backend-location-reports.php:7
+msgid "No reports found."
+msgstr ""
+
+#: templates/page-backend-location-reports.php:13
+msgid "Reason"
+msgstr ""
+
+#: templates/page-backend-location-reports.php:15
+msgid "Email status"
+msgstr ""
+
+#. translators: %d: ID of the reported location.
+#: templates/page-backend-location-reports.php:23
+#, php-format
+msgid "Location #%d"
+msgstr ""
+
+#: templates/page-backend-settings.php:2673
+msgid "Let visitors report a problem with a location."
+msgstr ""
+
+#: templates/page-backend-settings.php:3837
+msgid "Let visitors report a problem with a location. Receive email notifications and review reports in WordPress."
+msgstr ""
+
+#: inc/Pages/Settings.php:1650
+msgid "Black Friday offer – Open User Map:"
+msgstr ""
+
+#. translators: 1: discount percentage, 2: coupon code.
+#: inc/Pages/Settings.php:1654
+#, php-format
+msgid "Save %1$s on the PRO Lifetime license with coupon code %2$s."
+msgstr ""
+
+#: inc/Base/LocationController.php
+msgid "Location image"
 msgstr ""
